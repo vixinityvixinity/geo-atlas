@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind and Coriolis Lab · TGeo Atlas</title>
+<style>
+:root{font:15px/1.45 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--teal:#0b6357;--line:#dadfd2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template-columns:minmax(15rem,22rem) minmax(0,1fr);height:100dvh;overflow:hidden}
+aside{padding:1rem 1.1rem;overflow:auto;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.6rem}
+.brand{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+h1{font:2rem/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:0}
+p{margin:0}aside>*{flex-shrink:0}
+#story{min-height:7.5rem}
+#story h2{font-size:1rem;margin:0 0 .25rem;color:var(--ink)}
+#story p{color:#2c4439}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+button{font:inherit;min-height:44px;border:1px solid #8b9d90;border-radius:.6rem;padding:.2rem .7rem;background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+details{color:var(--muted);font-size:.86rem}
+summary{min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:650;cursor:pointer}
+details ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
+a{color:var(--teal)}
+#stage{position:relative;min-width:0;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+@media(max-width:46rem){
+ body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ aside{border-right:0;border-bottom:1px solid var(--line);padding:.55rem .8rem;max-height:42dvh;gap:.3rem}
+ h1{font-size:1.3rem}.brand{display:none}
+ #story{min-height:0}#story p{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<aside>
+ <div><div class="brand">TGeo Atlas / GeoLab</div><h1>Wind and Coriolis</h1></div>
+ <div id="story" aria-live="polite"></div>
+ <div class="chips" id="chips" role="group" aria-label="Story steps"></div>
+ <details><summary>Method and limits</summary>
+  <p>Steady, horizontal balance per unit mass: pressure-gradient force (−∇p/ρ), Coriolis force (f = 2Ω sin φ) and linear surface drag (−k·wind). Solving the three-way balance gives the wind at each point; particles are carried along that fixed field.</p>
+  <ul>
+   <li>Linear drag stands in for boundary-layer friction. Real friction depends on roughness, height and stability.</li>
+   <li>f is held constant over the map (an f-plane), and the map is flat, about 3000 km wide.</li>
+   <li>Steady state only: no acceleration, no curvature (gradient-wind) term, no moving pressure systems.</li>
+   <li>Near the equator f is almost zero, so geostrophic balance does not exist. The model then lets the wind run down the gradient, limited only by drag; actual tropical winds are set by other terms this lab omits, so speeds there are exaggerated and the speed colour is capped.</li>
+   <li>Pressure centres are Gaussian bumps with fixed width. Strengths, ρ = 1.2 kg/m³ and the drag scale are chosen values.</li>
+  </ul>
+  <p>Sources: <a href="https://shop.elsevier.com/books/an-introduction-to-dynamic-meteorology/holton/978-0-12-384866-6">Holton and Hakim, An Introduction to Dynamic Meteorology, 5th ed. (2012)</a>; <a href="https://glossarystaging.ametsoc.net/wiki/Coriolis_parameter">AMS Glossary, Coriolis parameter</a>; <a href="https://en.wikipedia.org/wiki/Geostrophic_wind">Geostrophic wind (Wikipedia)</a>.</p>
+ </details>
+</aside>
+<div id="stage"><canvas id="c" role="img" aria-label="Map of wind around a high and a low pressure centre. Drag the H, L, probe, latitude bar or friction bar."></canvas></div>
+<script>
+/*PHYS*/
+const OMEGA=7.292e-5, RHO=1.2, W_KM=3000, K_UNIT=1.5e-4, K_MIN=4e-6;
+function pressureGrad(cs,xk,yk){ // cs: [{x,y,a(hPa),s(km)}] -> gradient of p (Pa/m)
+  let gx=0,gy=0;
+  for(const c of cs){const dx=xk-c.x,dy=yk-c.y,e=c.a*100*Math.exp(-(dx*dx+dy*dy)/(2*c.s*c.s));
+    gx+=-e*dx/(c.s*c.s)/1000;gy+=-e*dy/(c.s*c.s)/1000;}
+  return [gx,gy];}
+function coriolis(latDeg,spin){return spin*2*OMEGA*Math.sin(latDeg*Math.PI/180);}
+// steady balance: 0 = G + (f v, -f u) - k(u,v), G = -grad p / rho
+function wind(cs,xk,yk,f,k){
+  const [px,py]=pressureGrad(cs,xk,yk),Gx=-px/RHO,Gy=-py/RHO,kk=Math.max(k,K_MIN),d=kk*kk+f*f;
+  const u=(kk*Gx+f*Gy)/d,v=(kk*Gy-f*Gx)/d;
+  return {u,v,Gx,Gy,cx:f*v,cy:-f*u,fx:-kk*u,fy:-kk*v,k:kk};}
+/*ENDPHYS*/
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const S={cs:[{x:1050,y:1000,a:-12,s:380},{x:2000,y:900,a:9,s:420}],lat:45,fric:.25,spin:1,probe:{x:1500,y:520}};
+const CH=[
+ {t:'Air wants to flow down the pressure gradient',p:'Pressure is lower at L than at H, so air is pushed from high to low across the isobars. Switch Earth\u2019s spin off in your head: here the wind simply runs into the low. Drag H, L or the probe.',set:{lat:45,fric:.25,spin:0}},
+ {t:'Add Earth\u2019s rotation',p:'On a rotating Earth, moving air is turned aside: right in the northern hemisphere, left in the southern. With little friction the turning grows until the Coriolis force cancels the pressure push, and the wind flows along the isobars (geostrophic balance).',set:{lat:45,fric:.04,spin:1}},
+ {t:'Add surface friction',p:'Friction slows the wind, so Coriolis weakens and the pressure force wins a little: wind crosses the isobars toward low pressure and spirals in. Drag the bar along the bottom edge to change friction.',set:{lat:45,fric:.3,spin:1}},
+ {t:'Cross the hemispheres',p:'Drag the latitude bar on the right edge below the equator: the spin around L and H reverses (clockwise around lows in the south).',set:{lat:-35,fric:.3,spin:1}},
+ {t:'Go to the equator',p:'Coriolis shrinks to zero at the equator, so geostrophic balance is impossible there. The model\u2019s wind just blows down the gradient. Real tropical winds are not described this way.',set:{lat:1,fric:.3,spin:1}}];
+let ch=0,view={w:0,h:0,dpr:1},drag=null,tgt=null,parts=[],bg=null,dirty=true,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chips=document.getElementById('chips'),story=document.getElementById('story');
+CH.forEach((c,i)=>{const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1)+': '+c.t);b.onclick=()=>go(i);chips.appendChild(b);});
+function go(i){ch=i;Object.assign(tgt={}, CH[i].set);
+ story.innerHTML='<h2></h2><p></p>';story.firstChild.textContent=CH[i].t;story.lastChild.textContent=CH[i].p;
+ [...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ if(reduce){Object.assign(S,tgt);tgt=null;}dirty=true;}
+// layout: map occupies the canvas minus right lat bar (RB) and bottom friction bar (BB)
+const RB=62,BB=54;
+function map(){return {x0:8,y0:8,w:view.w-RB-16,h:view.h-BB-16};}
+function toPx(xk,yk){const m=map(),sc=m.w/W_KM,H=m.h/sc;return [m.x0+xk*sc,m.y0+m.h-yk*sc];}
+function toKm(px,py){const m=map(),sc=m.w/W_KM;return [(px-m.x0)/sc,(m.y0+m.h-py)/sc];}
+function hHeight(){const m=map();return m.h/(m.w/W_KM);}
+function resize(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);view={w:r.width,h:r.height,dpr:d};cv.width=r.width*d;cv.height=r.height*d;bg=null;seed();dirty=true;}
+function seed(){const H=hHeight();parts=[];const n=Math.round(Math.min(700,view.w*view.h/900));for(let i=0;i<n;i++)parts.push(np());}
+function np(){return {x:Math.random()*W_KM,y:Math.random()*hHeight(),age:Math.random()*200|0};}
+function F(){return coriolis(S.lat,S.spin);}
+function K(){return S.fric*K_UNIT;}
+function pAt(x,y){let p=0;for(const c of S.cs){const dx=x-c.x,dy=y-c.y;p+=c.a*Math.exp(-(dx*dx+dy*dy)/(2*c.s*c.s));}return p;}
+function drawBg(){ // pressure shading + isobars
+ const m=map(),nx=96,ny=Math.max(8,Math.round(nx*m.h/m.w)),H=hHeight(),g=[];
+ for(let j=0;j<=ny;j++){g[j]=[];for(let i=0;i<=nx;i++)g[j][i]=pAt(i/nx*W_KM,(1-j/ny)*H);}
+ const o=document.createElement('canvas');o.width=nx;o.height=ny;const oc=o.getContext('2d'),im=oc.createImageData(nx,ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=g[j][i],t=Math.max(-1,Math.min(1,p/12)),q=(j*nx+i)*4;
+  im.data[q]=t<0?236+t*60:236;im.data[q+1]=t<0?240+t*40:240-t*40;im.data[q+2]=t<0?244:244-t*70;im.data[q+3]=255;}
+ oc.putImageData(im,0,0);
+ bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const b=bg.getContext('2d');b.scale(view.dpr,view.dpr);
+ b.fillStyle='#f7f5ec';b.fillRect(0,0,view.w,view.h);b.imageSmoothingEnabled=true;b.drawImage(o,m.x0,m.y0,m.w,m.h);
+ b.strokeStyle='rgba(23,57,46,.45)';b.lineWidth=1;b.font='10px system-ui';b.fillStyle='rgba(23,57,46,.7)';
+ for(let lv=-14;lv<=14;lv+=2){ if(lv===0)continue;b.beginPath();
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const a=g[j][i],bb=g[j][i+1],c=g[j+1][i+1],d=g[j+1][i],pts=[];
+   const e=(p,q,x1,y1,x2,y2)=>{if((p-lv)*(q-lv)<0){const t=(lv-p)/(q-p);pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t]);}};
+   e(a,bb,i,j,i+1,j);e(bb,c,i+1,j,i+1,j+1);e(d,c,i,j+1,i+1,j+1);e(a,d,i,j,i,j+1);
+   if(pts.length>=2){const s=m.w/nx,t=m.h/ny;b.moveTo(m.x0+pts[0][0]*s,m.y0+pts[0][1]*t);b.lineTo(m.x0+pts[1][0]*s,m.y0+pts[1][1]*t);
+    if(pts.length===4){b.moveTo(m.x0+pts[2][0]*s,m.y0+pts[2][1]*t);b.lineTo(m.x0+pts[3][0]*s,m.y0+pts[3][1]*t);}}
+  }b.stroke();}
+ b.setTransform(1,0,0,1,0,0);}
+function arrow(c,x,y,dx,dy,col,w){const L=Math.hypot(dx,dy);if(L<1.5)return;c.strokeStyle=c.fillStyle=col;c.lineWidth=w||2;
+ c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke();const a=Math.atan2(dy,dx),h=Math.min(8,L*.5);
+ c.beginPath();c.moveTo(x+dx,y+dy);c.lineTo(x+dx-h*Math.cos(a-.45),y+dy-h*Math.sin(a-.45));c.lineTo(x+dx-h*Math.cos(a+.45),y+dy-h*Math.sin(a+.45));c.closePath();c.fill();}
+function label(c,t,x,y,col,al){c.font='12px system-ui';c.fillStyle=col||'#17392e';c.textAlign=al||'left';c.fillText(t,x,y);}
+const handles=()=>{const o=[];S.cs.forEach((c,i)=>{const [x,y]=toPx(c.x,c.y);o.push({k:'c'+i,x,y,r:24});});
+ const [px,py]=toPx(S.probe.x,S.probe.y);o.push({k:'probe',x:px,y:py,r:22});
+ const m=map();o.push({k:'lat',x:m.x0+m.w+8+RB/2-8,y:latY(),r:30});o.push({k:'fric',x:fricX(),y:m.y0+m.h+BB/2,r:26});return o;};
+function latY(){const m=map();return m.y0+m.h*(1-(S.lat+90)/180);}
+function fricX(){const m=map();return m.x0+m.w*Math.min(1,S.fric/1);}
+function frame(){
+ const c=ctx;c.setTransform(view.dpr,0,0,view.dpr,0,0);
+ if(tgt){let done=true;for(const k in tgt){const d=tgt[k]-S[k];if(Math.abs(d)>1e-3){S[k]+=d*.12;done=false;}else S[k]=tgt[k];}if(done)tgt=null;dirty=true;}
+ if(dirty||!bg){drawBg();dirty=false;}
+ c.clearRect(0,0,view.w,view.h);c.drawImage(bg,0,0,view.w,view.h);
+ const m=map(),f=F(),k=K(),sc=m.w/W_KM;
+ // wind arrows grid
+ const nx=Math.max(6,Math.round(m.w/62)),ny=Math.max(4,Math.round(m.h/62));
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const xk=(i+.5)/nx*W_KM,yk=(j+.5)/ny*hHeight(),w=wind(S.cs,xk,yk,f,k),sp=Math.hypot(w.u,w.v);
+  const [px,py]=toPx(xk,yk),L=Math.min(26,4+sp*1.3),a=Math.atan2(-w.v,w.u);
+  arrow(c,px-Math.cos(a)*L/2,py-Math.sin(a)*L/2,Math.cos(a)*L,Math.sin(a)*L,'rgba(11,99,87,'+Math.min(.85,.25+sp/30)+')',1.4);}
+ // particles
+ c.lineWidth=1.3;const dt=reduce?0:1;
+ for(const p of parts){const w=wind(S.cs,p.x,p.y,f,k),sp=Math.hypot(w.u,w.v),[x0,y0]=toPx(p.x,p.y),step=dt*Math.min(sp,45)*1.1;
+  const nxk=p.x+(sp?w.u/sp:0)*step,nyk=p.y+(sp?w.v/sp:0)*step;p.age++;
+  const [x1,y1]=toPx(nxk,nyk);c.strokeStyle='rgba(154,76,19,'+Math.min(.7,.15+sp/60)+')';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+  p.x=nxk;p.y=nyk;if(p.x<0||p.x>W_KM||p.y<0||p.y>hHeight()||p.age>260||sp<.05){Object.assign(p,np());p.age=0;}}
+ // equator note
+ if(Math.abs(S.lat)<8&&S.spin>0){label(c,'Near the equator: f \u2248 0, no geostrophic balance',m.x0+10,m.y0+16,'#9c4c13');}
+ // centres
+ S.cs.forEach((cc,i)=>{const [x,y]=toPx(cc.x,cc.y);c.beginPath();c.arc(x,y,17,0,7);c.fillStyle=cc.a<0?'#2b6cb0':'#b8481f';c.fill();c.strokeStyle='#fff';c.lineWidth=2.5;c.stroke();
+  c.font='bold 17px system-ui';c.fillStyle='#fff';c.textAlign='center';c.fillText(cc.a<0?'L':'H',x,y+6);});
+ // probe + force vectors
+ const pw=wind(S.cs,S.probe.x,S.probe.y,f,k),[qx,qy]=toPx(S.probe.x,S.probe.y),AS=4e5*(sc>0?1:1);
+ const fs=70/Math.max(Math.hypot(pw.Gx,pw.Gy),pw.k*Math.hypot(pw.u,pw.v),1e-9); // px per m/s^2: pressure force drawn 70 px (relative lengths are true)
+ arrow(c,qx,qy,pw.Gx*fs,-pw.Gy*fs,'#c0392b',2.5);
+ arrow(c,qx,qy,pw.cx*fs,-pw.cy*fs,'#2b6cb0',2.5);
+ arrow(c,qx,qy,pw.fx*fs,-pw.fy*fs,'#7a5a99',2.5);
+ const sp=Math.hypot(pw.u,pw.v);{const wl=Math.min(90,sp*3.5);if(sp>0)arrow(c,qx,qy,pw.u/sp*wl,-pw.v/sp*wl,'#17392e',3.5);}
+ c.beginPath();c.arc(qx,qy,7,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle='#17392e';c.lineWidth=2.5;c.stroke();
+ // readout
+ const G=Math.hypot(pw.Gx,pw.Gy),crossAng=G>1e-9&&sp>1e-9?Math.asin(Math.max(-1,Math.min(1,(pw.u*pw.Gx+pw.v*pw.Gy)/(G*sp))))*180/Math.PI:0;
+ const geo=Math.abs(f)>1.5e-5?G/Math.abs(f):null;
+ const rx=m.x0+10,ry=m.y0+m.h-60;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(rx-6,ry-14,190,70);
+ label(c,'Probe wind '+sp.toFixed(1)+' m/s'+(Math.abs(S.lat)<8&&S.spin>0?' (exaggerated)':''),rx,ry);
+ label(c,'Angle to isobars '+Math.abs(crossAng).toFixed(0)+'\u00b0 toward low',rx,ry+16);
+ label(c,geo===null?'Geostrophic wind: undefined (f \u2248 0)':'Geostrophic wind '+geo.toFixed(1)+' m/s',rx,ry+32);
+ label(c,'f = '+(f*1e4).toFixed(2)+'\u00d710\u207b\u2074 s\u207b\u00b9',rx,ry+48);
+ // legend
+ const lx=m.x0+m.w-150,ly=m.y0+16;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(lx-8,ly-14,158,76);
+ [['Pressure force','#c0392b'],['Coriolis','#2b6cb0'],['Friction','#7a5a99'],['Wind','#17392e']].forEach((r,i)=>{c.fillStyle=r[1];c.fillRect(lx,ly+i*17-8,14,4);label(c,r[0],lx+20,ly+i*17-2,'#17392e');});
+ // latitude bar
+ const bx=m.x0+m.w+8+RB/2-8;c.strokeStyle='#8b9d90';c.lineWidth=3;c.beginPath();c.moveTo(bx,m.y0);c.lineTo(bx,m.y0+m.h);c.stroke();
+ [[90,'90\u00b0N'],[0,'Eq'],[-90,'90\u00b0S']].forEach(t=>{const y=m.y0+m.h*(1-(t[0]+90)/180);c.beginPath();c.moveTo(bx-8,y);c.lineTo(bx+8,y);c.stroke();label(c,t[1],bx,y+(t[0]===90?14:t[0]===-90?-6:-6),'#52655a','center');});
+ c.beginPath();c.arc(bx,latY(),17,0,7);c.fillStyle='#0b6357';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+ c.font='bold 10px system-ui';label(c,Math.abs(S.lat).toFixed(0)+'\u00b0'+(S.lat<0?'S':'N'),bx,latY()+4,'#fff','center');c.font='12px system-ui';
+ // friction bar
+ const by=m.y0+m.h+BB/2;c.strokeStyle='#8b9d90';c.lineWidth=3;c.beginPath();c.moveTo(m.x0,by);c.lineTo(m.x0+m.w,by);c.stroke();
+ label(c,'less friction',m.x0,by-12,'#52655a');label(c,'more friction',m.x0+m.w,by-12,'#52655a','right');
+ c.beginPath();c.arc(fricX(),by,13,0,7);c.fillStyle='#7a5a99';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+ requestAnimationFrame(frame);}
+// input
+function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+function pick(x,y){let best=null,bd=1e9;for(const h of handles()){const d=Math.hypot(h.x-x,h.y-y);if(d<h.r&&d<bd){best=h;bd=d;}}return best;}
+function apply(h,x,y){const m=map();tgt=null;
+ if(h==='lat'){S.lat=Math.max(-90,Math.min(90,(1-(y-m.y0)/m.h)*180-90));}
+ else if(h==='fric'){S.fric=Math.max(0,Math.min(1,(x-m.x0)/m.w));}
+ else{const [xk,yk]=toKm(x,y),xx=Math.max(0,Math.min(W_KM,xk)),yy=Math.max(0,Math.min(hHeight(),yk));
+  if(h==='probe'){S.probe.x=xx;S.probe.y=yy;}else{const c=S.cs[+h[1]];c.x=xx;c.y=yy;dirty=true;}}
+ if(h==='lat'||h==='fric'){if(S.spin<1&&h==='lat'){S.spin=1;}}}
+cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e),h=pick(x,y);if(!h)return;drag=h.k;cv.setPointerCapture(e.pointerId);apply(drag,x,y);e.preventDefault();});
+cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(drag){apply(drag,x,y);}else{const h=pick(x,y);cv.style.cursor=h?'grab':'default';}});
+const up=()=>{drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.tabIndex=0;cv.addEventListener('keydown',e=>{const d={ArrowUp:[0,5],ArrowDown:[0,-5],ArrowLeft:[-.05,0],ArrowRight:[.05,0]}[e.key];if(!d)return;S.lat=Math.max(-90,Math.min(90,S.lat+d[1]));S.fric=Math.max(0,Math.min(1,S.fric+d[0]));tgt=null;e.preventDefault();});
+addEventListener('resize',resize);
+window.__lab={S,go,wind,F,K};
+resize();go(0);requestAnimationFrame(frame);
+</script>
+</body>
+</html>
