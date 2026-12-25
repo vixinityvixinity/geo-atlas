@@ -291,6 +291,10 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .tl:hover { background: rgba(0, 113, 227, .16); }
 .tl:active { background: rgba(0, 113, 227, .3); }
 .tl:focus-visible { box-shadow: 0 0 0 2px rgba(0, 113, 227, .8); }
+:root[data-theme="dark"] .tl { color: #a9d4ff; background: rgba(90, 170, 255, .2); box-shadow: inset 0 -1px 0 rgba(140, 197, 255, .7); }
+:root[data-theme="dark"] .tl:hover { background: rgba(90, 170, 255, .32); }
+:root[data-theme="dark"] .tl:active { background: rgba(90, 170, 255, .45); }
+:root[data-theme="dark"] .tl:focus-visible { box-shadow: 0 0 0 2px #8cc5ff; }
 .peek.near { left: 0; bottom: auto; transform: translate(0, 8px) scale(.97); }
 .peek.near.open { transform: none; }
 .peek.near.can-go:active { transform: scale(.98); }
