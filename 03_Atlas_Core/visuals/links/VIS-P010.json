@@ -1,0 +1,54 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-P010",
+ "file": "03_Atlas_Core/visuals/diagrams/demographic-transition-model.svg",
+ "source": {
+  "origin": "original_drawing"
+ },
+ "main_concept": "G000910",
+ "authored_by": "agent (Claude), pending independent review",
+ "parts": [
+  {
+   "part": "birth",
+   "label_en": "Birth rate",
+   "concept": "G001074",
+   "region": {
+    "svg_text": [
+     "Birth rate"
+    ]
+   },
+   "caption_en": "Live births per 1000 people per year.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  },
+  {
+   "part": "death",
+   "label_en": "Death rate",
+   "concept": "G001061",
+   "region": {
+    "svg_text": [
+     "Death rate"
+    ]
+   },
+   "caption_en": "Deaths per 1000 people per year.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  },
+  {
+   "part": "growth",
+   "label_en": "Population growth",
+   "concept": "G000847",
+   "region": {
+    "svg_text": [
+     "Population growth"
+    ]
+   },
+   "caption_en": "Natural increase is the gap between birth and death rates.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  }
+ ]
+}

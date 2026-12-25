@@ -1,0 +1,234 @@
+# Diagram coverage by branch
+
+High/medium = need from the Haiku audit of the top 800 concepts. Covered = a diagram lists the concept.
+
+| Branch | High need | covered | Medium need | covered |
+|--|--|--|--|--|
+| Physical geography | 207 | 18 | 238 | 19 |
+| Human geography | 10 | 0 | 50 | 0 |
+| Integrated geography | 8 | 2 | 10 | 0 |
+| Geographical techniques | 4 | 0 | 8 | 0 |
+| Core concepts | 2 | 0 | 1 | 0 |
+
+## Uncovered high-need concepts
+
+### Physical geography (189)
+- G000035 Erosion: process_diagram. Sequence from in-situ weathering to detachment, transport by water, wind, ice or gravity, and deposition elsewhere.
+- G000891 Sea cliff: cross_section. Profile of a sea cliff with wave-cut notch, wave-cut platform, and the sandstone layers that the waves erode.
+- G000836 Longshore drift: process_diagram. Plan view of zigzag sediment movement: oblique swash up the beach and perpendicular backwash, net transport along the shore.
+- G000809 Greenhouse effect: process_diagram. Energy balance of incoming solar shortwave and outgoing longwave radiation, with greenhouse gases trapping infrared re-radiated from the surface.
+- G000914 Endorheic basin: map. Closed drainage basin with internal rivers draining inward to a central lake or salt pan with no outflow to the sea.
+- G000927 McKelvey diagram: labelled_schematic. Grid of resource categories: economic feasibility on one axis and geological certainty on the other, dividing reserves from resources.
+- G000957 Hotspot (geology): map. A fixed mantle plume beneath a moving tectonic plate, with volcanic age progression forming a chain of islands or seamounts.
+- G000670 Soil: cross_section. Vertical soil profile showing O, A, E, B and C horizons above bedrock, with leaching and accumulation processes labelled.
+- G000864 Hjulström curve: chart. Hjulström curve plotting flow velocity against grain size, marking the erosion, transportation and deposition fields.
+- G000896 Tide: process_diagram. Earth-Moon-Sun geometry producing spring and neap tides, with bulges on opposite sides of Earth over the semidiurnal cycle.
+- G000988 Spring tide: process_diagram. Sun, Earth and Moon aligned at new or full moon, producing combined gravitational bulges and the largest tidal range.
+- G000970 Neap tide: labelled_schematic. Sun, Earth, and Moon at quadrature positions, showing solar and lunar tidal forces partially cancelling to produce neap tides.
+- G000919 Hydrograph: chart. Discharge against time for a storm event, marking rising limb, peak, recession limb, lag time and baseflow separation.
+- G000831 Global atmospheric circulation: cross_section. Latitude-altitude section of the atmosphere showing Hadley, Ferrel and Polar cells and surface wind belts.
+- G000888 Ocean gyre: map. Major ocean gyres as circulating loops in each basin, with wind belts and Coriolis deflection indicating rotation direction in each hemisphere.
+- G000979 Seismic wave: cross_section. Earth's interior cross-section with P and S seismic ray paths, refraction at boundaries, and the S-wave shadow zone.
+- G000689 Floodplain: cross_section. Transverse valley profile showing river channel, levees, floodplain surface, alluvial deposits, and valley-side slopes at the base of the enclosing valley.
+- G000004 Sediment transport: labelled_schematic. Cross-section of a flow boundary showing suspension, saltation, and surface creep of particles with their relative heights and paths.
+- G000796 Mid-ocean ridge: cross_section. A ridge-axis cross-section with rising magma, new basalt crust forming at the divergent axis, plates moving apart and symmetric crustal age bands.
+- G001079 Biogeochemical cycle: process_diagram. Cyclic flow of carbon, nitrogen and water among atmosphere, biosphere, lithosphere and hydrosphere reservoirs, with the weathering link.
+- G001271 Rift valley: cross_section. Cross-section of a graben: a central down-dropped block bounded by normal faults, with divergent plate motion arrows showing extension.
+- G001332 Cuesta: cross_section. Asymmetric ridge with gentle dip slope and steep scarp face over alternating resistant and weak rock layers.
+- G001212 Escarpment: cross_section. Asymmetric profile of a cuesta-type escarpment: steep scarp face, gentler dip slope, and the resistant cap rock over softer strata.
+- G001699 Passive margin: cross_section. Profile of a continental margin transitioning from continental crust to oceanic crust without a plate boundary, with thick sediment wedge.
+- G002163 Biological pump: process_diagram. Cycle of surface phytoplankton fixing carbon, sinking as organic matter, and transporting carbon into the deep ocean.
+- G002085 Polar cell: cross_section. Latitudinal cross-section of the atmosphere showing the polar cell, its surface easterlies, the polar front and the rising and sinking air branches.
+- G001535 Avulsion (river): process_diagram. Plan-view sequence of a river abandoning its channel and cutting a new course across the floodplain or delta.
+- G003050 Homoclinal ridge: cross_section. Differential erosion of dipping resistant sandstone and weaker shale beds, leaving a ridge with a steep scarp and gentle dip slope.
+- G000825 Soil salinization: cross_section. Capillary rise of saline groundwater toward the surface, evaporation, and salt accumulation in the topsoil above a water table.
+- G001347 Geostrophic balance: labelled_schematic. Force-balance vectors on a horizontal plane: pressure gradient force and Coriolis force opposing each other, with the resulting wind flowing parallel to isobars.
+- G001548 Meander cutoff: process_diagram. Stages of a meander neck breaking through, cutting off the loop and leaving an oxbow lake in the floodplain.
+- G002975 Half-graben: cross_section. Two bounding normal faults dipping toward a central downthrown block, with a single master fault and tilted sediment infill.
+- G003380 Crustal recycling: process_diagram. Cycle of crustal material: subduction, melting, magma generation, and return to surface through volcanism and uplift.
+- G000514 Convectional rainfall: process_diagram. Convection cell sequence: surface heating, rising moist air, condensation into cumulonimbus, and intense short-duration rain, contrasted with orographic and frontal rainfall.
+- G001022 Horst (geology): block_diagram. Block diagram of a horst bounded by normal faults, rising between two downthrown grabens.
+- G001190 Oxbow lake: process_diagram. Stages of a meander cutting off through neck erosion, leaving a crescent-shaped oxbow lake in the floodplain.
+- G001547 Knickpoint: cross_section. Longitudinal river profile with a steep step migrating upstream through time after a fall in base level.
+- G001619 Laccolith: cross_section. A dome-shaped igneous intrusion that pushes up overlying sedimentary strata, with a flat base and feeder conduit below.
+- G002020 River rejuvenation: cross_section. A river long profile before and after base-level fall, with a knickpoint migrating upstream and a steepened reach below it.
+- G002560 Drawdown (hydrology): cross_section. Water table lowered around a pumping well, forming a cone of depression whose extent and depth depend on pumping rate.
+- G002766 Somma volcano: cross_section. Stratovolcano cross-section with an older outer somma rim partly enclosing the inner, younger cone and central vent.
+- G003032 Bruun rule: cross_section. Beach profile before and after sea-level rise, showing the equilibrium profile shifted landward and upward with eroded sediment deposited offshore.
+- G003366 Basin and range topography: cross_section. Alternating fault-bounded fault-block mountains and down-dropped basins in extensional crust, with sediment infill in basins.
+- G003412 Tilted block faulting: cross_section. Crustal blocks bounded by normal faults that rotate and tilt as they slide, producing dipping strata and step-like topography.
+- G003419 Flat slab subduction: cross_section. Cross-section of a shallow-angle oceanic plate sliding beneath a continent, with the flat slab's horizontal segment and the overlying mantle wedge.
+- G000651 Coastal wave erosion: labelled_schematic. Sequential stages of a headland eroded by wave attack: sea cave, notch, arch, and stack, with wave action marked at each stage.
+- G000984 Snow line: cross_section. Elevation profile on a mountain showing where seasonal snow persists above the snow line versus melts below it, with latitude comparison.
+- G000398 carbon cycle: process_diagram. Carbon moving cyclically among atmosphere, biosphere, pedosphere, hydrosphere and geosphere, with fast biological and slow geological loops.
+- G000863 Earth flow: labelled_schematic. Slope profile of an earth flow with source scarp, saturated flowing body, lobed toe and the downslope displacement direction.
+- G001498 Mantle convection: cross_section. Earth interior cross-section with convection cells in the mantle, hot rising plumes and cooler sinking slabs driving plate motion.
+- G000759 Volcanism: process_diagram. Cross-section of a planet's interior showing heat-driven melting, magma rising through conduits and erupting at the surface as lava and gas.
+- G000454 Tropical cyclone: process_diagram. Plan view of spiral rain bands around a low-pressure eye, with the warm-ocean evaporation and condensation energy cycle.
+- G000983 Shield volcano: cross_section. Broad, gently sloping volcano built from many thin basalt lava flows fed by a central magma conduit.
+- G000751 Coriolis force: process_diagram. Deflection of a moving parcel to the right in the Northern and left in the Southern Hemisphere, with wind direction vectors.
+- G001102 Earth's energy budget: block_diagram. Quantitative flow of incoming solar and outgoing terrestrial radiation through atmosphere, clouds, surface, with percentage values.
+- G000894 Solifluction: cross_section. Slope profile of seasonally thawed active layer over permafrost, showing saturated soil creeping downslope in lobes.
+- G001039 Subduction: cross_section. An oceanic plate sinking beneath a continental plate at a trench, with mantle melting feeding a volcanic arc inland.
+- G001465 Mantle plume: cross_section. Cross-section of Earth's mantle showing a narrow rising plume from the core-mantle boundary feeding a surface hotspot and track.
+- G003333 Fold and thrust belt: cross_section. Crustal section with stacked thrust sheets verging toward the foreland, with folds and décollement level labelled.
+- G003831 Lorenz energy cycle: block_diagram. Global energy cycle linking radiative heating, zonal and eddy available potential and kinetic energy reservoirs, with conversion rates between them.
+- G001082 Upwelling: cross_section. Offshore wind driving surface water away from a coast, with deeper cold water rising to replace it along the shore.
+- G000443 Extratropical cyclone: labelled_schematic. Plan view of a mid-latitude low-pressure system with its central low, warm and cold fronts, and inward spiral circulation.
+- G002424 Foreland basin: cross_section. Lithospheric cross-section of an orogenic load depressing the plate, creating an adjacent flexural basin filled with sediment.
+- G002463 Lithospheric flexure: cross_section. Lithospheric plate deflected downward beneath a surface load, with flexural bulge and compensating deformation shown in profile.
+- G003538 Brewer–Dobson circulation: cross_section. Meridional stratospheric circulation: tropical upwelling, poleward transport, and downwelling at high latitudes.
+- G000841 Coral reef: labelled_schematic. Side-by-side cross-sections of fringing, barrier and atoll reefs, showing their position relative to the shore and lagoon.
+- G001740 Pull-apart basin: labelled_schematic. Plan view of two overlapping strike-slip fault strands forming a rhomboid subsiding basin bounded by normal faults at the step-over.
+- G000003 Wind: labelled_schematic. Idealised three-cell global circulation with Hadley, Ferrel and Polar cells, surface wind belts and pressure belts.
+- G000905 Braided river: labelled_schematic. Plan view of a river splitting around mid-channel bars into multiple interweaving channels that rejoin downstream.
+- G000991 Tidal force: labelled_schematic. Earth-Moon system with differential gravitational pull creating tidal bulges on the near and far sides of the Earth.
+- G000884 Jet stream: labelled_schematic. Position of jet streams in the upper troposphere at mid-latitudes, with polar and subtropical jets, tropopause and latitude bands.
+- G000961 Katabatic wind: cross_section. Cold, dense air draining downslope along a valley slope and pooling at the base, driven by nighttime radiative cooling.
+- G000503 Glacier: cross_section. Cross-section of a glacier showing the accumulation zone, ablation zone, equilibrium line, and ice flow direction downslope.
+- G000924 Land subsidence: cross_section. Groundwater extraction lowering the water table, compacting aquifer sediments and causing surface subsidence above.
+- G000828 Climatograph: chart. Climatograph combining monthly temperature line and precipitation bars for a station, read against a standard climate layout.
+- G000015 Dune: cross_section. Side profile of a dune showing the gentle windward stoss slope, steeper lee slip face, and wind direction moving sand up and over the crest.
+- G000837 Prevailing winds: map. Global map of prevailing surface wind belts (trade winds, westerlies, polar easterlies) across latitudinal circulation cells.
+- G000887 Ocean current: map. World map of major surface ocean currents and gyres, marking warm and cold flows and their directions.
+- G000958 Hydraulic fracturing: cross_section. Vertical well drilled into shale, with horizontal borehole and fracturing fluid forcing open rock to release trapped gas.
+- G001388 Plunge pool: cross_section. Longitudinal profile of a waterfall or rapid with a scoured basin, the plunge pool, below the drop and the eroding knickpoint.
+- G000869 Sediment budget: block_diagram. Sediment stores within a system with inputs, outputs and transfers between them, balanced so that inflow equals outflow plus storage change.
+- G002844 Dip slope: cross_section. Dipping strata whose upper surface slopes gently in the dip direction and whose scarp faces the opposite way.
+- G000797 Plateau: cross_section. Profile of a plateau with a flat summit and steep scarp edges rising above surrounding lowland, contrasted with a mesa of smaller extent.
+- G003197 Structural basin: cross_section. Bowl-shaped structural basin with dipping strata of progressively younger rock toward the centre, shown in section.
+- G001136 Levee: cross_section. A river cross-section showing the channel, raised natural levee beside it, and lower floodplain beyond, with flood water confined by the levee.
+- G002354 Volcanic plug: cross_section. Resistant solidified magma neck remaining after the surrounding volcanic cone and softer rock have been eroded away.
+- G003829 Log wind profile: chart. Wind speed increasing logarithmically with height above a surface of given roughness, plotted as a profile curve.
+- G003025 Source–sink dynamics: block_diagram. Network of habitat patches where high-quality source patches export dispersers via arrows to low-quality sink patches.
+- G002284 Lynchet: cross_section. Slope profile showing soil creep moving material downhill, building an uphill bank (lynchet) and a steeper scarp at the field edge.
+- G002422 Anabranch: labelled_schematic. Plan view of a river splitting around an island and rejoining, with the multiple channels and the island labelled.
+- G002908 Carolina bays: map. Scattered elliptical depressions on a coastal plain, all long axes aligned northwest to southeast.
+- G003170 Capillary action: cross_section. Soil or capillary tube profile showing water rising above the water table through pore spaces, with the capillary fringe and the zone of saturation labelled.
+- G003359 Nabkha: cross_section. Wind-blown sand trapped around a shrub, forming a mound with the plant at its crest and sheltered lee deposition.
+- G003398 Asymmetric valley: cross_section. Valley cross-profile with one steeper slope facing the direction of faster erosion and a gentler opposing slope.
+- G003827 Lithosere: process_diagram. Sequence of primary succession on bare bedrock, from lichens and mosses through grasses and shrubs to climax woodland.
+- G000937 Tropical rainforest: cross_section. Vertical profile of rainforest strata: emergent trees, continuous canopy, understorey, shrub layer and forest floor with light gradient.
+- G000036 Delta: labelled_schematic. Plan view of a triangular delta at a river mouth, with distributary channels branching out and sediment deposited into the receiving basin.
+- G002258 Hogback (geology): cross_section. Cross-section of steeply dipping resistant strata eroded into a ridge, with the asymmetric hogback profile and dip slope on one side.
+- G001244 Mesa: cross_section. A flat-topped mesa with a resistant caprock over weaker shale and sandstone, with steep retreating sides and a lower surrounding plain.
+- G003426 Overwash: cross_section. Cross-section of a barrier or dune showing storm waves overtopping the crest and depositing sediment landward as a washover fan.
+- G001163 Kettle (landform): cross_section. Buried ice block in outwash sediment, with sediment deposited around it and a kettle hole forming as the ice melts away.
+- G003265 Landslide dam: cross_section. Valley profile with a landslide mass blocking the channel, impounding a lake upstream and showing possible overtopping or breach.
+- G001194 Alluvial fan: block_diagram. Fan-shaped alluvial deposit spreading from a mountain front, with radial channels and proximal-to-distal coarse-to-fine sediment gradation.
+- G002289 Cloud feedback: process_diagram. Feedback loop in which warming changes cloud cover and altitude, amplifying or damping further temperature change, with positive and negative arrows labelled.
+- G002217 Land bridge: map. Map of a former land connection, such as the Bering Land Bridge, exposed by lowered sea level between two continents, with shelf and modern coastlines marked.
+- G002945 Dissected plateau: cross_section. A plateau dissected by valleys cut into its surface, with remnant flat-topped interfluves between incised channels.
+- G003614 Deltaic lobe: labelled_schematic. Plan view of a deltaic lobe with branching distributary channels fanning out from the main river into the sea.
+- G001129 Cliffed coast: cross_section. Profile of a wave-cut cliff with notch at base, wave-cut platform offshore, and storm waves attacking the cliff face.
+- G001545 Crag and tail: labelled_schematic. Glacier flowing over a bedrock hill, with stoss side abraded smooth and plucked lee side forming a tail of deposits.
+- G001560 Throughflow: cross_section. Lateral subsurface water movement through soil horizons above an impermeable layer, moving downslope toward a stream.
+- G001698 Mountain formation: cross_section. Two converging plates thickening crust and folding rock into a mountain root during continental collision.
+- G002028 Groundwater flow: cross_section. Water table, saturated aquifer and downslope groundwater flow, contrasted with surface runoff above the ground.
+- G002029 Interflow: cross_section. Infiltrated water moving laterally through upper soil layers along a hillslope, separate from deeper groundwater and surface runoff.
+- G002338 Maar: cross_section. Section of a maar crater excavated below ground level, with its tuff rim and groundwater-filled basin.
+- G002733 Biological carbon fixation: process_diagram. Conversion of atmospheric CO2 into organic carbon by plants, showing its role as the carbon input to the biosphere.
+- G002914 Lavaka: cross_section. Lavaka gully formation: groundwater seepage and piping undercut a slope, causing collapse and headward enlargement of a large erosional scar.
+- G003205 Oceanic basin: cross_section. Cross-section of an oceanic basin showing mid-ocean ridge, abyssal plain, and sediment layers thickening toward continental margins, with basalt crust beneath.
+- G002714 Fault block: cross_section. Cross-section of a horst uplifted between two bounding normal faults that form adjacent graben depressions.
+- G000725 Volcanic eruption: cross_section. Vent cross-sections contrasting magmatic (gas decompression), phreatic (superheated steam), and phreatomagmatic (magma-water interaction) eruption mechanisms.
+- G001275 Col: labelled_schematic. Saddle-shaped pass between two peaks shown with contour lines, and the high ground on either side, with the low ground beyond.
+- G001617 Allopatric speciation: process_diagram. A widespread population split by a geographic barrier, then diverging genetically until reproductive isolation yields two separate species.
+- G001722 Ice wedge: cross_section. Vertical section of a permafrost ice wedge widening at the top within a polygonal ground surface, showing seasonal thaw and refreeze.
+- G002810 Makhtesh: cross_section. Erosional makhtesh as a closed, steep-walled basin cut into tilted strata, with a central drainage outlet.
+- G003428 Scroll plain: process_diagram. Sequential migration of a meander loop over time, with point-bar ridges and swales forming the scroll pattern on the floodplain.
+- G003523 Biotic pump: process_diagram. Cycle in which land evapotranspiration recycles moisture, drawing ocean-derived water vapour inland via successive precipitation and transpiration.
+- G003955 Protalus rampart: cross_section. Side profile of a protalus rampart at the foot of a talus slope, showing its position relative to the buried ice core and bedrock.
+- G001197 Denudation: process_diagram. Denudation as the combined action of weathering, erosion and mass movement, with wind and wave agents removing weathered material from surfaces.
+- G001478 Continental margin: cross_section. Cross-section of the continental margin profile from shelf through slope to continental rise and abyssal plain, with depth markers.
+- G001180 Drainage divide: map. A ridge line separating two adjacent drainage basins, with arrows showing rainfall runoff flowing away from the divide in opposite directions.
+- G001664 Back-arc basin: cross_section. Subduction-zone profile showing the volcanic arc, the extensional back-arc basin behind it, and the trench ahead.
+- G001674 Climate change feedbacks: process_diagram. Loop diagram of climate feedbacks, showing reinforcing and balancing cycles linking warming, ice albedo, water vapour and carbon release.
+- G001947 Continental divide: cross_section. A continental drainage divide in cross-section, showing rivers flowing away from the ridge crest to opposite ocean basins.
+- G002035 River incision: cross_section. Longitudinal river profile showing a knickpoint migrating upstream as the channel incises, leaving abandoned terraces above.
+- G002299 Fall line: map. Line separating upland Piedmont from coastal plain where rivers become unnavigable, with waterfalls marking the boundary.
+- G002368 Lava tube: cross_section. Lava flow cross-section showing a hardened crust roofing a hollow conduit through which molten lava drained.
+- G002061 Podsolisation: cross_section. A soil profile showing eluviated E horizon and illuviated B horizon with leached iron and aluminium, and the downward movement of organic acids.
+- G002903 Spheroidal weathering: process_diagram. Joint-controlled weathering advancing inward from block corners, leaving rounded corestones within a decomposed grus mantle.
+- G003103 Thermal subsidence: cross_section. Lithosphere cooling after rifting, with basin floor subsiding progressively over time as the thermal anomaly decays.
+- G003409 Subduction erosion: cross_section. Trench and forearc cross-section showing upper-plate material being removed and carried down with the subducting plate.
+- G003562 Central peak: cross_section. Cross-section of a complex impact crater with a central uplift peak beneath the crater floor and rim.
+- G003839 Magmatic underplating: cross_section. Crustal cross-section showing basaltic magma accumulating and solidifying at the base of the crust, thickening it from below.
+- G001518 Fault scarp: cross_section. Vertical displacement across a fault plane creating a steep scarp face, with the downthrown and upthrown blocks labelled.
+- G001537 Slump (geology): cross_section. Rotational slump on a slope: curved slip surface, backward-tilted block, and toe bulge of displaced material.
+- G002249 Blowhole (geology): cross_section. Sea cave whose roof collapses upward through a vertical shaft, so waves forced into the cave eject spray at the surface.
+- G002706 Sulfur cycle: process_diagram. Cyclic flow of sulfur among atmosphere, biosphere, lithosphere and hydrosphere, with weathering and erosion inputs and reservoir transfers.
+- G003873 Moisture recycling: process_diagram. Cyclic recycling of evaporated moisture from land surfaces and transpiration back into precipitation over continents, with arrows linking evaporation, transpiration, vapour transport and rainfall.
+- G001035 Caldera: cross_section. Caldera formation: magma chamber drained and roof collapsed into a basin, with ring faults marking the caldera rim.
+- G001041 Island arc: cross_section. Subduction profile of an island arc: trench, subducting plate, volcanic chain parallel to the trench, and back-arc basin.
+- G001426 Reef: labelled_schematic. Reef types in profile: fringing, barrier, and atoll reefs relative to shoreline, lagoon, and subsiding volcanic island.
+- G001553 Horton overland flow: process_diagram. Hillslope cross-section where rainfall intensity exceeds infiltration capacity, producing overland flow once the surface saturates.
+- G001685 Bed load: cross_section. River channel cross-section showing bed load moving by saltation and rolling along the riverbed beneath faster suspended flow.
+- G001777 Tower karst: block_diagram. Block diagram of isolated steep limestone towers rising from a flat plain, showing residual karst relief and base-level control.
+- G001824 Stalactite: cross_section. Cave cross-section with ceiling drip, showing stalactite growth downward and matching stalagmite growth upward from calcite deposition.
+- G002099 Ice calving: cross_section. Glacier terminus in section where ice cliff breaks off at the waterline, with the iceberg detaching into the fjord.
+- G002491 Strath: cross_section. Valley cross-section showing an abandoned flat floor remnant (strath) left as a terrace above an incised modern river channel.
+- G002713 Bowen's reaction series: labelled_schematic. Two branches of mineral crystallization sequence from melt: discontinuous olivine-pyroxene-plagioclase series and continuous plagioclase series, with temperature decreasing.
+- G000682 Sinkhole: cross_section. Vertical section of soluble bedrock with an underground cavity and overlying soil collapsing into a surface depression.
+- G001262 Pingo: cross_section. Vertical section of a pingo: ice core within permafrost, with overlying sediment dome and talik or active layer above.
+- G001350 Fluvial terrace: cross_section. Valley cross-section showing stepped flat surfaces left by former floodplains, with abandoned terrace treads above the modern channel.
+- G000990 Tidal barrage: process_diagram. Cross-section of an estuary barrage with basin, sluice gates and turbines, showing the ebb and flood generation cycle.
+- G001503 Pediment (geology): cross_section. Gently sloping bedrock surface cut at the foot of a mountain front, with a thin alluvial veneer grading into a basin.
+- G001505 Turbidity current: cross_section. Dense sediment-laden flow moving down a submarine slope, eroding the seafloor and depositing graded turbidite layers on the basin floor.
+- G001555 Slip-off slope: cross_section. Meander bend cross-section showing a gently sloping inner-bank slip-off slope opposite a steep erosional cut bank.
+- G001598 Ice shelf: cross_section. A grounded ice sheet flowing off land into the sea as a floating ice shelf, marking the grounding line and ocean contact.
+- G002370 Submarine canyon: cross_section. Profile from continental shelf to abyssal plain showing a V-shaped canyon cut into the slope with turbidity currents depositing fans at its base.
+- G002485 Fracture zone: map. Oceanic fracture zones offsetting mid-ocean ridge segments, with transform faults marked between the displaced ridge crests.
+- G002519 Wind gap: cross_section. Ridge cut by a dry, low notch formerly carrying a river, with the current active river shown in the adjacent valley.
+- G002564 Kame delta: cross_section. Glacial meltwater deposit built out into standing water at an ice margin, with foreset and topset beds and an ice-contact face.
+- G002765 Parapatric speciation: labelled_schematic. Two adjacent populations sharing a contact zone along a habitat gradient, with a gene-flow boundary between them.
+- G003028 Trim line: cross_section. Valley cross-section showing the former glacier surface, the trim line on the valley wall, and the contrast between glacially smoothed and frost-shattered slopes above it.
+- G003289 Rootless cone: cross_section. Lava flowing over wet ground, with steam trapped beneath, producing a rootless cone that builds on the flow surface.
+- G002711 Oxygen cycle: process_diagram. Cyclic exchange of oxygen among atmosphere, biosphere, lithosphere and hydrosphere via photosynthesis, respiration, and weathering fluxes.
+- G002750 Diatreme: cross_section. Pipe-shaped volcanic vent cut through crust, with brecciated fill, root zone, and groundwater interaction driving explosive eruption.
+- G000931 Periglacial environment: cross_section. Vertical ground profile with seasonally thawed active layer above permafrost, ice wedges and frost-heave patterned ground at surface.
+- G002013 Continental arc: cross_section. Subduction setting cross-section with the oceanic plate descending beneath a continent, showing magma generation and the volcanic arc position inland from the trench.
+- G001510 Cyclogenesis: labelled_schematic. Plan view of a developing mid-latitude cyclone along a polar front, with warm and cold fronts and central low pressure.
+- G001929 Supercontinent cycle: process_diagram. Cyclic sequence of supercontinent assembly, breakup, and dispersal over hundreds of millions of years, shown as repeating stages.
+- G001037 Karst: cross_section. Subsurface karst profile with dissolution-widened joints, a collapsed sinkhole at surface, and underground drainage routes feeding an aquifer.
+- G002783 Water gap: block_diagram. A river cutting a narrow gap through a ridge, with the ridge crest and the gap's walls shown in 3D relief.
+- G001793 Truncated spur: block_diagram. A 3D block of a glaciated valley showing a spur cut off by ice, leaving a steep triangular face above the widened U-shaped valley floor.
+- G001040 Orogeny: cross_section. Crustal shortening and thickening of rock layers during collision, forming folded and thrust-faulted mountain belts.
+- G002503 Frontogenesis: process_diagram. Plan-view convergence of isotherms concentrating a temperature gradient into a front, with associated wind shift and frontal circulation.
+- G002761 Complex volcano: cross_section. Composite volcano profile with a central edifice, overlapping secondary cones and vents, and nested lava and tephra layers.
+- G001916 Pyramidal peak: labelled_schematic. A sharp peak formed by several cirques eroding back from a summit, leaving the arêtes and horn between them.
+- G003209 Sedimentary basin: cross_section. Crustal cross-section of a subsiding basin with layered sediment fill thickening toward the basin centre over lithosphere.
+- G001277 Periglaciation: cross_section. Ground profile of a periglacial zone with permafrost table, active layer, ice wedges and frost-heave features.
+- G002987 Rear-inflow jet: cross_section. Mesoscale storm cross-section showing a rear-inflow jet descending behind the gust front toward the surface.
+- G003389 Plate reconstruction: map. Paleogeographic maps of continental positions at successive times, showing how plates have moved and reassembled.
+- G002927 Carbonate platform: cross_section. Carbonate platform profile showing a shallow reef-and-lagoon top, a steep margin and slope, and deep-basin sediments contrasted with siliciclastic sand.
+
+### Human geography (10)
+- G000975 Population pyramid: chart. Back-to-back bar chart of population by age and sex, with age groups stacked vertically and male and female counts on each side.
+- G000910 Demographic transition model: chart. Crude birth and death rates across five stages, with population growth shown as the gap between the two curves.
+- G000613 Concentric zone model: labelled_schematic. Concentric rings radiating from the central business district through transition, residential, and commuter zones outward to the periphery.
+- G000823 Hydroelectric power: labelled_schematic. Cross-section of a dam and turbine showing water's potential energy converted to kinetic energy and then electricity.
+- G000938 Urban land use: labelled_schematic. Concentric zone model of a city, with CBD, transition zone, working-class housing, residential and commuter zones arranged outward from the centre.
+- G000952 Epidemiological transition: chart. Stages of declining mortality and fertility over time, with the shift from infectious to chronic disease as the dominant cause of death.
+- G000876 Central business district: labelled_schematic. Concentric urban land-use zones radiating from a central business district, with rings for transition, residential and commuter areas.
+- G000839 Water-sensitive urban design: block_diagram. Cross-section of an urban catchment showing permeable pavements, swales, rain gardens and bioretention cells managing runoff, infiltration and storage flows.
+- G003977 Redistricting: map. Before-and-after district boundary maps showing how the same population is partitioned into different electoral districts.
+- G001253 Transhumance: process_diagram. Seasonal cycle of livestock moving between lowland winter pastures and highland summer pastures along set routes.
+
+### Integrated geography (6)
+- G000901 Avalanche: cross_section. Slope profile marking the release zone, avalanche track and runout zone, with snowpack layers and the slope angle.
+- G000485 Disaster management: process_diagram. Cyclic disaster management loop linking preparedness, response, recovery, and mitigation, with arrows showing how each phase feeds the next.
+- G001884 Biomagnification: process_diagram. Stepwise rise of a persistent contaminant's concentration through successive trophic levels, from producers up to top predators.
+- G001374 Carbon sequestration: process_diagram. Carbon moving from atmosphere into plants and soils and from there into long-term stores, as a flux within the carbon cycle.
+- G001898 Pigouvian tax: chart. Supply and demand curves with private and social marginal cost curves, showing a tax that shifts output to the efficient quantity.
+- G000326 Desertification: process_diagram. Feedback cycle in which drought and overgrazing remove vegetation, wind and flash floods erode soil, and a hardpan forms.
+
+### Geographical techniques (4)
+- G000960 Isohyet: map. Map of closed isolines joining points of equal rainfall, with spacing indicating rainfall gradient, analogous to contour lines.
+- G000057 Remote sensing: block_diagram. Active sensor emitting energy to a target versus passive sensor receiving reflected or emitted energy, both from an airborne or satellite platform.
+- G001469 Voronoi diagram: map. A plane partitioned into polygonal cells around seed points, each cell containing the locations nearest its own point.
+- G001384 Cartographic generalization: map. The same area drawn at large and small scales side by side, showing how detail is removed, simplified and displaced during generalization.
+
+### Core concepts (2)
+- G000848 Positive feedback: process_diagram. A closed loop where an initial change is amplified by its own output, driving the system further from equilibrium.
+- G000948 Ecological overshoot: chart. Human demand on nature rising above biocapacity over time, with the overshoot gap and its later decline shown.

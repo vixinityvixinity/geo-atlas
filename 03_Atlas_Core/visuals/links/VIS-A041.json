@@ -1,0 +1,104 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A041",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Erosion_A5.svg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Fred the Oyster",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Erosion_A5.svg",
+  "attribution": "Fred the Oyster, CC BY-SA 4.0, via Wikimedia Commons",
+  "file_sha1": "bfc77fcdebecc439d14889a46544ab940261f9bf"
+ },
+ "main_concept": "G000035",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "cape",
+   "label_en": "Cape",
+   "region": {
+    "norm_polygon": [
+     [
+      0.53,
+      0.3371
+     ],
+     [
+      0.566,
+      0.3371
+     ],
+     [
+      0.566,
+      0.4221
+     ],
+     [
+      0.53,
+      0.4221
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002188",
+   "caption_en": "A cape is a high point of land that extends into a river, lake, or ocean.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "mountain",
+   "label_en": "Mountain",
+   "region": {
+    "norm_polygon": [
+     [
+      0.228,
+      0.5998
+     ],
+     [
+      0.316,
+      0.5998
+     ],
+     [
+      0.316,
+      0.652
+     ],
+     [
+      0.228,
+      0.652
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001044",
+   "caption_en": "Mountains are formed through tectonic forces, erosion, or volcanism, and these processes act over time scales of up to tens of millions of years.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "scree",
+   "label_en": "Scree",
+   "region": {
+    "norm_polygon": [
+     [
+      0.722,
+      0.7422
+     ],
+     [
+      0.784,
+      0.7422
+     ],
+     [
+      0.784,
+      0.7907
+     ],
+     [
+      0.722,
+      0.7907
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001260",
+   "caption_en": "Scree is formed by rockfall, which distinguishes it from colluvium.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

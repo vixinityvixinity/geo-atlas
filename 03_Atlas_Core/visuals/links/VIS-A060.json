@@ -1,0 +1,104 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A060",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Cliffed_coast__shematic_view_.svg",
+ "source": {
+  "origin": "commons",
+  "license": "Public domain",
+  "author": "Salino01",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Cliffed_coast_(shematic_view).svg",
+  "attribution": "Salino01, Public domain, via Wikimedia Commons",
+  "file_sha1": "e53446989bec26a59c38b0bfd737b37b00cf378a"
+ },
+ "main_concept": "G000891",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "wave-cut-notch",
+   "label_en": "Wave-cut notch",
+   "region": {
+    "norm_polygon": [
+     [
+      0.442,
+      0.3383
+     ],
+     [
+      0.668,
+      0.3383
+     ],
+     [
+      0.668,
+      0.4322
+     ],
+     [
+      0.442,
+      0.4322
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000618",
+   "caption_en": "A sea notch is a small hollow formed in a coastal rock outcrop when wave impact opens cracks that weathering enlarges.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "cliff",
+   "label_en": "Cliff",
+   "region": {
+    "norm_polygon": [
+     [
+      0.85,
+      0.4858
+     ],
+     [
+      0.92,
+      0.4858
+     ],
+     [
+      0.92,
+      0.5798
+     ],
+     [
+      0.85,
+      0.5798
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001176",
+   "caption_en": "A cliff is an area of rock with a general angle that is vertical or nearly vertical.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "beach",
+   "label_en": "Beach",
+   "region": {
+    "norm_polygon": [
+     [
+      0.608,
+      0.77
+     ],
+     [
+      0.708,
+      0.77
+     ],
+     [
+      0.708,
+      0.8639
+     ],
+     [
+      0.608,
+      0.8639
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000860",
+   "caption_en": "Sandy beaches are dynamic: sand accumulates slowly, moves along the coast, is removed by storm waves, and can be redeposited from offshore banks.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

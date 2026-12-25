@@ -1,0 +1,191 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A063",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Longshore_drift.svg",
+ "source": {
+  "origin": "commons",
+  "license": "Public domain",
+  "author": "Yefi",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Longshore_drift.svg",
+  "attribution": "Yefi, Public domain, via Wikimedia Commons",
+  "file_sha1": "e3c099bf61fad75620cbd2f70aa374feb0882c4c"
+ },
+ "main_concept": "G000836",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "surf",
+   "label_en": "Surf",
+   "region": {
+    "norm_polygon": [
+     [
+      0,
+      0.2927
+     ],
+     [
+      0.066,
+      0.2927
+     ],
+     [
+      0.066,
+      0.3523
+     ],
+     [
+      0,
+      0.3523
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002292",
+   "caption_en": "The surf zone is the nearshore part of open water between the line where waves break and the shore.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "sea",
+   "label_en": "Sea",
+   "region": {
+    "norm_polygon": [
+     [
+      0,
+      0.4875
+     ],
+     [
+      0.056,
+      0.4875
+     ],
+     [
+      0.056,
+      0.5515
+     ],
+     [
+      0,
+      0.5515
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001224",
+   "caption_en": "Seas are typically partially enclosed by land.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "direction-of",
+   "label_en": "Direction of",
+   "region": {
+    "norm_polygon": [
+     [
+      0.782,
+      0.1585
+     ],
+     [
+      0.898,
+      0.1585
+     ],
+     [
+      0.898,
+      0.2181
+     ],
+     [
+      0.782,
+      0.2181
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000836",
+   "caption_en": "Longshore drift is the transport of sediments parallel to the shoreline, and it depends on the angle of the incoming waves.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "longshore-drift",
+   "label_en": "longshore drift",
+   "region": {
+    "norm_polygon": [
+     [
+      0.782,
+      0.2105
+     ],
+     [
+      0.962,
+      0.2105
+     ],
+     [
+      0.962,
+      0.2744
+     ],
+     [
+      0.782,
+      0.2744
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000836",
+   "caption_en": "Longshore drift is the transport of sediments parallel to the shoreline, and it depends on the angle of the incoming waves.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "direction-of-2",
+   "label_en": "Direction of",
+   "region": {
+    "norm_polygon": [
+     [
+      0.354,
+      0.7256
+     ],
+     [
+      0.47,
+      0.7256
+     ],
+     [
+      0.47,
+      0.7852
+     ],
+     [
+      0.354,
+      0.7852
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000836",
+   "caption_en": "Longshore drift is the transport of sediments parallel to the shoreline, and it depends on the angle of the incoming waves.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "prevailing-wind",
+   "label_en": "prevailing wind",
+   "region": {
+    "norm_polygon": [
+     [
+      0.354,
+      0.7775
+     ],
+     [
+      0.518,
+      0.7775
+     ],
+     [
+      0.518,
+      0.8415
+     ],
+     [
+      0.354,
+      0.8415
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000837",
+   "caption_en": "A prevailing wind is a surface wind that blows mainly from one particular direction in a region.",
+   "status": "accepted",
+   "role": "mention"
+  }
+ ]
+}

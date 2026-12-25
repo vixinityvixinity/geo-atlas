@@ -1,0 +1,249 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A056",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/De_Vrese_2021_albedo_diagram.png",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY 4.0",
+  "author": "unknown",
+  "source_url": "https://commons.wikimedia.org/wiki/File:De_Vrese_2021_albedo_diagram.png",
+  "attribution": "unknown, CC BY 4.0, via Wikimedia Commons",
+  "file_sha1": "ea626baea554615d0e96aeb10c47e6e110cf0f3a"
+ },
+ "main_concept": "G000810",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "sublimation",
+   "label_en": "sublimation",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1858,
+      0
+     ],
+     [
+      0.3337,
+      0
+     ],
+     [
+      0.3337,
+      0.0683
+     ],
+     [
+      0.1858,
+      0.0683
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001416",
+   "caption_en": "Sublimation is the direct transition of a substance from the solid to the gas state, without passing through the liquid state.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "albedo",
+   "label_en": "albedo",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2111,
+      0.4501
+     ],
+     [
+      0.3095,
+      0.4501
+     ],
+     [
+      0.3095,
+      0.5272
+     ],
+     [
+      0.2111,
+      0.5272
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000810",
+   "caption_en": "Earth's albedo is the fraction of incident sunlight the planet reflects, roughly 0.3, and it is a central parameter of climate.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "albedo-2",
+   "label_en": "albedo",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6905,
+      0.4501
+     ],
+     [
+      0.7889,
+      0.4501
+     ],
+     [
+      0.7889,
+      0.5244
+     ],
+     [
+      0.6905,
+      0.5244
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000810",
+   "caption_en": "Earth's albedo is the fraction of incident sunlight the planet reflects, roughly 0.3, and it is a central parameter of climate.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "drainage",
+   "label_en": "drainage",
+   "region": {
+    "norm_polygon": [
+     [
+      0.8928,
+      0.4501
+     ],
+     [
+      1,
+      0.4501
+     ],
+     [
+      1,
+      0.5244
+     ],
+     [
+      0.8928,
+      0.5244
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001318",
+   "caption_en": "Drainage is the natural or artificial removal of surface water and sub-surface water from an area with excess water.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "dust",
+   "label_en": "dust",
+   "region": {
+    "norm_polygon": [
+     [
+      0.0635,
+      0.7589
+     ],
+     [
+      0.1261,
+      0.7589
+     ],
+     [
+      0.1261,
+      0.8304
+     ],
+     [
+      0.0635,
+      0.8304
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G003350",
+   "caption_en": "Wind can move between 60 and 200 million tonnes of fine dust up from the Sahara each year.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "dust-2",
+   "label_en": "dust",
+   "region": {
+    "norm_polygon": [
+     [
+      0.876,
+      0.7589
+     ],
+     [
+      0.9386,
+      0.7589
+     ],
+     [
+      0.9386,
+      0.8304
+     ],
+     [
+      0.876,
+      0.8304
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G003350",
+   "caption_en": "Wind can move between 60 and 200 million tonnes of fine dust up from the Sahara each year.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "temperature",
+   "label_en": "temperature",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1837,
+      0.9288
+     ],
+     [
+      0.3379,
+      0.9288
+     ],
+     [
+      0.3379,
+      1
+     ],
+     [
+      0.1837,
+      1
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000319",
+   "caption_en": "Temperature is a macroscopic state variable that reflects the average kinetic energy of particles in a system to provide a quantitative measure of relative hotness or coldness.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "temperature-2",
+   "label_en": "temperature",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6621,
+      0.9288
+     ],
+     [
+      0.8174,
+      0.9288
+     ],
+     [
+      0.8174,
+      1
+     ],
+     [
+      0.6621,
+      1
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000319",
+   "caption_en": "Temperature is a macroscopic state variable that reflects the average kinetic energy of particles in a system to provide a quantitative measure of relative hotness or coldness.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

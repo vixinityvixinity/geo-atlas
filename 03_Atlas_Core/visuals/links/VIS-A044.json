@@ -1,0 +1,162 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A044",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Weathering_of_joint_blocks_and_stages_in_the_formation_of_corestones.jpg",
+ "source": {
+  "origin": "commons",
+  "license": "Public domain",
+  "author": "United States Geological Survey, Reston, Virginia",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Weathering_of_joint_blocks_and_stages_in_the_formation_of_corestones.jpg",
+  "attribution": "United States Geological Survey, Reston, Virginia, Public domain, via Wikimedia Commons",
+  "file_sha1": "b59d1285e05a4b5b37103fb8560089d08416ea00"
+ },
+ "main_concept": "G000592",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "joints",
+   "label_en": "Joints",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1742,
+      0.3045
+     ],
+     [
+      0.2685,
+      0.3045
+     ],
+     [
+      0.2685,
+      0.339
+     ],
+     [
+      0.1742,
+      0.339
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002710",
+   "caption_en": "A joint is a fracture of natural origin in rock that shows no visible or measurable movement parallel to the fracture surface.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "weathered",
+   "label_en": "Weathered",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7752,
+      0.3214
+     ],
+     [
+      0.9341,
+      0.3214
+     ],
+     [
+      0.9341,
+      0.3568
+     ],
+     [
+      0.7752,
+      0.3568
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000592",
+   "caption_en": "Weathering is the deterioration of rocks, soils, and minerals through contact with water, atmospheric gases, sunlight, and biological organisms.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "weathering",
+   "label_en": "weathering,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1836,
+      0.66
+     ],
+     [
+      0.3591,
+      0.66
+     ],
+     [
+      0.3591,
+      0.6955
+     ],
+     [
+      0.1836,
+      0.6955
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000592",
+   "caption_en": "Weathering is the deterioration of rocks, soils, and minerals through contact with water, atmospheric gases, sunlight, and biological organisms.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "two-surfaces-weathering",
+   "label_en": "Two surfaces weathering,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3482,
+      0.8467
+     ],
+     [
+      0.7102,
+      0.8467
+     ],
+     [
+      0.7102,
+      0.884
+     ],
+     [
+      0.3482,
+      0.884
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002903",
+   "caption_en": "Spheroidal weathering is a chemical weathering process that affects jointed bedrock and produces concentric layers of highly decayed rock called saprolite.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "weathering-2",
+   "label_en": "weathering",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1992,
+      0.9368
+     ],
+     [
+      0.356,
+      0.9368
+     ],
+     [
+      0.356,
+      0.9722
+     ],
+     [
+      0.1992,
+      0.9722
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000592",
+   "caption_en": "Weathering is the deterioration of rocks, soils, and minerals through contact with water, atmospheric gases, sunlight, and biological organisms.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

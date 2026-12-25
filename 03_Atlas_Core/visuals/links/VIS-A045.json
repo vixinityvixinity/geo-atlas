@@ -1,0 +1,307 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A045",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/WaterGAP_WGHM_Computed_Water_Storages_and_Flows.jpg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 3.0",
+  "author": "Döll, Petra - uploaded by Hpdoell",
+  "source_url": "https://commons.wikimedia.org/wiki/File:WaterGAP_WGHM_Computed_Water_Storages_and_Flows.jpg",
+  "attribution": "Döll, Petra - uploaded by Hpdoell, CC BY-SA 3.0, via Wikimedia Commons",
+  "file_sha1": "8346e1a4a5a4c5202613262421825feab2436af3"
+ },
+ "main_concept": "G000856",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "balance",
+   "label_en": "balance",
+   "region": {
+    "norm_polygon": [
+     [
+      0.4847,
+      0.1122
+     ],
+     [
+      0.5831,
+      0.1122
+     ],
+     [
+      0.5831,
+      0.1585
+     ],
+     [
+      0.4847,
+      0.1585
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001106",
+   "caption_en": "The water balance law states that the inflow to a water system or area equals its outflow plus the change in storage over a time interval.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "throughfall",
+   "label_en": "throughfall",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1306,
+      0.1833
+     ],
+     [
+      0.2569,
+      0.1833
+     ],
+     [
+      0.2569,
+      0.2296
+     ],
+     [
+      0.1306,
+      0.2296
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002052",
+   "caption_en": "Throughfall is the hydrological process by which wet leaves shed excess water onto the ground surface.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "sublimation",
+   "label_en": "sublimation",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3323,
+      0.1998
+     ],
+     [
+      0.4688,
+      0.1998
+     ],
+     [
+      0.4688,
+      0.2462
+     ],
+     [
+      0.3323,
+      0.2462
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001416",
+   "caption_en": "Sublimation is the direct transition of a substance from the solid to the gas state, without passing through the liquid state.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "snow",
+   "label_en": "snow",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2496,
+      0.2875
+     ],
+     [
+      0.3201,
+      0.2875
+     ],
+     [
+      0.3201,
+      0.3326
+     ],
+     [
+      0.2496,
+      0.3326
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001153",
+   "caption_en": "Snow is a form of solid atmospheric precipitation made of ice crystals that grow in the air, usually within clouds, and then fall and accumulate on the ground.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "soil",
+   "label_en": "soil",
+   "region": {
+    "norm_polygon": [
+     [
+      0.0572,
+      0.4667
+     ],
+     [
+      0.1733,
+      0.4667
+     ],
+     [
+      0.1733,
+      0.5143
+     ],
+     [
+      0.0572,
+      0.5143
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000670",
+   "caption_en": "Soil is a mixture of organic matter, minerals, gases, water, and organisms that forms the substrate supporting life in terrestrial and freshwater ecosystems.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "groundwater",
+   "label_en": "groundwater",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1492,
+      0.5988
+     ],
+     [
+      0.3015,
+      0.5988
+     ],
+     [
+      0.3015,
+      0.6451
+     ],
+     [
+      0.1492,
+      0.6451
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000563",
+   "caption_en": "Groundwater is the water present beneath Earth's surface in rock and soil pore spaces and in the fractures of rock formations.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "withdrawals",
+   "label_en": "withdrawals",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2403,
+      0.6522
+     ],
+     [
+      0.3396,
+      0.6522
+     ],
+     [
+      0.3396,
+      0.79
+     ],
+     [
+      0.2403,
+      0.79
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000856",
+   "caption_en": "Water extraction is the process of taking water from any source, either temporarily or permanently, for flood control or to obtain water for purposes such as irrigation.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "surface-water",
+   "label_en": "surface water/",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3007,
+      0.825
+     ],
+     [
+      0.4549,
+      0.825
+     ],
+     [
+      0.4549,
+      0.8713
+     ],
+     [
+      0.3007,
+      0.8713
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001610",
+   "caption_en": "Surface water consists of streams, rivers, lakes and reservoirs, which are important natural resources for irrigation, public supply, wetlands and wildlife.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "groundwater-2",
+   "label_en": "groundwater",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3258,
+      0.8479
+     ],
+     [
+      0.4289,
+      0.8479
+     ],
+     [
+      0.4289,
+      0.8942
+     ],
+     [
+      0.3258,
+      0.8942
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000563",
+   "caption_en": "Groundwater is the water present beneath Earth's surface in rock and soil pore spaces and in the fractures of rock formations.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "withdrawals-2",
+   "label_en": "withdrawals",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5962,
+      0.8288
+     ],
+     [
+      0.7012,
+      0.8288
+     ],
+     [
+      0.7012,
+      0.8713
+     ],
+     [
+      0.5962,
+      0.8713
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000856",
+   "caption_en": "Water extraction is the process of taking water from any source, either temporarily or permanently, for flood control or to obtain water for purposes such as irrigation.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}
