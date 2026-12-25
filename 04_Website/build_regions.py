@@ -75,6 +75,10 @@ html = (html.replace("<!-- labs -->", json.dumps(labs, ensure_ascii=False).repla
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
 shutil.copytree(site / "src" / "geolab", output / "geolab", dirs_exist_ok=True)
+posters = output / "geolab" / "posters"  # stills of each lab (06_GeoLab/Shell/poster.cjs); loaded lazily by the concept panel
+posters.mkdir(exist_ok=True)
+for still in (site.parent / "06_GeoLab").glob("*/outputs/*.poster-*.webp"):
+    shutil.copy2(still, posters / still.name.replace(".poster-", "-"))
 fixtures = world / "src" / "fixtures"
 if not args.core_only and fixtures.exists():
     shutil.copytree(fixtures, output / "fixtures", dirs_exist_ok=True)
