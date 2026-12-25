@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Flood Hydrograph Lab · TGeo Atlas</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:64rem;padding:clamp(.6rem,2.5vw,1.6rem);margin:auto}
+.brand{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+h1{font:clamp(1.7rem,5vw,2.8rem)/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:.15rem 0 .4rem}
+p{margin:0}
+.story{color:var(--ink);margin-bottom:.5rem;max-width:46rem}
+.story b{font-variant-numeric:tabular-nums}
+.stage{border:1px solid var(--line);border-radius:1rem;background:var(--paper);padding:.4rem}
+canvas{display:block;width:100%;height:auto;touch-action:none;border-radius:.7rem;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0;align-items:center}
+button,summary{min-height:44px;font:inherit}
+button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .85rem;background:white;color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:white}
+.note{font-size:.86rem;color:var(--muted)}
+summary{cursor:pointer;display:list-item;color:var(--teal);font-weight:650;padding:.4rem 0}
+details{border-top:1px solid var(--line);margin-top:.4rem}
+.sliders{display:grid;gap:.2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));column-gap:1rem}
+label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:620}
+.value{color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--teal)}
+.methods p,.methods ul{margin:.3rem 0 .6rem}
+.methods ul{padding-left:1.2rem}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+a{color:var(--teal)}
+@media(max-height:560px){.story{font-size:.9rem}h1{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">TGeo Atlas / GeoLab</div>
+<h1>Flood Hydrograph Lab</h1>
+<p class="story" id="story" aria-live="polite"></p>
+<div class="stage"><canvas id="c" role="img" aria-label="Drainage basin, storm rainfall and the resulting river hydrograph. Drag the handles, or use the numeric controls below."></canvas></div>
+<div class="row">
+  <button id="hold" class="primary">Hold this curve</button>
+  <button id="clear">Clear held curve</button>
+  <button id="reset">Reset</button>
+  <span class="note">Drag the round handles: basin tip, land-cover knob, rain edges.</span>
+</div>
+<details><summary>Numeric controls</summary>
+<div class="sliders">
+ <div><label for="s-e">Basin elongation <span class="value" id="v-e"></span></label><input id="s-e" type="range" min="0.8" max="6" step="0.1"></div>
+ <div><label for="s-u">Urban share <span class="value" id="v-u"></span></label><input id="s-u" type="range" min="0" max="1" step="0.01"></div>
+ <div><label for="s-i">Rain intensity <span class="value" id="v-i"></span></label><input id="s-i" type="range" min="2" max="40" step="1"></div>
+ <div><label for="s-d">Storm duration <span class="value" id="v-d"></span></label><input id="s-d" type="range" min="1" max="24" step="0.5"></div>
+</div></details>
+<details class="methods"><summary>Method and limits</summary>
+<p><b>Runoff volume</b> uses the NRCS curve number method: Q = (P − 0.2S)² / (P + 0.8S) for P &gt; 0.2S, with S = 25.4(1000/CN − 10) mm. It is applied to cumulative rain, so every time step gets its share of excess and no water is created.</p>
+<p><b>Timing</b> uses the NRCS triangular unit hydrograph: lag L = 0.6 Tc, time to peak Tp = Δt/2 + L, peak rate qp = 0.208 A Q / Tp (SI form of the 484 peak rate factor; recession ends at 2.67 Tp). Each time step's excess is routed through the unit hydrograph and the results are added (linear superposition). The unit hydrograph is integrated bin by bin, so the flood volume equals A × Q exactly.</p>
+<p><b>Chosen, not sourced:</b> basin area is fixed at 50 km². Flow length = √(A × elongation). Mean travel speed runs from 0.35 m/s (forest) to 0.8 m/s (urban), so Tc = length / speed. CN runs from 55 (forest) to 92 (urban), mixed by area. Rain is uniform in time. These are illustrative values; real work takes CN from NEH Part 630 Chapter 9 tables and Tc from a measured flow path.</p>
+<ul>
+<li>No baseflow, channel storage or routing, snowmelt, soil moisture change within the storm or spatially varying rain.</li>
+<li>The method was developed for small basins and 24-hour design storms. Peak rate factor 484 varies from about 600 in steep terrain to 100 or less in flat swampy basins; the lab keeps 484.</li>
+<li>Basin shape only changes the flow length. Real shape effects are more subtle.</li>
+</ul>
+<p>Sources are in SCIENTIFIC-REFERENCES.md: NRCS NEH Part 630 Chapter 10 (2004) and Chapter 16 (2007).</p>
+</details>
+</main>
+<script>
+/*MODEL*/
+const MODEL=(()=>{
+const A=50;                        // km2, fixed
+const tri=(Tp,Tb,t)=>{ // cumulative fraction of unit volume of a triangle peaking at Tp, ending at Tb
+  if(t<=0)return 0; if(t>=Tb)return 1;
+  return t<=Tp? t*t/(Tp*Tb) : 1-(Tb-t)*(Tb-t)/((Tb-Tp)*Tb);
+};
+function derive(p){
+  const cn=55*(1-p.u)+92*p.u;
+  const v=0.35*(1-p.u)+0.8*p.u;                 // m/s
+  const len=Math.sqrt(A*p.e);                   // km
+  const tc=len*1000/v/3600;                     // h
+  return {cn,v,len,tc,lag:0.6*tc};
+}
+function runoffDepth(P,cn){const S=25.4*(1000/cn-10),Ia=0.2*S;return P>Ia?(P-Ia)*(P-Ia)/(P-Ia+S):0;}
+function run(p,dt){
+  dt=dt||0.1;
+  const d=derive(p), D=p.d, P=p.i*D;
+  const nR=Math.max(1,Math.round(D/dt)), dR=D/nR;
+  const Tp=dR/2+d.lag, Tb=2.67*Tp;
+  const total=D+Tb, n=Math.ceil(total/dt)+2;
+  const q=new Float64Array(n), ex=new Float64Array(nR);
+  let prev=0;
+  for(let k=0;k<nR;k++){const c=runoffDepth(P*(k+1)/nR,d.cn);ex[k]=c-prev;prev=c;}
+  const Q=prev;
+  for(let k=0;k<nR;k++){
+    if(!ex[k])continue;
+    const t0=k*dR+dR/2; // pulse centred at mid-step; unit hydrograph starts at pulse start
+    const s=k*dR;
+    for(let j=Math.floor(s/dt);j<n;j++){
+      const a=j*dt-s,b=a+dt;
+      if(a>=Tb)break;
+      const f=tri(Tp,Tb,b)-tri(Tp,Tb,a);          // fraction of unit volume in this bin
+      q[j]+=ex[k]*A*1000*f/(dt*3600);              // m3/s
+    }
+  }
+  let peak=0,ip=0,vol=0;
+  for(let j=0;j<n;j++){if(q[j]>peak){peak=q[j];ip=j;}vol+=q[j]*dt*3600;}
+  return {q,dt,n,d,P,Q,Tp,Tb,peak,tpeak:(ip+0.5)*dt,vol,volExpected:Q*A*1000,
+    // lag of peak behind the centre of the rain
+    peakLag:(ip+0.5)*dt-D/2, qpFormula:0.2083*A*Q/Tp,ex,dR,nR};
+}
+return {A,derive,runoffDepth,run};
+})();
+/*END MODEL*/
+(()=>{
+const DEF={e:2,u:0.25,i:12,d:6};
+let st={...DEF}, held=null, res=null;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const sl={e:$('s-e'),u:$('s-u'),i:$('s-i'),d:$('s-d')};
+let W=0,H=0,dpr=1,L={},handles=[],drag=null;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function layout(){
+  const w=cv.parentElement.clientWidth-8;
+  const wide=w>=640;
+  const h=wide?Math.min(w*0.52,Math.max(300,innerHeight-210)):Math.min(w*1.25,Math.max(380,innerHeight-230));
+  dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
+  W=w;H=h;
+  if(wide){L={wide,basin:{x:6,y:6,w:w*0.33,h:h-12},plot:{x:w*0.33+40,y:8,w:w*0.67-52,h:h-40}};}
+  else{const bh=h*0.38;L={wide,basin:{x:6,y:4,w:w-12,h:bh},plot:{x:36,y:bh+8,w:w-48,h:h-bh-36}};}
+}
+function nice(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+function draw(){
+  res=MODEL.run(st);
+  const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  handles=[];
+  const B=L.basin,Pl=L.plot;
+  // ---- basin
+  const cx=B.x+B.w/2, bottom=B.y+B.h-26, kmax=B.h-70;
+  const kscale=kmax/Math.sqrt(6)*0.98;
+  const Ld=kscale*Math.sqrt(st.e);
+  const wpx=Math.min(B.w-24,Math.max(26,(kscale*1.55)/Math.sqrt(st.e)));
+  const mixc=(a,b)=>Math.round(a+(b-a)*st.u);
+  const col=`rgb(${mixc(120,150)},${mixc(170,150)},${mixc(110,155)})`;
+  c.fillStyle='#eef1e6';c.fillRect(B.x,B.y,B.w,B.h);
+  c.strokeStyle='#cfd6c6';c.strokeRect(B.x+.5,B.y+.5,B.w-1,B.h-1);
+  c.beginPath();c.ellipse(cx,bottom-Ld/2,wpx/2,Ld/2,0,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle='#4d6a58';c.lineWidth=1.5;c.stroke();
+  // stream
+  c.strokeStyle='#2f78b5';c.lineWidth=2.5;c.beginPath();c.moveTo(cx,bottom);c.lineTo(cx,bottom-Ld+6);c.stroke();
+  c.fillStyle='#2f78b5';c.beginPath();c.arc(cx,bottom,5,0,7);c.fill();
+  c.fillStyle='#17392e';c.font='600 12px system-ui';c.textAlign='left';
+  c.fillText('Outlet',cx+9,bottom+4);
+  c.fillStyle='#52655a';c.font='12px system-ui';
+  c.fillText(`${MODEL.A} km²  ·  flow path ${res.d.len.toFixed(1)} km`,B.x+8,B.y+16);
+  const tip={x:cx,y:bottom-Ld};
+  handle(tip.x,tip.y,'shape','Drag to lengthen or shorten the basin');
+  // land bar
+  const lb={x:B.x+14,y:B.y+B.h-14,w:B.w-28};
+  const grd=c.createLinearGradient(lb.x,0,lb.x+lb.w,0);grd.addColorStop(0,'#6c9a57');grd.addColorStop(.5,'#c9b869');grd.addColorStop(1,'#8f9097');
+  c.fillStyle=grd;c.fillRect(lb.x,lb.y-4,lb.w,8);
+  c.fillStyle='#52655a';c.font='11px system-ui';c.textAlign='left';c.fillText('forest',lb.x,lb.y-8);c.textAlign='right';c.fillText('urban',lb.x+lb.w,lb.y-8);
+  handle(lb.x+lb.w*st.u,lb.y,'land','Drag along the bar: forest to urban');
+  L.landBar=lb;L.shape={cx,bottom,kscale};
+  // ---- plot
+  const ymaxQ=nice(Math.max(res.peak,held?held.peak:0,10)*1.12);
+  let end=0;for(let j=res.n-1;j>=0;j--)if(res.q[j]>res.peak*0.01){end=j*res.dt;break;}
+  if(held)for(let j=held.n-1;j>=0;j--)if(held.q[j]>held.peak*0.01){end=Math.max(end,j*held.dt);break;}
+  const total=Math.max(12,Math.ceil(end*1.1/6)*6);
+  const hy=Pl.h*0.34, hq=Pl.h-hy;
+  const X=t=>Pl.x+t/total*Pl.w, Yq=q=>Pl.y+Pl.h-q/ymaxQ*(hq-6);
+  c.strokeStyle='#cfd6c6';c.lineWidth=1;c.fillStyle='#52655a';c.font='11px system-ui';c.textAlign='center';
+  const step=total<=30?total<=18?3:6:total<=60?12:24;
+  for(let t=0;t<=total;t+=step){c.beginPath();c.moveTo(X(t),Pl.y+hy);c.lineTo(X(t),Pl.y+Pl.h);c.stroke();c.fillText(t+' h',X(t),Pl.y+Pl.h+14);}
+  c.textAlign='right';
+  for(let k=0;k<=2;k++){const q=ymaxQ*k/2;c.beginPath();c.moveTo(Pl.x,Yq(q));c.lineTo(Pl.x+Pl.w,Yq(q));c.stroke();c.fillText(fmt(q),Pl.x-3,Yq(q)+4);}
+  c.textAlign='left';c.fillStyle='#52655a';c.textAlign='right';c.fillText('discharge m³/s',Pl.x+Pl.w,Pl.y+hy+12);c.textAlign='left';
+  // hyetograph (hangs from top), scale 0..60 mm/h over hy-10
+  const imax=40,Yi=i=>Pl.y+Math.min(i,imax)/imax*(hy-14);
+  c.fillStyle='rgba(47,120,181,.55)';c.fillRect(X(0),Pl.y,X(st.d)-X(0),Yi(st.i)-Pl.y);
+  c.strokeStyle='#2f78b5';c.strokeRect(X(0)+.5,Pl.y+.5,X(st.d)-X(0),Yi(st.i)-Pl.y);
+  c.fillStyle='#17392e';c.textAlign='left';
+  c.fillText(`Rain ${st.i} mm/h × ${st.d} h = ${res.P.toFixed(0)} mm`,Pl.x+4,Pl.y+hy-1);
+  // excess overlay
+  c.fillStyle='rgba(156,76,19,.55)';
+  const nR=res.nR;
+  for(let k=0;k<nR;k++){const e=res.ex[k]/res.dR;const x0=X(k*res.dR),x1=X((k+1)*res.dR);c.fillRect(x0,Pl.y,x1-x0+.5,Math.min(e,imax)/imax*(hy-14));}
+  handle(X(st.d),Yi(st.i)/2+Pl.y/2,'dur','Drag sideways: storm duration');
+  handle(X(st.d/2),Yi(st.i),'int','Drag up or down: rain intensity');
+  L.plotMap={X,Yi,Pl,hy,total,imax};
+  // held
+  if(held){curve(held,X,Yq,'#8a8f88',true);}
+  curve(res,X,Yq,'#0b6357',false);
+  // peak marker
+  c.fillStyle='#0b6357';c.beginPath();c.arc(X(res.tpeak),Yq(res.peak),4,0,7);c.fill();
+  c.textAlign='left';c.font='600 12px system-ui';
+  const lx=Math.min(X(res.tpeak)+10,Pl.x+Pl.w-100);
+  c.lineWidth=4;c.strokeStyle='#fffdf6';const pt=`peak ${fmt(res.peak)} m³/s`,py=Math.max(Yq(res.peak)-10,Pl.y+hy+28);c.strokeText(pt,lx,py);c.fillText(pt,lx,py);
+  // lag bracket
+  const xa=X(st.d/2),xb=X(res.tpeak),yy=Yq(res.peak*0.35);
+  c.strokeStyle='#9c4c13';c.lineWidth=1.5;c.beginPath();c.moveTo(xa,yy);c.lineTo(xb,yy);c.stroke();
+  c.fillStyle='#9c4c13';c.textAlign='center';c.fillText('lag',(xa+xb)/2,yy-4);
+  for(const h of handles)ring(h);
+  story();syncSliders();
+}
+function nice2(x){return x<=24?24:x<=48?48:x<=72?72:Math.ceil(x/24)*24;}
+function fmt(q){return q>=100?q.toFixed(0):q>=10?q.toFixed(1):q.toFixed(2);}
+function curve(r,X,Yq,color,dash){
+  const c=ctx;c.save();c.strokeStyle=color;c.lineWidth=dash?2:3;c.lineJoin='round';
+  if(dash)c.setLineDash([6,4]);
+  c.beginPath();let on=false;
+  for(let j=0;j<r.n;j++){const t=j*r.dt;if(t>L.plotMap.total)break;const x=X(t+r.dt/2),y=Yq(r.q[j]);if(!on){c.moveTo(X(0),Yq(0));on=true;}c.lineTo(x,y);}
+  c.stroke();c.restore();
+}
+function handle(x,y,id,label){handles.push({x,y,id,label});}
+function ring(h){const c=ctx;const a=drag&&drag.id===h.id;
+  c.beginPath();c.arc(h.x,h.y,a?13:10,0,7);c.fillStyle='rgba(255,255,255,.92)';c.fill();c.lineWidth=3;c.strokeStyle=a?'#9c4c13':'#0b6357';c.stroke();}
+function story(){
+  const r=res,d=r.d;
+  const land=st.u<.2?'mostly forest':st.u>.7?'mostly built-up':'mixed farmland and town';
+  $('story').innerHTML=`A <b>${r.P.toFixed(0)} mm</b> storm falls for <b>${st.d} h</b> on a ${MODEL.A} km² basin that is ${land}. The ground turns <b>${(r.Q/r.P*100).toFixed(0)}%</b> of it (${r.Q.toFixed(0)} mm) into runoff, and the river peaks at <b>${fmt(r.peak)} m³/s</b>, <b>${r.peakLag.toFixed(1)} h</b> after the middle of the storm.`+(held?` Held curve: ${fmt(held.peak)} m³/s.`:'');
+  cv.setAttribute('aria-label',`Hydrograph. Peak ${fmt(r.peak)} cubic metres per second at ${r.tpeak.toFixed(1)} hours. Runoff ${r.Q.toFixed(0)} of ${r.P.toFixed(0)} millimetres of rain.`);
+}
+function syncSliders(){
+  for(const k in sl){if(document.activeElement!==sl[k])sl[k].value=st[k];}
+  $('v-e').textContent=st.e.toFixed(1);$('v-u').textContent=Math.round(st.u*100)+'%';
+  $('v-i').textContent=st.i+' mm/h';$('v-d').textContent=st.d+' h';
+}
+for(const k in sl)sl[k].addEventListener('input',()=>{st[k]=+sl[k].value;limit();draw();});
+function limit(){if(st.i*st.d>300)st.i=Math.max(2,Math.floor(300/st.d));}
+// ---- pointer
+function pos(ev){const r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};}
+function pick(p){let best=null,bd=1e9;for(const h of handles){const d=Math.hypot(h.x-p.x,h.y-p.y);if(d<bd){bd=d;best=h;}}return bd<26?best:null;}
+cv.addEventListener('pointerdown',ev=>{const p=pos(ev);const h=pick(p);if(!h)return;drag=h;cv.setPointerCapture(ev.pointerId);ev.preventDefault();move(p);});
+cv.addEventListener('pointermove',ev=>{const p=pos(ev);if(drag)move(p);else cv.style.cursor=pick(p)?'grab':'default';});
+const end=()=>{drag=null;draw();};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+function move(p){
+  const id=drag.id,M=L.plotMap;
+  if(id==='shape'){const S=L.shape;const len=clamp(S.bottom-p.y,S.kscale*Math.sqrt(0.8),S.kscale*Math.sqrt(6));st.e=Math.round(clamp((len/S.kscale)**2,0.8,6)*10)/10;}
+  else if(id==='land'){const b=L.landBar;st.u=Math.round(clamp((p.x-b.x)/b.w,0,1)*100)/100;}
+  else if(id==='dur'){const t=(p.x-M.Pl.x)/M.Pl.w*M.total;st.d=Math.round(clamp(t,1,24)*2)/2;limit();}
+  else if(id==='int'){const i=(p.y-M.Pl.y)/(M.hy-14)*M.imax;st.i=Math.round(clamp(i,2,40));limit();}
+  draw();
+}
+$('hold').onclick=()=>{held=MODEL.run(st);draw();};
+$('clear').onclick=()=>{held=null;draw();};
+$('reset').onclick=()=>{st={...DEF};held=null;draw();};
+addEventListener('resize',()=>{layout();draw();});
+layout();draw();
+window.__flood={get state(){return st},set(s){Object.assign(st,s);limit();draw();},get result(){return res},MODEL};
+})();
+</script>
+</body>
+</html>
