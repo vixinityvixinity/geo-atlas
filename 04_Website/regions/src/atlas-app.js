@@ -529,7 +529,7 @@ function loadDiagrams() {
     document.head.append(script);
   }).then(inflate).then(buffer => { original.diagrams = JSON.parse(new TextDecoder().decode(buffer)); tag.remove(); });
 }
-function diagramsFor(id) { return (original.diagrams || []).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
+function diagramsFor(id) { return (original.diagrams || []).filter(d => d.subjects ? d.subjects.includes(id) : d.main === id || d.parts.some(p => p.concept === id)); }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;

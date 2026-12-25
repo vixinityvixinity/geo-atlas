@@ -16,6 +16,7 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
               "caption_en": "...",                      // fallback when the concept has no description
               "status": "proposed|accepted|rejected|gap", "method": "label_match|model|manual" }]}
 ```
+- Every accepted part with a concept carries `role`: `subject` (the diagram is about this concept, or directly illustrates it) or `mention` (the label only appears in it: an axis, a reference line, one example among many). A diagram is listed in a concept's panel only through a `subject` part; every part stays tappable. `validate` fails an accepted part without a role, so a new diagram cannot attach itself to a concept silently. `validate` also fails a `subject` that the Atlas itself does not connect to the diagram's other subjects (taxonomy/semantic links, `08_Tools/diagrams/subjects.py`) unless the part carries `"reviewed": true` (a human checked it, e.g. Volcano on an atoll figure). A diagram whose subjects are all unconnected is listed nowhere (warned). Role is per diagram and concept, so a concept keeps any other diagram that suits it.
 - `gap` = part with `concept: null` (no Core concept yet); shown in the card with its caption, no Go button, listed in the gap report.
 - Only `accepted` and `gap` parts go live. `proposed`/`rejected` are ignored by the build.
 - Pilot VIS-P008: USGS water cycle (public domain, Commons), 16 linked regions + 1 gap, hotspots placed by eye.

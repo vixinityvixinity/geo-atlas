@@ -1,0 +1,3 @@
+## Diagram label roles (subject vs mention)
+
+Every accepted diagram part now has `role`: `subject` (diagram is about the concept) or `mention` (incidental label: axis, reference line, one example). A concept lists a diagram only through a subject part; all labels stay tappable. `links.py validate` fails a part without a role and a subject the Atlas does not connect to the diagram's other subjects unless `reviewed: true`; this replaces the `listed` override. Roles set from the connectivity rule plus the Sonnet 5.6 check (no new paid run). Hidden on 11 concepts: Temperature (VIS-A002), Coast, Outcrop, Coral, Outer core, True north, River, Elevation, Sea level, Cloud, Foothills; each keeps any other diagram that suits it.
