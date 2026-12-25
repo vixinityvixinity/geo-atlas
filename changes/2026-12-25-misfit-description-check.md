@@ -1,0 +1,2 @@
+## Flag descriptions that use the wrong meaning of a term
+Added `08_Tools/descriptions/misfit_score.py` (free TF-IDF/LSA scorer comparing each description with the concept's heading path, siblings and linked concepts; Areal extent ranks 4th of 2,650) and `misfit_check.py` (Haiku verdicts on the 400 top suspects plus 60 random controls, capped, writes suspects to `03_Atlas_Core/proposals/misfit-check/`, never edits Core). New paid-run job `misfit-check`. Candidates only; nothing in Core changed.
