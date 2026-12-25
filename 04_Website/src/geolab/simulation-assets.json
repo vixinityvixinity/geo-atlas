@@ -9,7 +9,12 @@
       "version": "1.0.0",
       "entry": "dune-wind-lab.html",
       "placement": "adjacent",
-      "conceptRefs": [{"namespace": "tgeo.viewer", "id": "dunes"}],
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.viewer",
+          "id": "dunes"
+        }
+      ],
       "model": "hybrid",
       "challenges": true,
       "limitations": [
@@ -32,6 +37,62 @@
           "title": "Gao et al. (2015), Phase diagrams of dune shape and orientation depending on sand availability",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4588573/",
           "supports": "Different dune growth mechanisms on an erodible bed and at a localized source."
+        }
+      ]
+    },
+    {
+      "id": "geolab.river-meander",
+      "kind": "simulation",
+      "title": "River Meander Lab",
+      "version": "1.0.0",
+      "entry": "river-meander-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g001002"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001190"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001281"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001548"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002011"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": true,
+      "limitations": [
+        "Kinematic centreline model with constant channel width, discharge and bank material.",
+        "Time and migration rate are in model units, not years. Distances are in channel widths.",
+        "Cutoff is a geometric rule (loops within one channel width). Real cutoffs depend on floods and flow across the neck.",
+        "Both ends of the reach are fixed and the belt is limited by two valley walls. Small random nudges seed new bends.",
+        "No vegetation, floodplain heterogeneity, sediment budget, bed evolution or point-bar deposition."
+      ],
+      "sources": [
+        {
+          "title": "Howard and Knutson (1984), Sufficient conditions for river meandering: a simulation approach",
+          "url": "https://doi.org/10.1029/WR020i011p01659",
+          "supports": "Weighted local and upstream-averaged curvature model of bank migration; nominal migration rises until R/W is about 3 then falls. The numerical weights used in the lab are chosen parameters."
+        },
+        {
+          "title": "Ikeda, Parker and Sawai (1981), Bend theory of river meanders. Part 1. Linear development",
+          "url": "https://doi.org/10.1017/S0022112081000451",
+          "supports": "Migration driven by excess near-bank velocity that depends on upstream curvature."
+        },
+        {
+          "title": "Camporeale et al. (2007), Hierarchy of models for meandering rivers and related morphodynamic processes",
+          "url": "https://doi.org/10.1029/2005RG000185",
+          "supports": "Review of meander models."
         }
       ]
     }

@@ -1,0 +1,7 @@
+# Scientific references
+
+- Howard and Knutson (1984), Sufficient conditions for river meandering: a simulation approach, Water Resources Research 20(11). https://doi.org/10.1029/WR020i011p01659. Model form: migration rate follows a weighted sum of local curvature and an exponentially decaying average of upstream curvature. Title, journal and DOI confirmed against a bibliographic record. The abstract states that nominal migration rises until radius over width is about 3, then falls.
+- Ikeda, Parker and Sawai (1981), Bend theory of river meanders. Part 1. Linear development, Journal of Fluid Mechanics 112, 363-377. https://doi.org/10.1017/S0022112081000451. Physical basis: excess near-bank velocity depends on upstream curvature. DOI from the CSDMS reference listing.
+- Camporeale, Perona, Porporato and Ridolfi (2007), Hierarchy of models for meandering rivers and related morphodynamic processes, Reviews of Geophysics 45, RG1001. https://doi.org/10.1029/2005RG000185. Review of meander models.
+
+Chosen model parameters (not from the papers): the weights of -1 (local curvature) and 2.5 (upstream average); the upstream decay length (slider, 0.5 to 6 channel widths, default 2); tight-bend slowdown as rate proportional to 1/R beyond the chosen R/W; cutoff when distant channel segments come within one width; valley walls and fixed reach ends; random nudges. No source was found for the weights, so they should not be attributed to Howard and Knutson without checking the paper.
