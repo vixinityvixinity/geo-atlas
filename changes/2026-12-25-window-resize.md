@@ -1,1 +1,2 @@
-Concept and diagram windows resize by dragging any edge or corner (desktop): new reusable `makeResizable` in `04_Website/regions/src/atlas-resize.js`; the native corner grip is gone.
+## Resizable windows (PR 146)
+- Concept, diagram and floating-panel windows resize by dragging any edge or corner on desktop: reusable `makeResizable` in `04_Website/regions/src/atlas-resize.js`; the native corner grip is gone.
