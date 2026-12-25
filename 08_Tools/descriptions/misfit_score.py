@@ -58,7 +58,15 @@ rank = (S > own[:, None]).sum(1) / len(ids)   # fraction of contexts that fit be
 z = (own - own.mean()) / own.std()
 score = -z + 3 * rank + 1.5 * np.array(tdist)
 out = [dict(id=i, label=lab(i), own=float(own[k]), rank=float(rank[k]), title_mismatch=float(tdist[k]),
-            score=float(score[k]), path=path(i)[:3], desc=desc[k][:160]) for k, i in enumerate(ids)]
+            score=float(score[k]), path=path(i)[:3], desc=desc[k][:160], full=desc[k],
+            siblings=[lab(x) for x in sorted(sib.get(i, []))][:8], linked=[lab(x) for x in sorted(nb.get(i, []))][:8]) for k, i in enumerate(ids)]
 out.sort(key=lambda r: -r['score'])
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/misfit.json', 'w'), indent=1)
-print(len(out), 'scored')
+import random
+random.seed(7)
+ctl = random.sample(out[400:], 60)
+for r in out[:400]: r['group'] = 'top'
+for r in ctl: r['group'] = 'control'
+sel = out[:400] + ctl
+json.dump(sel, open(pathlib.Path(__file__).with_name('misfit-candidates.json'), 'w'), indent=1)
+print(len(out), 'scored;', len(sel), 'selected (400 top + 60 random control)')
