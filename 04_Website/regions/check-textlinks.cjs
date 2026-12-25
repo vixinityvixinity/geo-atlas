@@ -11,7 +11,7 @@ const url = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, 'di
     const errors = []; page.on('pageerror', e => errors.push(String(e)));
     await backend.navigate(page, url);
     await page.waitForFunction(() => window.__atlas && __atlas.model, null, { timeout: 30000 });
-    const id = await page.evaluate(() => { const l = __atlas.data.text_links || {}; return Object.keys(l).find(k => /^G\d+$/.test(k) && l[k].length >= 2); });
+    const id = 'G000001'; // Geomorphology has links in every build (sharded releases fetch them with the concept)
     assert(id, 'a build with text links');
     await page.evaluate(i => __atlas.locate(i), id);
     await page.waitForSelector('.definition .tl', { timeout: 15000 });
