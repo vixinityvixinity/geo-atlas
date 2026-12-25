@@ -26,7 +26,7 @@ for r in rows:
     if spent >= CAP: print('cap reached', round(spent, 4)); break
     p = PROMPT.format(label=r['label'], path=' > '.join(r['path']) or '(top level)', sib=', '.join(r['siblings']) or '-',
                       linked=', '.join(r['linked']) or '-', desc=r['full'][:900])
-    body = json.dumps({'model': MODEL, 'max_tokens': 200, 'messages': [{'role': 'user', 'content': p}]}).encode()
+    body = json.dumps({'model': MODEL, 'max_tokens': 800, 'messages': [{'role': 'user', 'content': p}]}).encode()
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={
         'x-api-key': os.environ['ANTHROPIC_API_KEY'], 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     for a in range(3):
@@ -37,7 +37,7 @@ for r in rows:
     else:
         sys.exit('API unreachable')
     u = j['usage']; cost = (u['input_tokens'] * PIN + u['output_tokens'] * POUT) / 1e6; spent += cost
-    t = j['content'][0]['text']; m = re.search(r'\{.*\}', t, re.S)
+    t = ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text'); m = re.search(r'\{.*\}', t, re.S)
     try: v = json.loads(m.group(0))
     except Exception: v = {'verdict': 'unsure', 'reason': 'unparseable reply'}
     with open(vf, 'a') as f: f.write(json.dumps({'id': r['id'], 'label': r['label'], 'group': r['group'], 'score': r['score'], **v}) + '\n')
