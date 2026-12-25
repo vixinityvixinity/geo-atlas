@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>River Meander Lab · TGeo Atlas</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:76rem;padding:clamp(1rem,3vw,2.5rem);margin:auto}
+header{padding:0 0 1rem}
+h1{font:clamp(2.4rem,8vw,5rem)/1 Georgia,serif;letter-spacing:-.055em;color:var(--ink);margin:.25rem 0 .6rem}
+h2,h3,p,dl{margin:0}
+h2{font-size:1.25rem}
+.brand{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+.intro,.note,figcaption{color:var(--muted)}
+.layout,.controls,.metric-grid{display:grid;gap:.75rem;min-width:0}
+.layout{grid-template-columns:minmax(0,1fr)}
+.card,fieldset,figure{margin:0;border:1px solid var(--line);border-radius:1rem;background:var(--paper);min-width:0;padding:1rem}
+.outputs{display:grid;gap:.75rem;align-content:start}
+.controls{align-content:start}
+.note,figcaption{font-size:.88rem}
+.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.55rem}
+dt{font-size:.8rem;color:var(--muted)} dd{margin:0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;margin:.5rem 0;border-radius:.6rem;touch-action:pan-y}
+.sliders{display:grid;gap:.3rem}
+label{display:block;font-size:.91rem;font-weight:620}
+.sliders label{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
+button,summary{min-height:44px;font:inherit}
+button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .85rem;background:white;color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:white}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
+summary{cursor:pointer;display:list-item;padding:.55rem 0;color:var(--teal);font-weight:650}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+.check{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:620}
+.check input{width:1.4rem;height:1.4rem;accent-color:var(--teal)}
+.methods p,.challenge p{margin:.4rem 0 .7rem}
+.methods ul{margin:.3rem 0 .7rem;padding-left:1.2rem}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+@media(min-width:58rem){.layout{grid-template-columns:minmax(19rem,.72fr) minmax(0,1.3fr)}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">TGeo Atlas / GeoLab</div><h1>River Meander Lab</h1><p class="intro">Watch a gentle bend grow, migrate downstream and cut itself off as an oxbow lake.</p></header>
+<div class="layout">
+  <section class="controls" aria-labelledby="controls-title">
+    <div class="card">
+      <h2 id="controls-title">River and banks</h2>
+      <div class="row">
+        <button id="play" class="primary" aria-pressed="true">Pause</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="sliders">
+        <label for="amp">Starting bend <span class="value" id="ampv"></span></label>
+        <input id="amp" type="range" min="0.5" max="6" step="0.1" value="2">
+        <label for="mem">Upstream influence <span class="value" id="memv"></span></label>
+        <input id="mem" type="range" min="0.5" max="6" step="0.5" value="2">
+        <label for="rmin">Tightest efficient bend (R/W) <span class="value" id="rminv"></span></label>
+        <input id="rmin" type="range" min="1.5" max="6" step="0.1" value="2.5">
+        <label for="speed">Playback speed <span class="value" id="speedv"></span></label>
+        <input id="speed" type="range" min="1" max="12" step="1" value="5">
+      </div>
+      <label class="check"><input id="cutoff" type="checkbox" checked> Allow neck cutoffs</label>
+      <p class="note">Changing the starting bend applies at the next reset. The other controls act while the river is running.</p>
+    </div>
+    <details class="card methods"><summary>Methods and limits</summary>
+      <p>The channel centreline migrates sideways at a rate set by its curvature, as in the Howard and Knutson (1984) kinematic model. Near-bank flow speed responds to the local curvature (weight &minus;1) and to a decaying average of curvature upstream (weight 2.5). This upstream memory makes bends skew and move downstream.</p>
+      <p>Migration slows when a bend is tighter than the chosen R/W, following the observation that migration rate peaks at about R/W of 2 to 3 and falls for tighter bends (Hickin and Nanson 1975). A cutoff occurs when two distant parts of the channel come within one channel width.</p>
+      <ul>
+        <li>Both ends of the reach are held at fixed positions.</li>
+        <li>The meander belt is confined between two fixed valley walls (top and bottom of the view).</li>
+        <li>A tiny random jitter and a small periodic nudge stand in for bank irregularities and floods. They seed new bends along the reach.</li>
+        <li>Constant width, discharge and bank material. No floodplain heterogeneity, vegetation, sediment budget or bed evolution.</li>
+        <li>Time and migration rate are in model units, not years. Distances are in channel widths.</li>
+        <li>Cutoff is a geometric rule. Real cutoffs depend on floods and the flow path across the neck.</li>
+        <li>Pale bands record past channel positions (meander scrolls). Blue shapes are abandoned loops.</li>
+      </ul>
+      <p>See <a href="SCIENTIFIC-REFERENCES.md">SCIENTIFIC-REFERENCES.md</a>.</p>
+    </details>
+  </section>
+  <section class="outputs">
+    <figure>
+      <canvas id="view" width="1200" height="480" role="img" aria-label="Plan view of a meandering river. Flow runs from left to right."></canvas>
+      <figcaption id="cap">Flow runs left to right.</figcaption>
+    </figure>
+    <div class="card">
+      <h2>Measurements</h2>
+      <dl class="metric-grid">
+        <div><dt>Sinuosity</dt><dd id="m-sin">1.00</dd></div>
+        <div><dt>Mean wavelength (W)</dt><dd id="m-wl">&ndash;</dd></div>
+        <div><dt>Oxbow lakes</dt><dd id="m-ox">0</dd></div>
+        <div><dt>Model time</dt><dd id="m-t">0</dd></div>
+      </dl>
+      <p class="note">Sinuosity is channel length divided by straight valley length.</p>
+    </div>
+    <div class="card challenge">
+      <h2>Challenge</h2>
+      <p>Reach sinuosity above 1.8 and form at least one oxbow lake.</p>
+      <p id="chal" role="status" aria-live="polite">In progress.</p>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+/* ---- Model (units: channel widths W = 1) ---- */
+var DS = 1;            // node spacing
+var LV = 60, HV = 24;  // visible valley length and height
+var LD = 60;           // modelled length = view length
+var SM = 0.01;
+var OMEGA = -1, GAMMA = 2.5; // Howard and Knutson (1984)
+function rng(seed){ var s = seed >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function Model(opts){
+  opts = opts || {};
+  this.p = {mem: 2, rmin: 2.5, cutoff: true};
+  this.setParams(opts);
+  var amp = opts.amp == null ? 2 : opts.amp, rnd = rng(opts.seed == null ? 7 : opts.seed);
+  this.rnd = rnd; this.lastNudge = 0; this.pts = []; this.ox = []; this.t = 0; this.cuts = 0;
+  var n = Math.round(LD / DS), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
+  for (var i = 0; i <= n; i++) {
+    var x = i * LD / n, env = Math.min(1, 3 * Math.sin(Math.PI * x / LD));
+    this.pts.push({x: x, y: HV / 2 + env * (amp * Math.sin(2 * Math.PI * x / 14 + ph) + 0.35 * amp * Math.sin(2 * Math.PI * x / 6 + ph2))});
+  }
+  this.pts = resample(this.pts);
+}
+Model.prototype.setParams = function(o){ for (var k in this.p) if (o[k] != null) this.p[k] = o[k]; };
+
+function resample(a){
+  var out = [a[0]], need = DS, i = 1, cur = {x: a[0].x, y: a[0].y};
+  while (i < a.length) {
+    var dx = a[i].x - cur.x, dy = a[i].y - cur.y, d = Math.hypot(dx, dy);
+    if (d >= need) { var f = need / d; cur = {x: cur.x + dx * f, y: cur.y + dy * f}; out.push(cur); need = DS; }
+    else { need -= d; cur = {x: a[i].x, y: a[i].y}; i++; }
+  }
+  var last = a[a.length - 1], q = out[out.length - 1];
+  if (Math.hypot(last.x - q.x, last.y - q.y) < 0.5 * DS) out.pop();
+  out.push({x: last.x, y: last.y});
+  return out;
+}
+Model.prototype.viewPart = function(){ return this.pts; };
+Model.prototype.length = function(){ var L = 0, p = this.viewPart(); for (var i = 1; i < p.length; i++) L += Math.hypot(p[i].x - p[i-1].x, p[i].y - p[i-1].y); return L; };
+Model.prototype.sinuosity = function(){ var p = this.viewPart(), v = Math.hypot(p[p.length-1].x - p[0].x, p[p.length-1].y - p[0].y); return this.length() / v; };
+Model.prototype.curv = function(){
+  var p = this.pts, n = p.length, th = [], k = new Array(n).fill(0), i;
+  for (i = 0; i < n - 1; i++) th.push(Math.atan2(p[i+1].y - p[i].y, p[i+1].x - p[i].x));
+  for (i = 1; i < n - 1; i++) { var d = th[i] - th[i-1]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; k[i] = d / DS; }
+  var s = k.slice(); for (i = 1; i < n - 1; i++) s[i] = 0.25 * k[i-1] + 0.5 * k[i] + 0.25 * k[i+1];
+  return {k: s, th: th};
+};
+Model.prototype.wavelength = function(){
+  var c = this.curv().k, z = [], i;
+  for (i = 1; i < c.length; i++) if (c[i-1] * c[i] < 0) z.push(i);
+  if (z.length < 3) return null;
+  return 2 * (z[z.length-1] - z[0]) * DS / (z.length - 1);
+};
+/* One adaptive step; returns the model time advanced. */
+Model.prototype.step = function(maxMove){
+  var p = this.pts, n = p.length, c = this.curv(), k = c.k, th = c.th, i, j;
+  var xc = 1 / this.p.rmin, r0 = new Array(n);
+  for (i = 0; i < n; i++) { var a = Math.abs(k[i]); r0[i] = (a <= xc ? a : xc * xc / a) * (k[i] < 0 ? -1 : 1); }
+  var alpha = 1 / this.p.mem, reach = Math.min(n, Math.ceil(4 * this.p.mem / DS)), w = [], ws = 0;
+  for (j = 1; j <= reach; j++) { var g = Math.exp(-alpha * j * DS); w.push(g); ws += g; }
+  var m = new Array(n).fill(0), mx = 1e-9;
+  for (i = 3; i < n - 3; i++) {
+    var up = 0; for (j = 1; j <= reach && i - j >= 0; j++) up += w[j-1] * r0[i-j];
+    m[i] = OMEGA * r0[i] + GAMMA * up / ws;   // excess near-bank speed, signed like curvature
+    mx = Math.max(mx, Math.abs(m[i]));
+  }
+  var dt = maxMove / mx, np = [], jit = 0.0015 * maxMove / 0.03;
+  for (i = 0; i < n; i++) {
+    var ang = i < n - 1 ? th[i] : th[n-2], nx = -Math.sin(ang), ny = Math.cos(ang);
+    // positive curvature = left turn; channel moves toward the outer (right) bank
+    np.push({x: p[i].x - nx * m[i] * dt, y: p[i].y - ny * m[i] * dt + (i > 2 && i < n - 3 ? (this.rnd() - 0.5) * jit : 0)});
+  }
+  // light smoothing removes grid-scale noise
+  var sm = np.map(function(q){ return {x: q.x, y: q.y}; });
+  for (i = 3; i < n - 3; i++) { sm[i].x = SM * np[i-1].x + (1 - 2 * SM) * np[i].x + SM * np[i+1].x; sm[i].y = SM * np[i-1].y + (1 - 2 * SM) * np[i].y + SM * np[i+1].y; }
+  for (i = 0; i < n; i++) sm[i].y = Math.min(HV - 2, Math.max(2, sm[i].y));  // valley walls
+  this.pts = resample(sm);
+  this.t += dt;
+  if (this.p.cutoff) this.cut();
+  if (this.t - this.lastNudge > 18) this.disturb();
+  return dt;
+};
+Model.prototype.disturb = function(){   // a flood or bank slump nudges the reach a little
+  var ph = this.rnd() * 6.28, wl = 10 + 8 * this.rnd(), n = this.pts.length;
+  this.pts.forEach(function(q, i){ if (i > 2 && i < n - 3) q.y += 0.5 * Math.min(1, 3 * Math.sin(Math.PI * q.x / LD)) * Math.sin(2 * Math.PI * q.x / wl + ph); });
+  this.pts = resample(this.pts); this.lastNudge = this.t;
+};
+Model.prototype.cut = function(){
+  var p = this.pts, n = p.length, gap = 8;
+  for (var i = 3; i < n - 4; i++) for (var j = i + gap; j < n - 3; j++) {
+    if (Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y) < 1.0) {
+      this.ox.push(p.slice(i, j + 1).map(function(q){ return {x: q.x, y: q.y}; }));
+      this.pts = resample(p.slice(0, i + 1).concat(p.slice(j)));
+      this.cuts++; return;
+    }
+  }
+};
+window.MeanderModel = Model;
+
+/* ---- UI ---- */
+var $ = function(id){ return document.getElementById(id); };
+if (!$('view')) return;
+var cv = $('view'), ctx = cv.getContext('2d'), hist = document.createElement('canvas');
+hist.width = cv.width; hist.height = cv.height;
+var hx = hist.getContext('2d'), SX = cv.width / LV, SY = cv.height / HV;
+var seedN = -1, model, playing = true, lastScroll = 0, raf = 0, last = 0;
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function line(c, pts, wid, col){
+  c.beginPath(); c.moveTo(pts[0].x * SX, pts[0].y * SY);
+  for (var i = 1; i < pts.length; i++) c.lineTo(pts[i].x * SX, pts[i].y * SY);
+  c.lineWidth = wid * SX; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+}
+function scroll(){ line(hx, model.pts, 1.9, 'rgba(214,190,140,.4)'); }
+function draw(){
+  ctx.fillStyle = '#e9ecd8'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(hist, 0, 0);
+  model.ox.forEach(function(o){ line(ctx, o, 1.0, '#7fb0c4'); });
+  line(ctx, model.pts, 1.5, '#d9c694');   // point bars and bank
+  line(ctx, model.pts, 1.0, '#2f7f9e');   // water
+  ctx.fillStyle = '#17392e'; ctx.font = '600 30px system-ui,sans-serif'; ctx.fillText('flow \u2192', 14, 40);
+}
+function metrics(){
+  var wl = model.wavelength();
+  $('m-sin').textContent = model.sinuosity().toFixed(2);
+  $('m-wl').textContent = wl ? wl.toFixed(0) : '\u2013';
+  $('m-ox').textContent = model.cuts;
+  $('m-t').textContent = (model.t / 100).toFixed(0);
+  var ok = model.sinuosity() > 1.8 && model.cuts > 0;
+  $('chal').textContent = ok ? 'Done. A highly sinuous reach has cut off a loop and left an oxbow lake.' : 'In progress.';
+  $('cap').textContent = model.cuts ? 'Blue loops are abandoned channels (oxbow lakes). Pale bands are old channel positions.' : 'Flow runs left to right. Bends migrate toward their outer banks and downstream.';
+}
+function labels(){
+  $('ampv').textContent = $('amp').value + ' W'; $('memv').textContent = $('mem').value + ' W';
+  $('rminv').textContent = $('rmin').value; $('speedv').textContent = $('speed').value + '\u00d7';
+}
+function params(){ model.setParams({mem: +$('mem').value, rmin: +$('rmin').value, cutoff: $('cutoff').checked}); }
+function reset(){
+  seedN++;
+  model = new Model({seed: [7, 11, 5, 23, 11][seedN % 5] + seedN, amp: +$('amp').value, mem: +$('mem').value, rmin: +$('rmin').value, cutoff: $('cutoff').checked});
+  hx.clearRect(0, 0, hist.width, hist.height); lastScroll = 0; scroll(); draw(); metrics();
+}
+function frame(ts){
+  raf = 0;
+  if (!playing) return;
+  var steps = +$('speed').value;
+  for (var s = 0; s < steps; s++) { model.step(0.03); if (model.t - lastScroll > 40) { lastScroll = model.t; scroll(); } }
+  draw(); metrics();
+  raf = requestAnimationFrame(frame);
+}
+function setPlaying(v){
+  playing = v; $('play').textContent = v ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(v));
+  if (v && !raf) raf = requestAnimationFrame(frame);
+}
+['amp','mem','rmin','speed'].forEach(function(id){ $(id).addEventListener('input', function(){ labels(); params(); }); });
+$('amp').addEventListener('change', reset);
+$('cutoff').addEventListener('change', params);
+$('play').addEventListener('click', function(){ setPlaying(!playing); });
+$('reset').addEventListener('click', reset);
+labels(); reset();
+window.__meander = {get model(){ return model; }, draw: draw, metrics: metrics, scroll: scroll, setPlaying: setPlaying};
+setPlaying(!reduce);
+})();
+</script>
+</body>
+</html>
