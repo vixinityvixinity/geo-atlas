@@ -308,7 +308,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .draggable.dragging { transition: none !important; cursor: grabbing; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
 .draggable { transition: translate .28s cubic-bezier(.23, 1, .32, 1); }
 .workspace.floating { grid-template-columns: minmax(0, 1fr); }
-.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); resize: both; }
+.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); }
 .inspector-grip { flex: none; height: 14px; cursor: grab; display: grid; place-items: center; }
 .inspector-grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .35; transition: opacity .15s; }
 .inspector-grip:hover::before { opacity: .7; }
@@ -385,7 +385,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .owner-article p, .owner-article li { line-height: 1.55; }
 
 /* Edge and corner resize hit areas (desktop windows); invisible, the cursor says what they do. */
-.resizable { position: absolute; }
+
 .rz { position: absolute; z-index: 3; }
 .rz-n, .rz-s { left: 16px; right: 16px; height: 7px; } .rz-n { top: 0; } .rz-s { bottom: 0; }
 .rz-e, .rz-w { top: 16px; bottom: 16px; width: 7px; } .rz-e { right: 0; } .rz-w { left: 0; }
@@ -395,3 +395,5 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .resizing * { pointer-events: none; }
 .resizing .rz { pointer-events: auto; }
 @media (max-width: 760px), (pointer: coarse) { .rz { display: none; } }
+.inspector .rz { display: none; }
+.workspace.floating .inspector .rz { display: block; }

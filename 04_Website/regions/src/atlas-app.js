@@ -1012,6 +1012,7 @@ function floatInspector() {
 if (!mobile.matches) {
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
+  makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
