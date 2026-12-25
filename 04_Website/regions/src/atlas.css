@@ -263,9 +263,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram svg { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
 .zoom-view { position: relative; overflow: hidden; background: #fff; border-radius: 14px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .zoom-view.zoomed { touch-action: none; cursor: grab; }
-.zoom-ctl { position: absolute; right: .4rem; bottom: .4rem; display: flex; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .75; transition: opacity .15s; }
+.zoom-ctl { position: absolute; right: .4rem; bottom: .4rem; display: flex; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .5; transition: opacity .15s; }
 .zoom-view:hover .zoom-ctl, .zoom-view.zoomed .zoom-ctl { opacity: 1; }
-.zoom-ctl button { width: 36px; height: 36px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
+.zoom-ctl button { width: 30px; height: 30px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
 .zoom-ctl button:active { scale: .92; background: rgba(0,0,0,.06); }
 .zoom-ctl button + button { border-left: 1px solid rgba(0,0,0,.1); }
 .diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
