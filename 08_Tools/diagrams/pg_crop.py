@@ -33,11 +33,14 @@ def page_layout(pdf, page, tmp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", required=True); ap.add_argument("--all-kept", action="store_true")
+    ap.add_argument("--figures", default="", help="comma list of figure ids to crop even if kind_guess is not 'diagram' (caption says diagram, merged into the existing manifest)")
     ap.add_argument("--out-dir", default=str(ROOT / "03_Atlas_Core/visuals/pg-figures"))
     ap.add_argument("--dpi", type=int, default=150)
     a = ap.parse_args()
     items = json.load(open(ROOT / "03_Atlas_Core/visuals/audit/physgeo-figures.json", encoding="utf-8"))["items"]
-    want = [i for i in items if i["kept"] and (a.all_kept or i["kind_guess"] == "diagram")]
+    extra = {f for f in a.figures.split(",") if f}
+    want = [i for i in items if i["kept"] and (a.all_kept or i["kind_guess"] == "diagram" or i["figure"] in extra)]
+    if extra: want = [i for i in want if i["figure"] in extra]
     out = pathlib.Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     manifest, cache = [], {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -62,6 +65,10 @@ def main():
             fn = f"PG-{it['figure']}.png"; crop.quantize(256, method=Image.Quantize.MEDIANCUT).save(out / fn)  # 256 colours: a third of the size, so the crops can live in git
             rec.update(status="cropped", file=f"03_Atlas_Core/visuals/pg-figures/{fn}", width=crop.width, height=crop.height)
             manifest.append(rec)
+    mp = out / "manifest.json"
+    if extra and mp.exists():  # merge: keep earlier crops, replace same figures
+        old = [m for m in json.load(open(mp, encoding="utf-8"))["items"] if m["figure"] not in extra]
+        manifest = old + manifest
     json.dump({"schema": "tgeo-pg-figures-0.1", "items": manifest}, open(out / "manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(want), "figures,", sum(m["status"] == "cropped" for m in manifest), "cropped,", sum(m["status"] == "no_image" for m in manifest), "no image")
 

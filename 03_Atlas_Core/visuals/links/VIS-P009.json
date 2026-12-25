@@ -1,0 +1,80 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-P009",
+ "file": "03_Atlas_Core/visuals/diagrams/concentric-zone-model.svg",
+ "source": {
+  "origin": "original_drawing"
+ },
+ "main_concept": "G000613",
+ "authored_by": "agent (Claude), pending independent review",
+ "parts": [
+  {
+   "part": "cbd",
+   "label_en": "Central business district",
+   "concept": "G000876",
+   "region": {
+    "svg_text": [
+     "Central business district"
+    ]
+   },
+   "caption_en": "The commercial and office core of a city.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  },
+  {
+   "part": "transition",
+   "label_en": "Zone in transition",
+   "concept": null,
+   "region": {
+    "svg_text": [
+     "Zone in transition"
+    ]
+   },
+   "caption_en": "Older housing and industry around the core, being pushed outward by business expansion.",
+   "status": "gap",
+   "method": "manual"
+  },
+  {
+   "part": "working",
+   "label_en": "Working-class homes",
+   "concept": null,
+   "region": {
+    "svg_text": [
+     "Working-class homes"
+    ]
+   },
+   "caption_en": "Cheaper housing close to the industrial jobs of the inner city.",
+   "status": "gap",
+   "method": "manual"
+  },
+  {
+   "part": "residences",
+   "label_en": "Better residences",
+   "concept": "G001121",
+   "region": {
+    "svg_text": [
+     "Better residences"
+    ]
+   },
+   "caption_en": "Higher-income residential area further out.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  },
+  {
+   "part": "commuter",
+   "label_en": "Commuter zone",
+   "concept": "G002661",
+   "region": {
+    "svg_text": [
+     "Commuter zone"
+    ]
+   },
+   "caption_en": "Outer belt whose residents travel to the centre to work.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  }
+ ]
+}
