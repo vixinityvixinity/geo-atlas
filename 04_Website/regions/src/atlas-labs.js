@@ -18,9 +18,14 @@ function openLab(asset) {
   if (mobile.matches) return openLabCard(asset);
   const cw = conceptWins.get(world.selected), a = freeArea(), size = loadPref('tgeo.size.lab');
   const width = Math.min(size ? size.w : 760, a.right - a.left), height = Math.max(300, Math.min(size ? size.h : 560, a.bottom - a.top));
-  let spot;
-  if (cw) spot = placeDiagram(null, cw, cw._i, width, height);
-  else { const cands = []; for (let x = a.left; x <= a.right - width + .5; x += 32) for (let y = a.top; y <= a.bottom - height + .5; y += 32) cands.push({ l: x, t: y, r: x + width, b: y + height }); spot = bestRect(cands.length ? cands : [{ l: a.left, t: a.top, r: a.left + width, b: a.top + height }], a, nodeSpot(world.selected), obstacles(null), { x: a.right - width, y: a.top }); }
+  // wide enough to use, clear of every open window and of the node: try wide first, narrow only when nothing wide is free
+  const cands = [], want = { x: a.right - width, y: a.top };
+  for (const w of [width, Math.min(width, 640), Math.min(width, 520)]) {
+    const h = Math.min(height, a.bottom - a.top);
+    for (let x = a.left; x <= a.right - w + .5; x += 32) for (let y = a.top; y <= a.bottom - h + .5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * .6 });
+  }
+  if (!cands.length) cands.push({ l: a.left, t: a.top, r: a.left + width, b: a.top + height });
+  const spot = bestRect(cands, a, nodeSpot(world.selected), obstacles(null), want);
   // reuses the diagram window, so it drags, resizes and clamps exactly like one
   const lw = element('section', '', $('stage'), 'diagram-window lab-window glass'); lw.setAttribute('aria-label', asset.caption_en); lw._lab = asset.id;
   const bar = element('header', '', lw, 'drag-handle'); element('b', asset.caption_en, bar);
@@ -29,6 +34,7 @@ function openLab(asset) {
   lw.style.width = (spot.r - spot.l) + 'px'; lw.style.height = (spot.b - spot.t) + 'px';
   placeAt(lw, spot, nodeSpot(world.selected)); lw.style.zIndex = ++topZ;
   draggable(lw, 'lab', bar, null, false);
+  makeResizable(lw, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
   new ResizeObserver(() => { if (lw.offsetWidth) { if (lw._sized) storePref('tgeo.size.lab', { w: lw.offsetWidth, h: lw.offsetHeight }); lw._sized = true; } }).observe(lw);
   lw.addEventListener('pointerdown', () => { lw.style.zIndex = ++topZ; });
   labCards.set(asset.id, lw); if (cw) { closeLabsOf(cw); cw._lab = lw; labCards.set(asset.id, lw); }

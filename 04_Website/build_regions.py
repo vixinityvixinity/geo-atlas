@@ -51,7 +51,7 @@ styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 layout = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-layout.js", "atlas-territory.js"])
 world_script = (src / "atlas-world.js").read_text(encoding="utf-8-sig")
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
-    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-app.js", "atlas-labs.js"])
+    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-resize.js", "atlas-app.js", "atlas-labs.js"])
 gpu = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in ["atlas-lod.js", "atlas-gpu.js"])
 script = "if (preferWebGL) {\n" + gpu + "\n}\n" + script
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

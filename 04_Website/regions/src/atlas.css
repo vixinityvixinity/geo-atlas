@@ -308,11 +308,11 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .draggable.dragging { transition: none !important; cursor: grabbing; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
 .draggable { transition: translate .28s cubic-bezier(.23, 1, .32, 1); }
 .workspace.floating { grid-template-columns: minmax(0, 1fr); }
-.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); resize: both; }
+.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); }
 .inspector-grip { flex: none; height: 14px; cursor: grab; display: grid; place-items: center; }
 .inspector-grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .35; transition: opacity .15s; }
 .inspector-grip:hover::before { opacity: .7; }
-.diagram-window { position: absolute; z-index: 4; right: 1rem; top: 4.2rem; width: clamp(420px, 48vw, 860px); height: min(64vh, 580px); min-width: 320px; min-height: 240px; resize: both; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
+.diagram-window { position: absolute; z-index: 4; right: 1rem; top: 4.2rem; width: clamp(420px, 48vw, 860px); height: min(64vh, 580px); min-width: 320px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .diagram-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .45rem 1rem; cursor: grab; user-select: none; font-size: .9rem; letter-spacing: -.005em; }
 .win-close { width: 32px; height: 32px; border-radius: 50%; font-size: 1.15rem; color: var(--muted); }
 .win-close:hover { background: var(--surface); }
@@ -338,7 +338,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .workspace:not(.floating) .stage { grid-column: 2; grid-row: 1; }
   .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
 }
-.concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; resize: both; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
+.concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }
 .concept-window > header b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .concept-window:not(.front) { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
@@ -397,3 +397,17 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .lab-grab { position: absolute; left: 50%; top: 6px; width: 40px; height: 5px; margin-left: -20px; border: 0; border-radius: 3px; background: #8886; padding: 0; }
 .lab-card > header b { margin-top: .6rem; }
 @media (max-width: 779px) { .lab-window { display: none; } .labs-tool { top: 4.2rem; } .labs-menu { top: 7.3rem; } }
+
+/* Edge and corner resize hit areas (desktop windows); invisible, the cursor says what they do. */
+
+.rz { position: absolute; z-index: 3; }
+.rz-n, .rz-s { left: 16px; right: 16px; height: 7px; } .rz-n { top: 0; } .rz-s { bottom: 0; }
+.rz-e, .rz-w { top: 16px; bottom: 16px; width: 7px; } .rz-e { right: 0; } .rz-w { left: 0; }
+.rz-ne, .rz-nw, .rz-se, .rz-sw { width: 16px; height: 16px; z-index: 4; }
+.rz-ne { top: 0; right: 0; } .rz-nw { top: 0; left: 0; } .rz-se { bottom: 0; right: 0; } .rz-sw { bottom: 0; left: 0; }
+.resizing { user-select: none; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
+.resizing * { pointer-events: none; }
+.resizing .rz { pointer-events: auto; }
+@media (max-width: 760px), (pointer: coarse) { .rz { display: none; } }
+.inspector .rz { display: none; }
+.workspace.floating .inspector .rz { display: block; }
