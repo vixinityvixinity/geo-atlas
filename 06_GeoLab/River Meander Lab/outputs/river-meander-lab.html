@@ -32,7 +32,11 @@ label{display:block;font-size:.91rem;font-weight:620}
 input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
 button,summary{min-height:44px;font:inherit}
 button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .85rem;background:white;color:var(--ink);cursor:pointer}
-button.primary{background:var(--ink);color:white}
+button.primary,button[aria-pressed=true].tog{background:var(--ink);color:white}
+button{transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .14s,color .14s}
+button:active{transform:scale(.97)}
+canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
 summary{cursor:pointer;display:list-item;padding:.55rem 0;color:var(--teal);font-weight:650}
 :focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
@@ -55,6 +59,7 @@ a{color:var(--teal)}
       <div class="row">
         <button id="play" class="primary" aria-pressed="true">Pause</button>
         <button id="reset">Reset</button>
+        <button id="shape" class="tog" aria-pressed="false" title="On touch screens, turn this on to drag the river instead of scrolling">Reshape by hand</button>
       </div>
       <div class="sliders">
         <label for="amp">Starting bend <span class="value" id="ampv"></span></label>
@@ -79,6 +84,7 @@ a{color:var(--teal)}
         <li>Constant width, discharge and bank material. No floodplain heterogeneity, vegetation, sediment budget or bed evolution.</li>
         <li>Time and migration rate are in model units, not years. Distances are in channel widths.</li>
         <li>Cutoff is a geometric rule. Real cutoffs depend on floods and the flow path across the neck.</li>
+        <li>Dragging the channel is your own change to the starting shape, applied between model steps. It is not part of the model, which simply continues from the shape you leave.</li>
         <li>Pale bands record past channel positions (meander scrolls). Blue shapes are abandoned loops.</li>
       </ul>
       <p>See <a href="SCIENTIFIC-REFERENCES.md">SCIENTIFIC-REFERENCES.md</a>.</p>
@@ -200,7 +206,7 @@ Model.prototype.cut = function(){
   var p = this.pts, n = p.length, gap = 8;
   for (var i = 3; i < n - 4; i++) for (var j = i + gap; j < n - 3; j++) {
     if (Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y) < 1.0) {
-      this.ox.push(p.slice(i, j + 1).map(function(q){ return {x: q.x, y: q.y}; }));
+      var lp = p.slice(i, j + 1).map(function(q){ return {x: q.x, y: q.y}; }); lp.born = typeof performance !== 'undefined' ? performance.now() : 0; this.ox.push(lp);
       this.pts = resample(p.slice(0, i + 1).concat(p.slice(j)));
       this.cuts++; return;
     }
@@ -215,7 +221,7 @@ var cv = $('view'); cv.height = Math.round(cv.width * HV / LV);
 var ctx = cv.getContext('2d'), hist = document.createElement('canvas');
 hist.width = cv.width; hist.height = cv.height;
 var hx = hist.getContext('2d'), SX = cv.width / LV, SY = cv.height / HV;
-var seedN = -1, model, playing = true, lastScroll = 0, raf = 0, last = 0;
+var seedN = -1, model, playing = true, lastScroll = 0, raf = 0, last = 0, reduce0;
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function line(c, pts, wid, col){
@@ -227,10 +233,16 @@ function scroll(){ line(hx, model.pts, 1.9, 'rgba(214,190,140,.4)'); }
 function draw(){
   ctx.fillStyle = '#e9ecd8'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.drawImage(hist, 0, 0);
-  model.ox.forEach(function(o){ line(ctx, o, 1.0, '#7fb0c4'); });
+  var now = performance.now();
+  model.ox.forEach(function(o){ var a = reduce || o.born == null ? 1 : Math.min(1, (now - o.born) / 600); ctx.globalAlpha = 1 - Math.pow(1 - a, 3); line(ctx, o, 1.0, '#7fb0c4'); });
+  ctx.globalAlpha = 1;
   line(ctx, model.pts, 1.5, '#d9c694');   // point bars and bank
   line(ctx, model.pts, 1.0, '#2f7f9e');   // water
   ctx.fillStyle = '#17392e'; ctx.font = '600 30px system-ui,sans-serif'; ctx.fillText('flow \u2192', 14, 40);
+  if (G.ring > 0.02) {   // grab handle on the channel, springs in and out
+    var q = G.moving ? {x: G.ax, y: G.ay} : model.pts[G.i]; if (q) { ctx.beginPath(); ctx.arc(q.x * SX, q.y * SY, (1.0 + 1.2 * G.ring) * SX * 0.9, 0, 6.2832);
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(11,99,87,' + Math.min(1, G.ring) * 0.75 + ')'; ctx.stroke(); }
+  }
 }
 function metrics(){
   var wl = model.wavelength();
@@ -252,25 +264,82 @@ function reset(){
   model = new Model({seed: [7, 11, 5, 23, 11][seedN % 5] + seedN, amp: +$('amp').value, mem: +$('mem').value, rmin: +$('rmin').value, cutoff: $('cutoff').checked});
   hx.clearRect(0, 0, hist.width, hist.height); lastScroll = 0; scroll(); draw(); metrics();
 }
-function frame(ts){
-  raf = 0;
-  if (!playing) return;
-  var steps = +$('speed').value;
-  for (var s = 0; s < steps; s++) { model.step(0.03); if (model.t - lastScroll > 40) { lastScroll = model.t; scroll(); } }
-  draw(); metrics();
-  raf = requestAnimationFrame(frame);
+/* ---- Direct manipulation: drag the channel with a velocity-aware spring ---- */
+var G = {on: false, i: 0, tx: 0, ty: 0, ox: 0, oy: 0, px: 0, py: 0, ax: 0, ay: 0, vx: 0, vy: 0, ring: 0, rv: 0, ringTo: 0, moving: false, hover: false};
+var K = 320, D = 2 * Math.sqrt(K) * 0.78;   // slightly under-damped: a little life, no wobble
+function spring(x, v, to, dt){ v += (-K * (x - to) - D * v) * dt; return [x + v * dt, v]; }
+function toModel(e){ var r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width * LV, y: (e.clientY - r.top) / r.height * HV}; }
+function nearest(m, maxd){
+  var b = -1, bd = maxd * maxd, p = model.pts;
+  for (var i = 3; i < p.length - 3; i++) { var d = (p[i].x - m.x) * (p[i].x - m.x) + (p[i].y - m.y) * (p[i].y - m.y); if (d < bd) { bd = d; b = i; } }
+  return b;
 }
+function pull(dx, dy){
+  var p = model.pts, n = p.length, S = 3.2;
+  for (var i = 3; i < n - 3; i++) {
+    var u = (i - G.i) * DS / S, w = Math.exp(-0.5 * u * u); if (w < 0.01) continue;
+    p[i].x += dx * w; p[i].y = Math.min(HV - 2, Math.max(2, p[i].y + dy * w));
+  }
+  model.pts = resample(p);
+}
+function uiStep(dt){
+  var active = false;
+  if (G.moving) {
+    var tx = G.tx + G.ox, ty = G.ty + G.oy;
+    if (reduce) { G.px = tx; G.py = ty; G.vx = G.vy = 0; }
+    else { var a = spring(G.px, G.vx, tx, dt), b = spring(G.py, G.vy, ty, dt); G.px = a[0]; G.vx = a[1]; G.py = b[0]; G.vy = b[1]; }
+    pull(G.px - G.ax, G.py - G.ay); G.ax = G.px; G.ay = G.py;
+    var moving = Math.abs(G.px - tx) + Math.abs(G.py - ty) + Math.abs(G.vx) + Math.abs(G.vy) > 0.004;
+    if (!G.on && !moving) G.moving = false; else active = true;
+  }
+  G.ringTo = G.on ? 1 : (G.hover ? 0.5 : 0);
+  if (reduce) { G.ring = G.ringTo; G.rv = 0; }
+  else { var r = spring(G.ring, G.rv, G.ringTo, dt); G.ring = r[0]; G.rv = r[1]; }
+  if (Math.abs(G.ring - G.ringTo) + Math.abs(G.rv) > 0.003) active = true;
+  return active;
+}
+function tick(ts){
+  raf = 0;
+  var dt = Math.min(0.032, last ? (ts - last) / 1000 : 0.016); last = ts;
+  if (playing) {
+    var steps = +$('speed').value;
+    for (var s = 0; s < steps; s++) { model.step(0.03); if (model.t - lastScroll > 40) { lastScroll = model.t; scroll(); } }
+  }
+  var active = uiStep(dt);
+  draw(); metrics();
+  if (playing || active || G.on) raf = requestAnimationFrame(tick); else last = 0;
+}
+function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
 function setPlaying(v){
   playing = v; $('play').textContent = v ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(v));
-  if (v && !raf) raf = requestAnimationFrame(frame);
+  if (v) kick();
 }
+var reshape = false, pid = null;
+cv.addEventListener('pointerdown', function(e){
+  if (e.pointerType === 'touch' && !reshape) return;
+  var m = toModel(e), i = nearest(m, e.pointerType === 'mouse' ? 3 : 5);
+  if (i < 0) return;
+  G.on = G.moving = true; G.i = i; pid = e.pointerId; cv.setPointerCapture(pid); cv.classList.add('grabbing');
+  var q = model.pts[i]; G.ox = q.x - m.x; G.oy = q.y - m.y; G.tx = m.x; G.ty = m.y; G.px = G.ax = q.x; G.py = G.ay = q.y; G.vx = G.vy = 0;
+  $('cap').textContent = 'Reshaping by hand. The model continues from the shape you leave.';
+  e.preventDefault(); kick();
+});
+cv.addEventListener('pointermove', function(e){
+  var m = toModel(e);
+  if (G.on && e.pointerId === pid) { G.tx = m.x; G.ty = m.y; kick(); return; }
+  if (e.pointerType === 'mouse') { var h = nearest(m, 3) >= 0; if (h !== G.hover) { G.hover = h; cv.classList.toggle('grab', h); if (h) { G.i = nearest(m, 3); } kick(); } }
+});
+function drop(e){ if (!G.on || e.pointerId !== pid) return; G.on = false; pid = null; cv.classList.remove('grabbing'); kick(); }
+cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+cv.addEventListener('pointerleave', function(e){ if (!G.on && G.hover) { G.hover = false; cv.classList.remove('grab'); kick(); } });
+$('shape').addEventListener('click', function(){ reshape = !reshape; this.setAttribute('aria-pressed', String(reshape)); cv.style.touchAction = reshape ? 'none' : ''; });
 ['amp','mem','rmin','speed'].forEach(function(id){ $(id).addEventListener('input', function(){ labels(); params(); }); });
 $('amp').addEventListener('change', reset);
 $('cutoff').addEventListener('change', params);
 $('play').addEventListener('click', function(){ setPlaying(!playing); });
 $('reset').addEventListener('click', reset);
 labels(); reset();
-window.__meander = {get model(){ return model; }, draw: draw, metrics: metrics, scroll: scroll, setPlaying: setPlaying};
+window.__meander = {get model(){ return model; }, G: G, draw: draw, tick: tick, metrics: metrics, scroll: scroll, setPlaying: setPlaying};
 setPlaying(!reduce);
 })();
 </script>
