@@ -48,7 +48,10 @@ for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.
 const assetsBy = new Map(), aliases = new Map(), legacyIds = new Map();
 let sources, categories;
 function prepareInspector() {
-  for (const a of original.assets || []) {
+  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}'); // release build: asset id -> lab file
+  for (const asset of original.assets || []) {
+    const file = packagedLabs[asset.id];
+    const a = file ? { ...asset, file, status: 'integrated' } : asset;
     for (const id of a.nodes) {
       if (!assetsBy.has(id)) assetsBy.set(id, []);
       assetsBy.get(id).push(a);

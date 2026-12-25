@@ -1,7 +1,7 @@
 // GeoLab inside the atlas. A lab opens the way a diagram does: a movable, resizable window beside its concept on desktop
 // (the map stays alive behind it), a card over the lower part of the map on phones. Lab pages are packaged as inert text
 // and only parsed into an iframe when one is opened, so startup cost is unchanged.
-const labPages = (() => { let cache = null; return () => cache || (cache = JSON.parse($('atlas-labs')?.textContent || '{}')); })();
+const labPages = (() => { let cache = null; return () => cache || (cache = JSON.parse($('atlas-lab-pages')?.textContent || '{}')); })();
 const labCards = new Map(); // asset id -> its window or card
 const LAB_ASSETS = () => (original && original.assets || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file || ''));
 const labFrame = (asset, parent) => {
