@@ -287,6 +287,10 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram .part:focus-visible .hit { stroke: rgba(0, 113, 227, .8); stroke-width: 2; }
 .diagram-window.nudge { animation: nudge .45s cubic-bezier(.23, 1, .32, 1); }
 @keyframes nudge { 0% { transform: scale(1); } 30% { transform: scale(1.012); } 100% { transform: scale(1); } }
+.tl { cursor: pointer; border-radius: 4px; padding: 0 .14em; margin: 0 -.14em; background: rgba(0, 113, 227, .09); outline: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background .16s ease-out; -webkit-tap-highlight-color: transparent; }
+.tl:hover { background: rgba(0, 113, 227, .16); }
+.tl:active { background: rgba(0, 113, 227, .3); }
+.tl:focus-visible { box-shadow: 0 0 0 2px rgba(0, 113, 227, .8); }
 .peek.near { left: 0; bottom: auto; transform: translate(0, 8px) scale(.97); }
 .peek.near.open { transform: none; }
 .peek.near.can-go:active { transform: scale(.98); }

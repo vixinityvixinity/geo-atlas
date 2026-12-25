@@ -482,7 +482,9 @@ function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
   const pending = !evidenceReady(concept.id) && !description?.en;
-  element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
+  const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
+  if (textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
+  else element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
@@ -1047,7 +1049,7 @@ function peek(part, g, here) {
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
     const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
     peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
-    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part, .tl')) closePeek(); }, true);
   }
   document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
   peekPart = part; peekCard.dataset.here = here;
