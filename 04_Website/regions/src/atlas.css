@@ -387,8 +387,8 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .lab-window .lab-body, .lab-card .lab-body { flex: 1; min-height: 0; display: flex; }
 .lab-frame { flex: 1; width: 100%; border: 0; background: #fff; border-radius: 0 0 inherit inherit; }
 .lab-open { margin-right: .4rem; }
-.labs-tool { position: absolute; z-index: 3; right: .9rem; top: .9rem; min-height: 40px; padding: 0 .9rem; border-radius: 999px; font-weight: 600; border: 0; color: inherit; cursor: pointer; }
-.labs-menu { position: absolute; right: .9rem; top: 3.5rem; display: flex; flex-direction: column; min-width: 220px; padding: .35rem; border-radius: 16px; z-index: 12; animation: nudge .3s cubic-bezier(.23, 1, .32, 1); }
+.labs-tool { position: absolute; z-index: 2000; right: .9rem; top: .9rem; min-height: 40px; padding: 0 .9rem; border-radius: 999px; font-weight: 600; border: 0; color: inherit; cursor: pointer; }
+.labs-menu { position: absolute; z-index: 2001; right: .9rem; top: 3.5rem; display: flex; flex-direction: column; min-width: 220px; padding: .35rem; border-radius: 16px; animation: nudge .3s cubic-bezier(.23, 1, .32, 1); }
 .labs-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: .55rem .75rem; border: 0; background: none; color: inherit; border-radius: 10px; text-align: left; cursor: pointer; }
 .labs-item:hover, .labs-item:focus-visible { background: #8883; } .labs-item span { font-size: .75rem; opacity: .65; }
 .lab-card { position: fixed; left: 0; right: 0; bottom: 0; height: 58dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; overflow: hidden; transition: height .32s cubic-bezier(.23, 1, .32, 1); }
