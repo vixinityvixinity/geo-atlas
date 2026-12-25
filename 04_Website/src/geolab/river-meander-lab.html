@@ -70,8 +70,8 @@ a{color:var(--teal)}
       <p class="note">Changing the starting bend applies at the next reset. The other controls act while the river is running.</p>
     </div>
     <details class="card methods"><summary>Methods and limits</summary>
-      <p>The channel centreline migrates sideways at a rate set by its curvature, as in the Howard and Knutson (1984) kinematic model. Near-bank flow speed responds to the local curvature (weight &minus;1) and to a decaying average of curvature upstream (weight 2.5). This upstream memory makes bends skew and move downstream.</p>
-      <p>Migration slows when a bend is tighter than the chosen R/W, following the observation that migration rate peaks at about R/W of 2 to 3 and falls for tighter bends (Hickin and Nanson 1975). A cutoff occurs when two distant parts of the channel come within one channel width.</p>
+      <p>The channel centreline migrates sideways at a rate set by its curvature, as in the Howard and Knutson (1984) kinematic model. Migration rate follows a weighted sum of the local curvature and an exponentially decaying average of curvature upstream, so the bend feels what lies upstream. The weights used here (&minus;1 local, 2.5 upstream) are chosen model parameters of this lab, not values taken from a paper. This upstream memory makes bends skew and move downstream.</p>
+      <p>Migration slows when a bend is tighter than the chosen R/W, following the observation that migration rate rises until radius over width is roughly 2 to 3 and falls for tighter bends (Hickin and Nanson 1984). A cutoff occurs when two distant parts of the channel come within one channel width.</p>
       <ul>
         <li>Both ends of the reach are held at fixed positions.</li>
         <li>The meander belt is confined between two fixed valley walls (top and bottom of the view).</li>
@@ -112,7 +112,8 @@ a{color:var(--teal)}
 'use strict';
 /* ---- Model (units: channel widths W = 1) ---- */
 var DS = 1;            // node spacing
-var LV = 60, HV = 24;  // visible valley length and height
+var LV = 60, HV = 24;  // valley length and width (width is taller on phones, set at load)
+if (typeof window !== 'undefined' && window.matchMedia && matchMedia('(max-width: 40rem)').matches) HV = 40;
 var LD = 60;           // modelled length = view length
 var SM = 0.01;
 var OMEGA = -1, GAMMA = 2.5; // Howard and Knutson (1984)
@@ -210,7 +211,8 @@ window.MeanderModel = Model;
 /* ---- UI ---- */
 var $ = function(id){ return document.getElementById(id); };
 if (!$('view')) return;
-var cv = $('view'), ctx = cv.getContext('2d'), hist = document.createElement('canvas');
+var cv = $('view'); cv.height = Math.round(cv.width * HV / LV);
+var ctx = cv.getContext('2d'), hist = document.createElement('canvas');
 hist.width = cv.width; hist.height = cv.height;
 var hx = hist.getContext('2d'), SX = cv.width / LV, SY = cv.height / HV;
 var seedN = -1, model, playing = true, lastScroll = 0, raf = 0, last = 0;

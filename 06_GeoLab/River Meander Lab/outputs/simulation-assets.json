@@ -10,11 +10,26 @@
       "entry": "river-meander-lab.html",
       "placement": "adjacent",
       "conceptRefs": [
-        {"namespace": "tgeo.core", "id": "g001002"},
-        {"namespace": "tgeo.core", "id": "g001190"},
-        {"namespace": "tgeo.core", "id": "g001281"},
-        {"namespace": "tgeo.core", "id": "g001548"},
-        {"namespace": "tgeo.core", "id": "g002011"}
+        {
+          "namespace": "tgeo.core",
+          "id": "g001002"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001190"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001281"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001548"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002011"
+        }
       ],
       "model": "numerical-process",
       "challenges": true,
@@ -29,22 +44,22 @@
         {
           "title": "Howard and Knutson (1984), Sufficient conditions for river meandering: a simulation approach",
           "url": "https://doi.org/10.1029/WR020i011p01659",
-          "supports": "Upstream-weighted curvature model of bank migration (weights -1 for local and 2.5 for upstream curvature)."
+          "supports": "Weighted local and upstream-averaged curvature model of bank migration. The numerical weights used in the lab are chosen parameters."
         },
         {
-          "title": "Ikeda, Parker and Sawai (1981), Bend theory of river meanders. Part 1",
-          "url": "https://doi.org/10.1017/S0022112081001882",
+          "title": "Ikeda, Parker and Sawai (1981), Bend theory of river meanders. Part 1. Linear development",
+          "url": "https://doi.org/10.1017/S0022112081000451",
           "supports": "Migration driven by excess near-bank velocity that depends on upstream curvature."
         },
         {
-          "title": "Hickin and Nanson (1975), The character of channel migration on the Beatton River",
-          "url": "https://doi.org/10.1130/0016-7606(1975)86<487:TCOCMO>2.0.CO;2",
-          "supports": "Migration rate peaks at a bend radius of about two to three channel widths and falls for tighter bends."
+          "title": "Hickin and Nanson (1984), Lateral migration rates of river bends",
+          "url": "https://doi.org/10.1061/(ASCE)0733-9429(1984)110:11(1557)",
+          "supports": "Migration rate rises with curvature up to roughly R/W of 2 to 3 and falls for tighter bends."
         },
         {
-          "title": "Camporeale et al. (2005), Modeling the interaction between river morphodynamics and riparian vegetation",
-          "url": "https://doi.org/10.1029/2004RG000159",
-          "supports": "Review of meander models, including cutoff treatment in numerical simulations."
+          "title": "Camporeale et al. (2007), Hierarchy of models for meandering rivers and related morphodynamic processes",
+          "url": "https://doi.org/10.1029/2005RG000185",
+          "supports": "Review of meander models."
         }
       ]
     }
