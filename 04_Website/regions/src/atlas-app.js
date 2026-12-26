@@ -370,6 +370,7 @@ function renderSettings() {
     ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
     : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
+  displayAdjust(view);
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
   row('dot', 'Core concept (in the atlas)', 'background:var(--accent)');
@@ -384,6 +385,36 @@ function renderSettings() {
   element('p', 'Held back from the graph until the owner decides. ' + q.ontology_questions.length + ' ontology questions, ' + q.held_items.length + ' held records, ' + q.held_relationships.length + ' held relationships; ' + q.withdrawn.items + ' records and ' + q.withdrawn.relationships + ' relationships withdrawn.', box);
   element('p', report.routing['index-only, no concept'] + ' approved records have no concept yet and stay index-only. ' + (report.routing['held: ontology review open'] || 0) + ' wait on an open ontology question.', box);
   for (const o of q.ontology_questions) { const d = element('details', '', box); element('summary', o.label.en + (o.label.th ? ' · ' + o.label.th : ''), d); element('p', o.question || 'Open question.', d); }
+}
+// Brightness and contrast: a CSS filter on the root that exists only while a value differs from 100%, so the
+// default path costs the map nothing. The ranges stop where body text still keeps about 4.5:1 contrast.
+const DISPLAY_KEY = 'geography-atlas-display', DISPLAY_RANGE = { b: [70, 130], c: [80, 130] };
+function readDisplay() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DISPLAY_KEY) || 'null');
+    if (d && Number.isFinite(d.b) && Number.isFinite(d.c)) return { b: Math.min(130, Math.max(70, d.b)), c: Math.min(130, Math.max(80, d.c)) };
+  } catch {}
+  return { b: 100, c: 100 };
+}
+function displayAdjust(parent) {
+  const state = readDisplay(), box = element('div', '', parent, 'display-adjust');
+  element('p', 'Display', box, 'display-title');
+  const rows = {};
+  const apply = () => {
+    const plain = state.b === 100 && state.c === 100;
+    document.documentElement.style.filter = plain ? '' : 'brightness(' + state.b + '%) contrast(' + state.c + '%)';
+    for (const k of ['b', 'c']) { rows[k].input.value = state[k]; rows[k].out.textContent = state[k] + '%'; rows[k].input.setAttribute('aria-valuetext', state[k] + ' percent'); }
+    reset.disabled = plain;
+    try { if (plain) localStorage.removeItem(DISPLAY_KEY); else localStorage.setItem(DISPLAY_KEY, JSON.stringify(state)); } catch {}
+  };
+  for (const [k, label] of [['b', 'Brightness'], ['c', 'Contrast']]) {
+    const row = element('label', '', box, 'display-row'), name = element('span', label, row), out = element('output', '', row);
+    const input = document.createElement('input'); input.type = 'range'; input.min = DISPLAY_RANGE[k][0]; input.max = DISPLAY_RANGE[k][1]; input.step = 5; row.append(input);
+    input.addEventListener('input', () => { state[k] = +input.value; apply(); });
+    rows[k] = { input, out };
+  }
+  const reset = button('Reset to default', () => { state.b = state.c = 100; apply(); }, box, 'display-reset');
+  apply();
 }
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 // Only a choice that differs from the device is remembered; otherwise the atlas keeps following the device.

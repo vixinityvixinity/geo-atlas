@@ -20,6 +20,15 @@
   }
 }
 </script>
+<script>
+// Brightness and contrast the reader chose (View > Display). One filter on the root, set before first paint,
+// and only while a value differs from 100%.
+try {
+  const d = JSON.parse(localStorage.getItem('geography-atlas-display') || 'null');
+  if (d && (d.b !== 100 || d.c !== 100) && d.b >= 70 && d.b <= 130 && d.c >= 80 && d.c <= 130)
+    document.documentElement.style.filter = 'brightness(' + d.b + '%) contrast(' + d.c + '%)';
+} catch {}
+</script>
 <style>
 <!-- styles -->
 </style>
