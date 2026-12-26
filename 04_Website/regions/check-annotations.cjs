@@ -89,6 +89,7 @@ const split = { width: 375, height: 780 };
       await dialog.locator('.ink-status').getByText(message).waitFor();
     }
     await open();
+    assert(await page.locator('.diagram-window:visible').first().evaluate(el => el.offsetWidth <= 380));
     const firstRequests = requests.length;
     await gesture([['down', 400, 300, 2, 'touch'], ['up', 420, 320, 2, 'touch']]);
     assert.equal(await count(), 0);
@@ -161,6 +162,37 @@ const split = { width: 375, height: 780 };
     assert.equal(await count(), 3);
     await dialog.locator('.zoom-view').click();
     assert.equal(await count(), 4);
+    await control('Fit').click();
+    const fitted = await scale();
+    await gesture([['down', 100, 10], ['move', 110, -15], ['move', 120, 12]]);
+    assert(await dialog.locator('.ink-live').evaluate(c =>
+      c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)), 'live ink at edge');
+    await gesture([['cancel', 120, 12]]);
+    assert.equal(await count(), 5, 'interrupted Pencil retains the samples already drawn');
+    assert(await dialog.locator('.zoom-view').evaluate(el =>
+      !el.dispatchEvent(new Event('gesturestart', { bubbles: true, cancelable: true }))));
+    await gesture([['down', 380, 400, 2, 'touch', 48], ['down', 510, 400, 3, 'touch', 50],
+      ['move', 610, 400, 3, 'touch', 50], ['up', 610, 400, 3, 'touch'], ['up', 380, 400, 2, 'touch']]);
+    assert(await scale() > fitted, 'broad fingertips still pinch');
+    await control('Fit').click();
+    assert.equal(await scale(), fitted);
+    if (browser.browserType().name() === 'chromium') {
+      const cdp = await page.context().newCDPSession(page);
+      const pinch = (type, spread) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: spread ?
+        [{ x: 410 - spread, y: 440, id: 1 }, { x: 410 + spread, y: 440, id: 2 }] : [] });
+      await pinch('touchStart', 50);
+      await pinch('touchMove', 100);
+      await pinch('touchMove', 145);
+      await pinch('touchEnd');
+      assert(await scale() > fitted);
+      assert.equal(await page.evaluate(() => visualViewport.scale), 1);
+      await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+      await page.waitForFunction(() => document.querySelector('.ink-done').getBoundingClientRect().right <= visualViewport.width + visualViewport.offsetLeft);
+      await control('Fit').click();
+    }
+    await control('Done').click();
+    await dialog.waitFor({ state: 'detached' });
+    assert(await page.evaluate(() => document.body.dispatchEvent(new Event('gesturestart', { bubbles: true, cancelable: true }))));
     assert.deepEqual(errors, []);
     console.log('Diagram ink, gestures, layout, history, IndexedDB and backup merge passed');
   } finally { await browser.close(); }

@@ -184,15 +184,63 @@
     const fig = element('div', '', dialog, 'diagram');
     fig.innerHTML = d.svg;
     const svg = fig.querySelector('svg'), box = svg.viewBox.baseVal;
+    // Distinguish the drawable figure from the margins in a tall or wide view.
+    const paper = document.createElementNS(svg.namespaceURI, 'rect');
+    for (const key of ['x','y','width','height']) paper.setAttribute(key, box[key]);
+    paper.setAttribute('fill', 'white');
+    svg.prepend(paper);
     svg.querySelectorAll('[tabindex]').forEach(el => el.removeAttribute('tabindex'));
     const layer = group(svg, 'ink-drawing');
     const disconnect = zoomable(fig, { direct: true, dblTap: false });
     const view = fig.querySelector('.zoom-view');
+    // A separate, bounded bitmap keeps Pencil updates off the artwork and
+    // committed SVG paths. Only the active stroke is rasterized here.
+    const live = element('canvas', '', view, 'ink-live');
+    const ctx = live.getContext('2d');
+    function prepareInk() {
+      const scale = Math.min(devicePixelRatio, 2);
+      live.width = Math.round(view.clientWidth * scale);
+      live.height = Math.round(view.clientHeight * scale);
+    }
+    const sizing = new ResizeObserver(() => {
+      releaseInput();
+      prepareInk();
+    });
+    sizing.observe(view);
     const zoom = view.querySelector('.zoom-ctl');
     head.append(zoom);
+    // The browser's visual viewport can already be zoomed when Annotate opens.
+    // Keep dialog controls inside it without changing the reader's page zoom.
+    const viewport = window.visualViewport;
+    function fitViewport() {
+      if (!viewport) return;
+      const scale = Math.max(1, viewport.scale || 1);
+      Object.assign(dialog.style, {
+        left: viewport.offsetLeft + 'px', top: viewport.offsetTop + 'px',
+        width: viewport.width * scale + 'px', height: viewport.height * scale + 'px',
+        transform: scale === 1 ? 'none' : 'scale(' + 1 / scale + ')'
+      });
+    }
+    viewport?.addEventListener('resize', fitViewport);
+    viewport?.addEventListener('scroll', fitViewport);
+    fitViewport();
+    // iPad Safari may dispatch a page gesture before the second pointer move.
+    // Cancel native magnification only inside the modal. Pointer Events still
+    // drive the same zoom controller as the +/- buttons.
+    function localGesture(e) {
+      if (e.cancelable && (!e.touches || e.touches.length > 1)) e.preventDefault();
+    }
+    for (const name of ['gesturestart', 'gesturechange', 'gestureend', 'touchstart', 'touchmove'])
+      dialog.addEventListener(name, localGesture, { passive: false, capture: true });
+    function releaseInput() {
+      if (current) finish(current.type !== 'pen');
+      touches.clear();
+      view._zoom.release();
+    }
+    button('Fit', () => { releaseInput(); view._zoom.reset(); }, zoom, 'ink-fit');
     const more = button('', () => toggleOptions(options.hidden), head);
     icon(more, 'Ink options');
-    const done = button('Done', () => dialog.close(), head, 'ink-done');
+    const done = button('Done', () => { releaseInput(); dialog.close(); }, head, 'ink-done');
     const options = element('div', '', dialog, 'ink-options glass');
     function toggleOptions(open) {
       options.hidden = !open;
@@ -252,7 +300,8 @@
       back.disabled = !visible || !undo.length;
       forward.disabled = !visible || !redo.length;
       tools.inert = !loaded || importing || !!current;
-      zoom.inert = more.disabled = done.disabled = importing || !!current;
+      more.disabled = importing || !!current;
+      done.disabled = importing;
       backup.disabled = restore.disabled = !loaded || importing;
       restore.disabled ||= failed;
     }
@@ -313,6 +362,9 @@
       if (current || importing || !options.hidden) { e.preventDefault(); toggleOptions(false); }
     });
     dialog.addEventListener('close', () => {
+      viewport?.removeEventListener('resize', fitViewport);
+      viewport?.removeEventListener('scroll', fitViewport);
+      sizing.disconnect();
       disconnect();
       dialog.remove();
       refreshAll();
@@ -329,26 +381,46 @@
       if (!warning.textContent) warning.textContent = 'Storage isn’t persistent. Safari may clear your ink. Export a backup in •••.';
     })();
 
+    function paintPoint(s, p, last) {
+      const r = radius(s, p);
+      ctx.beginPath();
+      if (last) {
+        ctx.lineWidth = r + radius(s, last);
+        ctx.moveTo(last[0], last[1]);
+        ctx.lineTo(p[0], p[1]);
+        ctx.stroke();
+      } else {
+        ctx.arc(p[0], p[1], r, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
     function sample(event) {
       const state = current;
-      const matrix = svg.getScreenCTM();
-      if (!matrix) return;
-      const inverse = matrix.inverse();
+      const { matrix, inverse } = state;
       const batch = event.getCoalescedEvents?.();
-      for (const e of batch?.length ? batch : [event]) {
+      for (const e of batch?.length ? [...batch, event] : [event]) {
         const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse);
         if (!Number.isFinite(x + y)) continue;
-        // Capture can continue in a letterbox. Don't leave marks there that
-        // would disappear when the figure fits a different aspect ratio.
-        if (x < box.x || x > box.x + box.width || y < box.y || y > box.y + box.height) {
-          state.outside = true;
-          break;
-        }
+        // Keep following captured input outside the paper. Clip the result,
+        // so re-entering never draws a shortcut through the figure.
         const point = [x, y, e.pressure || state.last?.[2] || .5];
         if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY))
           point.push(e.tiltX, e.tiltY);
         if (state.last && x === state.last[0] && y === state.last[1]) continue;
-        if (state.stroke) state.stroke.points.push(point);
+        if (state.stroke) {
+          const last = state.last;
+          if (last) {
+            // Light pressure damping and distance-dependent stabilization.
+            // Follow fast strokes directly and keep the actual lift position.
+            point[2] = .65 * last[2] + .35 * point[2];
+            const length = Math.hypot(x - last[0], y - last[1]) * matrix.a;
+            const weight = e.type === 'pointerup' ? 1 : Math.min(1, .54 + length / 8);
+            point[0] = last[0] + weight * (x - last[0]);
+            point[1] = last[1] + weight * (y - last[1]);
+          }
+          state.stroke.points.push(point);
+          paintPoint(state.stroke, point, last);
+        }
         else {
           for (const s of strokes) {
             if (state.removed.has(s) || !hit(s, state.last || point, point, 9 / matrix.a)) continue;
@@ -358,20 +430,19 @@
         }
         state.last = point;
       }
-      if (state.stroke?.points.length) {
-        if (!state.paint) state.paint = brush(layer, state.stroke);
-        else state.paint.draw();
-      }
     }
     function finish(cancel) {
       const state = current;
       current = null;
+      if (state.stroke) {
+        ctx.restore();
+        ctx.clearRect(0, 0, live.width, live.height);
+      }
       if (cancel) {
-        state.paint?.g.remove();
         for (const s of state.removed) nodes.get(s.id).style.display = '';
-      } else if (state.paint) {
+      } else if (state.stroke?.points.length) {
         strokes.push(state.stroke);
-        nodes.set(state.stroke.id, state.paint.g);
+        nodes.set(state.stroke.id, brush(layer, state.stroke).g);
         commit([state.stroke], []);
       } else if (state.removed.size) {
         strokes = strokes.filter(s => !state.removed.has(s));
@@ -384,14 +455,18 @@
     // Route touches through the existing zoom controller. In finger mode it
     // tracks the first down too, so a second finger can cancel ink and pinch.
     const touches = new Set();
+    dialog.addEventListener('touchend', e => {
+      if (!e.touches.length && !current) releaseInput();
+    });
     const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
     view.addEventListener('pointerdown', e => {
       if (!options.hidden) { toggleOptions(false); e.stopImmediatePropagation(); return; }
       const pen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
-      if (palm(e) || current?.type === 'pen' || e.button !== 0) { e.stopImmediatePropagation(); return; }
+      if (current?.type === 'pen' || e.button !== 0) { e.stopImmediatePropagation(); return; }
       try { view.setPointerCapture(e.pointerId); } catch {}
       if (touch) touches.add(e.pointerId);
       if (current?.type === 'touch' && (pen || touches.size > 1)) finish(true);
+      if (palm(e)) return; // contact size may also describe a thumb in a pinch
       if (!loaded || importing || !visible || current || (!pen && (!finger.checked || touches.size > 1 || !e.isPrimary))) return;
       if (!pen && !touch && e.pointerType !== 'mouse') return;
       const matrix = svg.getScreenCTM();
@@ -400,11 +475,24 @@
       if (p.x < box.x || p.x > box.x + box.width || p.y < box.y || p.y > box.y + box.height) return;
       if (!touch) e.stopImmediatePropagation();
       e.preventDefault();
-      current = { id: e.pointerId, type: e.pointerType, removed: new Set() };
+      current = { id: e.pointerId, type: e.pointerType, matrix, inverse: matrix.inverse(), removed: new Set() };
       if (tool !== 'eraser') current.stroke = {
         version, target, id: uuid(), createdAt: Date.now(), tool, color,
-        width: (tool === 'pen' ? 3 : 18) / matrix.a, points: []
+        width: (tool === 'pen' ? 2 : 15) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
       };
+      if (current.stroke) {
+        const r = view.getBoundingClientRect();
+        ctx.save();
+        ctx.scale(live.width / r.width, live.height / r.height);
+        ctx.translate(-r.left, -r.top);
+        ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f);
+        ctx.beginPath();
+        ctx.rect(box.x, box.y, box.width, box.height);
+        ctx.clip();
+        ctx.fillStyle = ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        live.style.opacity = tool === 'pen' ? 1 : .36;
+      }
       update();
       sample(e);
     }, true);
@@ -413,13 +501,13 @@
       e.stopImmediatePropagation();
       if (current.id !== e.pointerId) return;
       if (palm(e)) finish(true);
-      else if (!current.outside) sample(e);
+      else sample(e);
     }, true);
     function end(e) {
       touches.delete(e.pointerId);
       if (e.pointerId !== current?.id) return;
-      if (e.type === 'pointerup' && !current.outside) sample(e);
-      finish(e.type !== 'pointerup' || palm(e));
+      if (e.type === 'pointerup') sample(e);
+      finish((e.type !== 'pointerup' && current.type !== 'pen') || palm(e));
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) view.addEventListener(type, end, true);
     view.addEventListener('contextmenu', e => e.preventDefault());

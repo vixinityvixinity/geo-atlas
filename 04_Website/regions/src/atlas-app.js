@@ -613,35 +613,44 @@ function zoomable(fig, opts = {}) {
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
   };
-  const zoomAt = (f, cx, cy, anim) => { const r = view.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6); tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim); };
+  const zoomAt = (f, cx, cy, anim) => {
+    const r = view.getBoundingClientRect(), k = opts.direct ? view.clientWidth / r.width : 1;
+    const x = (cx - r.left) * k, y = (cy - r.top) * k, ns = clamp(s * f, 1, 6);
+    tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim);
+  };
   const reset = () => { s = 1; tx = ty = 0; apply(true); };
   const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
-  view._zoom = { get s() { return s; }, zoomAt, reset }; // a host (the phone card) can drive pinch itself
+  view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
+  const localPoint = e => {
+    const k = opts.direct ? view.clientWidth / view.getBoundingClientRect().width : 1;
+    return { x: e.clientX, y: e.clientY, k };
+  };
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl')) return;
-    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    quiet = false; const point = localPoint(e); pts.set(e.pointerId, point); moved = false;
     if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
-    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
+    else if (pts.size === 1) pan = { x: e.clientX * point.k - tx, y: e.clientY * point.k - ty, sx: e.clientX, sy: e.clientY };
   });
   view.addEventListener('pointermove', e => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!pts.has(e.pointerId)) return;
+    const point = localPoint(e); pts.set(e.pointerId, point);
     if (pinch && pts.size >= 2) {
       const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      if (opts.direct) { tx += cx - pinch.cx; ty += cy - pinch.cy; pinch.cx = cx; pinch.cy = cy; }
+      if (opts.direct) { tx += (cx - pinch.cx) * point.k; ty += (cy - pinch.cy) * point.k; pinch.cx = cx; pinch.cy = cy; }
       moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
     }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
     if (opts.direct && pts.size === 1) {
       const [p] = pts.values();
-      pan = { x: p.x - tx, y: p.y - ty, sx: p.x, sy: p.y };
+      pan = { x: p.x * p.k - tx, y: p.y * p.k - ty, sx: p.x, sy: p.y };
     }
     if (moved) { quiet = true; return; }
     if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
@@ -772,7 +781,7 @@ function placeConcept(w, i, width, height) {
 }
 function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
   const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
-  const widths = [...new Set([width, Math.max(320, Math.min(width, 560)), 320])].filter(v => v <= a.right - a.left);
+  const widths = [...new Set([width, Math.min(width, 560), Math.min(width, 320)])].filter(v => v <= a.right - a.left);
   for (const w of widths) {
     const h = Math.min(height, a.bottom - a.top), shrink = (width - w) * 0.2;
     for (const dy of [0, -80, 80, -160, 160]) for (const side of ['l', 'r']) {
@@ -843,7 +852,10 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(560, r.height)); // height is only a starting guess: fitDiagramHeight trims it to the figure
+    const compact = matchMedia('(any-pointer: coarse)').matches;
+    const preferred = compact ? clamp(innerWidth * .31, 280, 380) : 720;
+    const width = Math.min(size?.w || preferred, a.right - a.left);
+    const height = compact ? Math.min(innerHeight * .55, size?.h || 480) : Math.max(220, Math.min(560, r.height));
     const spot = placeDiagram(null, win, win._i, width, height);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
@@ -910,7 +922,7 @@ function liftDiagram(d, id, fig, pointerId, at) {
   pipPrefs.tucked = null; pipPrefs.w = clamp(r.width / innerWidth, PIP_MIN, pipMax());
   showPip([d], id); pipPos.x = r.left - 4; pipPos.y = r.top - 4; placePip();
   if (pointerId !== undefined && at) pip._grab(pointerId, at); // the finger keeps dragging the card it just lifted
-  else { setPipWidth(pipMax(), true); savePip(); } // it comes out at full size; making it smaller is the reader's call
+  else { setPipWidth(liftWidth(), true); savePip(); }
 }
 function dockDiagram() {
   if (!pip) return; closePeek(); pip.hidden = true; pip.classList.remove('lifted');
@@ -926,6 +938,8 @@ function loadPrefSafe(k) { try { return JSON.parse(localStorage.getItem(k)) || {
 function savePip() { try { localStorage.setItem('tgeo.pip', JSON.stringify(pipPrefs)); } catch {} }
 function aspectOf(d) { const m = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(d.svg); return m ? +m[2] / +m[1] : .7; }
 const PIP_MIN = .3, pipMax = () => (innerWidth - 20) / innerWidth;
+// Leave room to move the card in Split View. Double-tap still expands it.
+function liftWidth() { return Math.min(pipMax(), 310 / innerWidth, .68, innerHeight * .48 / (pip._aspect * innerWidth)); }
 const pipZoom = () => pip && pip.querySelector('.zoom-view')?._zoom;
 function showPip(list, id, keep) {
   pipList = list; pipId = id;
@@ -971,9 +985,9 @@ function buildPip() {
   button('', e => { e.stopPropagation(); dockDiagram(); }, pip, 'pip-dock').setAttribute('aria-label', 'Put the diagram back in the text');
   const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
   pip._grab = (id, at) => { // continue a drag that began on the inline diagram, under the same finger
-    const old = pipRect().w, fx = (at.x - pipPos.x) / old, fy = (at.y - pipPos.y) / (old * (pip._aspect || .7));
-    pipPrefs.w = pipMax(); sizePip(true); const { w, h } = pipRect(); // lifted cards open at full size; pinch or double-tap to shrink
-    pipPos.x = at.x - fx * w; pipPos.y = at.y - fy * (h - 8); placePip();
+    const old = pipRect().w - 8, fx = (at.x - pipPos.x - 4) / old, fy = (at.y - pipPos.y - 4) / old;
+    pipPrefs.w = clamp(liftWidth(), PIP_MIN, pipMax()); sizePip(); const { w } = pipRect();
+    pipPos.x = at.x - 4 - fx * (w - 8); pipPos.y = at.y - 4 - fy * (w - 8); placePip();
     pts.set(id, { x: at.x, y: at.y }); start = { x: at.x - pipPos.x, y: at.y - pipPos.y, sx: at.x, sy: at.y };
     hist = [[performance.now(), pipPos.x, pipPos.y]]; moved = true; quiet = false;
     try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging', 'lifted');
@@ -1049,7 +1063,15 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
-    if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    if (mobile.matches || start || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    if (key === 'cdiagram') {
+      handle.setPointerCapture(e.pointerId);
+      const before = el.getBoundingClientRect();
+      el.getAnimations().forEach(animation => animation.cancel());
+      el.classList.add('dragging');
+      const after = el.getBoundingClientRect(), p = el._pos || { x: 0, y: 0 };
+      place(el, p.x + before.left - after.left, p.y + before.top - after.top);
+    }
     quiet = false; const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
   });
   addEventListener('pointermove', e => {
@@ -1060,13 +1082,14 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   });
   const end = e => {
     if (!start || e.pointerId !== start.id) return; start = null;
-    if (!moved) return;
+    if (!moved) { el.classList.remove('dragging'); return; }
     el.classList.remove('dragging'); clampInto(el);
     if (key === 'inspector' && el.getBoundingClientRect().left - workspace.getBoundingClientRect().left < 72) { dockInspector(); quiet = true; return; } // dropped near the left edge: dock it there
     if (persist) storePref(POS_KEY + key, el._pos);
     quiet = true; // a drag is not a press
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  if (key === 'cdiagram') handle.addEventListener('lostpointercapture', end);
   handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; if (key === 'inspector') return dockInspector(); try { localStorage.removeItem(POS_KEY + key); } catch {} el._pos = null; el.style.translate = ''; });
 }
 function dockInspector() { try { localStorage.removeItem(POS_KEY + 'inspector'); } catch {} inspector._pos = null; inspector.style.translate = ''; workspace.classList.remove('floating'); followPanel(); }
