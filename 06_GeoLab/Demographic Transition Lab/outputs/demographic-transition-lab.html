@@ -3,38 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Demographic Transition Lab · TGeo Atlas</title>
 <style>
 /*GL-CSS*/
-/* GeoLab shell 0.1: one layout for every lab. Stage, story, dock. Responds to its own width, so it fits a page, a window or a phone sheet. */
-:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+/* GeoLab shell 0.2: one layout for every lab. One scroll, story first, simulation beside or below it, controls in a tray.
+   Type and colours are the atlas's (system UI font, same palette in light and dark). Follows the host atlas theme, else the device. */
+:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ui:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;color-scheme:light;
+ --paper:#f5f4ee;--ink:#202d24;--muted:#4c6355;--teal:#294f3c;--line:#d4dcd0;--surface:#e9ede2;--stage:#e9ecd8;--glass:#f9faf3f7;--field:#fff;--warn:#9c4c13;--shadow:0 -6px 28px #0a2a2222,0 0 0 1px #20372a14}
+:root[data-theme=dark]{color-scheme:dark;
+ --paper:#111b1b;--ink:#e4ece4;--muted:#a3b8ac;--teal:#a3d3b8;--line:#2a3a37;--surface:#1f2d2b;--stage:#172321;--glass:#182423f7;--field:#1f2d2b;--warn:#e0a06a;--shadow:0 -6px 28px #0008,0 0 0 1px #ffffff12}
 *{box-sizing:border-box}
-body{container:gl/inline-size}
-html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f1f0e2}
-.gl{position:relative;height:100dvh;display:grid;grid-template-rows:minmax(10rem,46%) minmax(0,1fr);overflow:hidden}
-.gl-stage{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.6rem .75rem;background:#e9ecd8;overflow:auto}
+html{-webkit-text-size-adjust:100%}
+body{container:gl/inline-size;margin:0;font:100%/1.5 var(--ui);color:var(--ink);background:var(--paper);overflow-x:hidden}
+.gl{display:flex;flex-direction:column;min-height:100dvh}
+/* narrow: one column in reading order. Title and intro, then the simulation, then the rest of the story, then the control tray */
+.gl-story{display:contents}
+.gl-story>*{order:3;margin-left:1.1rem;margin-right:1.1rem}
+.gl-story>.brand{order:1;margin-top:1.1rem}.gl-story>h1{order:1}.gl-story>.intro{order:1}
+.gl-stage{order:2;position:relative;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.7rem .85rem;background:var(--stage);margin:.4rem 0 .6rem;border-block:1px solid var(--line)}
+.gl-stage.fill{height:clamp(15rem,70cqw,32rem)}
+.gl-dock{order:4;position:sticky;bottom:0;z-index:5;margin-top:auto}
 .gl-stage figure{margin:0;min-width:0}
-.gl-stage canvas{display:block;width:100%;height:auto;max-height:100%;border-radius:.6rem;touch-action:pan-y}
+.gl-stage canvas{display:block;width:100%;height:auto;border-radius:.6rem;touch-action:pan-y}
 .gl-stage figcaption{font-size:.84rem;color:var(--muted);padding:.2rem .2rem 0;min-height:2.6em}
-.gl-stage h3{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
+.gl-stage h3{font:700 .72rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
 .gl-visuals{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .gl-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .8rem;margin:0}
 .gl-read div{min-width:0}.gl-read dt{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gl-read dd{margin:0;font:700 1.15rem/1.2 system-ui;font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
-.gl-story{overflow:auto;padding:1rem 1.1rem calc(5.5rem + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-.gl-story .brand{font:750 .72rem system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
-.gl-story h1{font:clamp(1.9rem,6cqw,3rem)/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:.2rem 0 .5rem}
-.gl-story h2{font-size:1.05rem;margin:1.1rem 0 .3rem}.gl-story p{margin:.4rem 0 .8rem;max-width:36rem}
-.gl-story .intro,.gl-story .note{color:var(--muted)}.gl-story .note{font-size:.88rem}
-.gl-story details{border-top:1px solid var(--line);margin-top:.5rem}.gl-story ul{padding-left:1.2rem;max-width:36rem}
-.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:#0b635714;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
-.gl-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:70%;display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:rgba(255,253,246,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -6px 28px #0a2a2226,0 0 0 1px #17392e14;padding:0 1rem env(safe-area-inset-bottom)}
-.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:grab;padding:0;position:relative;touch-action:none}
-.gl-grip::after{content:"";position:absolute;left:50%;top:.7rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:#17392e33}
+.gl-read dd{margin:0;font:700 1.1rem/1.2 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
+.gl-story .brand{font:700 .72rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.gl-story h1{font:700 clamp(1.45rem,5.5cqw,2.1rem)/1.15 var(--ui);letter-spacing:-.025em;color:var(--ink);margin-top:.2rem;margin-bottom:.5rem}
+.gl-story h2{font-size:1.05rem;margin-top:1.1rem;margin-bottom:.3rem}.gl-story p{margin-top:.4rem;margin-bottom:.8rem;max-width:38rem}
+.gl-story .intro{font-size:1.04rem}
+.gl-story .note{color:var(--muted);font-size:.88rem}
+.gl-story details{border-top:1px solid var(--line);margin-top:.6rem;padding-bottom:1.2rem}.gl-story ul{padding-left:1.2rem;max-width:38rem}
+.gl-story>*:last-child{margin-bottom:1.2rem}
+.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.gl-dock{display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:var(--glass);box-shadow:var(--shadow);padding:0 1rem env(safe-area-inset-bottom)}
+.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:pointer;padding:0;position:relative;touch-action:none}
+.gl-grip::after{content:"";position:absolute;left:50%;top:.6rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:var(--muted);opacity:.45}
 .gl-bar{flex:none;display:flex;align-items:center;gap:.6rem;padding-bottom:.6rem}.gl-bar .grow{flex:1}
 .gl-more{overflow:auto;min-height:0;max-height:0;transition:max-height .45s var(--gl-ease)}
-.gl-dock.open .gl-more{max-height:60dvh;padding-bottom:1rem}
+.gl-dock.open .gl-more{max-height:min(55dvh,28rem);padding-bottom:1rem}
 .gl-more label{display:block;font-size:.9rem;font-weight:620}.gl-more .sliders{display:grid;gap:.15rem}
 .gl-more .sliders label{display:flex;justify-content:space-between;gap:.5rem}
 .value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
@@ -42,36 +53,38 @@ html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-seri
 .gl-more h2,.gl-more h3{font-size:1rem;margin:.2rem 0 .3rem}
 input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
 select,button,summary{min-height:44px;font:inherit}
-select,button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .8rem;background:#fff;color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
+select,button{border:1px solid color-mix(in srgb,var(--muted) 60%,transparent);border-radius:.6rem;padding:.4rem .8rem;background:var(--field);color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
 select{width:100%;margin:.2rem 0 .6rem}button:active{transform:scale(.97)}
-button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .gl-dock .gl-grip{border:0;background:none}
 summary{cursor:pointer;display:list-item;padding:.5rem 0;color:var(--teal);font-weight:650}
 .row,.wind-picker{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.winds{display:grid;gap:.4rem}
 .check{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:620}.check input{width:1.4rem;height:1.4rem;accent-color:var(--teal)}
 .note{font-size:.86rem;color:var(--muted)}
-:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 [hidden]{display:none!important}a{color:var(--teal)}
 canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.gl-more{transition:none}button{transition:none}button:active{transform:none}}
-/* wide container: stage left, story right, dock floats on the stage and can be dragged */
+/* wide: story is the reading column (left, scrolls with the page); the simulation stays in view beside it; tray sits under the story */
 @container gl (min-width:46rem){
- .gl{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(17rem,25rem)}
- .gl-stage{padding:1rem 1.2rem 5.2rem}.gl-read dd{font-size:1.35rem}
- .gl-story{padding:2.4rem 1.6rem 2rem}
- .gl-dock{left:1rem;right:auto;bottom:1rem;width:min(23rem,calc(100% - 25.5rem - 2rem));max-height:calc(100% - 2rem);border-radius:1.1rem;padding-bottom:0}
- .gl-grip{cursor:grab}
+ .gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,46%);grid-template-rows:1fr auto}
+ .gl-story{display:block;grid-column:1;grid-row:1;padding:2rem 1.6rem 1rem}
+ .gl-story>*{margin-left:0;margin-right:0}.gl-story>.brand{margin-top:0}
+ .gl-stage,.gl-stage.fill{grid-column:2;grid-row:1/span 2;position:sticky;top:0;height:100dvh;align-self:start;margin:0;padding:1rem 1.2rem;border-block:0;border-left:1px solid var(--line);overflow:auto}
+ .gl-dock{grid-column:1;grid-row:2;margin-top:0}
+ .gl-read dd{font-size:1.3rem}
 }
-/* short window (a small floating window): shrink chrome */
-@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story h1{font-size:1.7rem}}
+/* small window */
+@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story .intro{font-size:.98rem}}
 /*END-GL-CSS*/
 .stages{display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 0 .3rem}
 .stages button{flex:0 0 auto;min-width:44px;padding:.3rem .65rem}
-.stages button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stages button[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:root{--ct:#b4623a;--ce:#0b6357}:root[data-theme=dark]{--ct:#e58a5e;--ce:#5fc9ae}
 .tl{position:relative}
 .tl canvas{touch-action:none;cursor:ew-resize}
 .h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;touch-action:none;cursor:grab;border-radius:50%;min-height:0}
-.h::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.h::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper);border:3px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .h:active{cursor:grabbing;transform:none}.h:active::after{inset:11px}
 .legend{display:flex;flex-wrap:wrap;gap:.1rem .8rem;font-size:.74rem;color:var(--muted)}
 .sw{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
@@ -92,7 +105,7 @@ canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
       <div class="tl" id="tl">
         <canvas id="time" tabindex="0" role="slider" aria-label="Playhead year" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0"></canvas>
       </div>
-      <div class="legend"><span><span class="sw" style="background:#b4623a"></span>Children per woman</span><span><span class="sw" style="background:#0b6357"></span>Life expectancy</span><span>Lower panel: births and deaths per 1000 a year</span></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ct)"></span>Children per woman</span><span><span class="sw" style="background:var(--ce)"></span>Life expectancy</span><span>Lower panel: births and deaths per 1000 a year</span></div>
       <figcaption>Drag the four round handles to reshape the two curves. Drag anywhere else to move the playhead.</figcaption>
     </figure>
   </div>
@@ -139,6 +152,48 @@ canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
   <button data-preset="stuck">Fertility stays high</button>
 </div></div></section>
 </div>
+<script>
+/*GL-JS*/
+/* GeoLab shell 0.2. Theme, dock open/close, inline scrubbers. Labs keep their own simulation code and element ids.
+   Labs read theme colours with GL.v('--stage') or GL.p(light,dark) and redraw on the 'gltheme' event. */
+(function(){'use strict';
+var GL=window.GL={theme:'',cache:{},v:function(n){return this.cache[n]||(this.cache[n]=getComputedStyle(document.documentElement).getPropertyValue(n).trim())},p:function(l,d){return GL.theme==='dark'?d:l}};
+function host(){try{var p=window.parent;if(p&&p!==window){var t=p.document.documentElement.dataset.theme;if(t==='dark'||t==='light')return t}}catch(e){}return null}
+var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),forced=null;
+function pick(){return forced||host()||(mq&&mq.matches?'dark':'light')}
+function apply(){var t=pick();if(t===GL.theme)return;GL.theme=t;GL.cache={};document.documentElement.dataset.theme=t;window.dispatchEvent(new Event('gltheme'))}
+try{var p=window.parent;if(p&&p!==window)new MutationObserver(function(){forced=null;apply()}).observe(p.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(){apply()});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='tgeo-theme'&&(d.theme==='dark'||d.theme==='light')){forced=d.theme;apply()}});
+apply();
+
+var dock=document.querySelector('.gl-dock');
+if(dock){
+var grip=dock.querySelector('.gl-grip');
+var setOpen=function(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))};
+grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
+var start=null;
+grip.addEventListener('pointerdown',function(e){start={y:e.clientY};grip.setPointerCapture(e.pointerId)});
+grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
+ if(dy<-24)setOpen(true);else if(dy>24)setOpen(false);else setOpen(!dock.classList.contains('open'));start=null});
+grip.addEventListener('pointercancel',function(){start=null});
+grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
+}
+/* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
+document.querySelectorAll('.gl-scrub').forEach(function(s){
+ var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';
+ s.tabIndex=0;s.setAttribute('role','slider');s.setAttribute('aria-valuemin',inp.min);s.setAttribute('aria-valuemax',inp.max);
+ function show(){s.textContent=(+inp.value).toString()+u;s.setAttribute('aria-valuenow',inp.value)}
+ function set(v,commit){var st=+inp.step||1,mn=+inp.min,mx=+inp.max;v=Math.round(v/st)*st;v=Math.max(mn,Math.min(mx,+v.toFixed(4)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));if(commit)inp.dispatchEvent(new Event('change',{bubbles:true}));show()}
+ var x0=null,v0=0;
+ s.addEventListener('pointerdown',function(e){x0=e.clientX;v0=+inp.value;s.setPointerCapture(e.pointerId)});
+ s.addEventListener('pointermove',function(e){if(x0==null)return;var span=(+inp.max-+inp.min);set(v0+(e.clientX-x0)/200*span,false)});
+ s.addEventListener('pointerup',function(){if(x0!=null){x0=null;inp.dispatchEvent(new Event('change',{bubbles:true}))}});
+ s.addEventListener('keydown',function(e){var st=+inp.step||1,d=e.key==='ArrowRight'||e.key==='ArrowUp'?st:e.key==='ArrowLeft'||e.key==='ArrowDown'?-st:0;if(d){e.preventDefault();set(+inp.value+d,true)}});
+ inp.addEventListener('input',show);show()});
+})();
+/*END-GL-JS*/
+</script>
 <script id="model">
 (function(root){
 'use strict';
@@ -246,7 +301,9 @@ var sc = JSON.parse(JSON.stringify(PRESETS.europe)), res, mom = null, j = 0, pla
 var $ = function(id){ return document.getElementById(id); };
 var pyr = $('pyr'), tm = $('time'), tl = $('tl');
 var TFRMAX = 7, TFRMIN = 0.8, E0MIN = 25, E0MAX = 85;
-var CT = '#b4623a', CE = '#0b6357';
+var CT, CE;
+function pal(){ CT = GL.v('--ct'); CE = GL.v('--ce'); }
+pal(); window.addEventListener('gltheme', function(){ pal(); render(); });
 var STAGES = [
   ['Stage 1: high births, high deaths', 'Many children are born, and many die young, so births and deaths roughly cancel and the population hardly grows. The pyramid is wide at the bottom but narrows fast because mortality removes people at every age.'],
   ['Stage 2: deaths fall first', 'Better food, sanitation and medicine cut deaths, children especially, while births stay high. The gap between births and deaths opens and growth speeds up. The base of the pyramid widens as more children survive.'],
@@ -278,11 +335,11 @@ function drawTime(){
   geo(); var x = setup(tm, G.w, G.h), i;
   x.clearRect(0, 0, G.w, G.h); x.font = '11px system-ui,sans-serif'; x.textBaseline = 'middle';
   // grid and axes
-  x.strokeStyle = '#e4e7da'; x.lineWidth = 1; x.fillStyle = '#52655a';
+  x.strokeStyle = GL.v('--line'); x.lineWidth = 1; x.fillStyle = GL.v('--muted');
   for (i = 0; i <= 5; i++) { var tt = i * 50; x.beginPath(); x.moveTo(X(tt), G.y1a); x.lineTo(X(tt), G.y2b); x.stroke(); x.textAlign = 'center'; x.fillText(tt, X(tt), G.h - 8); }
   x.textAlign = 'right'; x.fillStyle = CT; [2, 4, 6].forEach(function(v){ x.fillText(v, G.l - 5, yTfr(v)); });
   x.textAlign = 'left'; x.fillStyle = CE; [30, 50, 70].forEach(function(v){ x.fillText(v, G.w - G.r + 5, yE0(v)); });
-  x.textAlign = 'right'; x.fillStyle = '#52655a'; [0, 20, 40, 60].forEach(function(v){ x.fillText(v, G.l - 5, yRate(v)); });
+  x.textAlign = 'right'; x.fillStyle = GL.v('--muted'); [0, 20, 40, 60].forEach(function(v){ x.fillText(v, G.l - 5, yRate(v)); });
   // replacement-level reference
   x.setLineDash([3, 4]); x.strokeStyle = CT; x.globalAlpha = 0.5; x.beginPath(); x.moveTo(G.l, yTfr(2.1)); x.lineTo(G.w - G.r, yTfr(2.1)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
   // driver curves
@@ -298,15 +355,15 @@ function drawTime(){
   x.textAlign = 'left'; x.fillStyle = CT; x.fillText('births', G.l + 4, yRate(res.cbr[0]) - 9);
   x.fillStyle = CE; x.fillText('deaths', G.l + 4, yRate(res.cdr[0]) + 10);
   // playhead
-  var px = X(j * STEP); x.strokeStyle = '#17392e'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, G.top); x.lineTo(px, G.y2b); x.stroke();
-  x.fillStyle = '#17392e'; x.beginPath(); x.moveTo(px - 6, G.top); x.lineTo(px + 6, G.top); x.lineTo(px, G.top + 8); x.fill();
+  var px = X(j * STEP); x.strokeStyle = GL.v('--ink'); x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, G.top); x.lineTo(px, G.y2b); x.stroke();
+  x.fillStyle = GL.v('--ink'); x.beginPath(); x.moveTo(px - 6, G.top); x.lineTo(px + 6, G.top); x.lineTo(px, G.top + 8); x.fill();
   placeHandles();
 }
 var HANDLES = [
-  {id: 'tfrA', r: 'tfr', end: 'a', col: CT, label: 'Fertility ramp start'},
-  {id: 'tfrB', r: 'tfr', end: 'b', col: CT, label: 'Fertility ramp end'},
-  {id: 'e0A', r: 'e0', end: 'a', col: CE, label: 'Life expectancy ramp start'},
-  {id: 'e0B', r: 'e0', end: 'b', col: CE, label: 'Life expectancy ramp end'}
+  {id: 'tfrA', r: 'tfr', end: 'a', col: 'var(--ct)', label: 'Fertility ramp start'},
+  {id: 'tfrB', r: 'tfr', end: 'b', col: 'var(--ct)', label: 'Fertility ramp end'},
+  {id: 'e0A', r: 'e0', end: 'a', col: 'var(--ce)', label: 'Life expectancy ramp start'},
+  {id: 'e0B', r: 'e0', end: 'b', col: 'var(--ce)', label: 'Life expectancy ramp end'}
 ];
 HANDLES.forEach(function(h){
   var b = document.createElement('button'); b.className = 'h'; b.id = 'h-' + h.id; b.style.setProperty('--c', h.col);
@@ -355,11 +412,11 @@ function drawPyr(){
   x.font = '11px system-ui,sans-serif'; x.textBaseline = 'middle';
   for (var i = 0; i < NG; i++) {
     var y = h - 18 - (i + 1) * rowH;
-    x.fillStyle = '#2f6f8f'; x.fillRect(mid - sx(st.M[i]), y + 1, sx(st.M[i]), rowH - 2);
-    x.fillStyle = '#b4623a'; x.fillRect(mid, y + 1, sx(st.F[i]), rowH - 2);
+    x.fillStyle = GL.p('#2f6f8f','#5fa8cc'); x.fillRect(mid - sx(st.M[i]), y + 1, sx(st.M[i]), rowH - 2);
+    x.fillStyle = GL.p('#b4623a','#e58a5e'); x.fillRect(mid, y + 1, sx(st.F[i]), rowH - 2);
   }
   if (mom) { // dashed outline of the settled population
-    x.setLineDash([4, 3]); x.strokeStyle = '#17392e'; x.lineWidth = 1.5;
+    x.setLineDash([4, 3]); x.strokeStyle = GL.v('--ink'); x.lineWidth = 1.5;
     [[mom.final.M, -1], [mom.final.F, 1]].forEach(function(s){
       x.beginPath(); x.moveTo(mid, h - 18);
       for (var i = 0; i < NG; i++) { var y1 = h - 18 - i * rowH, y2 = y1 - rowH, px = mid + s[1] * sx(s[0][i]); x.lineTo(px, y1); x.lineTo(px, y2); }
@@ -367,8 +424,8 @@ function drawPyr(){
     });
     x.setLineDash([]);
   }
-  x.strokeStyle = '#17392e'; x.lineWidth = 1; x.beginPath(); x.moveTo(mid, 0); x.lineTo(mid, h - 18); x.stroke();
-  x.fillStyle = '#52655a'; x.textAlign = 'right'; x.fillText('Male', mid - 6, 8); x.textAlign = 'left'; x.fillText('Female', mid + 6, 8);
+  x.strokeStyle = GL.v('--ink'); x.lineWidth = 1; x.beginPath(); x.moveTo(mid, 0); x.lineTo(mid, h - 18); x.stroke();
+  x.fillStyle = GL.v('--muted'); x.textAlign = 'right'; x.fillText('Male', mid - 6, 8); x.textAlign = 'left'; x.fillText('Female', mid + 6, 8);
   x.textAlign = 'center'; [0, 25, 50, 75].forEach(function(a){ var yy = h - 18 - (a / STEP + 0.5) * rowH; x.fillText(a, mid, yy); });
   x.fillText('age', mid, h - 6);
 }
@@ -415,41 +472,6 @@ STAGES.forEach(function(s, i){
 var rz; window.addEventListener('resize', function(){ cancelAnimationFrame(rz); rz = requestAnimationFrame(render); });
 recompute(); render();
 })();
-</script>
-<script>
-/*GL-JS*/
-/* GeoLab shell 0.1. Dock open/close and drag, inline scrubbers. Labs keep their own simulation code and element ids. */
-(function(){'use strict';
-var dock=document.querySelector('.gl-dock');if(!dock)return;
-var grip=dock.querySelector('.gl-grip'),root=document.querySelector('.gl');
-function wide(){return root.getBoundingClientRect().width>=46*16}
-function setOpen(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))}
-grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
-var start=null;
-grip.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY,l:dock.offsetLeft,t:dock.offsetTop,moved:false};grip.setPointerCapture(e.pointerId)});
-grip.addEventListener('pointermove',function(e){if(!start)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;
- if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
- if(wide()&&start.moved){var r=root.getBoundingClientRect();dock.style.left=Math.max(0,Math.min(r.width-dock.offsetWidth,start.l+dx))+'px';dock.style.top=Math.max(0,Math.min(r.height-dock.offsetHeight,start.t+dy))+'px';dock.style.bottom='auto'}});
-grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
- if(!start.moved)setOpen(!dock.classList.contains('open'));
- else if(!wide()){if(dy<-24)setOpen(true);else if(dy>24)setOpen(false)}
- start=null});
-grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
-
-/* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
-document.querySelectorAll('.gl-scrub').forEach(function(s){
- var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';
- s.tabIndex=0;s.setAttribute('role','slider');s.setAttribute('aria-valuemin',inp.min);s.setAttribute('aria-valuemax',inp.max);
- function show(){s.textContent=(+inp.value).toString()+u;s.setAttribute('aria-valuenow',inp.value)}
- function set(v,commit){var st=+inp.step||1,mn=+inp.min,mx=+inp.max;v=Math.round(v/st)*st;v=Math.max(mn,Math.min(mx,+v.toFixed(4)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));if(commit)inp.dispatchEvent(new Event('change',{bubbles:true}));show()}
- var x0=null,v0=0;
- s.addEventListener('pointerdown',function(e){x0=e.clientX;v0=+inp.value;s.setPointerCapture(e.pointerId)});
- s.addEventListener('pointermove',function(e){if(x0==null)return;var span=(+inp.max-+inp.min);set(v0+(e.clientX-x0)/200*span,false)});
- s.addEventListener('pointerup',function(){if(x0!=null){x0=null;inp.dispatchEvent(new Event('change',{bubbles:true}))}});
- s.addEventListener('keydown',function(e){var st=+inp.step||1,d=e.key==='ArrowRight'||e.key==='ArrowUp'?st:e.key==='ArrowLeft'||e.key==='ArrowDown'?-st:0;if(d){e.preventDefault();set(+inp.value+d,true)}});
- inp.addEventListener('input',show);show()});
-})();
-/*END-GL-JS*/
 </script>
 </body>
 </html>
