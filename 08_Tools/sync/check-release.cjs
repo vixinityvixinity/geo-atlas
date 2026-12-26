@@ -92,8 +92,8 @@ async function check(browser, mobile) {
   }
   await page.evaluate(() => __atlas.locate('G000015'));
   await activate(page.getByRole('button', {name: 'Open Dune Wind Lab'}));
-  await page.locator('#labDialog[open] #labFrame').waitFor({state: 'visible'});
-  await page.frameLocator('#labFrame').locator('canvas').first().waitFor({state: 'attached'});
+  await page.locator('.lab-window iframe.lab-frame, .lab-card iframe.lab-frame').waitFor({state: 'visible'});
+  await page.frameLocator('iframe.lab-frame').locator('canvas').first().waitFor({state: 'attached'});
   assert.ok(page.frames().some(f => f.url() === new URL('geolab/dune-wind-lab.html', url).href));
   assert.deepEqual(errors, []);
   await page.close();
