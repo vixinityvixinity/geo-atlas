@@ -8,9 +8,18 @@
         "05_Renderer/data"
       ],
       "only": [
-        "assets.json", "categories.json", "clusters.json", "concepts.json",
-        "id_aliases.json", "layout.json", "memberships.json", "navigation.json",
-        "relationships.json", "sources.json", "spatial_memberships.json", "vocabulary.json"
+        "assets.json",
+        "categories.json",
+        "clusters.json",
+        "concepts.json",
+        "id_aliases.json",
+        "layout.json",
+        "memberships.json",
+        "navigation.json",
+        "relationships.json",
+        "sources.json",
+        "spatial_memberships.json",
+        "vocabulary.json"
       ]
     },
     {
@@ -35,10 +44,60 @@
       "name": "River Meander Lab bundle",
       "paths": [
         "06_GeoLab/River Meander Lab/outputs",
-        "04_Website/src/geolab"
+        "04_Website/src/geolab",
+        "03_Atlas_Core/geolab",
+        "05_Renderer/geolab"
       ],
       "only": [
         "river-meander-lab.html"
+      ]
+    },
+    {
+      "name": "Demographic Transition Lab bundle",
+      "paths": [
+        "06_GeoLab/Demographic Transition Lab/outputs",
+        "04_Website/src/geolab",
+        "03_Atlas_Core/geolab",
+        "05_Renderer/geolab"
+      ],
+      "only": [
+        "demographic-transition-lab.html"
+      ]
+    },
+    {
+      "name": "Flood Hydrograph Lab bundle",
+      "paths": [
+        "06_GeoLab/Flood Hydrograph Lab/outputs",
+        "04_Website/src/geolab",
+        "03_Atlas_Core/geolab",
+        "05_Renderer/geolab"
+      ],
+      "only": [
+        "flood-hydrograph-lab.html"
+      ]
+    },
+    {
+      "name": "Wind Coriolis Lab bundle",
+      "paths": [
+        "06_GeoLab/Wind Coriolis Lab/outputs",
+        "04_Website/src/geolab",
+        "03_Atlas_Core/geolab",
+        "05_Renderer/geolab"
+      ],
+      "only": [
+        "wind-coriolis-lab.html"
+      ]
+    },
+    {
+      "name": "Longshore Drift Lab bundle",
+      "paths": [
+        "06_GeoLab/Longshore Drift Lab/outputs",
+        "04_Website/src/geolab",
+        "03_Atlas_Core/geolab",
+        "05_Renderer/geolab"
+      ],
+      "only": [
+        "longshore-drift-lab.html"
       ]
     }
   ]
