@@ -621,9 +621,9 @@ function renderDiagrams(id, parent, win) {
     return;
   }
   if (!win) return;
-  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  sideDiagram(win, list, id, list.length > 0);
   for (const d of list) {
-    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const row = button('', () => { sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
     element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
   }
@@ -774,6 +774,17 @@ function closeConceptWin(i) {
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
   if (last) frontWin(last);
 }
+// Until the reader resizes it, a diagram window is only as tall as its figures and captions (never taller than it started).
+function fitDiagramHeight(dw) {
+  if (dw._manual || dw.hidden) return;
+  const body = dw.querySelector('.diagram-body'), bar = dw.querySelector('header'); if (!body || !bar) return;
+  const f = body.style.flex, h = body.style.height; body.style.flex = 'none'; body.style.height = 'auto';
+  const need = Math.ceil(bar.offsetHeight + body.offsetHeight);
+  body.style.flex = f; body.style.height = h;
+  const max = dw._maxH || (dw._maxH = dw.offsetHeight);
+  const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max));
+  if (Math.abs(target - dw.offsetHeight) > 1) dw.style.height = target + 'px';
+}
 // The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
 function sideDiagram(win, list, id, open, asked) {
   let dw = win._diagram;
@@ -789,23 +800,23 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(560, r.height)); // height is only a starting guess: fitDiagramHeight trims it to the figure
     const spot = placeDiagram(null, win, win._i, width, height);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
-    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    button('×', () => { dw.hidden = true; closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
-    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
-    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
+    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: el => { el._manual = true; clampInto(el); }, enabled: () => !mobile.matches });
+    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { dw.querySelectorAll('figure.diagram').forEach(fitParts); fitDiagramHeight(dw); if (dw._sized && dw._manual) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
-  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) { const fig = buildDiagram(d, id, body), ctl = fig.querySelector('.zoom-ctl'); if (ctl) { fig.classList.add('ctl-out'); fig.append(ctl); } } dw._id = id; /* zoom buttons sit beside the caption, never over a label */ }
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { fitDiagramHeight(dw); clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
