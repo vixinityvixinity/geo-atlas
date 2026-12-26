@@ -83,7 +83,7 @@ Links: associated_with Atmospheric pressure (G000504); associated_with Wind dire
 ## Calorific value · `G003548` · P
 *concept · property* · Physical geography
 
-Calorific value, also called heating value, energy value or heat of combustion, is the amount of heat released during the combustion of a specified amount of a substance, usually a fuel or food. It is the total energy released as heat when a substance burns completely with oxygen under standard conditions, typically a hydrocarbon or other organic molecule reacting with oxygen to form carbon dioxide and water. It can be expressed as energy per mole, per mass or per volume of fuel, and there are higher and lower heating values depending on how far the products cool and whether H2O condenses. Higher heating values are conventionally measured with a bomb calorimeter, and lower values are calculated from them, while the enthalpy of combustion is the same quantity written as a negative enthalpy change.
+Calorific value, also called heating value or heat of combustion, is the amount of heat released during the combustion of a specified amount of a substance, usually a fuel or food. It is the total energy released as heat when a substance undergoes complete combustion with oxygen under standard conditions, typically a hydrocarbon or other organic molecule reacting to form carbon dioxide and water. The higher heating value is conventionally measured with a bomb calorimeter, and the lower heating value is calculated from higher heating value test data. The higher heating value brings all combustion products back to the pre-combustion temperature and condenses the water vapour, so it is useful for fuels where condensation is practical, such as in a gas-fired boiler used for space heat. The enthalpy of combustion is the same value expressed as an enthalpy, where release of heat is written as a negative number.
 
 ## Climatology · `G000028`
 *concept · discipline* · Physical geography
@@ -183,7 +183,7 @@ Energy quality is a measure of the ease with which a form of energy can be conve
 ## Equifinality · `G003659` · P
 *concept · concept* · Physical geography
 
-Equifinality is the principle that in open systems a given end state can be reached by many potential means. In closed systems a direct cause-and-effect relationship exists between initial condition and final state, whereas in open systems such as biological and social systems similar results may be achieved from different initial conditions and in many different ways. The concept is due to Hans Driesch and was later applied by Ludwig von Bertalanffy and William T. Powers, who emphasised the flexibility of response and the many paths to the same end state.
+Equifinality is the principle that in open systems a given end state can be reached by many potential means. In closed systems the initial condition directly determines the final state, whereas open systems such as biological and social ones can achieve similar results from different initial conditions and in many different ways. In earth and environmental sciences, process equifinality concerns real-world open systems and model equifinality concerns conceptual ones; in geomorphology, for example, similar landforms might arise from quite different sets of processes. Model equifinality means distinct configurations of model components, such as different parameter values, can give similarly acceptable simulations, and parameter equifinality together with Monte Carlo experiments underlies the GLUE method for uncertainty assessment in hydrological modeling.
 
 Links: studied_by Geomorphology (G000001)
 
@@ -2112,7 +2112,7 @@ Links: contrasts_with Producer (G000350); contrasts_with Detritivore (G002649); 
 ## Decomposer · `G000562`
 *concept · entity* · Physical geography › Biogeography › Ecosystem › Ecosystem energy flow
 
-Decomposers are organisms that break down dead organisms and release nutrients into the surrounding environment. Unlike detritivores that digest material internally, decomposers perform external digestion by releasing enzymes directly onto the food source to break down complex molecules. The term refers to an ecological role centered on the outcome of the decomposition process rather than a specific class of organism.
+Decomposers are organisms that break down dead organisms and release the nutrients from the dead matter into the surrounding environment. They work by enzymes that break complex molecules into simpler ones, either through external digestion by fungi and bacteria or through internal digestion by earthworms, woodlice and sea cucumbers, which release nutrients locally in their feces; "decomposer" names an ecosystem role rather than a type of organism. In terrestrial environments decomposition happens mainly in or on soil and raises soil fertility, because it turns dead matter into forms of nitrogen, phosphorus and potassium that plant roots can absorb. Plants and other sessile autotrophs cannot seek out nutrients or digest other organisms, so they depend on decomposers, and earthworms and plant roots add mechanical grinding and churning (bioturbation). The role overlaps with detritivores, since an organism can be both, but purely physical processes such as weathering and ultraviolet light are not counted as decomposers.
 
 Links: contributes_to Soil (G000670); contributes_to Nutrient cycle (G000673); drives Carbon cycle (G000398); contributes_to Nitrogen cycle (G000574); includes Soil organic matter (G001385)
 
@@ -5342,7 +5342,7 @@ Links: is_type_of Plateau (G000797); contributes_to Volcanic eruption (G000725);
 ## Volcanism · `G000759`
 *concept · process* · Physical geography › Geology
 
-Volcanism is the phenomenon where solids, liquids, gases, and their mixtures erupt to the surface of a solid-surface astronomical body such as a planet or a moon. It is caused by an internal heat source, such as radioactive decay or tidal heating, which partially melts solid material or turns it into gas. The mobilized material then rises through the body's interior and may break through the solid surface.
+Volcanism is the phenomenon in which solids, liquids, gases and their mixtures erupt to the surface of a solid-surface astronomical body such as a planet or a moon. It is caused by a heat source, usually internal, such as radioactive decay or tidal heating, which partially melts solid material or turns it into gas, and the mobilized material rises and may break through the surface. Melting can occur by decompression, when rising material loses pressure and so its melting point falls, or by flux melting, when added volatiles such as water or carbon dioxide lower the melting point. It occurs across the solar system: tidal heating drives volcanism on Jupiter's moon Io, primordial and radiogenic heat remain important in larger bodies such as Earth, and cryogeyser activity on Triton and possibly Mars is powered by external solar heat.
 
 Links: drives Volcanic earthquake (G000788); contributes_to Convergent plate motion (G000604); contributes_to Divergent plate motion (G000435); drives Mantle plume (G001465); contributes_to Pumice (G002326)
 
@@ -6097,7 +6097,7 @@ Links: is_type_of Mineral (G000481)
 ## Anion · `G004207` · P
 *concept · entity* · Physical geography › Geology › Mineral
 
-An anion is a negatively charged ion, meaning it has more electrons than protons, with Cl− (chloride) and OH− (hydroxide) given as examples. An ion has a nonzero net charge because its total number of electrons is unequal to its total number of protons, and the charge is written as a superscript on the right, as in F− or O22−. Opposite electric charges are pulled together by electrostatic force, so anions and cations attract each other and readily form ionic compounds. Anions can be monatomic, like F−, or polyatomic (molecular), like OH−, and they are the counterpart of cations, which are positively charged ions with fewer electrons than protons.
+An anion is a negatively charged ion with more electrons than protons, for example Cl− (chloride ion) and OH− (hydroxide ion). Opposite electric charges are pulled together by electrostatic force, so anions and cations attract each other and readily form ionic compounds. Anions may be monatomic, like F−, or polyatomic, like peroxide O2²⁻, and the ions of a solid ionic lattice can be released into solution when a salt dissolves in a solvent such as water. The name comes from the Greek for "up", because anions move toward the positively charged electrode, and it was introduced in the context of Faraday's 1834 work on ions moving through an aqueous medium, as the counterpart of the cation.
 
 ## Anorthite · `G004208` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -7154,7 +7154,7 @@ Links: is_type_of Foliated metamorphic rock (G000607); depends_on Protolith (G00
 ## Gneiss · `G000646`
 *concept · material* · Physical geography › Geology › Rock types › Metamorphic rock › Foliated metamorphic rock
 
-Gneiss is a common and widely distributed type of metamorphic rock. It is formed by high-temperature and high-pressure metamorphic processes acting on formations composed of igneous or sedimentary rocks. This rock nearly always shows a banded texture characterized by alternating darker and lighter colored bands without a distinct cleavage. Gneisses are common in the ancient crust of continental shields and include some of the oldest rocks on Earth.
+Gneiss is a common and widely distributed metamorphic rock, formed by high-temperature, high-pressure metamorphism of igneous or sedimentary rocks, that nearly always shows alternating darker and lighter bands. The banding develops at high temperature when the rock is compressed more strongly in one direction (nonhydrostatic stress, often shearing), so platy minerals rotate or recrystallize into parallel layers perpendicular to the shortening direction. Gneisses are common in the ancient crust of continental shields, and some of the oldest rocks on Earth, such as the Acasta Gneiss, are gneisses. Gneiss is distinguished from schist, which has stronger schistosity, and from granofels, which has none; it is called orthogneiss when derived from igneous rock and paragneiss when derived from sedimentary rock.
 
 Links: contrasts_with Schist (G000635); composes Dome (geology) (G002241); composes Granite dome (G002973); composes Inselberg (G001339); composes Bornhardt (G002544)
 
@@ -8893,7 +8893,7 @@ Links: composes Sediment (G004302); contributes_to Negative feedback (G004281)
 ## Sediment cohesion · `G000018`
 *concept · property* · Physical geography › Geomorphology
 
-Cohesion is the component of the shear strength of a rock or soil that is independent of interparticle friction. In soils, true cohesion is caused by electrostatic forces in stiff overconsolidated clays, and this can be lost through weathering. Apparent cohesion can also arise from negative capillary pressure, pore pressure response during undrained loading, or root cohesion, and each of these can be lost, for example through wetting, the passage of time, or logging and fire. Cohesion, also called cohesive strength, is typically measured on the basis of Mohr–Coulomb theory, and in critical state soil mechanics the undrained cohesion of soft clay is attributed to effective stress and critical state friction rather than chemical bonds between particles.
+Cohesion is the component of shear strength of a rock or soil that is independent of interparticle friction. True cohesion in soils is caused by electrostatic forces in stiff overconsolidated clays, which may be lost through weathering. Apparent cohesion arises from negative capillary pressure that is lost upon wetting, from pore pressure response during undrained loading that is lost through time, and from root cohesion that may be lost through logging, fire or solution. Cohesion is typically measured on the basis of Mohr–Coulomb theory, with values tabulated for rocks and common soils. During critical state flow of soil, undrained cohesion results from effective stress and critical state friction, not chemical bonds between particles.
 
 Links: modulates Deflation (G000010); modulates Sediment transport (G000004); modulates Aeolian erosion (G000009); is_type_of Shear strength (soil) (G003362); modulates Slump (geology) (G001537)
 
@@ -8907,7 +8907,7 @@ Links: contributes_to Deposition (geology) (G001003); occurs_in Sedimentary rock
 ## Settling velocity · `G000892` · P
 *concept · property* · Physical geography › Geomorphology
 
-Settling velocity, also called terminal velocity, is the maximum speed an object attains as it falls through a fluid such as air or water. It is reached when the drag force plus the buoyancy equals the downward force of gravity, so the net force is zero and the object stops accelerating. Drag increases with speed and depends on the fluid and on the object's projected area. An object moving faster than the terminal velocity will slow down until it reaches it. An object with a large projected area relative to its mass, such as a parachute, has a lower terminal velocity than a compact one such as a dart. For the same shape and material, terminal velocity generally increases with size, because weight grows with the cube of the linear dimension while air resistance grows roughly with its square.
+Settling velocity is the terminal velocity reached by a small sphere moving through a viscous fluid, described by Stokes's law, which gives the drag force on spherical objects at very small Reynolds numbers. At settling velocity the drag force balances the excess force from the difference between the sphere's weight and its buoyancy; because that excess force grows as R³ while Stokes's drag grows as R, the velocity increases as R² and varies strongly with particle size. The law assumes no inertial effects, a homogeneous material and particles that do not interfere with each other, and velocities should give Re < 1 to keep the error within about 10%. It matters for the sedimentation of small particles and organisms in water, for the settling of fine particles in fluids, for the suspension of small water droplets in clouds until they grow large enough to fall as rain, and for the falling-sphere viscometer.
 
 Links: depends_on Gravity (G004256); modulates Grain size (G000019)
 
@@ -9506,7 +9506,7 @@ Links: is_type_of Weathering (G000592); drives Temperature (G000319); contrasts_
 ## Oxidation · `G000750`
 *concept · process* · Physical geography › Geomorphology › Exogenic process › Weathering
 
-Oxidation is the loss of electrons or an increase in the oxidation state, and it is one half of a redox reaction, a chemical reaction in which the oxidation states of the reactants change. Oxidation cannot occur independently of reduction, which is the gain of electrons: the reductant transfers electrons to the oxidant, so the reductant is oxidized while the oxidant is reduced. The term originally meant a reaction with oxygen to form an oxide, but it was later generalized to cover all processes involving electron loss or an increased oxidation state. Oxidation matters in nature and industry, for example in the rusting of iron, where the iron atoms' oxidation state increases as oxygen is reduced, and also in cellular respiration, combustion, batteries and the smelting of metals from ores.
+Oxidation is the loss of electrons or an increase in oxidation state, and it always occurs together with reduction in a redox reaction. It can be an atom transfer, as in the rusting of iron, where the iron atoms' oxidation state increases as the metal converts to an oxide and oxygen is reduced by absorbing the released electrons. Redox reactions occur throughout nature, including cellular respiration, photosynthesis and the corrosion of metals, and in soils, sediments and water, redox gradients drive the biogeochemical cycling of elements. The term originally meant reaction with oxygen to form an oxide but now covers all processes in which a species loses electrons to an oxidizing agent, which is itself reduced.
 
 Links: part_of Sulfate-methane transition zone (G003101); contributes_to Banded iron formation (G003223); contributes_to Soil (G000670); is_type_of Nitrification (G001873); includes Bioremediation (G002205)
 
@@ -10993,7 +10993,7 @@ Links: drives Bank erosion (G001747); occurs_in Floodplain (G000689); drives Ero
 ## Sinuosity · `G002011` · P
 *concept · property* · Physical geography › Geomorphology › Hydrogeomorphology › River morphology
 
-Sinuosity, also called the sinuosity index or coefficient, is the ratio of the curvilinear length along a curve to the Euclidean straight-line distance between its end points. It can also be described as the actual path length divided by the shortest path length, and it is a dimensionless quantity. Its value is 1 for a straight line and rises toward infinity in the case of a closed loop, where the shortest path length is zero.
+Sinuosity is the ratio of the length along a curve to the straight-line distance between its end points, a dimensionless value that runs from 1 for a straight line upward without limit. For rivers the sinuosity index differs slightly from this general form because the downvalley path is not perfectly straight, so it expresses deviations from the path of maximum downslope direction. Bedrock streams that flow directly downslope have an index of 1, while meandering streams have an index greater than 1. Whether a sinuosity counts as strong or weak depends on map scale and on what moves along the path, so the same curve may be low for a river but high for a high-speed train. It has been claimed that rivers self-organize toward an average sinuosity of π, but later studies found an average below 2.
 
 Links: measures River (G001025); modulates Manning formula (G003232)
 
@@ -14502,7 +14502,7 @@ A Stevenson screen is a shelter or enclosure that protects meteorological instru
 ## Sublimation · `G001416` · P
 *concept · process* · Physical geography › Meteorology
 
-Sublimation is the transition of a substance directly from the solid to the gas state, without passing through an intermediate liquid state. Technically all solids may sublime, and any solid will do so if its vapour pressure is higher than the surrounding partial pressure of the same substance, which is the pressure that matters rather than total pressure. Most solids sublime at hardly detectable rates, but in some cases the rate is appreciable, as with water ice just below 0 °C, dry ice at room temperature and atmospheric pressure, or solid iodine when heated. Its reverse process is deposition (desublimation), in which a substance passes directly from gas to solid.
+Sublimation is the transition of a substance directly from the solid to the gas state without passing through a liquid state, and its reverse is deposition. It occurs when the absorbed heat gives some molecules enough energy to overcome the attractive forces of their neighbours and escape into the vapour phase, so it is an endothermic change. Any solid can sublime if its vapour pressure exceeds the surrounding partial pressure of the same substance, and in some cases the rate is appreciable, for example water ice just below 0 °C. The enthalpy of sublimation equals the enthalpy of fusion plus the enthalpy of vaporization, which links the process to the other phase changes of evaporation and boiling.
 
 Links: part_of water cycle (G000339); contributes_to Zone of accumulation (G000679)
 
@@ -14598,7 +14598,7 @@ Links: contributes_to Salt storm (G003989); contributes_to Winter storm (G000405
 ## Vortex · `G004095` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-A vortex is a region in a fluid in which the flow revolves around an axis line, which may be straight or curved. Vortices form in stirred fluids and can be seen in smoke rings, whirlpools in the wake of a boat, and in the winds surrounding a tropical cyclone, tornado, or dust devil. In most vortices the flow velocity is greatest next to the axis and decreases in inverse proportion to the distance from it, and vortices are characterized by the distribution of velocity, vorticity (the curl of the flow velocity) and circulation. Vortices are a major component of turbulent flow, and without external forces viscous friction tends to organize the flow into a collection of irrotational vortices; once formed, a moving vortex carries angular and linear momentum, energy and mass with it.
+A vortex is a region in a fluid in which the flow revolves around an axis line, which may be straight or curved. Vortices form in stirred fluids, and in most of them the flow velocity is greatest next to the axis and decreases in inverse proportion to the distance from the axis. They can be seen in smoke rings and in boat-wake whirlpools, and they are a major component of turbulent flow. A vortex is characterized by its velocity distribution, its vorticity (the curl of the flow velocity) and the concept of circulation, and once formed it can move, stretch, twist and interact, carrying angular and linear momentum, energy and mass with it.
 
 Links: associated_with Vorticity (G002707); is_type_of Funnel cloud (G002801); occurs_in Tropical cyclone (G000454); occurs_in Tornado (G000586)
 
@@ -15258,7 +15258,7 @@ Links: includes Pressure system (G001710); occurs_in Subtropics (G002606); contr
 ## Supercooling · `G003193` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
 
-Supercooling, also called undercooling, is the lowering of a liquid's temperature below its freezing point without the liquid becoming a solid. The postponed solidification is most often due to the absence of seed crystals or nuclei around which a crystal structure can form. Water can be supercooled down to −48.3 °C without any special technique other than chemical demineralization, and supercooled water occurs naturally in the atmosphere, in animals and in plants. The phenomenon was first described in 1724 by Daniel Gabriel Fahrenheit while he was developing the Fahrenheit scale.
+Supercooling, also called undercooling, is the lowering of a liquid's temperature below its freezing point without it becoming a solid. The delayed solidification is most often due to the absence of seed crystals or nuclei around which a crystal structure can form, so the liquid can persist down to the temperature of homogeneous nucleation, which for water is almost 224.8 K (−48.3 °C). Supercooled water occurs naturally, for example in the atmosphere, and droplets of supercooled water often exist in stratus and cumulus clouds. An aircraft flying through such a cloud sees abrupt crystallization of the droplets, which can form ice on wings or block instruments and probes, and freezing rain is also caused by supercooled droplets. Supercooling should not be confused with freezing-point depression, in which a solution stays liquid below the freezing point of the pure liquid because of a dissolved solute.
 
 Links: depends_on Temperature (G000319); occurs_in Atmosphere (G000334)
 

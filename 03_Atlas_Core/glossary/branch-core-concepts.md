@@ -135,7 +135,7 @@ Links: depends_on Time zone (G001402)
 ## System · `G000071`
 *concept · concept* · Core concepts
 
-A system is a group of interacting or interrelated elements that act according to a set of rules or constraints to form a unified whole. A system is described by its boundaries, structure, and purpose, and it is influenced by its surrounding environment. Systems possess common characteristics such as structure, function, behavior, and interconnectivity.
+A system is a group of interacting or interrelated elements that act according to a set of rules or constraints to form a unified whole, described by its boundaries, structure and purpose. One scopes a system by defining its boundary, choosing which entities are inside and which are outside as part of the environment, and simplified models can then be made to understand it and predict its future behavior. Most systems are open systems that exchange matter and energy with their surroundings, and Earth is given as an example. A closed system exchanges energy but not matter, and an isolated system exchanges neither. An open system can be viewed as a bounded transformation process that turns inputs into outputs, so the surroundings supply inputs that are consumed and receive outputs that are produced.
 
 Links: exemplifies Closed system (G003573); associated_with Integrated geography (G000048); exemplifies GIS component (G000311); exemplifies Positive feedback (G000848); exemplifies Agricultural systems (G000858)
 
