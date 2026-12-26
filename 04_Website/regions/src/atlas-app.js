@@ -325,10 +325,20 @@ async function unpackEvidence(buffer) {
 }
 // Desktop: choosing a search result folds the column down to its search field (more room for the map and windows). Ctrl+F, a click on the
 // field, or typing brings the results back. The phone keeps its sheet as it is.
-const collapsePanel = () => { if (!mobile.matches && $('search')) inspector.classList.add('collapsed'); };
+// Reaching a concept any other way (subsections in Browse, a click on the map) folds it too: Browse swaps to the search field first and
+// remembers the subsection, so the column comes back to where the reader was.
+let foldedFromBrowse = false;
+const collapsePanel = () => {
+  if (mobile.matches) return;
+  if (!$('search')) { foldedFromBrowse = true; openSearch(true); }
+  if (inspector.classList.contains('collapsed')) return;
+  inspector.classList.add('collapsed');
+  world.resize(); // the map is wider now: the camera and the new windows should see that at once, not a frame later
+};
 const expandPanel = () => inspector.classList.remove('collapsed');
 function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
+  foldedFromBrowse = false;
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
   setPanel(f ? en(f) : 'Browse');
@@ -701,7 +711,7 @@ function layoutRect(e) { // where the window rests, ignoring any entry animation
 function obstacles(except) {
   const out = [];
   for (const w of conceptWins.values()) for (const e of [w, w._diagram, w._lab]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
-  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); const o = { l: r.left, r: r.right, t: r.top, b: r.bottom }; out.push(o); if (inspector.classList.contains('collapsed')) out.push(o, o, o); } // the folded bar floats over the map: keep windows well clear of it
   return out;
 }
 function scoreRect(c, a, node, others, want) {
@@ -758,6 +768,7 @@ function openConceptWin(i) {
   let w = conceptWins.get(i);
   if (!w) {
     if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
+    collapsePanel(); // before placing: the map takes the column's width
     w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
     const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
     button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
@@ -798,7 +809,7 @@ function closeConceptWin(i) {
     if (prev !== undefined) { world.select(prev, { silent: true }); noteSel(prev); } else world.select(-1, { silent: true });
   }
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
-  if (last) frontWin(last); else expandPanel(); // no concept window left: the search column comes back
+  if (last) frontWin(last); else if (foldedFromBrowse) renderBrowse(); else expandPanel(); // no concept window left: the column comes back (to the subsection it was folded from)
 }
 // Until the reader resizes it, a diagram window is only as tall as its figures and captions (never taller than it started).
 function fitDiagramHeight(dw) {
@@ -1224,6 +1235,7 @@ function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
   if (i === undefined || i < 0) return;
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
+  collapsePanel(); // fold first, so the camera and the new windows see the widened map
   const fly = () => world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
   if (!mobile.matches) { nodeBias = { x: 0, y: 0 }; fly(); } // desktop: start the camera first, so the new windows know where the node will end up
   detail(i);
@@ -1266,7 +1278,7 @@ function buildSearch() {
   if (current.key === 'staged' || current.key === 'core') for (const k of knowledge) if (idx.has(k.concept)) via.push({ i: idx.get(k.concept), text: fold([k.label, k.gloss].filter(Boolean).join(' ')), via: k.label });
   searchRows.via = via;
 }
-function openSearch() {
+function openSearch(quiet = false) {
   if (!searchRows) buildSearch();
   if (!$('search')) {
     setPanel('Search'); $('browseBack').hidden = false; panelContent.append($('searchTemplate').content.cloneNode(true));
@@ -1297,6 +1309,7 @@ function openSearch() {
     input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (e.key === 'Enter') list.firstElementChild?.click(); else list.firstElementChild?.focus(); } });
     update();
   }
+  if (quiet === true) return;
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
 
@@ -1349,7 +1362,7 @@ world.on('longpress', p => quickFind(p));
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
 { const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
 $('searchTrigger').onclick = openSearch;
-$('browseBack').onclick = () => { if (!mobile.matches && world.selected >= 0) return stepBack(); focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
+$('browseBack').onclick = () => { if (!mobile.matches && world.selected >= 0) return stepBack(); if ($('search') && !mobile.matches) renderBrowse(true, true); else { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); } };
 $('reset').onclick = () => {
   if (!model) return;
   if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
