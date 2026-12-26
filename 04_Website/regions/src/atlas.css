@@ -263,9 +263,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram svg { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
 .zoom-view { position: relative; overflow: hidden; background: #fff; border-radius: 14px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .zoom-view.zoomed { touch-action: none; cursor: grab; }
-.zoom-ctl { position: absolute; right: .4rem; bottom: .4rem; display: flex; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .75; transition: opacity .15s; }
+.zoom-ctl { position: absolute; right: .4rem; bottom: .4rem; display: flex; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .5; transition: opacity .15s; }
 .zoom-view:hover .zoom-ctl, .zoom-view.zoomed .zoom-ctl { opacity: 1; }
-.zoom-ctl button { width: 36px; height: 36px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
+.zoom-ctl button { width: 30px; height: 30px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
 .zoom-ctl button:active { scale: .92; background: rgba(0,0,0,.06); }
 .zoom-ctl button + button { border-left: 1px solid rgba(0,0,0,.1); }
 .diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
@@ -326,6 +326,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .win-close:hover { background: var(--surface); }
 .diagram-body { flex: 1; overflow: auto; padding: 0 .9rem .9rem; overscroll-behavior: contain; }
 .diagram-body .diagram { margin: 0 0 1rem; }
+.diagram.ctl-out { position: relative; }
+.diagram.ctl-out .zoom-ctl { right: 0; bottom: 0; opacity: .85; }
+.diagram.ctl-out figcaption { padding-right: 84px; min-height: 40px; }
 .diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
 .diagram-thumb:active { scale: .98; }
 .thumb-svg { flex: none; width: 92px; pointer-events: none; }
@@ -345,6 +348,15 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; margin: .75rem 0 .75rem .75rem; }
   .workspace:not(.floating) .stage { grid-column: 2; grid-row: 1; }
   .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
+  /* The panel is as tall as its content (a search with two results is a short card), up to the full height; the content scrolls beyond that.
+     A height the reader has dragged it to is set inline and still wins. */
+  .workspace:not(.floating) .inspector { align-self: start; max-height: calc(100% - 1.5rem); }
+  .workspace.floating .inspector { height: auto; max-height: calc(100% - 1.5rem); }
+  .inspector .panel { flex: 0 1 auto; min-height: 0; }
+  .inspector.collapsed #panelContent > :not(.search-field), .inspector.collapsed #browseBack { display: none; }
+  .workspace:not(.floating):has(.inspector.collapsed) { grid-template-columns: 0 minmax(0, 1fr); } /* the map takes the column's width; the search bar floats over its corner */
+  .workspace:not(.floating):has(.inspector.collapsed) .inspector { width: var(--panel-w); z-index: 6; }
+  .inspector.collapsed .search-field { margin-top: 0; cursor: text; }
 }
 .concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }

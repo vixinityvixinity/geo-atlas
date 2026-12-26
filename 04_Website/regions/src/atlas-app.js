@@ -323,7 +323,11 @@ async function unpackEvidence(buffer) {
     }
   }
 }
-function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
+// Desktop: choosing a search result folds the column down to its search field (more room for the map and windows). Ctrl+F, a click on the
+// field, or typing brings the results back. The phone keeps its sheet as it is.
+const collapsePanel = () => { if (!mobile.matches && $('search')) inspector.classList.add('collapsed'); };
+const expandPanel = () => inspector.classList.remove('collapsed');
+function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
@@ -517,21 +521,31 @@ function showDefinition(concept, parent) {
   }
 }
 
-// ---------------------------------------------------------------- diagrams (part links; in a release they arrive with the lazy evidence file)
-// A release keeps diagrams (with their figure images) in their own file, fetched only when a concept that has one is opened.
-let diagramsPromise = null;
-function diagramsPending(id) { const tag = $('atlas-diagrams'); return Boolean(tag && tag.dataset.ids.split(',').includes(id)); }
-function loadDiagrams() {
-  const tag = $('atlas-diagrams');
-  if (!tag) return Promise.resolve();
-  return diagramsPromise ||= new Promise((resolve, reject) => {
-    window.atlasDiagrams = resolve;
-    const script = document.createElement('script');
-    script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
-    document.head.append(script);
-  }).then(inflate).then(buffer => { original.diagrams = JSON.parse(new TextDecoder().decode(buffer)); tag.remove(); });
+// ---------------------------------------------------------------- diagrams (part links; in a release each diagram is its own lazy file)
+// A release ships a small index (diagram -> concepts it lists) and one file per diagram, fetched only when a concept that lists it is opened.
+// Figure images are separate static files the browser fetches when the figure is drawn. Preview builds embed everything in original.diagrams.
+let diagramIndex = null;
+const lazyDiagrams = new Map();
+function diagramEntries(id) {
+  if (!diagramIndex) { const tag = $('atlas-diagrams'); diagramIndex = tag && tag.dataset.index ? JSON.parse(tag.dataset.index) : []; }
+  return diagramIndex.filter(e => e.concepts.includes(id));
 }
-function diagramsFor(id) { return (original.diagrams || []).filter(d => d.subjects ? d.subjects.includes(id) : d.main === id || d.parts.some(p => p.concept === id)); }
+function diagramsPending(id) { return !original.diagrams && diagramEntries(id).some(e => !lazyDiagrams.has(e.id)); }
+function loadDiagram(entry) {
+  if (lazyDiagrams.has(entry.id)) return Promise.resolve();
+  return entry.loading ||= new Promise((resolve, reject) => {
+    (window.atlasDiagramWaiters ||= new Map()).set(entry.file, resolve);
+    if (!window.atlasDiagram) window.atlasDiagram = (name, payload) => window.atlasDiagramWaiters.get(name)?.(payload);
+    const script = document.createElement('script');
+    script.src = entry.file; script.onload = () => script.remove(); script.onerror = () => { script.remove(); reject(new Error('Could not load ' + entry.file)); };
+    document.head.append(script);
+  }).then(inflateAside).then(buffer => { lazyDiagrams.set(entry.id, JSON.parse(new TextDecoder().decode(buffer))); }, error => { entry.loading = null; throw error; });
+}
+function loadDiagrams(id) { return Promise.all(diagramEntries(id).map(loadDiagram)); }
+function diagramsFor(id) {
+  if (original.diagrams) return original.diagrams.filter(d => d.subjects ? d.subjects.includes(id) : d.main === id || d.parts.some(p => p.concept === id));
+  return diagramEntries(id).map(e => lazyDiagrams.get(e.id)).filter(Boolean);
+}
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
@@ -607,7 +621,7 @@ function zoomable(fig, opts = {}) {
 }
 
 function renderDiagrams(id, parent, win) {
-  if (!original.diagrams && diagramsPending(id)) { const serial = panelSerial, sk = element('span', '', parent, 'skeleton figure'); loadDiagrams().then(() => { sk.remove(); if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => sk.remove()); return; }
+  if (diagramsPending(id)) { const serial = panelSerial, sk = element('span', '', parent, 'skeleton figure'); loadDiagrams(id).then(() => { sk.remove(); if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => sk.remove()); return; }
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
@@ -617,9 +631,9 @@ function renderDiagrams(id, parent, win) {
     return;
   }
   if (!win) return;
-  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  sideDiagram(win, list, id, list.length > 0);
   for (const d of list) {
-    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const row = button('', () => { sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
     element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
   }
@@ -770,6 +784,17 @@ function closeConceptWin(i) {
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
   if (last) frontWin(last);
 }
+// Until the reader resizes it, a diagram window is only as tall as its figures and captions (never taller than it started).
+function fitDiagramHeight(dw) {
+  if (dw._manual || dw.hidden) return;
+  const body = dw.querySelector('.diagram-body'), bar = dw.querySelector('header'); if (!body || !bar) return;
+  const f = body.style.flex, h = body.style.height; body.style.flex = 'none'; body.style.height = 'auto';
+  const need = Math.ceil(bar.offsetHeight + body.offsetHeight);
+  body.style.flex = f; body.style.height = h;
+  const max = dw._maxH || (dw._maxH = dw.offsetHeight);
+  const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max));
+  if (Math.abs(target - dw.offsetHeight) > 1) dw.style.height = target + 'px';
+}
 // The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
 function sideDiagram(win, list, id, open, asked) {
   let dw = win._diagram;
@@ -785,23 +810,23 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(560, r.height)); // height is only a starting guess: fitDiagramHeight trims it to the figure
     const spot = placeDiagram(null, win, win._i, width, height);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
-    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    button('×', () => { dw.hidden = true; closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
-    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
-    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
+    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: el => { el._manual = true; clampInto(el); }, enabled: () => !mobile.matches });
+    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { dw.querySelectorAll('figure.diagram').forEach(fitParts); fitDiagramHeight(dw); if (dw._sized && dw._manual) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
-  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) { const fig = buildDiagram(d, id, body), ctl = fig.querySelector('.zoom-ctl'); if (ctl) { fig.classList.add('ctl-out'); fig.append(ctl); } } dw._id = id; /* zoom buttons sit beside the caption, never over a label */ }
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { fitDiagramHeight(dw); clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
@@ -1246,9 +1271,10 @@ function openSearch() {
       const seen = new Set(rows.map(r => r.i));
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
-      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => locate(r.i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
+      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
     }
-    input.addEventListener('input', update);
+    input.addEventListener('input', () => { expandPanel(); update(); });
+    input.closest('.search-field').addEventListener('click', expandPanel);
     input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (e.key === 'Enter') list.firstElementChild?.click(); else list.firstElementChild?.focus(); } });
     update();
   }
@@ -1305,7 +1331,7 @@ function toggleShortcuts(show = !shortcutList) {
 }
 document.addEventListener('keydown', e => {
   const typing = e.target.matches('input,textarea,[contenteditable]');
-  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); expandPanel(); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
   if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }

@@ -3,6 +3,7 @@ import argparse
 import base64
 import gzip
 import hashlib
+import html as html_lib
 import json
 import re
 from pathlib import Path
@@ -280,14 +281,25 @@ def build():
             name_ = "evidence-" + hashlib.sha256(packed.encode()).hexdigest()[:20] + ".js"
             (dist / name_).write_bytes(f'window.atlasEvidence("{name_}","{packed}");\n'.encode())
             shard_files.append((first, name_))
-        # Diagram links carry their figure images, so they get their own lazy file, loaded only for a concept that has one.
+        # Each diagram is its own lazy file (its overlay SVG and parts), fetched only for a concept that lists it. A third-party
+        # figure image leaves the SVG as a static file with its bytes unchanged; the SVG then points at that file by name.
         diagrams = full.pop("diagrams", [])
-        diagram_ids = sorted(({d.get("main") for d in diagrams} | {p.get("concept") for d in diagrams for p in d["parts"]}) - {None})
-        diagrams_text = pack(dump(diagrams))
-        diagrams_name = "diagrams-" + hashlib.sha256(diagrams_text.encode()).hexdigest()[:20] + ".js"
-        (dist / diagrams_name).write_bytes(f'window.atlasDiagrams("{diagrams_text}");\n'.encode())
-        evidence_tag = (f'<script id="atlas-diagrams" type="application/gzip-lazy" data-src="{diagrams_name}" '
-                        f'data-ids="{",".join(diagram_ids)}"></script>') if diagrams else ""
+        diagram_index = []
+        for d in diagrams:
+            def externalise(match):
+                raw = base64.b64decode(match.group(2), validate=True)
+                image = "diagram-" + hashlib.sha256(raw).hexdigest()[:20] + "." + {"jpeg": "jpg", "svg+xml": "svg"}.get(match.group(1), match.group(1))
+                (dist / image).write_bytes(raw)
+                return f'href="{image}"'
+            d["svg"] = re.sub(r'href="data:image/([a-z+]+);base64,([A-Za-z0-9+/=]+)"', externalise, d["svg"])
+            file_text = pack(dump(d))
+            file_name = "diagram-" + hashlib.sha256(file_text.encode()).hexdigest()[:20] + ".js"
+            (dist / file_name).write_bytes(f'window.atlasDiagram("{file_name}","{file_text}");\n'.encode())
+            # same rule the shell uses to decide which concepts list a diagram
+            concepts = d["subjects"] if d.get("subjects") else sorted(({d.get("main")} | {p.get("concept") for p in d["parts"]}) - {None})
+            diagram_index.append({"id": d["id"], "file": file_name, "concepts": concepts})
+        evidence_tag = ('<script id="atlas-diagrams" type="application/gzip-lazy" data-index="'
+                        + html_lib.escape(json.dumps(diagram_index, separators=(",", ":")), quote=True) + '"></script>') if diagrams else ""
         evidence = (f'<script id="atlas-evidence" type="application/gzip-lazy" data-first="{",".join(f for f, _ in shard_files)}" '
                     f'data-files="{",".join(n for _, n in shard_files)}"></script>')
         html = html.replace('<script id="atlas-data" type="application/json">' + payload,
