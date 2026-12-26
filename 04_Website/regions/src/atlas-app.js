@@ -1309,7 +1309,7 @@ function openSearch(quiet = false) {
     input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (e.key === 'Enter') list.firstElementChild?.click(); else list.firstElementChild?.focus(); } });
     update();
   }
-  if (quiet) return;
+  if (quiet === true) return;
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
 
