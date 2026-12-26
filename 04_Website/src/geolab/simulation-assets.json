@@ -95,6 +95,62 @@
           "supports": "Review of meander models."
         }
       ]
+    },
+    {
+      "id": "geolab.longshore-drift",
+      "kind": "simulation",
+      "title": "Longshore Drift Lab",
+      "version": "1.0.0",
+      "entry": "longshore-drift-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000836"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002409"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000737"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000465"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000860"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "One-line shoreline model: the whole beach profile moves together, so only shoreline position is tracked.",
+        "Transport is Q0 sin 2(alpha - theta) with Q0 = 200 000 m3/yr, an illustrative value not calibrated to any beach. Local angle difference is clamped at 45 degrees.",
+        "Waves are constant in height and direction: no refraction or diffraction, no tides, storms, seasons, cross-shore transport or sea-level change.",
+        "A groyne blocks all transport until the updrift shoreline reaches its tip, then passes everything. Real groynes leak partly and cause rip currents.",
+        "Updrift boundary is fed by a straight-beach supply; the downdrift end is open. Time is in model years and the seaward direction is drawn exaggerated."
+      ],
+      "sources": [
+        {
+          "title": "Hanson, H., GENESIS - A Generalized Shoreline Change Numerical Model, Journal of Coastal Research 5(1), 1-27",
+          "url": "https://journals.flvc.org/jcr/article/download/77829/75269/81504",
+          "supports": "Shoreline continuity equation with berm height plus closure depth, Q = Q0 sin(2 alpha), the diffusion form with epsilon = 2 Q0/(D_B + D_c), and the groyne condition. Credits the one-line model to Pelnard-Considere (1956). The page gives the year as 1988; the journal volume suggests 1989."
+        },
+        {
+          "title": "Pelnard-Considere (1956), Essai de theorie de l'evolution des formes de rivage en plage de sable et de galets, 4th Journees de l'Hydraulique, Question III, Rapport 1, 289-298",
+          "url": "https://journals.flvc.org/jcr/article/download/77829/75269/81504",
+          "supports": "Origin of the one-line model and the groyne accumulation solution. Citation text taken from Hanson's reference list; the original paper was not read."
+        },
+        {
+          "title": "CoastalWiki, Littoral drift and shoreline modelling",
+          "url": "https://www.coastalwiki.org/wiki/Littoral_drift_and_shoreline_modelling",
+          "supports": "One-line continuity equation with porosity, transport proportional to sin 2 alpha_b, and the CERC formula."
+        }
+      ]
     }
   ]
 }

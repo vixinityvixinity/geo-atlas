@@ -172,8 +172,10 @@ def lab_files(site, records):
         if asset["kind"] != "simulation":
             continue
         legacy = asset.get("legacy_target", {}).get("legacy_id")
-        entries = [lab["entry"] for lab in labs if legacy and
-                   {"namespace": "tgeo.viewer", "id": legacy} in lab["conceptRefs"]]
+        nodes = {n.lower() for n in asset.get("nodes", [])}
+        entries = [lab["entry"] for lab in labs if (legacy and
+                   {"namespace": "tgeo.viewer", "id": legacy} in lab["conceptRefs"]) or
+                   (not legacy and nodes and nodes <= {r["id"].lower() for r in lab["conceptRefs"] if r["namespace"] == "tgeo.core"})]
         if len(entries) != 1 or not re.fullmatch(r"[\w-]+\.html", entries[0]):
             raise ValueError(f"Unresolved GeoLab mapping for {asset['id']}")
         launches[asset["id"]] = "geolab/" + entries[0]
@@ -232,6 +234,7 @@ def build():
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
         embedded = json.loads(payload)
         embedded.pop("diagrams", None)  # diagram links are a separate layer (03_Atlas_Core/visuals/links), validated by 08_Tools/diagrams/links.py
+        embedded.pop("text_links", None)  # in-text concept links ride with each concept's text shard
         embedded.pop("owner_articles", None)  # owner article layer is separate from Core data (03_Atlas_Core/articles)
         if embedded != dict(records, manifest=core):
             raise ValueError("Embedded data differs from Core")
@@ -261,10 +264,14 @@ def build():
         # files (sorted by concept id), fetched only for the concept being opened. The type is not application/gzip:
         # the shell inflates a file on demand.
         full = json.loads(payload)
+        text_links = full.pop("text_links", {})
         heavy = split_startup(full)
         for key, fields in STARTUP_FIELDS.items():
             if [dict(a, **b) for a, b in zip(full[key], heavy[key], strict=True)] != records[key]:
                 raise ValueError(f"Startup split lost {key} data")
+        for row in heavy["concepts"]:
+            if row["id"] in text_links:
+                row["description_links"] = text_links[row["id"]]
         def dump(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         shard_files = []

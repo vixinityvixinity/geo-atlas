@@ -36,8 +36,8 @@ def nice(name):
     return name.strip()
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
+def compute(cap=8, names_only_from=None):
+    """Return (proposals, drops, concepts-by-id). cap=None keeps every filtered name."""
     concepts = json.loads(CONCEPTS.read_text(encoding="utf-8"))
     taken = defaultdict(set)  # folded name -> concepts that own it as label/alias
     for c in concepts:
@@ -45,7 +45,7 @@ def main():
         for al in c.get("aliases", []): taken[fold(al)].add(c["id"])
     raw = defaultdict(list)  # concept -> [(name, source)]
     mined = PROP / "mined.json"
-    if mined.exists():
+    if mined.exists() and names_only_from != "wikipedia_redirect":
         for p in json.loads(mined.read_text(encoding="utf-8"))["proposals"]: raw[p["concept"]].append((p["alias"], "own_description"))
     red = PROP / "redirects-raw.json"
     if red.exists():
@@ -59,26 +59,52 @@ def main():
         c = by.get(cid)
         if not c: continue
         label = c["label"]["en"]; fl = fold(label); base = fold(re.sub(r"\s*\([^)]*\)\s*$", "", label))
+        own = {fold(x) for x in c.get("aliases", [])}
+        if names_only_from:  # judge mode: names already applied from this source are not "already aliases"
+            own = {f for f in own if f not in prov_names(cid)}
         for name, src in items:
             name = nice(name); f = fold(name)
             if not f or JUNK.search(name) or len(name) > 40 or len(name.split()) > 4: drops["shape"] += 1; continue
             if f in (fl, base) or stem(f) in (stem(fl), stem(base)): drops["same_as_label"] += 1; continue
-            if f in {fold(x) for x in c.get("aliases", [])}: drops["already_alias"] += 1; continue
+            if f in own: drops["already_alias"] += 1; continue
             if taken.get(f, set()) - {cid}: drops["other_concept_name"] += 1; continue
             cand[cid].setdefault(f, (name, src)); claims[f].add(cid)
-    out, n = [], 0
+    out = []
     for cid, d in cand.items():
         kept = [(nm, s) for f, (nm, s) in d.items() if len(claims[f]) == 1]
         drops["ambiguous"] += len(d) - len(kept)
         kept.sort(key=lambda x: (len(x[0]), x[0]))
-        for nm, s in kept[:8]:
-            out.append({"concept": cid, "label": by[cid]["label"]["en"], "alias": nm, "source": s, "status": "provisional"}); n += 1
-        drops["over_cap"] += max(0, len(kept) - 8)
+        lim = kept if cap is None else kept[:cap]
+        for nm, s in lim:
+            out.append({"concept": cid, "label": by[cid]["label"]["en"], "alias": nm, "source": s, "status": "provisional"})
+        if cap is not None: drops["over_cap"] += max(0, len(kept) - cap)
     out.sort(key=lambda x: (x["concept"], x["alias"]))
+    return out, dict(drops), by
+
+
+_PROV = None
+
+
+def prov_names(cid):
+    """Folded names that earlier runs added to this concept from Wikipedia redirects (so a rerun can judge them again)."""
+    global _PROV
+    if _PROV is None:
+        _PROV = defaultdict(set)
+        if PROV.exists():
+            for p in json.loads(PROV.read_text(encoding="utf-8"))["aliases"]:
+                if p["source"] == "wikipedia_redirect": _PROV[p["concept"]].add(fold(p["alias"]))
+    return _PROV[cid]
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
+    out, drops, by = compute(8)
+    n = len(out)
     PROP.mkdir(parents=True, exist_ok=True)
-    (PROP / "candidates.json").write_text(json.dumps({"proposals": out, "dropped": dict(drops)}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(n, "candidates for", len({o['concept'] for o in out}), "concepts; dropped", dict(drops))
+    (PROP / "candidates.json").write_text(json.dumps({"proposals": out, "dropped": drops}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(n, "candidates for", len({o['concept'] for o in out}), "concepts; dropped", drops)
     if a.apply:
+        concepts = list(by.values())
         prov = json.loads(PROV.read_text(encoding="utf-8")) if PROV.exists() else {"status_note": "Provisional alias names for search; not reviewed.", "aliases": []}
         have = {(p["concept"], fold(p["alias"])) for p in prov["aliases"]}
         added = 0

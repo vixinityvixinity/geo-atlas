@@ -48,7 +48,7 @@ for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.
 const assetsBy = new Map(), aliases = new Map(), legacyIds = new Map();
 let sources, categories;
 function prepareInspector() {
-  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}');
+  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}'); // release build: asset id -> lab file
   for (const asset of original.assets || []) {
     const file = packagedLabs[asset.id];
     const a = file ? { ...asset, file, status: 'integrated' } : asset;
@@ -482,7 +482,9 @@ function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
   const pending = !evidenceReady(concept.id) && !description?.en;
-  element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
+  const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
+  if (textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
+  else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
@@ -605,13 +607,13 @@ function zoomable(fig, opts = {}) {
 }
 
 function renderDiagrams(id, parent, win) {
-  if (!original.diagrams && diagramsPending(id)) { const serial = panelSerial; loadDiagrams().then(() => { if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => {}); return; }
+  if (!original.diagrams && diagramsPending(id)) { const serial = panelSerial, sk = element('span', '', parent, 'skeleton figure'); loadDiagrams().then(() => { sk.remove(); if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => sk.remove()); return; }
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
-    for (const d of list) d === lifted ? dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)) : inlineDiagram(d, id, parent);
+    for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
     return;
   }
   if (!win) return;
@@ -619,8 +621,20 @@ function renderDiagrams(id, parent, win) {
   for (const d of list) {
     const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-    element('span', d.title, row);
+    element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
   }
+}
+// Late-content placeholders. They fade in only after 150 ms (CSS), so content that arrives at once never shows one.
+function skeletonLines(parent) { const box = element('div', '', parent, 'skeleton-lines'); box.setAttribute('aria-busy', 'true'); for (let k = 0; k < 4; k++) element('span', '', box, 'skeleton'); return box; }
+// GeoLab as a picture, like a diagram: a still of the simulation that opens the lab. Nothing runs until it is tapped.
+function labTile(asset, parent) {
+  const stem = asset.file.replace(/^geolab\//, '').replace(/\.html$/, '');
+  const tile = button('', () => openLab(asset), parent, 'lab-tile'); tile.setAttribute('aria-label', 'Open ' + asset.caption_en + ', an interactive simulation');
+  const poster = element('span', '', tile, 'poster');
+  for (const theme of ['light', 'dark']) { const img = element('img', '', poster, theme); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 500; img.onload = () => img.classList.add('ready'); img.onerror = () => img.remove(); img.src = 'geolab/posters/' + stem + '-' + theme + '.webp'; }
+  element('span', 'GeoLab', poster, 'media-tag'); element('span', '', poster, 'play');
+  const cap = element('span', '', tile, 'cap'); element('span', asset.caption_en, cap); element('small', 'Interactive simulation · tap to run', cap);
+  return tile;
 }
 
 // ---------------------------------------------------------------- desktop: concept windows
@@ -635,7 +649,7 @@ function freeArea() {
 }
 function frontWin(w) {
   for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
-  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ;
+  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ; if (w._lab) w._lab.style.zIndex = topZ;
 }
 // ---- Smart placement: nothing is hard-coded to a corner. Every new window scores candidate rectangles and takes the best:
 // a heavy penalty for covering the clicked node (plus padding), penalties for overlapping open windows or the docked Browse
@@ -672,7 +686,7 @@ function layoutRect(e) { // where the window rests, ignoring any entry animation
 }
 function obstacles(except) {
   const out = [];
-  for (const w of conceptWins.values()) for (const e of [w, w._diagram]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  for (const w of conceptWins.values()) for (const e of [w, w._diagram, w._lab]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
   if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
   return out;
 }
@@ -739,6 +753,7 @@ function openConceptWin(i) {
     placeConcept(w, i, width, height);
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
+    makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
@@ -750,7 +765,7 @@ function openConceptWin(i) {
 }
 function closeConceptWin(i) {
   const w = conceptWins.get(i); if (!w) return;
-  closePeek(); w._diagram?.remove(); w.remove(); conceptWins.delete(i);
+  closePeek(); w._diagram?.remove(); closeLabsOf(w); w.remove(); conceptWins.delete(i);
   if (world.selected === i) world.select(-1, { silent: true });
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
   if (last) frontWin(last);
@@ -780,6 +795,7 @@ function sideDiagram(win, list, id, open, asked) {
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
+    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
@@ -980,6 +996,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   });
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
+    if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
     if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
   });
@@ -1010,6 +1027,7 @@ function floatInspector() {
 if (!mobile.matches) {
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
+  makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
@@ -1047,7 +1065,7 @@ function peek(part, g, here) {
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
     const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
     peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
-    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part, .tl')) closePeek(); }, true);
   }
   document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
   peekPart = part; peekCard.dataset.here = here;
@@ -1093,8 +1111,6 @@ function renderDetail(i, into, win) {
   if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
-  const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
-  if (labs.length) { const actions = element('div', '', panelContent, 'actions'); for (const a of labs) button('Open ' + a.caption_en, () => openLab(a), actions); }
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
@@ -1106,9 +1122,12 @@ function renderDetail(i, into, win) {
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
-      renderDiagrams(n.id, ov, win); // the diagram leads, the description follows
       showArticle(n.id, ov);
-      showDefinition(c, ov);
+      showDefinition(c, ov); // text first; then diagrams (tagged) and the GeoLab still, in a slot that keeps its place while they load
+      const media = element('div', '', ov, 'media-slot');
+      renderDiagrams(n.id, media, win);
+      const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
+      for (const a of labs) labTile(a, media);
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
@@ -1235,12 +1254,6 @@ function openSearch() {
   }
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
-function openLab(asset) {
-  const frame = document.createElement('iframe');
-  frame.id = 'labFrame'; frame.title = 'Dune Wind Lab'; frame.src = asset.file;
-  $('labDialog').append(frame); $('labDialog').showModal();
-}
-$('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
@@ -1291,7 +1304,6 @@ function toggleShortcuts(show = !shortcutList) {
   for (const [keys, what] of SHORTCUTS) { const row = element('p', '', shortcutList); element('kbd', keys, row); element('span', what, row); }
 }
 document.addEventListener('keydown', e => {
-  if ($('labDialog').open) return;
   const typing = e.target.matches('input,textarea,[contenteditable]');
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
   if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }

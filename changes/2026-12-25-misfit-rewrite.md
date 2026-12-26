@@ -1,0 +1,2 @@
+## Rewrite descriptions flagged as wrong sense or too generic
+Added `08_Tools/descriptions/misfit_rewrite.py` and paid-run job `misfit-rewrite`: for the 48 concepts the Haiku misfit check flagged, drafts a new sourced description from the suggested Wikipedia page (verdict reason as intended sense, old text not offered as a source), Haiku sentence-checks it, and applies provisionally with the old text kept in `supersedes`. Candidates only until merged.
