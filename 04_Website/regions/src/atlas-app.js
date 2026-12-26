@@ -768,19 +768,35 @@ function openConceptWin(i) {
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
     makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
-    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
+    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); noteSel(i); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
   }
   w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
-  frontWin(w);
+  frontWin(w); noteSel(i);
   sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
   panNodeClear(i); // after the diagram window has found its place too
 }
+// Selection trail: deselecting returns to the concept that was selected before, and the camera stays unless that node is off screen.
+const selTrail = [];
+function noteSel(i) { const k = selTrail.indexOf(i); if (k >= 0) selTrail.splice(k, 1); selTrail.push(i); }
+function stepBack(cur = world.selected) {
+  const k = selTrail.indexOf(cur); if (k >= 0) selTrail.splice(k, 1);
+  let prev = -1; while (selTrail.length) { const c = selTrail.pop(); if (conceptWins.has(c) && c !== cur) { prev = c; break; } }
+  if (prev < 0) { renderBrowse(true); return; } // nothing earlier: just deselect, the camera stays where it is
+  world.select(prev, { silent: true }); noteSel(prev); frontWin(conceptWins.get(prev));
+  const p = world.position(prev), r = canvas.getBoundingClientRect(), m = 48;
+  if (p.x < m || p.y < m || p.x > r.width - m || p.y > r.height - m) world.flyTo({ ...world.worldPosition(prev), z: world.camera.z }); // interruptible spring, same zoom
+  syncChrome();
+}
 function closeConceptWin(i) {
   const w = conceptWins.get(i); if (!w) return;
+  const t = selTrail.indexOf(i); if (t >= 0) selTrail.splice(t, 1);
   closePeek(); w._diagram?.remove(); closeLabsOf(w); w.remove(); conceptWins.delete(i);
-  if (world.selected === i) world.select(-1, { silent: true });
+  if (world.selected === i) { // the selection goes back to the previous concept, if one is still open; the camera stays
+    const prev = [...selTrail].reverse().find(c => conceptWins.has(c));
+    if (prev !== undefined) { world.select(prev, { silent: true }); noteSel(prev); } else world.select(-1, { silent: true });
+  }
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
   if (last) frontWin(last);
 }
@@ -1221,10 +1237,12 @@ canvas.addEventListener('touchend', e => {
 }, { passive: false });
 world.on('select', i => {
   if (i >= 0 && model.nodes[i]) {
+    if (!mobile.matches) noteSel(i);
     detail(i);
     if (!world.state.gpu || !mobile.matches) syncInset(); // setSheet already synced the phone inset
     world.flyTo({ ...world.worldPosition(i), z: Math.max(world.camera.z, 0.9) });
   } else if (i < 0 && mobile.matches) { setSheet(false); syncInset(); }
+  else if (i < 0) stepBack(selTrail[selTrail.length - 1]); // desktop: clicking off a node goes back to the one before it
 });
 world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidden = true; return; } tip.textContent = en(model.nodes[i]); tip.style.left = p.x + 'px'; tip.style.top = p.y + 'px'; tip.hidden = false; });
 
@@ -1285,7 +1303,7 @@ function openSearch() {
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
 { const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
 $('searchTrigger').onclick = openSearch;
-$('browseBack').onclick = () => { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
+$('browseBack').onclick = () => { if (!mobile.matches && world.selected >= 0) return stepBack(); focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
 $('reset').onclick = () => {
   if (!model) return;
   if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
@@ -1332,7 +1350,7 @@ function toggleShortcuts(show = !shortcutList) {
 document.addEventListener('keydown', e => {
   const typing = e.target.matches('input,textarea,[contenteditable]');
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); expandPanel(); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
-  if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
+  if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if (!$('search') && !mobile.matches && world.selected >= 0) stepBack(); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }
   else if (e.key === '?') { e.preventDefault(); toggleShortcuts(); }
