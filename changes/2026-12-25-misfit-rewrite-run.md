@@ -1,0 +1,2 @@
+## Provisional rewrites of 35 misfit descriptions
+Ran job `misfit-rewrite` ($0.34): 35 of 48 flagged descriptions rewritten from a Wikipedia page, sentence-checked, provisional, old text kept in `supersedes`. 13 failed the check and keep their old text (incl. Areal extent, Accretion, Sabkha, Bayhead, Endosphere, Competence). Water pan, Vorticity and Plietesials passed but only re-used the same wrong-sense page, so they were reverted.
