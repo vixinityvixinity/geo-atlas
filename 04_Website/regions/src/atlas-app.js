@@ -562,6 +562,20 @@ function fitParts(fig) {
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
   }
 }
+let annotationLoader;
+function attachInk(fig, d) {
+  // Classic script also works for the file:// preview. Share one request across figures.
+  annotationLoader ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'annotations.js';
+    script.onload = () => resolve(window.AtlasAnnotations);
+    script.onerror = () => { annotationLoader = null; reject(); };
+    document.head.append(script);
+  });
+  annotationLoader.then(ink => {
+    if (fig.isConnected) ink.attach(fig, d, { zoomable, element, button });
+  }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
+}
 function buildDiagram(d, id, parent, opts) {
   const fig = element('figure', '', parent, 'diagram');
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
@@ -576,6 +590,7 @@ function buildDiagram(d, id, parent, opts) {
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
   }
   requestAnimationFrame(() => fitParts(fig));
+  attachInk(fig, d);
   return fig;
 }
 // Scale a figure: pinch, ctrl/trackpad wheel or the +/− buttons; drag to pan when zoomed; double-tap/click resets.
@@ -587,8 +602,14 @@ function zoomable(fig, opts = {}) {
   view.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true); // a pan or pinch is not a tap
   const apply = (anim) => {
     const w = view.clientWidth, h = view.clientHeight;
-    s = clamp(s, 1, 6); tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
-    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    s = clamp(s, 1, 6);
+    // In a full-height editor, exclude the SVG's letterboxing from the pan range.
+    const box = svg.viewBox.baseVal;
+    const k = opts.direct ? Math.min(w / box.width, h / box.height) : 0;
+    const dx = k ? Math.min(w * (s - 1), (w - k * box.width) * s) / 2 : 0;
+    const dy = k ? Math.min(h * (s - 1), (h - k * box.height) * s) / 2 : 0;
+    tx = clamp(tx, w - w * s + dx, -dx); ty = clamp(ty, h - h * s + dy, -dy);
+    svg.style.transition = anim && !opts.direct && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
   };
@@ -608,16 +629,28 @@ function zoomable(fig, opts = {}) {
   });
   view.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); moved = true; zoomAt(pinch.s * d / pinch.d / s, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    if (pinch && pts.size >= 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (opts.direct) { tx += cx - pinch.cx; ty += cy - pinch.cy; pinch.cx = cx; pinch.cy = cy; }
+      moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
+    }
     else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
+    if (opts.direct && pts.size === 1) {
+      const [p] = pts.values();
+      pan = { x: p.x - tx, y: p.y - ty, sx: p.x, sy: p.y };
+    }
     if (moved) { quiet = true; return; }
     if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  new ResizeObserver(() => apply()).observe(view);
+  if (opts.direct) view.addEventListener('lostpointercapture', e => { if (pts.has(e.pointerId)) up(e); });
+  const observer = new ResizeObserver(() => apply());
+  observer.observe(view);
+  return () => observer.disconnect();
 }
 
 function renderDiagrams(id, parent, win) {

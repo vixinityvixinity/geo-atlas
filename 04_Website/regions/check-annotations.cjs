@@ -1,0 +1,167 @@
+// Synthetic Pencil, coalesced samples and simultaneous touches. No physical Pencil required.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium, webkit } = require('playwright');
+const backend = require('./test-backend.cjs');
+const url = pathToFileURL(path.join(__dirname, 'dist/index.html')).href;
+const portrait = { width: 820, height: 1180 };
+const landscape = { width: 1180, height: 820 };
+const split = { width: 375, height: 780 };
+
+(async () => {
+  const browser = process.env.ATLAS_WEBKIT === '1' ? await webkit.launch() : await chromium.launch(backend.launch);
+  try {
+    const page = await browser.newPage({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' });
+    const errors = [], requests = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', req => requests.push(req.url()));
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'storage', { value: { persist: async () => false } });
+    });
+    await backend.navigate(page, url);
+    await page.waitForFunction(() => window.__atlas?.model);
+    assert(!requests.some(s => s.includes('annotations.')), 'no ink assets on the map');
+    const dialog = page.locator('.ink-editor');
+    const control = name => dialog.getByRole('button', { name, exact: true });
+    const count = () => dialog.locator('.ink-stroke').count();
+    async function open() {
+      await page.evaluate(() => __atlas.locate('G003546'));
+      await page.locator('.ink-open:visible, .diagram-thumb:visible').first().waitFor();
+      if (!await page.locator('.ink-open:visible').count()) await page.locator('.diagram-thumb:visible').first().click();
+      await page.locator('.ink-open:visible').first().click();
+      await dialog.locator('.ink-tools:not([inert])').waitFor();
+      assert.match(await dialog.locator('.ink-warning').innerText(), /may clear/);
+    }
+    async function gesture(events) {
+      await dialog.locator('.zoom-view').evaluate((view, events) => {
+        const m = view.querySelector('svg').getScreenCTM();
+        for (const [type, x, y, pointerId = 1, pointerType = 'pen', width = 1, coalesced] of events) {
+          const make = (x, y) => {
+            const p = new DOMPoint(x, y).matrixTransform(m);
+            const sample = new PointerEvent('pointer' + type, {
+              bubbles: true, cancelable: true, isPrimary: pointerId !== 3, pointerType, pointerId,
+              width, clientX: p.x, clientY: p.y, pressure: .75
+            });
+            // WebKit derives synthetic tilt from altitude even with explicit tilt in the constructor.
+            Object.defineProperties(sample, { tiltX: { value: 20 }, tiltY: { value: 10 } });
+            return sample;
+          };
+          const event = make(x, y);
+          if (coalesced) Object.defineProperty(event, 'getCoalescedEvents', { value: () => [make(...coalesced), event] });
+          view.dispatchEvent(event);
+        }
+      }, events);
+    }
+    async function aligned() {
+      // Compare the first ink dot with an independent meet-fit of the 937 × 910 artwork.
+      const error = await dialog.locator('.ink-stroke path').first().evaluate(path => {
+        const svg = path.closest('svg'), r = svg.getBoundingClientRect();
+        const k = Math.min(r.width / 937, r.height / 910);
+        const mark = path.getBBox();
+        const dot = new DOMPoint(mark.x + mark.width/2, mark.y + mark.height/2).matrixTransform(path.getScreenCTM());
+        return Math.hypot(dot.x - (r.left + r.width/2 + (455 - 937/2)*k),
+          dot.y - (r.top + r.height/2 + (402.5 - 910/2)*k));
+      });
+      assert(error < 1, 'ink drift ' + error);
+    }
+    async function layout(size) {
+      await page.setViewportSize(size);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert(await dialog.evaluate(el => [...el.querySelectorAll('button')].every(btn => {
+        const r = btn.getBoundingClientRect();
+        return !r.width || (r.width >= 44 && r.height >= 44 && r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight);
+      })), 'toolbar fits at ' + size.width);
+      await aligned();
+    }
+    async function exportJSON() {
+      await control('Ink options').click();
+      const download = page.waitForEvent('download');
+      await control('Export all annotations').click();
+      const chunks = [];
+      for await (const data of await (await download).createReadStream()) chunks.push(data);
+      return JSON.parse(Buffer.concat(chunks).toString());
+    }
+    async function importJSON(data, message) {
+      await dialog.locator('input[type=file]').setInputFiles({
+        name: 'ink.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
+      });
+      await dialog.locator('.ink-status').getByText(message).waitFor();
+    }
+    await open();
+    const firstRequests = requests.length;
+    await gesture([['down', 400, 300, 2, 'touch'], ['up', 420, 320, 2, 'touch']]);
+    assert.equal(await count(), 0);
+    await gesture([['down', 420, 400], ['move', 460, 400, 1, 'pen', 1, [440, 405]], ['up', 490, 400]]);
+    await layout(portrait);
+    await control('Zoom into diagram').click();
+    await aligned();
+    const scale = () => dialog.locator('.zoom-view svg').evaluate(svg => svg.getScreenCTM().a);
+    const before = await scale();
+    await gesture([['down', 400, 400, 2, 'touch'], ['down', 490, 400, 3, 'touch'],
+      ['move', 530, 400, 3, 'touch'], ['up', 530, 400, 3, 'touch'], ['up', 400, 400, 2, 'touch']]);
+    assert(await scale() > before);
+    await aligned();
+    const left = async () => (await dialog.locator('.zoom-view svg').boundingBox()).x;
+    const x = await left();
+    await gesture([['down', 400, 400, 2, 'touch'], ['move', 420, 400, 2, 'touch'], ['up', 420, 400, 2, 'touch']]);
+    assert(await left() > x);
+    await layout(landscape);
+    await layout(split);
+    await layout(portrait);
+    await control('Highlighter').click();
+    await control('Yellow').click();
+    await gesture([['down', 440, 470], ['up', 490, 470]]);
+    await control('Stroke eraser').click();
+    await gesture([['down', 450, 370], ['up', 450, 440]]);
+    assert.equal(await count(), 1);
+    await control('Undo').click();
+    assert.equal(await count(), 2);
+    await control('Redo').click();
+    assert.equal(await count(), 1);
+    await control('Undo').click();
+    await control('Hide ink').click();
+    assert(await dialog.locator('.ink-drawing').isHidden());
+    await control('Show ink').click();
+    assert.equal(requests.length, firstRequests, 'drawing stays local');
+    const backup = await exportJSON();
+    assert.equal(backup.version, 1);
+    const first = backup.strokes.find(s => s.tool === 'pen');
+    assert.deepEqual(first.target, { kind: 'diagram', id: 'VIS-A001' });
+    assert.equal(first.points.length, 4);
+    assert(Math.abs(first.points[1][0]-440) < .1 && Math.abs(first.points[1][1]-405) < .1);
+    assert.deepEqual(first.points[1].slice(2), [.75, 20, 10]);
+    await control('Done').click();
+    await page.locator('.ink-overlay .ink-stroke').first().waitFor({ state: 'attached' });
+    await page.reload();
+    await page.waitForFunction(() => window.__atlas?.model);
+    await open();
+    await aligned();
+    assert.equal(await count(), 2);
+    await control('Stroke eraser').click();
+    await gesture([['down', 450, 400], ['up', 450, 400]]);
+    assert.equal(await count(), 1);
+    await importJSON(backup, '1 stroke added.');
+    assert.equal(await count(), 2);
+    const extra = { ...first, id: 'a'.repeat(32), target: { kind: 'diagram', id: 'VIS-A002' } };
+    await importJSON({ version: 1, strokes: [extra, extra, { ...first, color: '#dc283e' }] }, '1 stroke added.');
+    await importJSON(backup, '0 strokes added.');
+    await importJSON({ version: 1, strokes: [extra, {}] }, /Couldn’t import/);
+    const merged = await exportJSON();
+    assert.equal(merged.strokes.length, 3);
+    for (const s of [...backup.strokes, extra]) assert.deepEqual(merged.strokes.find(r => r.id === s.id), s);
+    await control('Ink options').click();
+    await dialog.getByRole('switch').check();
+    await control('Ink options').click();
+    await control('Pen').click();
+    await gesture([['down', 420, 400, 2, 'touch', 70], ['up', 420, 400, 2, 'touch', 70],
+      ['down', 420, 400, 2, 'touch'], ['down', 460, 400, 3, 'touch'], ['up', 460, 400, 3, 'touch'], ['up', 420, 400, 2, 'touch']]);
+    assert.equal(await count(), 2);
+    await gesture([['down', 420, 400, 2, 'touch'], ['up', 460, 400, 2, 'touch']]);
+    assert.equal(await count(), 3);
+    await dialog.locator('.zoom-view').click();
+    assert.equal(await count(), 4);
+    assert.deepEqual(errors, []);
+    console.log('Diagram ink, gestures, layout, history, IndexedDB and backup merge passed');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

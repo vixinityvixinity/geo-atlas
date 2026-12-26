@@ -81,6 +81,9 @@ html = (html.replace("<!-- labs -->", json.dumps(labs, ensure_ascii=False).repla
         .replace("<!-- world -->", world_script.replace("</script", "<\\/script"))
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
+# Keep the editor (including styles and persistence) off the map startup path.
+for name in ("annotations.js", "annotations.css"):
+    shutil.copyfile(src / name, output / name)
 shutil.copytree(site / "src" / "geolab", output / "geolab", dirs_exist_ok=True)
 posters = output / "geolab" / "posters"  # stills of each lab (06_GeoLab/Shell/poster.cjs); loaded lazily by the concept panel
 posters.mkdir(exist_ok=True)
