@@ -54,6 +54,25 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   await page.keyboard.press('Escape');
   await pen('mousePressed', empty.x, empty.y); await wait(page, 80); await pen('mouseReleased', empty.x, empty.y); await wait(page, 600);
   assert.equal(await page.locator('.quick').count(), 0, 'short tap leaves it closed');
+  // 3b. reaching a concept by browsing subsections folds the column too, and closing the last window returns to that subsection
+  await page.evaluate(() => { const a = __atlas; a.openSearch(); document.getElementById('browseBack').click(); });
+  const sub = await page.evaluate(() => { const m = __atlas.model; const l = m.nodes.find(n => n.parent >= 0 && m.nodes[n.parent].parent >= 0 && !m.nodes.some(c => c.parent === n.i)); return l ? l.parent : -1; });
+  assert.ok(sub >= 0, 'a sub-heading with a leaf exists');
+  {
+    await page.evaluate(i => __atlas.focusOn(i), sub);
+    assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false, 'opening a subsection does not fold');
+    const title = await page.evaluate(() => document.querySelector('#panelContent h2').textContent);
+    const leaf = await page.evaluate(i => { const m = __atlas.model; return m.nodes.find(n => n.parent === i && !m.nodes.some(c => c.parent === n.i))?.i ?? -1; }, sub);
+    assert.ok(leaf >= 0, 'a leaf exists');
+    {
+      await page.evaluate(i => __atlas.locate(i), leaf);
+      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), true, 'reaching a concept folds the column');
+      assert.ok(await page.locator('#search').isVisible(), 'search bar shows while folded');
+      while (await page.locator('.win-close').count()) await page.locator('.win-close').first().click();
+      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false);
+      assert.equal(await page.evaluate(() => document.querySelector('#panelContent h2').textContent), title, 'back at the subsection');
+    }
+  }
   assert.deepEqual(errors, []);
   console.log('quick find: ok'); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
