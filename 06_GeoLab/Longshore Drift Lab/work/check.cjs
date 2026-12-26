@@ -6,6 +6,7 @@ const {chromium}=require('playwright');const path=require('path');const assert=r
   const ctx=await b.newContext({viewport:vp,deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>m.type()==='error'&&errs.push(m.text()));
   await pg.goto('file://'+path.resolve(__dirname,'../outputs/longshore-drift-lab.html'));
+  await pg.$eval('#c',e=>e.scrollIntoView({block:'center'}));await pg.waitForTimeout(100);
   const box=await pg.$eval('#c',e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}});
   assert(box.h>=150,name+' stage height '+box.h);
   // tap shore near the left third to add a groyne
