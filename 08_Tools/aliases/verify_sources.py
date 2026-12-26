@@ -21,6 +21,17 @@ SRC = ROOT / "03_Atlas_Core/proposals/aliases-sources"
 ABBR = re.compile(r"^[A-Z0-9][A-Za-z0-9.\-]{0,3}$")
 
 
+def inflection(f):
+    """Plural/singular and -es/-ies variants of a folded name, so 'loesses' or 'landslides' count as the label itself."""
+    out = {f}
+    if f.endswith("ies"): out.add(f[:-3] + "y")
+    if f.endswith("es"): out.add(f[:-2])
+    if f.endswith("s"): out.add(f[:-1])
+    out |= {f + "s", f + "es"}
+    if f.endswith("y"): out.add(f[:-1] + "ies")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
     raw = json.loads((SRC / "sources-raw.json").read_text(encoding="utf-8"))
@@ -50,7 +61,8 @@ def main():
             name = disp[cid][f]
             if not name[:1].isupper() and not name.islower(): pass
             if len(name) > 40 or len(name.split()) > 4 or "," in name or B.JUNK.search(name): stats["shape"] += 1; continue
-            if f in (fl, base) or B.stem(f) in (B.stem(fl), B.stem(base)): stats["same_as_label"] += 1; continue
+            if f in (fl, base) or B.stem(f) in (B.stem(fl), B.stem(base)) or inflection(f) & inflection(fl) or inflection(f) & inflection(base):
+                stats["same_as_label"] += 1; continue
             if f in have: stats["already_alias"] += 1; continue
             if taken.get(f, set()) - {cid}: stats["other_concept_name"] += 1; continue
             if ABBR.match(name) and name.upper() == name: abbrs.append({"concept": cid, "label": label, "alias": name, "evidence": sorted(kinds)}); stats["abbreviation"] += 1; continue
