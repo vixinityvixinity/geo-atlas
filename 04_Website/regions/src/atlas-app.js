@@ -331,7 +331,9 @@ let foldedFromBrowse = false;
 const collapsePanel = () => {
   if (mobile.matches) return;
   if (!$('search')) { foldedFromBrowse = true; openSearch(true); }
+  if (inspector.classList.contains('collapsed')) return;
   inspector.classList.add('collapsed');
+  world.resize(); // the map is wider now: the camera and the new windows should see that at once, not a frame later
 };
 const expandPanel = () => inspector.classList.remove('collapsed');
 function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
@@ -709,7 +711,7 @@ function layoutRect(e) { // where the window rests, ignoring any entry animation
 function obstacles(except) {
   const out = [];
   for (const w of conceptWins.values()) for (const e of [w, w._diagram, w._lab]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
-  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); const o = { l: r.left, r: r.right, t: r.top, b: r.bottom }; out.push(o); if (inspector.classList.contains('collapsed')) out.push(o, o, o); } // the folded bar floats over the map: keep windows well clear of it
   return out;
 }
 function scoreRect(c, a, node, others, want) {
@@ -766,6 +768,7 @@ function openConceptWin(i) {
   let w = conceptWins.get(i);
   if (!w) {
     if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
+    collapsePanel(); // before placing: the map takes the column's width
     w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
     const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
     button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
@@ -774,7 +777,6 @@ function openConceptWin(i) {
     const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
     placeConcept(w, i, width, height);
     conceptWins.set(i, w);
-    collapsePanel();
     draggable(w, 'concept', bar, null, false);
     makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); noteSel(i); });
@@ -1233,6 +1235,7 @@ function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
   if (i === undefined || i < 0) return;
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
+  collapsePanel(); // fold first, so the camera and the new windows see the widened map
   const fly = () => world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
   if (!mobile.matches) { nodeBias = { x: 0, y: 0 }; fly(); } // desktop: start the camera first, so the new windows know where the node will end up
   detail(i);
