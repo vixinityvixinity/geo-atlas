@@ -16878,33 +16878,6 @@
     }
   },
   {
-    "id": "R000801",
-    "from": "G000402",
-    "to": "G000404",
-    "type": "exemplifies",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.8,
-    "visibility": "provisional",
-    "justification": "Zero volume per unit time denotes no flow, making ratios meaningful.",
-    "references": [
-      "M"
-    ],
-    "context_claims": [
-      "C000168"
-    ],
-    "link_review": {
-      "set": "links-astra-v1",
-      "proposal": 807,
-      "by": "claude-sonnet-5-5 API review of Astra proposal, provisional self-review",
-      "relevance_level": 4,
-      "confidence": "medium",
-      "retyped": true,
-      "swapped": false
-    }
-  },
-  {
     "id": "R000802",
     "from": "G000402",
     "to": "G000020",
@@ -18034,30 +18007,6 @@
     "strength": null,
     "visibility": "provisional",
     "justification": "Discharge --modulates (variable to affected process)--> Irrigation",
-    "external_evidence": [
-      {
-        "url": "https://doi.org/10.1061/(ASCE)0733-9437(2007)133:4(342)",
-        "quote_sha256": "793736769e5e54cce5a71649ed7b0facefbb981f945b530c24a577ea5788e573",
-        "kind": "doi"
-      }
-    ],
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "fill_provisional_01",
-    "source_batch": "gapfill-01"
-  },
-  {
-    "id": "R000845",
-    "provisional_id": "TGR-4ff521531f",
-    "from": "G000525",
-    "to": "G000816",
-    "type": "modulates",
-    "evidence": [],
-    "origin": "supplemental",
-    "scientific_status": "pending",
-    "strength": null,
-    "visibility": "provisional",
-    "justification": "Duration --modulates (variable to affected process)--> Irrigation",
     "external_evidence": [
       {
         "url": "https://doi.org/10.1061/(ASCE)0733-9437(2007)133:4(342)",
@@ -38207,30 +38156,6 @@
     "source_batch": "batch-02"
   },
   {
-    "id": "R001685",
-    "provisional_id": "TGR-208fa6a42b",
-    "from": "G001867",
-    "to": "G000070",
-    "type": "is_type_of",
-    "evidence": [],
-    "origin": "supplemental",
-    "scientific_status": "pending",
-    "strength": null,
-    "visibility": "provisional",
-    "justification": "Volcanic explosivity index --is_type_of (subtype to broader class)--> Scale",
-    "external_evidence": [
-      {
-        "url": "https://en.wikipedia.org/w/index.php?oldid=1380834975",
-        "quote_sha256": "ebf7d3a9e180c7e9a75de270538655e9c1912753f45a675e9a0007c99257b958",
-        "kind": "wikipedia"
-      }
-    ],
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "fill_provisional_01",
-    "source_batch": "batch-02"
-  },
-  {
     "id": "R001686",
     "provisional_id": "TGR-1a834a9038",
     "from": "G001867",
@@ -53870,30 +53795,6 @@
       {
         "url": "https://en.wikipedia.org/w/index.php?oldid=1368051345",
         "quote_sha256": "049ebff7c9bd3ffb618863b7e0aeb9f9c0e4e0da2b1effa62c1d327ae5adc048",
-        "kind": "wikipedia"
-      }
-    ],
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "fill_provisional_01",
-    "source_batch": "batch-04"
-  },
-  {
-    "id": "R002338",
-    "provisional_id": "TGR-e05ac0d05e",
-    "from": "G002814",
-    "to": "G000070",
-    "type": "is_type_of",
-    "evidence": [],
-    "origin": "supplemental",
-    "scientific_status": "pending",
-    "strength": null,
-    "visibility": "provisional",
-    "justification": "TORRO scale --is_type_of (subtype to broader class)--> Scale",
-    "external_evidence": [
-      {
-        "url": "https://en.wikipedia.org/w/index.php?oldid=1390430240",
-        "quote_sha256": "5562e0d864b228ef73d91b3ec2c10dc03911e0140183a5882a9b5a1f82a7979d",
         "kind": "wikipedia"
       }
     ],
@@ -94780,25 +94681,6 @@
       "set": "enrich-links-v1",
       "model": "claude-sonnet-5-5",
       "confidence": "H"
-    }
-  },
-  {
-    "id": "R004249",
-    "from": "G000519",
-    "to": "G001211",
-    "type": "measures",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "enrich_links_01",
-    "link_review": {
-      "set": "enrich-links-v1",
-      "model": "claude-sonnet-5-5",
-      "confidence": "M"
     }
   },
   {
