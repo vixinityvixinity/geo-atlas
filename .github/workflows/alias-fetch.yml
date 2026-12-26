@@ -4,6 +4,10 @@ name: Fetch synonym candidates
 # Never merges, never writes main.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "redirects (default) or sources (Wikipedia lead names + Wikidata aliases, confirm model suggestions)"
+        default: redirects
 
 permissions:
   contents: write
@@ -22,8 +26,13 @@ jobs:
       - name: Fetch redirects, build and apply
         run: |
           set -euo pipefail
-          python -B -X utf8 08_Tools/aliases/fetch_redirects.py --pause 1.5
-          python -B -X utf8 08_Tools/aliases/build_aliases.py --apply
+          if [ "${{ inputs.mode }}" = "sources" ]; then
+            python -I -B -X utf8 08_Tools/aliases/fetch_sources.py --pause 1.2
+            python -I -B -X utf8 08_Tools/aliases/verify_sources.py --apply
+          else
+            python -B -X utf8 08_Tools/aliases/fetch_redirects.py --pause 1.5
+            python -B -X utf8 08_Tools/aliases/build_aliases.py --apply
+          fi
           (cd 05_Renderer && python -B -X utf8 build.py)
           cp 03_Atlas_Core/data/concepts.json 05_Renderer/data/concepts.json
           (cd 05_Renderer && python -B -X utf8 build.py)
