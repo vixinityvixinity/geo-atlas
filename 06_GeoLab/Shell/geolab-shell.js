@@ -1,21 +1,28 @@
-/* GeoLab shell 0.1. Dock open/close and drag, inline scrubbers. Labs keep their own simulation code and element ids. */
+/* GeoLab shell 0.2. Theme, dock open/close, inline scrubbers. Labs keep their own simulation code and element ids.
+   Labs read theme colours with GL.v('--stage') or GL.p(light,dark) and redraw on the 'gltheme' event. */
 (function(){'use strict';
-var dock=document.querySelector('.gl-dock');if(!dock)return;
-var grip=dock.querySelector('.gl-grip'),root=document.querySelector('.gl');
-function wide(){return root.getBoundingClientRect().width>=46*16}
-function setOpen(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))}
+var GL=window.GL={theme:'',cache:{},v:function(n){return this.cache[n]||(this.cache[n]=getComputedStyle(document.documentElement).getPropertyValue(n).trim())},p:function(l,d){return GL.theme==='dark'?d:l}};
+function host(){try{var p=window.parent;if(p&&p!==window){var t=p.document.documentElement.dataset.theme;if(t==='dark'||t==='light')return t}}catch(e){}return null}
+var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),forced=null;
+function pick(){return forced||host()||(mq&&mq.matches?'dark':'light')}
+function apply(){var t=pick();if(t===GL.theme)return;GL.theme=t;GL.cache={};document.documentElement.dataset.theme=t;window.dispatchEvent(new Event('gltheme'))}
+try{var p=window.parent;if(p&&p!==window)new MutationObserver(function(){forced=null;apply()}).observe(p.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(){apply()});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='tgeo-theme'&&(d.theme==='dark'||d.theme==='light')){forced=d.theme;apply()}});
+apply();
+
+var dock=document.querySelector('.gl-dock');
+if(dock){
+var grip=dock.querySelector('.gl-grip');
+var setOpen=function(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))};
 grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
 var start=null;
-grip.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY,l:dock.offsetLeft,t:dock.offsetTop,moved:false};grip.setPointerCapture(e.pointerId)});
-grip.addEventListener('pointermove',function(e){if(!start)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;
- if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
- if(wide()&&start.moved){var r=root.getBoundingClientRect();dock.style.left=Math.max(0,Math.min(r.width-dock.offsetWidth,start.l+dx))+'px';dock.style.top=Math.max(0,Math.min(r.height-dock.offsetHeight,start.t+dy))+'px';dock.style.bottom='auto'}});
+grip.addEventListener('pointerdown',function(e){start={y:e.clientY};grip.setPointerCapture(e.pointerId)});
 grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
- if(!start.moved)setOpen(!dock.classList.contains('open'));
- else if(!wide()){if(dy<-24)setOpen(true);else if(dy>24)setOpen(false)}
- start=null});
+ if(dy<-24)setOpen(true);else if(dy>24)setOpen(false);else setOpen(!dock.classList.contains('open'));start=null});
+grip.addEventListener('pointercancel',function(){start=null});
 grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
-
+}
 /* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
 document.querySelectorAll('.gl-scrub').forEach(function(s){
  var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';

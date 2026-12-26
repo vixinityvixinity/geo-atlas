@@ -393,17 +393,20 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .owner-article p, .owner-article li { line-height: 1.55; }
 /* GeoLab hosted in the atlas: the lab window is a diagram window, so it inherits dragging, resizing and clamping */
 .lab-window .lab-body, .lab-card .lab-body { flex: 1; min-height: 0; display: flex; }
-.lab-frame { flex: 1; width: 100%; border: 0; background: #fff; border-radius: 0 0 inherit inherit; }
+.lab-frame { flex: 1; width: 100%; border: 0; background: var(--paper); border-radius: 0 0 inherit inherit; }
 .lab-open { margin-right: .4rem; }
 .labs-tool { position: absolute; z-index: 2000; right: .9rem; top: .9rem; min-height: 40px; padding: 0 .9rem; border-radius: 999px; font-weight: 600; border: 0; color: inherit; cursor: pointer; }
 .labs-menu { position: absolute; z-index: 2001; right: .9rem; top: 3.5rem; display: flex; flex-direction: column; min-width: 220px; padding: .35rem; border-radius: 16px; animation: nudge .3s cubic-bezier(.23, 1, .32, 1); }
 .labs-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: .55rem .75rem; border: 0; background: none; color: inherit; border-radius: 10px; text-align: left; cursor: pointer; }
 .labs-item:hover, .labs-item:focus-visible { background: #8883; } .labs-item span { font-size: .75rem; opacity: .65; }
-.lab-card { position: fixed; left: 0; right: 0; bottom: 0; height: 58dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; overflow: hidden; transition: height .32s cubic-bezier(.23, 1, .32, 1); }
-.lab-card.full { height: 100dvh; border-radius: 0; }
-.lab-card > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem .5rem .3rem 1rem; position: relative; }
-.lab-grab { position: absolute; left: 50%; top: 6px; width: 40px; height: 5px; margin-left: -20px; border: 0; border-radius: 3px; background: #8886; padding: 0; }
-.lab-card > header b { margin-top: .6rem; }
+.lab-card { position: fixed; left: 0; right: 0; bottom: 0; height: 100dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; overflow: hidden; will-change: transform; }
+.lab-card.is-full { border-radius: 0; }
+.lab-card .lab-body { padding-bottom: var(--lab-hide, 0px); } /* the lower part sits off screen while half open; the lab lays out for what is visible */
+.lab-card > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem .5rem .3rem 1rem; position: relative; touch-action: none; user-select: none; -webkit-user-select: none; min-height: 48px; }
+.lab-card.dragging { box-shadow: 0 -14px 40px rgba(0, 0, 0, .3); }
+.lab-grab { position: absolute; left: 50%; top: 0; width: 72px; height: 22px; margin-left: -36px; background: none; cursor: grab; }
+.lab-grab::after { content: ""; position: absolute; left: 16px; top: 8px; width: 40px; height: 5px; border-radius: 3px; background: #8886; }
+body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .18s ease-out; } /* the concept sheet waits behind the lab instead of peeking over its edge */.lab-card > header b { margin-top: .6rem; }
 @media (max-width: 779px) { .lab-window { display: none; } .labs-tool { top: 4.2rem; } .labs-menu { top: 7.3rem; } }
 
 /* Edge and corner resize hit areas (desktop windows); invisible, the cursor says what they do. */
@@ -419,3 +422,31 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 @media (max-width: 760px), (pointer: coarse) { .rz { display: none; } }
 .inspector .rz { display: none; }
 .workspace.floating .inspector .rz { display: block; }
+
+/* Media in a concept: text first, then tagged diagrams, then the GeoLab still. Slots reserve their height so late content never moves the text. */
+.media-slot { display: block; }
+.media-tag { display: inline-flex; align-items: center; gap: .3rem; font-size: .66rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.media-slot .diagram { position: relative; }
+.media-slot .diagram > .media-tag { position: absolute; z-index: 2; top: .45rem; left: .5rem; padding: .18rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: none; pointer-events: none; }
+.diagram-thumb .media-tag { margin-left: auto; }
+.lab-tile { position: relative; display: block; width: 100%; margin: .9rem 0 .4rem; padding: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-align: left; background: var(--surface); color: inherit; cursor: pointer; }
+.lab-tile .poster { position: relative; display: block; aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.lab-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease-out; }
+.lab-tile img.ready { opacity: 1; }
+:root:not([data-theme="dark"]) .lab-tile img.dark, :root[data-theme="dark"] .lab-tile img.light { display: none; }
+.lab-tile .media-tag { position: absolute; z-index: 2; top: .45rem; left: .5rem; padding: .18rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--paper) 82%, transparent); }
+.lab-tile .play { position: absolute; z-index: 2; right: .7rem; bottom: .7rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); box-shadow: 0 2px 10px rgba(0, 0, 0, .25); transition: transform .16s ease-out; }
+.lab-tile .play::after { content: ""; margin-left: 3px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--ink); }
+.lab-tile:active .play { transform: scale(.93); }
+.lab-tile .cap { display: flex; flex-direction: column; gap: 1px; padding: .55rem .8rem .65rem; font-size: .86rem; font-weight: 600; }
+.lab-tile .cap small { font-weight: 450; color: var(--muted); font-size: .74rem; }
+/* Skeletons appear only if content is still missing after 150 ms, so a quick arrival never flashes a placeholder. */
+.skeleton { display: block; border-radius: 10px; background: color-mix(in srgb, var(--muted) 16%, transparent); opacity: 0; animation: skIn .2s ease-out 150ms forwards, skPulse 1.4s ease-in-out 350ms infinite; }
+.skeleton-lines { display: grid; gap: .55rem; margin: .2rem 0 .8rem; }
+.skeleton-lines .skeleton { height: .9rem; }
+.skeleton-lines .skeleton:last-child { width: 62%; }
+.skeleton.figure { aspect-ratio: 16 / 10; margin: .9rem 0 .4rem; }
+@keyframes skIn { to { opacity: 1; } }
+@keyframes skPulse { 50% { filter: brightness(1.12); } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: skIn .01s linear 150ms forwards; } .lab-tile img { transition: none; } }
+body.lab-up .labs-tool, body.lab-up .labs-menu { display: none; }
