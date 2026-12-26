@@ -49,7 +49,7 @@ def main():
         for f, kinds in d.items():
             name = disp[cid][f]
             if not name[:1].isupper() and not name.islower(): pass
-            if len(name) > 40 or len(name.split()) > 4 or B.JUNK.search(name): stats["shape"] += 1; continue
+            if len(name) > 40 or len(name.split()) > 4 or "," in name or B.JUNK.search(name): stats["shape"] += 1; continue
             if f in (fl, base) or B.stem(f) in (B.stem(fl), B.stem(base)): stats["same_as_label"] += 1; continue
             if f in have: stats["already_alias"] += 1; continue
             if taken.get(f, set()) - {cid}: stats["other_concept_name"] += 1; continue

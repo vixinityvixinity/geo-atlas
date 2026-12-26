@@ -101,19 +101,14 @@ def main():
         for i in range(0, len(pend), 50):
             chunk = pend[i:i + 50]
             res = {st["pages"][t]["resolved"]: t for t in chunk}
-            d = get(WD, {"action": "wbgetentities", "format": "json", "sites": "enwiki", "props": "aliases|labels",
+            d = get(WD, {"action": "wbgetentities", "format": "json", "sites": "enwiki", "props": "aliases|sitelinks", "sitefilter": "enwiki",
                          "languages": "en", "normalize": 1, "titles": "|".join(res)}, soft=True)
             if d is None:
                 st["wd_skipped"] = True; print("wikidata unreachable; skipped", file=sys.stderr); break
-            found = {}
             for e in (d.get("entities") or {}).values():
-                if "sitelinks" in e or e.get("title"):
-                    found[e.get("title", "")] = e
-            for e in (d.get("entities") or {}).values():
-                tt = e.get("title")
+                tt = ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")
                 if tt in res:
-                    al = [x["value"] for x in (e.get("aliases") or {}).get("en", [])]
-                    st["pages"][res[tt]]["wikidata"] = al
+                    st["pages"][res[tt]]["wikidata"] = [x["value"] for x in (e.get("aliases") or {}).get("en", [])]
             for rt, t in res.items():
                 if st["pages"][t]["wikidata"] is None: st["pages"][t]["wikidata"] = []
             save(); time.sleep(a.pause)
