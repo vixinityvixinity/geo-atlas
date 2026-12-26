@@ -103,6 +103,7 @@ jobs:
           node 04_Website/regions/check-provisional.cjs
           node 04_Website/regions/check-theme.cjs
           node 04_Website/regions/check-diagram-layout.cjs
+          node 04_Website/regions/check-annotations.cjs
           python -B -X utf8 08_Tools/descriptions/text_links.py check
           node 04_Website/regions/check-textlinks.cjs
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then node 04_Website/regions/check-touch.cjs; fi

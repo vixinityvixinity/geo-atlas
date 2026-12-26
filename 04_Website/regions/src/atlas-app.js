@@ -6,7 +6,7 @@ const readCore = () => JSON.parse($('atlas-data').textContent);
 let original = firstBase ? null : readCore();
 const preview = Boolean(original?.staged);
 const knowledge = original?.staged?.knowledge || [];
-const mobile = matchMedia('(max-width: 779px)');
+const mobile = matchMedia('(max-width: 1024px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const workspace = $('workspace'), inspector = $('inspector'), sheetToggle = $('sheetToggle'), panel = $('panel'), panelContent = $('panelContent');
 const canvas = $('map');
@@ -329,6 +329,8 @@ const collapsePanel = () => { if (!mobile.matches && $('search')) inspector.clas
 const expandPanel = () => inspector.classList.remove('collapsed');
 function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
+  sheetClose.hidden = true;
+  if (mobile.matches) { sheetConcept = -1; sheetHistory.length = 0; sheetDiagram = null; }
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
   setPanel(f ? en(f) : 'Browse');
@@ -562,10 +564,27 @@ function fitParts(fig) {
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
   }
 }
+let annotationLoader;
+function attachInk(fig, d) {
+  // Classic script also works for the file:// preview. Share one request across figures.
+  annotationLoader ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'annotations.js';
+    script.onload = () => resolve(window.AtlasAnnotations);
+    script.onerror = () => { annotationLoader = null; reject(); };
+    document.head.append(script);
+  });
+  annotationLoader.then(ink => {
+    if (fig.isConnected) ink.attach(fig, d, { zoomable, element, button });
+  }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
+}
+// View state only. All representations of the same diagram use its own ID.
+const diagramViews = new Map();
 function buildDiagram(d, id, parent, opts) {
   const fig = element('figure', '', parent, 'diagram');
+  fig.dataset.diagram = d.id;
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
-  zoomable(fig, opts);
+  zoomable(fig, { ...opts, diagram: d.id });
   const cap = element('figcaption', d.title + ' · ', fig);
   if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   else cap.append('original drawing, not to scale');
@@ -576,6 +595,7 @@ function buildDiagram(d, id, parent, opts) {
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
   }
   requestAnimationFrame(() => fitParts(fig));
+  attachInk(fig, d);
   return fig;
 }
 // Scale a figure: pinch, ctrl/trackpad wheel or the +/− buttons; drag to pan when zoomed; double-tap/click resets.
@@ -584,58 +604,119 @@ function zoomable(fig, opts = {}) {
   const view = document.createElement('div'); view.className = 'zoom-view'; fig.prepend(view); view.append(svg);
   const ctl = element('div', '', view, 'zoom-ctl');
   let s = 1, tx = 0, ty = 0, pts = new Map(), pinch = null, pan = null, moved = false, lastTap = 0, quiet = false;
+  let lastWidth = 0, lastHeight = 0;
   view.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true); // a pan or pinch is not a tap
   const apply = (anim) => {
     const w = view.clientWidth, h = view.clientHeight;
-    s = clamp(s, 1, 6); tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
-    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    if (!w || !h) return;
+    lastWidth = w; lastHeight = h;
+    s = clamp(s, 1, 6);
+    // In a full-height editor, exclude the SVG's letterboxing from the pan range.
+    const box = svg.viewBox.baseVal;
+    const k = opts.direct ? Math.min(w / box.width, h / box.height) : 0;
+    const dx = k ? Math.min(w * (s - 1), (w - k * box.width) * s) / 2 : 0;
+    const dy = k ? Math.min(h * (s - 1), (h - k * box.height) * s) / 2 : 0;
+    tx = clamp(tx, w - w * s + dx, -dx); ty = clamp(ty, h - h * s + dy, -dy);
+    svg.style.transition = anim && !opts.direct && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
+    if (opts.diagram) diagramViews.set(opts.diagram, { s, x: tx / w, y: ty / h });
   };
-  const zoomAt = (f, cx, cy, anim) => { const r = view.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6); tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim); };
+  const zoomAt = (f, cx, cy, anim) => {
+    const r = view.getBoundingClientRect(), k = opts.direct ? view.clientWidth / r.width : 1;
+    const x = (cx - r.left) * k, y = (cy - r.top) * k, ns = clamp(s * f, 1, 6);
+    tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim);
+  };
   const reset = () => { s = 1; tx = ty = 0; apply(true); };
   const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
-  view._zoom = { get s() { return s; }, zoomAt, reset }; // a host (the phone card) can drive pinch itself
+  view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
+  const localPoint = e => {
+    const k = opts.direct ? view.clientWidth / view.getBoundingClientRect().width : 1;
+    return { x: e.clientX, y: e.clientY, k };
+  };
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl')) return;
-    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    quiet = false; const point = localPoint(e); pts.set(e.pointerId, point); moved = false;
     if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
-    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
+    else if (pts.size === 1) pan = { x: e.clientX * point.k - tx, y: e.clientY * point.k - ty, sx: e.clientX, sy: e.clientY };
   });
   view.addEventListener('pointermove', e => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); moved = true; zoomAt(pinch.s * d / pinch.d / s, (a.x + b.x) / 2, (a.y + b.y) / 2); }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
+    if (!pts.has(e.pointerId)) return;
+    const point = localPoint(e); pts.set(e.pointerId, point);
+    if (pinch && pts.size >= 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (opts.direct) { tx += (cx - pinch.cx) * point.k; ty += (cy - pinch.cy) * point.k; pinch.cx = cx; pinch.cy = cy; }
+      moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
+    }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
+    if (opts.direct && pts.size === 1) {
+      const [p] = pts.values();
+      pan = { x: p.x * p.k - tx, y: p.y * p.k - ty, sx: p.x, sy: p.y };
+    }
     if (moved) { quiet = true; return; }
     if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  new ResizeObserver(() => apply()).observe(view);
+  if (opts.direct) view.addEventListener('lostpointercapture', e => { if (pts.has(e.pointerId)) up(e); });
+  function restore() {
+    if (!view.clientWidth || !view.clientHeight) return;
+    const saved = diagramViews.get(opts.diagram);
+    if (saved) {
+      s = saved.s; tx = saved.x * view.clientWidth; ty = saved.y * view.clientHeight;
+    } else if (lastWidth && lastHeight) {
+      tx *= view.clientWidth / lastWidth; ty *= view.clientHeight / lastHeight;
+    }
+    apply();
+  }
+  view._zoom.restore = restore;
+  const observer = new ResizeObserver(restore);
+  observer.observe(view);
+  return () => observer.disconnect();
 }
 
 function renderDiagrams(id, parent, win) {
-  if (diagramsPending(id)) { const serial = panelSerial, sk = element('span', '', parent, 'skeleton figure'); loadDiagrams(id).then(() => { sk.remove(); if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => sk.remove()); return; }
+  if (diagramsPending(id)) {
+    const sk = element('span', '', parent, 'skeleton figure');
+    loadDiagrams(id).then(() => {
+      sk.remove();
+      if (parent.isConnected && Boolean(win) !== mobile.matches) renderDiagrams(id, parent, win);
+    }).catch(() => sk.remove());
+    return;
+  }
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
     for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
+    const active = parent.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
+    if (active) requestAnimationFrame(() => { if (active.isConnected) panel.scrollTop += active.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8; });
     return;
   }
   if (!win) return;
-  sideDiagram(win, list, id, list.length > 0);
+  const returning = list.some(d => d.id === sheetDiagram);
+  sideDiagram(win, list, id, list.length > 0 && (!win._folded || returning), returning);
   for (const d of list) {
-    const row = button('', () => { sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const row = button('', () => {
+      win._folded = false;
+      sideDiagram(win, list, id, true, true);
+      const figure = win._diagram?.querySelector('figure[data-diagram="' + d.id + '"]');
+      if (figure) {
+        figure.parentElement.scrollTop = figure.offsetTop - figure.parentElement.offsetTop;
+        figure.querySelector('.zoom-view')._zoom.restore();
+      }
+    }, parent, 'diagram-thumb');
+    row.dataset.diagram = d.id;
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-    element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
+    element('span', d.title, row); element('span', 'Open', row, 'media-tag');
   }
 }
 // Late-content placeholders. They fade in only after 150 ms (CSS), so content that arrives at once never shows one.
@@ -737,9 +818,9 @@ function placeConcept(w, i, width, height) {
   w._sized = false; w.style.width = width + 'px'; w.style.height = height + 'px';
   placeAt(w, b, node);
 }
-function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
+function placeDiagram(dw, win, i, width, height, requested) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
   const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
-  const widths = [...new Set([width, Math.max(320, Math.min(width, 560)), 320])].filter(v => v <= a.right - a.left);
+  const widths = [...new Set([width, Math.min(width, 560), Math.min(width, 320)])].filter(v => v <= a.right - a.left);
   for (const w of widths) {
     const h = Math.min(height, a.bottom - a.top), shrink = (width - w) * 0.2;
     for (const dy of [0, -80, 80, -160, 160]) for (const side of ['l', 'r']) {
@@ -752,6 +833,13 @@ function placeDiagram(dw, win, i, width, height) { // adjacent to its concept wi
   const gapTo = (l, t, w, h) => Math.hypot(Math.max(0, r.left - (l + w), l - r.right), Math.max(0, r.top - (t + h), t - r.bottom));
   for (const w of widths) { const h = Math.min(height, a.bottom - a.top);
     for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
+  // An explicitly opened diagram must leave its own concept readable.
+  // If the node is in the way, panNodeClear can move it at the current zoom.
+  if (requested) {
+    const beside = cands.filter(c => (c.r <= r.left - g || c.l >= r.right + g) &&
+      c.l >= a.left && c.r <= a.right && c.t >= a.top && c.b <= a.bottom);
+    if (beside.length) return bestRect(beside, a, node, others, null);
+  }
   return bestRect(cands, a, node, others, null);
 }
 function openConceptWin(i) {
@@ -810,13 +898,18 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(560, r.height)); // height is only a starting guess: fitDiagramHeight trims it to the figure
-    const spot = placeDiagram(null, win, win._i, width, height);
+    const compact = matchMedia('(any-pointer: coarse)').matches;
+    const preferred = compact ? clamp(innerWidth * .31, 280, 380) : 720;
+    const width = Math.min(size?.w || preferred, a.right - a.left);
+    const height = compact ? Math.min(innerHeight * .55, size?.h || 480) : Math.max(220, Math.min(560, r.height));
+    const spot = placeDiagram(null, win, win._i, width, height, asked);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
-    button('×', () => { dw.hidden = true; closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
-    element('div', '', dw, 'diagram-body');
+    button('×', () => foldDiagram(win), bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    const images = element('div', '', dw, 'diagram-body');
+    dw._activeDiagram = list[0].id;
+    images.addEventListener('scroll', () => { dw._activeDiagram = visibleDiagram(dw) || dw._activeDiagram; });
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
@@ -826,7 +919,56 @@ function sideDiagram(win, list, id, open, asked) {
   const body = dw.querySelector('.diagram-body');
   if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) { const fig = buildDiagram(d, id, body), ctl = fig.querySelector('.zoom-ctl'); if (ctl) { fig.classList.add('ctl-out'); fig.append(ctl); } } dw._id = id; /* zoom buttons sit beside the caption, never over a label */ }
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { fitDiagramHeight(dw); clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+  if (open) {
+    dw.hidden = false; dw.style.zIndex = ++topZ;
+    const active = body.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
+    requestAnimationFrame(() => {
+      if (!dw.isConnected || dw.hidden || mobile.matches) return;
+      fitDiagramHeight(dw); clampInto(dw);
+      if (asked && world.selected === win._i) panNodeClear(win._i);
+      if (active) body.scrollTop = active.offsetTop - body.offsetTop;
+      body.querySelectorAll('figure.diagram').forEach(fig => {
+        fig.querySelector('.zoom-view')._zoom.restore();
+        fitParts(fig);
+      });
+    });
+  }
+}
+
+function foldDiagram(win) {
+  const dw = win._diagram;
+  if (!dw || dw.hidden) return;
+  closePeek();
+  const from = dw.getBoundingClientRect(), id = visibleDiagram(dw) || dw.querySelector('figure')?.dataset.diagram;
+  const thumb = win.querySelector('.diagram-thumb[data-diagram="' + id + '"]');
+  win._folded = true;
+  sheetDiagram = null;
+  dw.hidden = true;
+  if (!thumb) return;
+  thumb.closest('details')?.setAttribute('open', '');
+  thumb.scrollIntoView({ block: 'nearest' });
+  thumb.focus({ preventScroll: true });
+  if (reduced.matches) return;
+  // Animate a noninteractive copy. The real window keeps its scroll and zoom.
+  const r = thumb.querySelector('.thumb-svg').getBoundingClientRect();
+  const copy = dw.cloneNode(true);
+  copy.inert = true; copy.hidden = false;
+  Object.assign(copy.style, { position: 'fixed', left: from.x + 'px', top: from.y + 'px',
+    translate: 'none', transformOrigin: '0 0', pointerEvents: 'none', zIndex: ++topZ });
+  document.body.append(copy);
+  copy.animate([{ transform: 'none' }, { transform: 'translate(' + (r.x-from.x) + 'px,' + (r.y-from.y)
+    + 'px) scale(' + r.width/from.width + ',' + r.height/from.height + ')', opacity: .35 }],
+    { duration: 210, easing: 'ease-out' }).finished.finally(() => copy.remove());
+}
+function visibleDiagram(host) {
+  const bounds = host.getBoundingClientRect();
+  let best = 0, id = null;
+  for (const f of host.querySelectorAll('figure[data-diagram]')) {
+    const r = f.getBoundingClientRect();
+    const h = Math.min(r.bottom, bounds.bottom, innerHeight) - Math.max(r.top, bounds.top, 0);
+    if (h > best) { id = f.dataset.diagram; best = h; }
+  }
+  return id;
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
@@ -844,6 +986,7 @@ function haptic() { // Android vibrates; iOS Safari has no vibrate(), but toggli
 }
 function inlineDiagram(d, id, parent, before) {
   const fig = buildDiagram(d, id, parent); if (before) before.replaceWith(fig);
+  fig.style.setProperty('--figure-aspect', aspectOf(d));
   fig.classList.add('inline');
   const view = fig.querySelector('.zoom-view'); if (!view) return fig;
   const lift = button('', e => { e.stopPropagation(); liftDiagram(d, id, fig); }, view, 'lift');
@@ -877,7 +1020,7 @@ function liftDiagram(d, id, fig, pointerId, at) {
   pipPrefs.tucked = null; pipPrefs.w = clamp(r.width / innerWidth, PIP_MIN, pipMax());
   showPip([d], id); pipPos.x = r.left - 4; pipPos.y = r.top - 4; placePip();
   if (pointerId !== undefined && at) pip._grab(pointerId, at); // the finger keeps dragging the card it just lifted
-  else { setPipWidth(pipMax(), true); savePip(); } // it comes out at full size; making it smaller is the reader's call
+  else { setPipWidth(liftWidth(), true); savePip(); }
 }
 function dockDiagram() {
   if (!pip) return; closePeek(); pip.hidden = true; pip.classList.remove('lifted');
@@ -893,6 +1036,8 @@ function loadPrefSafe(k) { try { return JSON.parse(localStorage.getItem(k)) || {
 function savePip() { try { localStorage.setItem('tgeo.pip', JSON.stringify(pipPrefs)); } catch {} }
 function aspectOf(d) { const m = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(d.svg); return m ? +m[2] / +m[1] : .7; }
 const PIP_MIN = .3, pipMax = () => (innerWidth - 20) / innerWidth;
+// Leave room to move the card in Split View. Double-tap still expands it.
+function liftWidth() { return Math.min(pipMax(), 310 / innerWidth, .68, innerHeight * .48 / (pip._aspect * innerWidth)); }
 const pipZoom = () => pip && pip.querySelector('.zoom-view')?._zoom;
 function showPip(list, id, keep) {
   pipList = list; pipId = id;
@@ -938,9 +1083,9 @@ function buildPip() {
   button('', e => { e.stopPropagation(); dockDiagram(); }, pip, 'pip-dock').setAttribute('aria-label', 'Put the diagram back in the text');
   const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
   pip._grab = (id, at) => { // continue a drag that began on the inline diagram, under the same finger
-    const old = pipRect().w, fx = (at.x - pipPos.x) / old, fy = (at.y - pipPos.y) / (old * (pip._aspect || .7));
-    pipPrefs.w = pipMax(); sizePip(true); const { w, h } = pipRect(); // lifted cards open at full size; pinch or double-tap to shrink
-    pipPos.x = at.x - fx * w; pipPos.y = at.y - fy * (h - 8); placePip();
+    const old = pipRect().w - 8, fx = (at.x - pipPos.x - 4) / old, fy = (at.y - pipPos.y - 4) / old;
+    pipPrefs.w = clamp(liftWidth(), PIP_MIN, pipMax()); sizePip(); const { w } = pipRect();
+    pipPos.x = at.x - 4 - fx * (w - 8); pipPos.y = at.y - 4 - fy * (w - 8); placePip();
     pts.set(id, { x: at.x, y: at.y }); start = { x: at.x - pipPos.x, y: at.y - pipPos.y, sx: at.x, sy: at.y };
     hist = [[performance.now(), pipPos.x, pipPos.y]]; moved = true; quiet = false;
     try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging', 'lifted');
@@ -1016,7 +1161,15 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
-    if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    if (mobile.matches || start || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    if (key === 'cdiagram') {
+      handle.setPointerCapture(e.pointerId);
+      const before = el.getBoundingClientRect();
+      el.getAnimations().forEach(animation => animation.cancel());
+      el.classList.add('dragging');
+      const after = el.getBoundingClientRect(), p = el._pos || { x: 0, y: 0 };
+      place(el, p.x + before.left - after.left, p.y + before.top - after.top);
+    }
     quiet = false; const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
   });
   addEventListener('pointermove', e => {
@@ -1027,13 +1180,14 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   });
   const end = e => {
     if (!start || e.pointerId !== start.id) return; start = null;
-    if (!moved) return;
+    if (!moved) { el.classList.remove('dragging'); return; }
     el.classList.remove('dragging'); clampInto(el);
     if (key === 'inspector' && el.getBoundingClientRect().left - workspace.getBoundingClientRect().left < 72) { dockInspector(); quiet = true; return; } // dropped near the left edge: dock it there
     if (persist) storePref(POS_KEY + key, el._pos);
     quiet = true; // a drag is not a press
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  if (key === 'cdiagram') handle.addEventListener('lostpointercapture', end);
   handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; if (key === 'inspector') return dockInspector(); try { localStorage.removeItem(POS_KEY + key); } catch {} el._pos = null; el.style.translate = ''; });
 }
 function dockInspector() { try { localStorage.removeItem(POS_KEY + 'inspector'); } catch {} inspector._pos = null; inspector.style.translate = ''; workspace.classList.remove('floating'); followPanel(); }
@@ -1049,7 +1203,8 @@ function floatInspector() {
   const s = inspector.getBoundingClientRect(); const p = inspector._pos || { x: 0, y: 0 };
   place(inspector, p.x + r.left - s.left, p.y + r.top - s.top);
 }
-if (!mobile.matches) {
+function setupDesktop() {
+  if (mobile.matches || inspector.querySelector('.inspector-grip')) return;
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
   makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
@@ -1057,6 +1212,7 @@ if (!mobile.matches) {
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
 }
+setupDesktop();
 // Desktop: Search lives at the top of the Browse panel, as a field; the phone keeps it floating over the map.
 function placeSearch() {
   const t = $('searchTrigger');
@@ -1120,9 +1276,31 @@ addEventListener('keydown', e => {
 }, true);
 function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
 
+// The sheet replaces its contents, so keep only its own navigation history.
+// Desktop selection and camera history stay with the window manager.
+const sheetHistory = [];
+let sheetConcept = -1, sheetDiagram = null;
+const sheetClose = button('×', closeSheetConcept, sheetToggle.parentNode, 'sheet-close');
+sheetClose.setAttribute('aria-label', 'Close concept');
+sheetClose.hidden = true;
+function closeSheetConcept() {
+  if (pip) pip.hidden = true;
+  sheetConcept = -1; sheetDiagram = null;
+  const previous = sheetHistory.pop();
+  if (previous !== undefined) locate(previous);
+  else { renderBrowse(); setSheet(false); }
+}
 function detail(i) {
   if (!mobile.matches) return openConceptWin(i); // desktop: Browse stays put; the concept opens in its own window
+  if (sheetConcept !== i) {
+    if (sheetConcept >= 0) { sheetHistory.push(sheetConcept); sheetDiagram = null; }
+    sheetConcept = i;
+    sheet.full = false;
+    panel.scrollTop = 0;
+    if (pip && pipId !== model.nodes[i].id) pip.hidden = true;
+  }
   renderDetail(i);
+  sheetClose.hidden = false;
 }
 function renderDetail(i, into, win) {
   const panelContent = into || $('panelContent');
@@ -1220,6 +1398,11 @@ canvas.addEventListener('touchend', e => {
   if (mobile.matches && sheet.open && e.cancelable) e.preventDefault();
 }, { passive: false });
 world.on('select', i => {
+  // Fold only the departing figure. The map owns deselection and camera history.
+  if (i < 0 && !mobile.matches) {
+    const win = [...conceptWins.values()].find(w => w.classList.contains('front'));
+    if (win) foldDiagram(win);
+  }
   if (i >= 0 && model.nodes[i]) {
     detail(i);
     if (!world.state.gpu || !mobile.matches) syncInset(); // setSheet already synced the phone inset
@@ -1248,6 +1431,7 @@ function buildSearch() {
   searchRows.via = via;
 }
 function openSearch() {
+  sheetClose.hidden = true;
   if (!searchRows) buildSearch();
   if (!$('search')) {
     setPanel('Search'); $('browseBack').hidden = false; panelContent.append($('searchTemplate').content.cloneNode(true));
@@ -1339,7 +1523,45 @@ document.addEventListener('keydown', e => {
   else if (shortcutList) toggleShortcuts(false);
   else if (e.target === canvas || e.target === document.body) mapKey(e);
 });
-mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
+mobile.addEventListener('change', () => {
+  const selected = world.selected;
+  const zoom = world.camera.z;
+  closePeek();
+  sheet.full = false;
+  world.setTop(mobile.matches ? 64 : 20);
+  if (mobile.matches) {
+    const win = conceptWins.get(selected);
+    sheetHistory.length = 0;
+    for (const w of [...conceptWins.values()].sort((a,b) => a.style.zIndex - b.style.zIndex)) {
+      if (w !== win) sheetHistory.push(w._i);
+    }
+    sheetDiagram = win?._diagram && !win._diagram.hidden ? win._diagram._activeDiagram : null;
+    workspace.classList.remove('floating');
+    inspector.style.translate = '';
+    sheetConcept = -1;
+    if (selected >= 0) detail(selected);
+    else setSheet(false, true);
+  } else {
+    setupDesktop();
+    if (pip && !pip.hidden) { sheetDiagram = pipList[0]?.id; pip.hidden = true; }
+    else if (sheet.open && sheetConcept === selected) sheetDiagram = visibleDiagram(panel) || sheetDiagram;
+    sheetConcept = -1;
+    renderBrowse();
+    setSheet(false, true);
+    if (selected >= 0) {
+      world.select(selected, { silent: true });
+      openConceptWin(selected);
+    }
+    for (const w of conceptWins.values()) {
+      clampInto(w);
+      if (w._diagram && !w._diagram.hidden) clampInto(w._diagram);
+    }
+  }
+  world.resize();
+  if (mobile.matches && selected >= 0) {
+    world.flyTo({ ...world.worldPosition(selected), z: zoom }, { instant: true });
+  }
+});
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
 new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
 function followAtlasLink() { const id = location.hash.slice(1); if (id && model && (model.index.has(id) || aliases.has(id))) locate(id); }
