@@ -20,7 +20,7 @@ function openLab(asset) {
   const width = Math.min(size ? size.w : 760, a.right - a.left), height = Math.max(300, Math.min(size ? size.h : 560, a.bottom - a.top));
   // wide enough to use, clear of every open window and of the node: try wide first, narrow only when nothing wide is free
   const cands = [], want = { x: a.right - width, y: a.top };
-  for (const w of [width, Math.min(width, 640), Math.min(width, 520)]) {
+  for (const w of [...new Set([width, 640, 520, 420, 340].map(v => Math.min(width, v)))]) {
     const h = Math.min(height, a.bottom - a.top);
     for (let x = a.left; x <= a.right - w + .5; x += 32) for (let y = a.top; y <= a.bottom - h + .5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * .6 });
   }
@@ -38,7 +38,7 @@ function openLab(asset) {
   new ResizeObserver(() => { if (lw.offsetWidth) { if (lw._sized) storePref('tgeo.size.lab', { w: lw.offsetWidth, h: lw.offsetHeight }); lw._sized = true; } }).observe(lw);
   lw.addEventListener('pointerdown', () => { lw.style.zIndex = ++topZ; });
   labCards.set(asset.id, lw); if (cw) { closeLabsOf(cw); cw._lab = lw; labCards.set(asset.id, lw); }
-  requestAnimationFrame(() => clampInto(lw));
+  requestAnimationFrame(() => { clampInto(lw); panNodeClear(world.selected); }); // after the lab has its place: slide the map if it still covers the node
 }
 // Phone: a card over the lower map (the map keeps running above it). The card is one full-height sheet moved with translateY, so it can
 // follow the finger from the grabber or the title bar, settle on half / full / closed by release velocity (the same spring as the concept
