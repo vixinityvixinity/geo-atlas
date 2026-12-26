@@ -57,7 +57,8 @@ def main():
     props, _, by = B.compute(None, names_only_from="wikipedia_redirect")
     names = {}
     for p in props: names.setdefault(p["concept"], []).append(p["alias"])
-    todo = [c for c in by.values() if c["id"] not in done and (c.get("description") or {}).get("en")]
+    # Concepts without a description still get judged when Wikipedia gave names (label and summary stand in).
+    todo = [c for c in by.values() if c["id"] not in done and ((c.get("description") or {}).get("en") or names.get(c["id"]))]
     lock = threading.Lock()
     state = {"spent": spent, "stop": False}
 
@@ -65,7 +66,7 @@ def main():
         if state["stop"]: return
         cands = sorted(names.get(c["id"], []), key=lambda x: (len(x), x))[:PER_CONCEPT]
         have = [a for a in c.get("aliases", []) if B.fold(a) not in B.prov_names(c["id"]) and B.fold(a) != B.fold(c["label"]["en"])]
-        p = PROMPT.format(label=c["label"]["en"], desc=c["description"]["en"][:300], have="; ".join(have) or "-", cands="; ".join(cands) or "-")
+        p = PROMPT.format(label=c["label"]["en"], desc=((c.get("description") or {}).get("en") or c.get("summary") or "-")[:300], have="; ".join(have) or "-", cands="; ".join(cands) or "-")
         j = call(p, key)
         if not j: return
         u = j["usage"]; cost = (u["input_tokens"] * PIN + u["output_tokens"] * POUT) / 1e6
