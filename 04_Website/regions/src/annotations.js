@@ -348,9 +348,10 @@
       if (current || importing || !options.hidden) { e.preventDefault(); toggleOptions(false); }
     });
     dialog.addEventListener('close', () => {
+      penEvents.abort();
+      releaseInput();
       viewport?.removeEventListener('resize', fitViewport);
       viewport?.removeEventListener('scroll', fitViewport);
-
       disconnect();
       dialog.remove();
       refreshAll();
@@ -423,10 +424,13 @@
     view.addEventListener('pointerdown', e => {
       if (!options.hidden) { toggleOptions(false); e.stopImmediatePropagation(); return; }
       const pen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
-      if (current?.type === 'pen' || e.button !== 0) { e.stopImmediatePropagation(); return; }
+      if (e.button !== 0 || (current?.type === 'pen' && !pen)) { e.stopImmediatePropagation(); return; }
+      // A new tip contact is definitive even if the previous lift never
+      // reached the view. Never join two letters, even with a reused ID.
+      if (pen && current) finish(current.type !== 'pen');
       try { view.setPointerCapture(e.pointerId); } catch {}
       if (touch) touches.add(e.pointerId);
-      if (current?.type === 'touch' && (pen || touches.size > 1)) finish(true);
+      if (current?.type === 'touch' && touches.size > 1) finish(true);
       if (palm(e)) return; // contact size may also describe a thumb in a pinch
       if (!loaded || importing || !visible || current || (!pen && (!finger.checked || touches.size > 1 || !e.isPrimary))) return;
       if (!pen && !touch && e.pointerType !== 'mouse') return;
@@ -436,7 +440,7 @@
       if (p.x < box.x || p.x > box.x + box.width || p.y < box.y || p.y > box.y + box.height) return;
       if (!touch) e.stopImmediatePropagation();
       e.preventDefault();
-      current = { id: e.pointerId, type: e.pointerType, matrix, inverse: matrix.inverse(), removed: new Set() };
+      current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, matrix, inverse: matrix.inverse(), removed: new Set() };
       if (tool !== 'eraser') current.stroke = {
         version, target, id: uuid(), createdAt: Date.now(), tool, color,
         width: (tool === 'pen' ? 3 : 18) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
@@ -444,18 +448,32 @@
       update();
       sample(e);
     }, true);
+    // Capture can be lost while the tip is still touching the glass. Follow
+    // pen events across the document until actual lift, cancellation or hover.
+    // Touch and mouse retain the view's existing gesture/capture lifecycle.
+    const penEvents = new AbortController();
+    function followPen(e) {
+      if (current?.type !== 'pen' || e.pointerId !== current.id || e.timeStamp < current.start) return;
+      const hover = e.type === 'pointermove' && !e.buttons && !e.pressure;
+      if (!hover && e.type !== 'pointercancel') sample(e);
+      if (hover || e.type !== 'pointermove') finish(false);
+    }
+    for (const type of ['pointermove', 'pointerup', 'pointercancel'])
+      document.addEventListener(type, followPen, { capture: true, signal: penEvents.signal });
+    for (const type of ['blur', 'pagehide'])
+      window.addEventListener(type, releaseInput, { signal: penEvents.signal });
     view.addEventListener('pointermove', e => {
       if (!current) return;
       e.stopImmediatePropagation();
-      if (current.id !== e.pointerId) return;
+      if (current.type === 'pen' || current.id !== e.pointerId) return;
       if (palm(e)) finish(true);
       else sample(e);
     }, true);
     function end(e) {
       touches.delete(e.pointerId);
-      if (e.pointerId !== current?.id) return;
+      if (current?.type === 'pen' || e.pointerId !== current?.id) return;
       if (e.type === 'pointerup') sample(e);
-      finish((e.type !== 'pointerup' && current.type !== 'pen') || palm(e));
+      finish(e.type !== 'pointerup' || palm(e));
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) view.addEventListener(type, end, true);
     view.addEventListener('contextmenu', e => e.preventDefault());

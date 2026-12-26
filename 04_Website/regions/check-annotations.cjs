@@ -39,9 +39,10 @@ const split = { width: 375, height: 780 };
         for (const [type, x, y, pointerId = 1, pointerType = 'pen', width = 1, coalesced] of events) {
           const make = (x, y) => {
             const p = new DOMPoint(x, y).matrixTransform(m);
-            const sample = new PointerEvent('pointer' + type, {
+            const sample = new PointerEvent(type === 'lost' ? 'lostpointercapture' : 'pointer' + type, {
               bubbles: true, cancelable: true, isPrimary: pointerId !== 3, pointerType, pointerId,
-              width, clientX: p.x, clientY: p.y, pressure: .75
+              width, clientX: p.x, clientY: p.y, pressure: type === 'up' ? 0 : .75,
+              buttons: type === 'up' ? 0 : 1
             });
             // WebKit derives synthetic tilt from altitude even with explicit tilt in the constructor.
             Object.defineProperties(sample, { tiltX: { value: 20 }, tiltY: { value: 10 } });
@@ -90,6 +91,18 @@ const split = { width: 375, height: 780 };
     }
     await open();
     assert(await page.locator('#panelContent .ink-open').first().isVisible());
+    // A missing release must never eat the next letter. Exercise both a reused
+    // pointer ID and a new one, followed by capture loss during the next mark.
+    await gesture([
+      ['down', 100, 200, 7], ['move', 105, 205, 7],
+      ['down', 120, 200, 7], ['move', 125, 205, 7],
+      ['down', 140, 200, 8], ['lost', 140, 200, 8], ['move', 145, 205, 8], ['up', 145, 205, 8]
+    ]);
+    assert.equal(await count(), 3, 'each pen contact should start a new stroke');
+    const marks = (await exportJSON()).strokes.sort((a,b) => a.points[0][0] - b.points[0][0]);
+    assert.deepEqual(marks.map(s => s.points.map(p => Math.round(p[0]))), [[100,105],[120,125],[140,145]]);
+    for (const _ of marks) await control('Undo').click();
+    assert.equal(await count(), 0);
     const firstRequests = requests.length;
     await gesture([['down', 400, 300, 2, 'touch'], ['up', 420, 320, 2, 'touch']]);
     assert.equal(await count(), 0);
