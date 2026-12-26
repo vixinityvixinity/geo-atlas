@@ -386,9 +386,11 @@ function renderSettings() {
   element('p', report.routing['index-only, no concept'] + ' approved records have no concept yet and stay index-only. ' + (report.routing['held: ontology review open'] || 0) + ' wait on an open ontology question.', box);
   for (const o of q.ontology_questions) { const d = element('details', '', box); element('summary', o.label.en + (o.label.th ? ' · ' + o.label.th : ''), d); element('p', o.question || 'Open question.', d); }
 }
-// Brightness and contrast: a CSS filter on the root that exists only while a value differs from 100%, so the
-// default path costs the map nothing. The ranges stop where body text still keeps about 4.5:1 contrast.
+// Brightness and contrast belong to dark mode: a drop-down under the Dark mode row, closed by default. The CSS filter
+// exists only while dark mode is on and a value differs from 100%, so light mode and the default path cost nothing.
+// The ranges stop where body text still keeps about 4.5:1 contrast.
 const DISPLAY_KEY = 'geography-atlas-display', DISPLAY_RANGE = { b: [70, 130], c: [80, 130] };
+let displayState = null, displayBox = null;
 function readDisplay() {
   try {
     const d = JSON.parse(localStorage.getItem(DISPLAY_KEY) || 'null');
@@ -396,19 +398,24 @@ function readDisplay() {
   } catch {}
   return { b: 100, c: 100 };
 }
+function syncDisplay() {
+  const st = displayState || (displayState = readDisplay()), plain = st.b === 100 && st.c === 100;
+  document.documentElement.style.filter = dark && !plain ? 'brightness(' + st.b + '%) contrast(' + st.c + '%)' : '';
+  if (displayBox) displayBox.hidden = !dark;
+}
 function displayAdjust(parent) {
-  const state = readDisplay(), box = element('div', '', parent, 'display-adjust');
-  element('p', 'Display', box, 'display-title');
+  const state = displayState = readDisplay(), box = displayBox = element('details', '', parent, 'display-adjust');
+  element('summary', 'Brightness and contrast', box);
   const rows = {};
   const apply = () => {
-    const plain = state.b === 100 && state.c === 100;
-    document.documentElement.style.filter = plain ? '' : 'brightness(' + state.b + '%) contrast(' + state.c + '%)';
     for (const k of ['b', 'c']) { rows[k].input.value = state[k]; rows[k].out.textContent = state[k] + '%'; rows[k].input.setAttribute('aria-valuetext', state[k] + ' percent'); }
+    const plain = state.b === 100 && state.c === 100;
     reset.disabled = plain;
     try { if (plain) localStorage.removeItem(DISPLAY_KEY); else localStorage.setItem(DISPLAY_KEY, JSON.stringify(state)); } catch {}
+    syncDisplay();
   };
   for (const [k, label] of [['b', 'Brightness'], ['c', 'Contrast']]) {
-    const row = element('label', '', box, 'display-row'), name = element('span', label, row), out = element('output', '', row);
+    const row = element('label', '', box, 'display-row'); element('span', label, row); const out = element('output', '', row);
     const input = document.createElement('input'); input.type = 'range'; input.min = DISPLAY_RANGE[k][0]; input.max = DISPLAY_RANGE[k][1]; input.step = 5; row.append(input);
     input.addEventListener('input', () => { state[k] = +input.value; apply(); });
     rows[k] = { input, out };
@@ -430,10 +437,10 @@ systemDark.addEventListener('change', e => {
 function applyDark(v) {
   dark = v; document.documentElement.dataset.theme = v ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]').content = v ? '#111b1b' : '#f5f4ee';
-  world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT);
+  world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay();
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.
-new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 // Every section starts open; opening or closing one applies to that section in every concept, now and later.
 const sectionPrefs = loadPrefSafe('tgeo.sections');
 let sectionHost = null; // a desktop concept window being filled, instead of the panel

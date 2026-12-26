@@ -41,14 +41,21 @@ const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.le
   await page.reload(); await ready(page); await both(page, false, 'explicit choice survives reload');
   await page.getByRole('button', { name: 'Dark mode' }).click(); await both(page, true, 'back to the device setting');
   await device(page, 'light'); await both(page, false, 'and follows it again');
-  // Brightness and contrast: no filter by default, one root filter when moved, remembered, and a way back.
-  const filter = () => page.evaluate(() => document.documentElement.style.filter), sliders = page.locator('.display-row input'), reset = page.locator('.display-reset');
+  // Brightness and contrast: a drop-down under Dark mode, dark only; one root filter, remembered, with a way back.
+  const filter = () => page.evaluate(() => document.documentElement.style.filter), sliders = page.locator('.display-row input'), reset = page.locator('.display-reset'), box = page.locator('.display-adjust');
+  await device(page, 'light'); await both(page, false, 'light for the slider check');
+  assert.ok(await box.isHidden(), 'hidden in light mode'); assert.equal(await filter(), '');
+  await page.getByRole('button', { name: 'Dark mode' }).click(); await both(page, true, 'dark');
+  assert.ok(await box.isVisible()); assert.equal(await box.evaluate(e => e.open), false, 'closed by default');
+  await box.locator('summary').click();
   assert.equal(await filter(), '', 'no filter at the defaults'); assert.ok(await reset.isDisabled());
   await sliders.nth(0).fill('80'); await sliders.nth(1).fill('120');
   assert.equal(await filter(), 'brightness(80%) contrast(120%)');
+  await page.getByRole('button', { name: 'Dark mode' }).click(); assert.equal(await filter(), '', 'light mode keeps its default look');
+  await page.getByRole('button', { name: 'Dark mode' }).click(); assert.equal(await filter(), 'brightness(80%) contrast(120%)');
   await page.reload(); await ready(page);
   assert.equal(await filter(), 'brightness(80%) contrast(120%)', 'remembered on this device');
-  assert.equal(await sliders.nth(0).inputValue(), '80');
+  await box.locator('summary').click(); assert.equal(await sliders.nth(0).inputValue(), '80');
   await reset.click(); assert.equal(await filter(), ''); assert.equal(await page.evaluate(() => localStorage.getItem('geography-atlas-display')), null);
   assert.equal(await page.locator('meta[name="darkreader-lock"]').count(), 1);
   await browser.close(); console.log('PASS theme and phone start view');
