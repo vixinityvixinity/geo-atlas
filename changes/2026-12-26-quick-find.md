@@ -1,0 +1,3 @@
+## Quick find for pen and keyboard; search column returns when the last window closes (desktop)
+- Hold a pen, finger or mouse still on empty map (about half a second) and a small find field opens at that spot, with recent concepts listed before typing. Typing a letter anywhere on the map opens the same field. Choosing a result flies to it; Esc or a tap elsewhere closes it. Nothing is selected or moved, no permanent controls were added, and the left search bar stays. Source: `04_Website/regions/src/atlas-world.js` (`longpress`), `atlas-app.js` (`quickFind`).
+- Closing the last concept window now unfolds the search column that choosing a result had folded to a bar.
