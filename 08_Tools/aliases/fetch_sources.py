@@ -105,12 +105,15 @@ def main():
                          "languages": "en", "normalize": 1, "titles": "|".join(res)}, soft=True)
             if d is None:
                 st["wd_skipped"] = True; print("wikidata unreachable; skipped", file=sys.stderr); break
+            if "error" in d or not d.get("entities"):
+                st.setdefault("wd_errors", []).append({"titles": list(res)[:3], "resp": json.dumps(d)[:300]})
             for e in (d.get("entities") or {}).values():
                 tt = ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")
                 if tt in res:
                     st["pages"][res[tt]]["wikidata"] = [x["value"] for x in (e.get("aliases") or {}).get("en", [])]
             for rt, t in res.items():
                 if st["pages"][t]["wikidata"] is None: st["pages"][t]["wikidata"] = []
+            if "wd_sample" not in st: st["wd_sample"] = json.dumps(d, ensure_ascii=False)[:1500]
             save(); time.sleep(a.pause)
     st["by_concept"] = {cid: t for t, ids in wanted.items() for cid in ids}
     save()
