@@ -44,6 +44,8 @@ def main():
     for c in concepts:
         taken[B.fold(c["label"]["en"])].add(c["id"])
         for al in c.get("aliases", []): taken[B.fold(al)].add(c["id"])
+    taken_sq = defaultdict(set)  # names with spaces removed ('wind rose' ~ 'windrose', 'geo id' ~ 'geoid')
+    for f, ids in taken.items(): taken_sq[f.replace(" ", "")] |= ids
     ev = defaultdict(lambda: defaultdict(set))  # concept -> folded name -> {display:set, evidence:set}
     disp = defaultdict(dict)
     for cid, title in raw["by_concept"].items():
@@ -64,14 +66,14 @@ def main():
             if f in (fl, base) or B.stem(f) in (B.stem(fl), B.stem(base)) or inflection(f) & inflection(fl) or inflection(f) & inflection(base):
                 stats["same_as_label"] += 1; continue
             if f in have: stats["already_alias"] += 1; continue
-            if taken.get(f, set()) - {cid}: stats["other_concept_name"] += 1; continue
+            if taken.get(f, set()) - {cid} or taken_sq.get(f.replace(" ", ""), set()) - {cid}: stats["other_concept_name"] += 1; continue
             if ABBR.match(name) and name.upper() == name: abbrs.append({"concept": cid, "label": label, "alias": name, "evidence": sorted(kinds)}); stats["abbreviation"] += 1; continue
-            cand[cid][f] = (name, sorted(kinds)); claims[f].add(cid)
+            cand[cid][f] = (name, sorted(kinds)); claims[f.replace(" ", "")].add(cid)
     acc, seen_sug = [], set()
     for cid, d in cand.items():
         sf = {B.fold(x) for x in sugg.get(cid, [])}
         for f, (name, kinds) in d.items():
-            if len(claims[f]) != 1: stats["ambiguous"] += 1; continue
+            if len(claims[f.replace(" ", "")]) != 1: stats["ambiguous"] += 1; continue
             acc.append({"concept": cid, "label": by[cid]["label"]["en"], "alias": name, "evidence": kinds, "suggested_by_model": f in sf})
             if f in sf: seen_sug.add((cid, f))
     unconf = [{"concept": cid, "label": by[cid]["label"]["en"], "alias": x} for cid, xs in sugg.items() if cid in by
