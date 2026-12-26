@@ -3,38 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Dune Wind Lab · TGeo Atlas</title>
 <style>
 /*GL-CSS*/
-/* GeoLab shell 0.1: one layout for every lab. Stage, story, dock. Responds to its own width, so it fits a page, a window or a phone sheet. */
-:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+/* GeoLab shell 0.2: one layout for every lab. One scroll, story first, simulation beside or below it, controls in a tray.
+   Type and colours are the atlas's (system UI font, same palette in light and dark). Follows the host atlas theme, else the device. */
+:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ui:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;color-scheme:light;
+ --paper:#f5f4ee;--ink:#202d24;--muted:#4c6355;--teal:#294f3c;--line:#d4dcd0;--surface:#e9ede2;--stage:#e9ecd8;--glass:#f9faf3f7;--field:#fff;--warn:#9c4c13;--shadow:0 -6px 28px #0a2a2222,0 0 0 1px #20372a14}
+:root[data-theme=dark]{color-scheme:dark;
+ --paper:#111b1b;--ink:#e4ece4;--muted:#a3b8ac;--teal:#a3d3b8;--line:#2a3a37;--surface:#1f2d2b;--stage:#172321;--glass:#182423f7;--field:#1f2d2b;--warn:#e0a06a;--shadow:0 -6px 28px #0008,0 0 0 1px #ffffff12}
 *{box-sizing:border-box}
-body{container:gl/inline-size}
-html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f1f0e2}
-.gl{position:relative;height:100dvh;display:grid;grid-template-rows:minmax(10rem,46%) minmax(0,1fr);overflow:hidden}
-.gl-stage{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.6rem .75rem;background:#e9ecd8;overflow:auto}
+html{-webkit-text-size-adjust:100%}
+body{container:gl/inline-size;margin:0;font:100%/1.5 var(--ui);color:var(--ink);background:var(--paper);overflow-x:hidden}
+.gl{display:flex;flex-direction:column;min-height:100dvh}
+/* narrow: one column in reading order. Title and intro, then the simulation, then the rest of the story, then the control tray */
+.gl-story{display:contents}
+.gl-story>*{order:3;margin-left:1.1rem;margin-right:1.1rem}
+.gl-story>.brand{order:1;margin-top:1.1rem}.gl-story>h1{order:1}.gl-story>.intro{order:1}
+.gl-stage{order:2;position:relative;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.7rem .85rem;background:var(--stage);margin:.4rem 0 .6rem;border-block:1px solid var(--line)}
+.gl-stage.fill{height:clamp(15rem,70cqw,32rem)}
+.gl-dock{order:4;position:sticky;bottom:0;z-index:5;margin-top:auto}
 .gl-stage figure{margin:0;min-width:0}
-.gl-stage canvas{display:block;width:100%;height:auto;max-height:100%;border-radius:.6rem;touch-action:pan-y}
+.gl-stage canvas{display:block;width:100%;height:auto;border-radius:.6rem;touch-action:pan-y}
 .gl-stage figcaption{font-size:.84rem;color:var(--muted);padding:.2rem .2rem 0;min-height:2.6em}
-.gl-stage h3{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
+.gl-stage h3{font:700 .72rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
 .gl-visuals{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .gl-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .8rem;margin:0}
 .gl-read div{min-width:0}.gl-read dt{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gl-read dd{margin:0;font:700 1.15rem/1.2 system-ui;font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
-.gl-story{overflow:auto;padding:1rem 1.1rem calc(5.5rem + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-.gl-story .brand{font:750 .72rem system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
-.gl-story h1{font:clamp(1.9rem,6cqw,3rem)/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:.2rem 0 .5rem}
-.gl-story h2{font-size:1.05rem;margin:1.1rem 0 .3rem}.gl-story p{margin:.4rem 0 .8rem;max-width:36rem}
-.gl-story .intro,.gl-story .note{color:var(--muted)}.gl-story .note{font-size:.88rem}
-.gl-story details{border-top:1px solid var(--line);margin-top:.5rem}.gl-story ul{padding-left:1.2rem;max-width:36rem}
-.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:#0b635714;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
-.gl-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:70%;display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:rgba(255,253,246,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -6px 28px #0a2a2226,0 0 0 1px #17392e14;padding:0 1rem env(safe-area-inset-bottom)}
-.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:grab;padding:0;position:relative;touch-action:none}
-.gl-grip::after{content:"";position:absolute;left:50%;top:.7rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:#17392e33}
+.gl-read dd{margin:0;font:700 1.1rem/1.2 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
+.gl-story .brand{font:700 .72rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.gl-story h1{font:700 clamp(1.45rem,5.5cqw,2.1rem)/1.15 var(--ui);letter-spacing:-.025em;color:var(--ink);margin-top:.2rem;margin-bottom:.5rem}
+.gl-story h2{font-size:1.05rem;margin-top:1.1rem;margin-bottom:.3rem}.gl-story p{margin-top:.4rem;margin-bottom:.8rem;max-width:38rem}
+.gl-story .intro{font-size:1.04rem}
+.gl-story .note{color:var(--muted);font-size:.88rem}
+.gl-story details{border-top:1px solid var(--line);margin-top:.6rem;padding-bottom:1.2rem}.gl-story ul{padding-left:1.2rem;max-width:38rem}
+.gl-story>*:last-child{margin-bottom:1.2rem}
+.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.gl-dock{display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:var(--glass);box-shadow:var(--shadow);padding:0 1rem env(safe-area-inset-bottom)}
+.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:pointer;padding:0;position:relative;touch-action:none}
+.gl-grip::after{content:"";position:absolute;left:50%;top:.6rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:var(--muted);opacity:.45}
 .gl-bar{flex:none;display:flex;align-items:center;gap:.6rem;padding-bottom:.6rem}.gl-bar .grow{flex:1}
 .gl-more{overflow:auto;min-height:0;max-height:0;transition:max-height .45s var(--gl-ease)}
-.gl-dock.open .gl-more{max-height:60dvh;padding-bottom:1rem}
+.gl-dock.open .gl-more{max-height:min(55dvh,28rem);padding-bottom:1rem}
 .gl-more label{display:block;font-size:.9rem;font-weight:620}.gl-more .sliders{display:grid;gap:.15rem}
 .gl-more .sliders label{display:flex;justify-content:space-between;gap:.5rem}
 .value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
@@ -42,28 +53,29 @@ html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-seri
 .gl-more h2,.gl-more h3{font-size:1rem;margin:.2rem 0 .3rem}
 input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
 select,button,summary{min-height:44px;font:inherit}
-select,button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .8rem;background:#fff;color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
+select,button{border:1px solid color-mix(in srgb,var(--muted) 60%,transparent);border-radius:.6rem;padding:.4rem .8rem;background:var(--field);color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
 select{width:100%;margin:.2rem 0 .6rem}button:active{transform:scale(.97)}
-button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .gl-dock .gl-grip{border:0;background:none}
 summary{cursor:pointer;display:list-item;padding:.5rem 0;color:var(--teal);font-weight:650}
 .row,.wind-picker{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.winds{display:grid;gap:.4rem}
 .check{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:620}.check input{width:1.4rem;height:1.4rem;accent-color:var(--teal)}
 .note{font-size:.86rem;color:var(--muted)}
-:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 [hidden]{display:none!important}a{color:var(--teal)}
 canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.gl-more{transition:none}button{transition:none}button:active{transform:none}}
-/* wide container: stage left, story right, dock floats on the stage and can be dragged */
+/* wide: story is the reading column (left, scrolls with the page); the simulation stays in view beside it; tray sits under the story */
 @container gl (min-width:46rem){
- .gl{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(17rem,25rem)}
- .gl-stage{padding:1rem 1.2rem 5.2rem}.gl-read dd{font-size:1.35rem}
- .gl-story{padding:2.4rem 1.6rem 2rem}
- .gl-dock{left:1rem;right:auto;bottom:1rem;width:min(23rem,calc(100% - 25.5rem - 2rem));max-height:calc(100% - 2rem);border-radius:1.1rem;padding-bottom:0}
- .gl-grip{cursor:grab}
+ .gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,46%);grid-template-rows:1fr auto}
+ .gl-story{display:block;grid-column:1;grid-row:1;padding:2rem 1.6rem 1rem}
+ .gl-story>*{margin-left:0;margin-right:0}.gl-story>.brand{margin-top:0}
+ .gl-stage,.gl-stage.fill{grid-column:2;grid-row:1/span 2;position:sticky;top:0;height:100dvh;align-self:start;margin:0;padding:1rem 1.2rem;border-block:0;border-left:1px solid var(--line);overflow:auto}
+ .gl-dock{grid-column:1;grid-row:2;margin-top:0}
+ .gl-read dd{font-size:1.3rem}
 }
-/* short window (a small floating window): shrink chrome */
-@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story h1{font-size:1.7rem}}
+/* small window */
+@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story .intro{font-size:.98rem}}
 /*END-GL-CSS*/
 </style>
 </head>
@@ -129,24 +141,31 @@ canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
 </div>
 <script>
 /*GL-JS*/
-/* GeoLab shell 0.1. Dock open/close and drag, inline scrubbers. Labs keep their own simulation code and element ids. */
+/* GeoLab shell 0.2. Theme, dock open/close, inline scrubbers. Labs keep their own simulation code and element ids.
+   Labs read theme colours with GL.v('--stage') or GL.p(light,dark) and redraw on the 'gltheme' event. */
 (function(){'use strict';
-var dock=document.querySelector('.gl-dock');if(!dock)return;
-var grip=dock.querySelector('.gl-grip'),root=document.querySelector('.gl');
-function wide(){return root.getBoundingClientRect().width>=46*16}
-function setOpen(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))}
+var GL=window.GL={theme:'',cache:{},v:function(n){return this.cache[n]||(this.cache[n]=getComputedStyle(document.documentElement).getPropertyValue(n).trim())},p:function(l,d){return GL.theme==='dark'?d:l}};
+function host(){try{var p=window.parent;if(p&&p!==window){var t=p.document.documentElement.dataset.theme;if(t==='dark'||t==='light')return t}}catch(e){}return null}
+var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),forced=null;
+function pick(){return forced||host()||(mq&&mq.matches?'dark':'light')}
+function apply(){var t=pick();if(t===GL.theme)return;GL.theme=t;GL.cache={};document.documentElement.dataset.theme=t;window.dispatchEvent(new Event('gltheme'))}
+try{var p=window.parent;if(p&&p!==window)new MutationObserver(function(){forced=null;apply()}).observe(p.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(){apply()});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='tgeo-theme'&&(d.theme==='dark'||d.theme==='light')){forced=d.theme;apply()}});
+apply();
+
+var dock=document.querySelector('.gl-dock');
+if(dock){
+var grip=dock.querySelector('.gl-grip');
+var setOpen=function(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))};
 grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
 var start=null;
-grip.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY,l:dock.offsetLeft,t:dock.offsetTop,moved:false};grip.setPointerCapture(e.pointerId)});
-grip.addEventListener('pointermove',function(e){if(!start)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;
- if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
- if(wide()&&start.moved){var r=root.getBoundingClientRect();dock.style.left=Math.max(0,Math.min(r.width-dock.offsetWidth,start.l+dx))+'px';dock.style.top=Math.max(0,Math.min(r.height-dock.offsetHeight,start.t+dy))+'px';dock.style.bottom='auto'}});
+grip.addEventListener('pointerdown',function(e){start={y:e.clientY};grip.setPointerCapture(e.pointerId)});
 grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
- if(!start.moved)setOpen(!dock.classList.contains('open'));
- else if(!wide()){if(dy<-24)setOpen(true);else if(dy>24)setOpen(false)}
- start=null});
+ if(dy<-24)setOpen(true);else if(dy>24)setOpen(false);else setOpen(!dock.classList.contains('open'));start=null});
+grip.addEventListener('pointercancel',function(){start=null});
 grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
-
+}
 /* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
 document.querySelectorAll('.gl-scrub').forEach(function(s){
  var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';
@@ -209,7 +228,8 @@ const presets = {
   spread: [[0,21,29],[120,21,29],[240,21,29]],
   calm: [[270,10,60],[0,12,20],[120,10,0]]
 };
-const colors = ['#176b60','#895018','#62508b'];
+const colors = ['#176b60','#895018','#62508b'], colorsDark = ['#5ec4b2','#e0a06a','#b7a3e0'];
+const windColor = i => GL.p(colors[i], colorsDark[i]);
 const controls = colors.map((color,index) => {
   const field = document.createElement('fieldset');
   const picker = document.createElement('button');
@@ -235,7 +255,7 @@ const controls = colors.map((color,index) => {
     result[key] = {input, display: field.querySelector('#' + id + '-value'), unit};
     input.addEventListener('input', () => { el('preset').value = 'custom'; update(); });
   }
-  field.querySelector('legend').style.color = color;
+  field.querySelector('legend').dataset.i = index; field.querySelector('legend').style.color = windColor(index);
   el('winds').append(field);
   return result;
 });
@@ -251,7 +271,7 @@ const number = value => value.toLocaleString('en',{maximumFractionDigits:2});
 function plot(id) {
   const canvas = el(id);
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#f0eee2';
+  ctx.fillStyle = GL.v('--stage');
   ctx.fillRect(0,0,480,340);
   return ctx;
 }
@@ -280,18 +300,18 @@ function rose(model) {
   const ctx = plot('rose');
   for (const radius of [42,84,126]) {
     ctx.beginPath(); ctx.arc(240,170,radius,0,2*Math.PI);
-    ctx.strokeStyle = '#bdc6b8'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = GL.v('--line'); ctx.lineWidth = 1; ctx.stroke();
   }
-  line(ctx,[[114,170],[366,170]],'#bdc6b8',1);
-  line(ctx,[[240,44],[240,296]],'#bdc6b8',1);
-  ctx.textAlign = 'center'; ctx.font = '21px system-ui'; ctx.fillStyle = '#29443a';
+  line(ctx,[[114,170],[366,170]],GL.v('--line'),1);
+  line(ctx,[[240,44],[240,296]],GL.v('--line'),1);
+  ctx.textAlign = 'center'; ctx.font = '21px system-ui'; ctx.fillStyle = GL.v('--ink');
   for (const [label,x,y] of [['N',240,30],['E',387,178],['S',240,325],['W',92,178]]) ctx.fillText(label,x,y);
   model.classes.forEach(({to,weight},i) => {
-    if (weight) arrow(ctx,240,170,to,123*weight/model.dp,colors[i],5);
+    if (weight) arrow(ctx,240,170,to,123*weight/model.dp,windColor(i),5);
   });
   if (model.rdp) {
     ctx.setLineDash([7,6]);
-    arrow(ctx,240,170,model.rdd,123*model.rdp/model.dp,'#182b21',3);
+    arrow(ctx,240,170,model.rdd,123*model.rdp/model.dp,GL.v('--ink'),3);
   }
   const parts = model.classes.flatMap(({to,weight},i) => weight ?
     ['Wind ' + (i+1) + ' ' + angle(to) + ' (' + number(weight) + ' VU)'] : []);
@@ -391,6 +411,7 @@ function applyPreset() {
 }
 el('preset').addEventListener('change',applyPreset);
 el('sand').addEventListener('change',update);
+window.addEventListener('gltheme',() => { document.querySelectorAll('#winds legend').forEach(l => { l.style.color = windColor(+l.dataset.i); }); update(); });
 function setGoal() {
   el('goal').textContent = challenges[el('challenge').value][0];
   el('feedback').textContent = '';

@@ -1,0 +1,56 @@
+{
+  "$schema": "./simulation-assets.schema.json",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "geolab.flood-hydrograph",
+      "kind": "simulation",
+      "title": "Flood Hydrograph Lab",
+      "version": "1.0.0",
+      "entry": "flood-hydrograph-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000919"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000811"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000567"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000834"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002902"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "Single 50 km2 basin; basin shape changes only the flow length, not the internal drainage pattern.",
+        "Curve number and travel speed are illustrative values chosen for the lab, not taken from a basin survey.",
+        "Rain is uniform in time and space. No baseflow, channel routing, storage, snowmelt or antecedent-moisture change.",
+        "The curve number method was developed for small basins and 24-hour storms; the peak rate factor is fixed at 484."
+      ],
+      "sources": [
+        {
+          "title": "USDA NRCS, National Engineering Handbook Part 630, Chapter 10: Estimation of Direct Runoff from Storm Rainfall (210-VI-NEH, July 2004)",
+          "url": "https://prod.damtoolbox.org/images/3/35/NEH10.pdf",
+          "supports": "Runoff equation Q = (P - Ia)^2/(P - Ia + S) with Ia = 0.2S, and CN = 1000/(10 + S) with S in inches."
+        },
+        {
+          "title": "USDA NRCS, National Engineering Handbook Part 630, Chapter 16: Hydrographs (210-VI-NEH, March 2007)",
+          "url": "https://www.damtoolbox.org/images/5/5a/NEH16.pdf",
+          "supports": "Triangular unit hydrograph with peak rate factor 484 (qp = 484AQ/Tp), lag L = 0.6 Tc, and the range of the factor from about 600 (steep) to 100 or less (flat, swampy)."
+        }
+      ]
+    }
+  ]
+}
