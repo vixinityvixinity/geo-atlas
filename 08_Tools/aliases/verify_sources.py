@@ -78,6 +78,13 @@ def main():
             if f in sf: seen_sug.add((cid, f))
     unconf = [{"concept": cid, "label": by[cid]["label"]["en"], "alias": x} for cid, xs in sugg.items() if cid in by
               for x in xs if (cid, B.fold(x)) not in seen_sug]
+    mf = SRC / "manual-sources.json"  # hand-added names backed by a named reference page
+    if mf.exists():
+        for m in json.loads(mf.read_text(encoding="utf-8"))["names"]:
+            cid, f = m["concept"], B.fold(m["alias"])
+            if cid in by and not (taken.get(f, set()) - {cid}) and not any(B.fold(x["alias"]) == f and x["concept"] == cid for x in acc):
+                acc.append({"concept": cid, "label": by[cid]["label"]["en"], "alias": m["alias"], "evidence": ["reference:" + m["support"]],
+                            "suggested_by_model": f in {B.fold(x) for x in sugg.get(cid, [])}, "reference": m["source"]})
     acc.sort(key=lambda x: (x["concept"], x["alias"].casefold()))
     stats.update(accepted=len(acc), concepts=len({x["concept"] for x in acc}), model_suggestions_confirmed=len(seen_sug),
                  model_suggestions_total=sum(len(v) for v in sugg.values()), model_suggestions_unconfirmed=len(unconf),
