@@ -867,6 +867,9 @@
       S.drag = { id: e.pointerId, hit: hit.i, n: grab ? hit.i : -1, many: hit.many, label: hit.label, start: p, last: p, moved: false, rx: 0, ry: 0, samples: [] };
       if (grab) { S.drag.rx = S.ox[hit.i]; S.drag.ry = S.oy[hit.i]; }
       samples(S.drag.samples, p.x, p.y, e.timeStamp);
+      // Pen or finger held still on empty map: ask the app for quick find at that spot (nothing is selected or deselected).
+      clearTimeout(S.hold);
+      if (!grab && hit.i < 0 && !hit.label) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
       invalidate();
     });
     canvas.addEventListener('pointermove', e => {
@@ -883,6 +886,7 @@
       const d = S.drag; if (!d || d.id !== e.pointerId) return;
       const dx = p.x - d.last.x, dy = p.y - d.last.y;
       if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; if (d.n >= 0) startTug(d.n); }
+      if (d.moved) clearTimeout(S.hold);
       samples(d.samples, p.x, p.y, e.timeStamp);
       if (d.moved) {
         if (d.n >= 0) { // resistance grows with distance: the concept belongs where it is
@@ -899,7 +903,7 @@
     function endPointer(e, cancel) {
       S.pointers.delete(e.pointerId);
       if (S.gesture) { if (S.pointers.size < 2) { S.gesture = null; const rem = [...S.pointers]; if (rem.length) S.drag = { id: rem[0][0], hit: -1, n: -1, start: rem[0][1], last: rem[0][1], moved: true, samples: [] }; else settleLimits(); } S.labelKey = ''; invalidate(); return; }
-      const d = S.drag; if (!d || d.id !== e.pointerId) return; S.drag = null; S.tug.clear(); S.labelKey = '';
+      const d = S.drag; if (!d || d.id !== e.pointerId) return; S.drag = null; clearTimeout(S.hold); S.tug.clear(); S.labelKey = '';
       if (d.n >= 0 && d.moved) {
         if (!cancel && !reduced()) { const v = velocityOf(d.samples, e.timeStamp); S.ovx[d.n] = clamp(v.x / S.cam.z, -900, 900); S.ovy[d.n] = clamp(v.y / S.cam.z, -900, 900); }
         S.moving.add(d.n);
@@ -907,7 +911,7 @@
         const v = velocityOf(d.samples, e.timeStamp);
         if (Math.hypot(v.x, v.y) > 80) S.inertia = { x: clamp(v.x, -4000, 4000), y: clamp(v.y, -4000, 4000) }; else settleLimits();
       } else if (d.moved) settleLimits();
-      if (!cancel && !d.moved) {
+      if (!cancel && !d.moved && !d.held) {
         const now = performance.now();
         if (S.lastTap && now - S.lastTap.t < 320 && Math.hypot(S.lastTap.x - d.start.x, S.lastTap.y - d.start.y) < 24) { // double tap: zoom in at point
           S.lastTap = null; const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
@@ -926,6 +930,7 @@
     canvas.addEventListener('lostpointercapture', e => { if (S.pointers.has(e.pointerId)) endPointer(e, true); });
     canvas.addEventListener('wheel', e => { e.preventDefault(); const p = pos(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p.x, p.y); clearTimeout(S.wheelT); S.wheeling = true; S.wheelT = setTimeout(() => { S.wheeling = false; settleLimits(); invalidate(); }, 100); }, { passive: false });
     canvas.addEventListener('dblclick', e => e.preventDefault());
+    canvas.addEventListener('contextmenu', e => e.preventDefault()); // a held pen or finger opens quick find, not the callout menu
 
     // ---------- metrics for tests ----------
     function metrics() {

@@ -782,7 +782,7 @@ function closeConceptWin(i) {
   closePeek(); w._diagram?.remove(); closeLabsOf(w); w.remove(); conceptWins.delete(i);
   if (world.selected === i) world.select(-1, { silent: true });
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
-  if (last) frontWin(last);
+  if (last) frontWin(last); else expandPanel(); // no concept window left: the search column comes back
 }
 // Until the reader resizes it, a diagram window is only as tall as its figures and captions (never taller than it started).
 function fitDiagramHeight(dw) {
@@ -1121,6 +1121,7 @@ addEventListener('keydown', e => {
 function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
 
 function detail(i) {
+  noteRecent(i);
   if (!mobile.matches) return openConceptWin(i); // desktop: Browse stays put; the concept opens in its own window
   renderDetail(i);
 }
@@ -1281,6 +1282,51 @@ function openSearch() {
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
 
+// ---------------------------------------------------------------- quick find
+// A search that comes to the pen: hold still on empty map (or just start typing) and a small field opens right there, with recent concepts
+// listed before anything is typed. No permanent chrome, nothing selected or moved. Esc, a tap elsewhere or a choice closes it.
+const RECENT_KEY = 'tgeo.recent';
+function recentIds() { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } }
+function noteRecent(i) { const n = model && model.nodes[i]; if (!n || n.status === 'synthetic') return; try { localStorage.setItem(RECENT_KEY, JSON.stringify([n.id, ...recentIds().filter(x => x !== n.id)].slice(0, 8))); } catch {} }
+let quick = null;
+function closeQuick(refocus = true) { if (!quick) return; const q = quick; quick = null; q.remove(); document.removeEventListener('pointerdown', q._out, true); if (refocus) canvas.focus({ preventScroll: true }); }
+function quickFind(at, first = '') {
+  if (!model || mobile.matches) { if (model && mobile.matches) openSearch(); return; } // the phone has its sheet
+  if (!searchRows) buildSearch();
+  closeQuick(false);
+  const r = canvas.getBoundingClientRect(), W = Math.min(340, innerWidth - 24);
+  const x0 = at ? r.left + at.x : r.left + r.width / 2, y0 = at ? r.top + at.y : r.top + r.height * 0.3;
+  const q = element('div', '', document.body, 'quick'); q.setAttribute('role', 'dialog'); q.setAttribute('aria-label', 'Find a concept');
+  const field = element('div', '', q, 'search-field'), input = element('input', '', field); input.type = 'search'; input.placeholder = 'Find a concept'; input.autocomplete = 'off'; input.spellcheck = false; input.setAttribute('aria-label', 'Find a concept');
+  const list = element('div', '', q, 'concept-list');
+  q.style.width = W + 'px'; q.style.left = Math.max(12, Math.min(innerWidth - W - 12, x0 - W / 2)) + 'px'; if (y0 + 340 > innerHeight) { q.classList.add('up'); q.style.bottom = Math.max(12, innerHeight - y0 - 28) + 'px'; } else q.style.top = Math.max(12, y0 - 28) + 'px'; // near the bottom the results open upward, field staying under the pen
+  const pick = i => { closeQuick(false); locate(i); };
+  function update() {
+    const t = fold(input.value.trim()); list.replaceChildren();
+    let rows, head = '';
+    if (!t) { rows = recentIds().map(id => model.index.get(id)).filter(i => i !== undefined); head = rows.length ? 'Recent' : ''; }
+    else {
+      const hits = searchRows.byImp.filter(x => x.text.includes(t)), a = [], b = [];
+      for (const x of hits) (en(model.nodes[x.i]).toLocaleLowerCase().startsWith(t) ? a : b).push(x.i);
+      rows = a.concat(b).slice(0, 7);
+    }
+    if (head) element('small', head, list, 'quick-head');
+    for (const i of rows.slice(0, 7)) { const n = model.nodes[i]; listButton(list, en(n), t ? (aliasHit(n, t) || other(n) || n.type) : other(n) || n.type, () => pick(i), { color: colorOf(n) }); }
+    if (t && !rows.length) element('small', 'No matches', list, 'quick-head');
+    list.hidden = !list.children.length;
+  }
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeQuick(); }
+    else if (e.key === 'Enter') { e.preventDefault(); list.querySelector('button')?.click(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('button')?.focus(); }
+  });
+  list.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeQuick(); } else if (e.key === 'ArrowDown') { e.preventDefault(); e.target.nextElementSibling?.focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (e.target.previousElementSibling?.matches('button') ? e.target.previousElementSibling : input).focus(); } });
+  q._out = e => { if (quick && !q.contains(e.target)) closeQuick(false); };
+  document.addEventListener('pointerdown', q._out, true);
+  quick = q; input.value = first; update(); input.focus({ preventScroll: true }); input.setSelectionRange(first.length, first.length);
+}
+world.on('longpress', p => quickFind(p));
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
 { const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
@@ -1321,7 +1367,7 @@ function mapKey(e) {
   else return false;
   e.preventDefault(); return true;
 }
-const SHORTCUTS = [['/ or Ctrl+F', 'Search'], ['Esc', 'Close search, panel or this list'], ['+  −', 'Zoom'], ['0', 'Fit the whole map'], ['Home', 'Reset position'], ['Arrows (Shift = faster)', 'Pan'], ['?', 'This list']];
+const SHORTCUTS = [['/ or Ctrl+F', 'Search'], ['Type, or hold a pen on the map', 'Quick find at the pointer'], ['Esc', 'Close search, panel or this list'], ['+  −', 'Zoom'], ['0', 'Fit the whole map'], ['Home', 'Reset position'], ['Arrows (Shift = faster)', 'Pan'], ['?', 'This list']];
 let shortcutList = null;
 function toggleShortcuts(show = !shortcutList) {
   if (!show) { shortcutList?.remove(); shortcutList = null; return; }
@@ -1337,7 +1383,7 @@ document.addEventListener('keydown', e => {
   if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }
   else if (e.key === '?') { e.preventDefault(); toggleShortcuts(); }
   else if (shortcutList) toggleShortcuts(false);
-  else if (e.target === canvas || e.target === document.body) mapKey(e);
+  else if (e.target === canvas || e.target === document.body) { if (!mapKey(e) && /^\p{L}$/u.test(e.key) && model) { e.preventDefault(); quickFind(null, e.key); } } // typing on the map starts a search
 });
 mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);

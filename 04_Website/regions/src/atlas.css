@@ -462,3 +462,14 @@ body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .
 @keyframes skPulse { 50% { filter: brightness(1.12); } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: skIn .01s linear 150ms forwards; } .lab-tile img { transition: none; } }
 body.lab-up .labs-tool, body.lab-up .labs-menu { display: none; }
+
+/* Quick find: a field that opens where the pen is held, and goes away on its own */
+.quick { position: fixed; z-index: 30; background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); padding: .5rem; transform-origin: 50% 0; animation: quick-in .16s cubic-bezier(.2,.9,.3,1.1); }
+.quick .search-field { margin-top: 0; }
+.quick .concept-list { margin-top: .4rem; max-height: min(52vh, 360px); overflow: auto; }
+.quick .list-button { min-height: 44px; }
+.quick-head { display: block; padding: .3rem .8rem; opacity: .6; }
+@keyframes quick-in { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .quick { animation: none; } }
+.quick.up { display: flex; flex-direction: column-reverse; transform-origin: 50% 100%; }
+.quick.up .concept-list { margin: 0 0 .4rem; }
