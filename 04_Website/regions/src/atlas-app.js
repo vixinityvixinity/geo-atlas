@@ -48,7 +48,7 @@ for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.
 const assetsBy = new Map(), aliases = new Map(), legacyIds = new Map();
 let sources, categories;
 function prepareInspector() {
-  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}');
+  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}'); // release build: asset id -> lab file
   for (const asset of original.assets || []) {
     const file = packagedLabs[asset.id];
     const a = file ? { ...asset, file, status: 'integrated' } : asset;
@@ -323,7 +323,11 @@ async function unpackEvidence(buffer) {
     }
   }
 }
-function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
+// Desktop: choosing a search result folds the column down to its search field (more room for the map and windows). Ctrl+F, a click on the
+// field, or typing brings the results back. The phone keeps its sheet as it is.
+const collapsePanel = () => { if (!mobile.matches && $('search')) inspector.classList.add('collapsed'); };
+const expandPanel = () => inspector.classList.remove('collapsed');
+function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
@@ -482,7 +486,9 @@ function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
   const pending = !evidenceReady(concept.id) && !description?.en;
-  element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
+  const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
+  if (textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
+  else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
@@ -515,21 +521,31 @@ function showDefinition(concept, parent) {
   }
 }
 
-// ---------------------------------------------------------------- diagrams (part links; in a release they arrive with the lazy evidence file)
-// A release keeps diagrams (with their figure images) in their own file, fetched only when a concept that has one is opened.
-let diagramsPromise = null;
-function diagramsPending(id) { const tag = $('atlas-diagrams'); return Boolean(tag && tag.dataset.ids.split(',').includes(id)); }
-function loadDiagrams() {
-  const tag = $('atlas-diagrams');
-  if (!tag) return Promise.resolve();
-  return diagramsPromise ||= new Promise((resolve, reject) => {
-    window.atlasDiagrams = resolve;
-    const script = document.createElement('script');
-    script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
-    document.head.append(script);
-  }).then(inflate).then(buffer => { original.diagrams = JSON.parse(new TextDecoder().decode(buffer)); tag.remove(); });
+// ---------------------------------------------------------------- diagrams (part links; in a release each diagram is its own lazy file)
+// A release ships a small index (diagram -> concepts it lists) and one file per diagram, fetched only when a concept that lists it is opened.
+// Figure images are separate static files the browser fetches when the figure is drawn. Preview builds embed everything in original.diagrams.
+let diagramIndex = null;
+const lazyDiagrams = new Map();
+function diagramEntries(id) {
+  if (!diagramIndex) { const tag = $('atlas-diagrams'); diagramIndex = tag && tag.dataset.index ? JSON.parse(tag.dataset.index) : []; }
+  return diagramIndex.filter(e => e.concepts.includes(id));
 }
-function diagramsFor(id) { return (original.diagrams || []).filter(d => d.subjects ? d.subjects.includes(id) : d.main === id || d.parts.some(p => p.concept === id)); }
+function diagramsPending(id) { return !original.diagrams && diagramEntries(id).some(e => !lazyDiagrams.has(e.id)); }
+function loadDiagram(entry) {
+  if (lazyDiagrams.has(entry.id)) return Promise.resolve();
+  return entry.loading ||= new Promise((resolve, reject) => {
+    (window.atlasDiagramWaiters ||= new Map()).set(entry.file, resolve);
+    if (!window.atlasDiagram) window.atlasDiagram = (name, payload) => window.atlasDiagramWaiters.get(name)?.(payload);
+    const script = document.createElement('script');
+    script.src = entry.file; script.onload = () => script.remove(); script.onerror = () => { script.remove(); reject(new Error('Could not load ' + entry.file)); };
+    document.head.append(script);
+  }).then(inflateAside).then(buffer => { lazyDiagrams.set(entry.id, JSON.parse(new TextDecoder().decode(buffer))); }, error => { entry.loading = null; throw error; });
+}
+function loadDiagrams(id) { return Promise.all(diagramEntries(id).map(loadDiagram)); }
+function diagramsFor(id) {
+  if (original.diagrams) return original.diagrams.filter(d => d.subjects ? d.subjects.includes(id) : d.main === id || d.parts.some(p => p.concept === id));
+  return diagramEntries(id).map(e => lazyDiagrams.get(e.id)).filter(Boolean);
+}
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
@@ -605,22 +621,34 @@ function zoomable(fig, opts = {}) {
 }
 
 function renderDiagrams(id, parent, win) {
-  if (!original.diagrams && diagramsPending(id)) { const serial = panelSerial; loadDiagrams().then(() => { if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => {}); return; }
+  if (diagramsPending(id)) { const serial = panelSerial, sk = element('span', '', parent, 'skeleton figure'); loadDiagrams(id).then(() => { sk.remove(); if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => sk.remove()); return; }
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
-    for (const d of list) d === lifted ? dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)) : inlineDiagram(d, id, parent);
+    for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
     return;
   }
   if (!win) return;
-  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  sideDiagram(win, list, id, list.length > 0);
   for (const d of list) {
-    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const row = button('', () => { sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-    element('span', d.title, row);
+    element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
   }
+}
+// Late-content placeholders. They fade in only after 150 ms (CSS), so content that arrives at once never shows one.
+function skeletonLines(parent) { const box = element('div', '', parent, 'skeleton-lines'); box.setAttribute('aria-busy', 'true'); for (let k = 0; k < 4; k++) element('span', '', box, 'skeleton'); return box; }
+// GeoLab as a picture, like a diagram: a still of the simulation that opens the lab. Nothing runs until it is tapped.
+function labTile(asset, parent) {
+  const stem = asset.file.replace(/^geolab\//, '').replace(/\.html$/, '');
+  const tile = button('', () => openLab(asset), parent, 'lab-tile'); tile.setAttribute('aria-label', 'Open ' + asset.caption_en + ', an interactive simulation');
+  const poster = element('span', '', tile, 'poster');
+  for (const theme of ['light', 'dark']) { const img = element('img', '', poster, theme); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 500; img.onload = () => img.classList.add('ready'); img.onerror = () => img.remove(); img.src = 'geolab/posters/' + stem + '-' + theme + '.webp'; }
+  element('span', 'GeoLab', poster, 'media-tag'); element('span', '', poster, 'play');
+  const cap = element('span', '', tile, 'cap'); element('span', asset.caption_en, cap); element('small', 'Interactive simulation · tap to run', cap);
+  return tile;
 }
 
 // ---------------------------------------------------------------- desktop: concept windows
@@ -635,7 +663,7 @@ function freeArea() {
 }
 function frontWin(w) {
   for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
-  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ;
+  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ; if (w._lab) w._lab.style.zIndex = topZ;
 }
 // ---- Smart placement: nothing is hard-coded to a corner. Every new window scores candidate rectangles and takes the best:
 // a heavy penalty for covering the clicked node (plus padding), penalties for overlapping open windows or the docked Browse
@@ -672,7 +700,7 @@ function layoutRect(e) { // where the window rests, ignoring any entry animation
 }
 function obstacles(except) {
   const out = [];
-  for (const w of conceptWins.values()) for (const e of [w, w._diagram]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  for (const w of conceptWins.values()) for (const e of [w, w._diagram, w._lab]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
   if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
   return out;
 }
@@ -739,6 +767,7 @@ function openConceptWin(i) {
     placeConcept(w, i, width, height);
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
+    makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
@@ -750,10 +779,21 @@ function openConceptWin(i) {
 }
 function closeConceptWin(i) {
   const w = conceptWins.get(i); if (!w) return;
-  closePeek(); w._diagram?.remove(); w.remove(); conceptWins.delete(i);
+  closePeek(); w._diagram?.remove(); closeLabsOf(w); w.remove(); conceptWins.delete(i);
   if (world.selected === i) world.select(-1, { silent: true });
   const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
   if (last) frontWin(last);
+}
+// Until the reader resizes it, a diagram window is only as tall as its figures and captions (never taller than it started).
+function fitDiagramHeight(dw) {
+  if (dw._manual || dw.hidden) return;
+  const body = dw.querySelector('.diagram-body'), bar = dw.querySelector('header'); if (!body || !bar) return;
+  const f = body.style.flex, h = body.style.height; body.style.flex = 'none'; body.style.height = 'auto';
+  const need = Math.ceil(bar.offsetHeight + body.offsetHeight);
+  body.style.flex = f; body.style.height = h;
+  const max = dw._maxH || (dw._maxH = dw.offsetHeight);
+  const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max));
+  if (Math.abs(target - dw.offsetHeight) > 1) dw.style.height = target + 'px';
 }
 // The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
 function sideDiagram(win, list, id, open, asked) {
@@ -770,22 +810,23 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(560, r.height)); // height is only a starting guess: fitDiagramHeight trims it to the figure
     const spot = placeDiagram(null, win, win._i, width, height);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
-    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    button('×', () => { dw.hidden = true; closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
-    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
+    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: el => { el._manual = true; clampInto(el); }, enabled: () => !mobile.matches });
+    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { dw.querySelectorAll('figure.diagram').forEach(fitParts); fitDiagramHeight(dw); if (dw._sized && dw._manual) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
-  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) { const fig = buildDiagram(d, id, body), ctl = fig.querySelector('.zoom-ctl'); if (ctl) { fig.classList.add('ctl-out'); fig.append(ctl); } } dw._id = id; /* zoom buttons sit beside the caption, never over a label */ }
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { fitDiagramHeight(dw); clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
@@ -980,6 +1021,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   });
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
+    if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
     if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
   });
@@ -1010,6 +1052,7 @@ function floatInspector() {
 if (!mobile.matches) {
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
+  makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
@@ -1047,7 +1090,7 @@ function peek(part, g, here) {
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
     const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
     peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
-    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part, .tl')) closePeek(); }, true);
   }
   document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
   peekPart = part; peekCard.dataset.here = here;
@@ -1093,8 +1136,6 @@ function renderDetail(i, into, win) {
   if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
-  const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
-  if (labs.length) { const actions = element('div', '', panelContent, 'actions'); for (const a of labs) button('Open ' + a.caption_en, () => openLab(a), actions); }
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
@@ -1106,9 +1147,12 @@ function renderDetail(i, into, win) {
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
-      renderDiagrams(n.id, ov, win); // the diagram leads, the description follows
       showArticle(n.id, ov);
-      showDefinition(c, ov);
+      showDefinition(c, ov); // text first; then diagrams (tagged) and the GeoLab still, in a slot that keeps its place while they load
+      const media = element('div', '', ov, 'media-slot');
+      renderDiagrams(n.id, media, win);
+      const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
+      for (const a of labs) labTile(a, media);
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
@@ -1227,20 +1271,15 @@ function openSearch() {
       const seen = new Set(rows.map(r => r.i));
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
-      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => locate(r.i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
+      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
     }
-    input.addEventListener('input', update);
+    input.addEventListener('input', () => { expandPanel(); update(); });
+    input.closest('.search-field').addEventListener('click', expandPanel);
     input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (e.key === 'Enter') list.firstElementChild?.click(); else list.firstElementChild?.focus(); } });
     update();
   }
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
-function openLab(asset) {
-  const frame = document.createElement('iframe');
-  frame.id = 'labFrame'; frame.title = 'Dune Wind Lab'; frame.src = asset.file;
-  $('labDialog').append(frame); $('labDialog').showModal();
-}
-$('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
@@ -1291,9 +1330,8 @@ function toggleShortcuts(show = !shortcutList) {
   for (const [keys, what] of SHORTCUTS) { const row = element('p', '', shortcutList); element('kbd', keys, row); element('span', what, row); }
 }
 document.addEventListener('keydown', e => {
-  if ($('labDialog').open) return;
   const typing = e.target.matches('input,textarea,[contenteditable]');
-  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); expandPanel(); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
   if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }

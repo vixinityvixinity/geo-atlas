@@ -95,6 +95,245 @@
           "supports": "Review of meander models."
         }
       ]
+    },
+    {
+      "id": "geolab.longshore-drift",
+      "kind": "simulation",
+      "title": "Longshore Drift Lab",
+      "version": "1.0.0",
+      "entry": "longshore-drift-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000836"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002409"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000737"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000465"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000860"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "One-line shoreline model: the whole beach profile moves together, so only shoreline position is tracked.",
+        "Transport is Q0 sin 2(alpha - theta) with Q0 = 200 000 m3/yr, an illustrative value not calibrated to any beach. Local angle difference is clamped at 45 degrees.",
+        "Waves are constant in height and direction: no refraction or diffraction, no tides, storms, seasons, cross-shore transport or sea-level change.",
+        "A groyne blocks all transport until the updrift shoreline reaches its tip, then passes everything. Real groynes leak partly and cause rip currents.",
+        "Updrift boundary is fed by a straight-beach supply; the downdrift end is open. Time is in model years and the seaward direction is drawn exaggerated."
+      ],
+      "sources": [
+        {
+          "title": "Hanson, H., GENESIS - A Generalized Shoreline Change Numerical Model, Journal of Coastal Research 5(1), 1-27",
+          "url": "https://journals.flvc.org/jcr/article/download/77829/75269/81504",
+          "supports": "Shoreline continuity equation with berm height plus closure depth, Q = Q0 sin(2 alpha), the diffusion form with epsilon = 2 Q0/(D_B + D_c), and the groyne condition. Credits the one-line model to Pelnard-Considere (1956). The page gives the year as 1988; the journal volume suggests 1989."
+        },
+        {
+          "title": "Pelnard-Considere (1956), Essai de theorie de l'evolution des formes de rivage en plage de sable et de galets, 4th Journees de l'Hydraulique, Question III, Rapport 1, 289-298",
+          "url": "https://journals.flvc.org/jcr/article/download/77829/75269/81504",
+          "supports": "Origin of the one-line model and the groyne accumulation solution. Citation text taken from Hanson's reference list; the original paper was not read."
+        },
+        {
+          "title": "CoastalWiki, Littoral drift and shoreline modelling",
+          "url": "https://www.coastalwiki.org/wiki/Littoral_drift_and_shoreline_modelling",
+          "supports": "One-line continuity equation with porosity, transport proportional to sin 2 alpha_b, and the CERC formula."
+        }
+      ]
+    },
+    {
+      "id": "geolab.demographic-transition",
+      "kind": "simulation",
+      "title": "Demographic Transition Lab",
+      "version": "1.0.0",
+      "entry": "demographic-transition-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g001001"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000910"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001772"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000975"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001080"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001074"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001061"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000804"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000847"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001677"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": true,
+      "limitations": [
+        "Cohort-component (Leslie matrix) projection in 5-year steps and age groups; no migration.",
+        "The five stages are a generalisation from many countries, not a law; stage labels follow this lab's own rule on ramp timing and growth.",
+        "Mortality is a one-parameter model life table (same for both sexes), not a fitted life table. The age pattern of fertility and the sex ratio at birth are fixed.",
+        "Years are model years and population is relative to year 0; the lab does not represent any particular country.",
+        "Momentum is computed by projecting the current age structure with replacement-level fertility for that mortality until it settles."
+      ],
+      "sources": [
+        {
+          "title": "Lee (2003), The Demographic Transition: Three Centuries of Fundamental Change",
+          "url": "https://doi.org/10.1257/089533003772034943",
+          "supports": "Mortality fell first and fertility later, beginning around 1800 in Europe and spreading worldwide."
+        },
+        {
+          "title": "Roser, Demographic transition: Why is rapid population growth a temporary phenomenon? (Our World in Data)",
+          "url": "https://ourworldindata.org/demographic-transition",
+          "supports": "Five-stage description; deaths fall before births; the population boom is temporary. No numeric stage thresholds are given."
+        },
+        {
+          "title": "Leslie (1945), On the use of matrices in certain population mathematics",
+          "url": "https://doi.org/10.1093/biomet/33.3.183",
+          "supports": "Matrix projection of an age-structured population."
+        },
+        {
+          "title": "Keyfitz (1971), On the momentum of population growth",
+          "url": "https://doi.org/10.2307/2060339",
+          "supports": "Concept of population momentum. Paper not read; formula check uses the Princeton lecture notes."
+        },
+        {
+          "title": "Princeton POP 502 lecture unit, Population Momentum (2017)",
+          "url": "https://grodri.github.io/demography/PopulationMomentum.pdf",
+          "supports": "Momentum as ratio of settled to current population; Frauenthal's approximation b*e0/sqrt(NRR), which the lab's test compares against its exact projection."
+        }
+      ]
+    },
+    {
+      "id": "geolab.flood-hydrograph",
+      "kind": "simulation",
+      "title": "Flood Hydrograph Lab",
+      "version": "1.0.0",
+      "entry": "flood-hydrograph-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000919"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000811"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000567"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000834"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g002902"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "Single 50 km2 basin; basin shape changes only the flow length, not the internal drainage pattern.",
+        "Curve number and travel speed are illustrative values chosen for the lab, not taken from a basin survey.",
+        "Rain is uniform in time and space. No baseflow, channel routing, storage, snowmelt or antecedent-moisture change.",
+        "The curve number method was developed for small basins and 24-hour storms; the peak rate factor is fixed at 484."
+      ],
+      "sources": [
+        {
+          "title": "USDA NRCS, National Engineering Handbook Part 630, Chapter 10: Estimation of Direct Runoff from Storm Rainfall (210-VI-NEH, July 2004)",
+          "url": "https://prod.damtoolbox.org/images/3/35/NEH10.pdf",
+          "supports": "Runoff equation Q = (P - Ia)^2/(P - Ia + S) with Ia = 0.2S, and CN = 1000/(10 + S) with S in inches."
+        },
+        {
+          "title": "USDA NRCS, National Engineering Handbook Part 630, Chapter 16: Hydrographs (210-VI-NEH, March 2007)",
+          "url": "https://www.damtoolbox.org/images/5/5a/NEH16.pdf",
+          "supports": "Triangular unit hydrograph with peak rate factor 484 (qp = 484AQ/Tp), lag L = 0.6 Tc, and the range of the factor from about 600 (steep) to 100 or less (flat, swampy)."
+        }
+      ]
+    },
+    {
+      "id": "geolab.wind-coriolis",
+      "kind": "simulation",
+      "title": "Wind and Coriolis Lab",
+      "version": "1.0.0",
+      "entry": "wind-coriolis-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000751"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001347"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000536"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "Steady-state balance of pressure-gradient force, Coriolis force and linear drag; no acceleration, curvature (gradient-wind) term or moving systems.",
+        "Linear drag stands in for boundary-layer friction; coefficient is a chosen value.",
+        "Constant Coriolis parameter over the map (f-plane), flat 3000 km domain, Gaussian pressure centres of fixed width.",
+        "Near the equator f is about zero: geostrophic balance does not exist, wind runs down the gradient and speeds are exaggerated by the model."
+      ],
+      "sources": [
+        {
+          "title": "Holton and Hakim (2012), An Introduction to Dynamic Meteorology, 5th ed.",
+          "url": "https://shop.elsevier.com/books/an-introduction-to-dynamic-meteorology/holton/978-0-12-384866-6",
+          "supports": "Standard text for geostrophic and boundary-layer balance (bibliographic record only checked)."
+        },
+        {
+          "title": "AMS Glossary: Coriolis parameter",
+          "url": "https://glossarystaging.ametsoc.net/wiki/Coriolis_parameter",
+          "supports": "f = 2 Omega sin(phi)."
+        },
+        {
+          "title": "Wikipedia: Geostrophic wind",
+          "url": "https://en.wikipedia.org/wiki/Geostrophic_wind",
+          "supports": "Invalid at the equator where f is zero; friction lessens Coriolis so wind spirals into lows."
+        }
+      ]
     }
   ]
 }

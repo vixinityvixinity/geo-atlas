@@ -1,0 +1,53 @@
+{
+  "$schema": "./simulation-assets.schema.json",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "geolab.wind-coriolis",
+      "kind": "simulation",
+      "title": "Wind and Coriolis Lab",
+      "version": "1.0.0",
+      "entry": "wind-coriolis-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g000751"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001347"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000536"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": false,
+      "limitations": [
+        "Steady-state balance of pressure-gradient force, Coriolis force and linear drag; no acceleration, curvature (gradient-wind) term or moving systems.",
+        "Linear drag stands in for boundary-layer friction; coefficient is a chosen value.",
+        "Constant Coriolis parameter over the map (f-plane), flat 3000 km domain, Gaussian pressure centres of fixed width.",
+        "Near the equator f is about zero: geostrophic balance does not exist, wind runs down the gradient and speeds are exaggerated by the model."
+      ],
+      "sources": [
+        {
+          "title": "Holton and Hakim (2012), An Introduction to Dynamic Meteorology, 5th ed.",
+          "url": "https://shop.elsevier.com/books/an-introduction-to-dynamic-meteorology/holton/978-0-12-384866-6",
+          "supports": "Standard text for geostrophic and boundary-layer balance (bibliographic record only checked)."
+        },
+        {
+          "title": "AMS Glossary: Coriolis parameter",
+          "url": "https://glossarystaging.ametsoc.net/wiki/Coriolis_parameter",
+          "supports": "f = 2 Omega sin(phi)."
+        },
+        {
+          "title": "Wikipedia: Geostrophic wind",
+          "url": "https://en.wikipedia.org/wiki/Geostrophic_wind",
+          "supports": "Invalid at the equator where f is zero; friction lessens Coriolis so wind spirals into lows."
+        }
+      ]
+    }
+  ]
+}
