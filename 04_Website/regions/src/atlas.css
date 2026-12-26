@@ -199,7 +199,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 #labFrame { flex: 1; width: 100%; border: 0; background: #fff; }
 
 /* ---- mobile: bottom sheet ---- */
-@media (max-width: 779px) {
+@media (max-width: 1024px) {
   .workspace { display: block; }
   .stage { position: absolute; inset: 0; }
   .banner { top: 4.1rem; }
@@ -220,7 +220,18 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .reset-position.away { transition-delay: 0s; }
   .inspector { position: absolute; left: .5rem; right: .5rem; bottom: calc(.4rem + var(--surface-bottom)); margin: 0; height: min(54dvh, calc(100% - var(--surface-bottom) - 5rem)); border-radius: 24px; will-change: transform; }
   .inspector.closed { clip-path: inset(0 0 calc(100% - var(--dock) - 2px) 0 round 24px); }
-  .sheet-top { display: block; }
+  .sheet-top { display: flex; align-items: center; }
+  .sheet-toggle { min-width: 0; }
+  .sheet-close { flex: 0 0 44px; height: 44px; margin-right: 8px; font-size: 1.4rem; color: var(--muted); }
+  .sheet-top:has(.sheet-close:not([hidden])) #sheetTitle { opacity: 1; }
+  .inspector .inspector-grip, .inspector > .rz { display: none; }
+  .inspector { translate: none !important; width: auto !important; }
+  .diagram.inline .zoom-ctl { opacity: .9; }
+  .diagram.inline .zoom-view {
+    width: min(100%, max(180px, (48dvh - 130px) / var(--figure-aspect)));
+    margin-inline: auto;
+  }
+  .diagram.inline .zoom-ctl button { width: 44px; height: 44px; }
   .sheet-toggle { width: 100%; min-height: var(--dock); display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .55rem 1.1rem .15rem; position: relative; text-align: left; font-weight: 650; touch-action: none; }
   .grabber { position: absolute; top: .4rem; left: 50%; width: 2.4rem; height: 4px; border-radius: 4px; background: var(--border); transform: translateX(-50%); }
   #sheetTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; letter-spacing: -.01em; }
@@ -335,7 +346,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .thumb-svg svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .thumb-svg .hit, .thumb-svg .tap { display: none; }
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
-@media (max-width: 779px) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools, .sheet-full .reset-position { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
+@media (max-width: 1024px) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools, .sheet-full .reset-position { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
 .workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .labs-tool, .workspace.floating .labs-menu, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
@@ -343,7 +354,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .inspector > .search-pill { position: static; flex: none; margin: .25rem 1rem .1rem; justify-content: flex-start; border-radius: 12px; background: var(--surface); color: var(--muted); box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .inspector > .search-pill kbd { margin-left: auto; }
 .inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
-@media (min-width: 780px) {
+@media (min-width: 1025px) {
   /* Floating diagrams are draggable across the entire viewport, including Browse. */
   .stage:has(.diagram-window:not([hidden])) { overflow: visible; }
   .workspace:not(.floating) { grid-template-columns: var(--panel-w) minmax(0, 1fr); }
@@ -367,7 +378,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .concept-body { flex: 1; overflow: auto; padding: .2rem 1.1rem 1.4rem; overscroll-behavior: contain; }
 .chip.nav::before { background: transparent; border: 1.5px dashed var(--c, var(--accent)); border-radius: 3px; }
 @supports (corner-shape: squircle) { .concept-window { corner-shape: squircle; border-radius: 30px; } }
-@media (max-width: 779px) { .concept-window { display: none; } }
+@media (max-width: 1024px) { .concept-window { display: none; } }
 
 /* Phone: floating diagram card. Pinch grows it to full width, then zooms inside; throw it to a corner or tuck it off an edge. */
 .pip { position: fixed; left: 0; top: 0; z-index: 40; padding: 4px; border-radius: 14px; background: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; overflow: hidden; }
@@ -378,7 +389,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .pip.dragging { box-shadow: 0 16px 40px rgba(0, 0, 0, .32); }
 .pip.tucked { opacity: .85; }
 .pip.tucked::after { content: ""; position: absolute; top: 50%; width: 4px; height: 36px; margin-top: -18px; border-radius: 2px; background: rgba(0, 0, 0, .35); }
-@media (min-width: 780px) { .pip { display: none !important; } }
+@media (min-width: 1025px) { .pip { display: none !important; } }
 /* Phone, inline: the diagram reads in the text; the corner button or press-and-hold lifts it into the card. */
 .lift, .pip-dock { position: absolute; top: 0; width: 40px; height: 40px; display: grid; place-items: center; z-index: 2; }
 .lift { right: 0; } .pip-dock { left: 0; }
@@ -407,7 +418,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .haptic { position: fixed; left: -100px; top: 0; opacity: 0; pointer-events: none; }
 .diagram-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; margin: .9rem 0 .4rem; padding: .6rem; border-radius: 14px; border: 1.5px dashed var(--border); color: var(--muted); font-size: .84rem; }
 .diagram-slot button { flex: none; white-space: nowrap; min-height: 40px; padding: 0 .85rem; border-radius: 11px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: .84rem; }
-@media (min-width: 780px) { .lift { display: none; } }
+@media (min-width: 1025px) { .lift { display: none; } }
 @media (prefers-reduced-motion: reduce) { .diagram.inline .zoom-view, .pip { transition: none; } .diagram.inline .zoom-view.pressing, .pip.lifted { scale: 1; } }
 
 .owner-article { border-left: 3px solid var(--accent, #3a6ea5); padding: .1rem 0 .1rem .8rem; margin: .4rem 0 1rem; }
@@ -430,7 +441,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .lab-grab { position: absolute; left: 50%; top: 0; width: 72px; height: 22px; margin-left: -36px; background: none; cursor: grab; }
 .lab-grab::after { content: ""; position: absolute; left: 16px; top: 8px; width: 40px; height: 5px; border-radius: 3px; background: #8886; }
 body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .18s ease-out; } /* the concept sheet waits behind the lab instead of peeking over its edge */.lab-card > header b { margin-top: .6rem; }
-@media (max-width: 779px) { .lab-window { display: none; } .labs-tool { top: 4.2rem; } .labs-menu { top: 7.3rem; } }
+@media (max-width: 1024px) { .lab-window { display: none; } .labs-tool { top: 4.2rem; } .labs-menu { top: 7.3rem; } }
 
 /* Edge and corner resize hit areas (desktop windows); invisible, the cursor says what they do. */
 

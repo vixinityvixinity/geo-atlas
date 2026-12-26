@@ -193,20 +193,6 @@
     const layer = group(svg, 'ink-drawing');
     const disconnect = zoomable(fig, { direct: true, dblTap: false });
     const view = fig.querySelector('.zoom-view');
-    // A separate, bounded bitmap keeps Pencil updates off the artwork and
-    // committed SVG paths. Only the active stroke is rasterized here.
-    const live = element('canvas', '', view, 'ink-live');
-    const ctx = live.getContext('2d');
-    function prepareInk() {
-      const scale = Math.min(devicePixelRatio, 2);
-      live.width = Math.round(view.clientWidth * scale);
-      live.height = Math.round(view.clientHeight * scale);
-    }
-    const sizing = new ResizeObserver(() => {
-      releaseInput();
-      prepareInk();
-    });
-    sizing.observe(view);
     const zoom = view.querySelector('.zoom-ctl');
     head.append(zoom);
     // The browser's visual viewport can already be zoomed when Annotate opens.
@@ -364,7 +350,7 @@
     dialog.addEventListener('close', () => {
       viewport?.removeEventListener('resize', fitViewport);
       viewport?.removeEventListener('scroll', fitViewport);
-      sizing.disconnect();
+
       disconnect();
       dialog.remove();
       refreshAll();
@@ -381,19 +367,6 @@
       if (!warning.textContent) warning.textContent = 'Storage isn’t persistent. Safari may clear your ink. Export a backup in •••.';
     })();
 
-    function paintPoint(s, p, last) {
-      const r = radius(s, p);
-      ctx.beginPath();
-      if (last) {
-        ctx.lineWidth = r + radius(s, last);
-        ctx.moveTo(last[0], last[1]);
-        ctx.lineTo(p[0], p[1]);
-        ctx.stroke();
-      } else {
-        ctx.arc(p[0], p[1], r, 0, 2 * Math.PI);
-        ctx.fill();
-      }
-    }
     function sample(event) {
       const state = current;
       const { matrix, inverse } = state;
@@ -407,20 +380,7 @@
         if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY))
           point.push(e.tiltX, e.tiltY);
         if (state.last && x === state.last[0] && y === state.last[1]) continue;
-        if (state.stroke) {
-          const last = state.last;
-          if (last) {
-            // Light pressure damping and distance-dependent stabilization.
-            // Follow fast strokes directly and keep the actual lift position.
-            point[2] = .65 * last[2] + .35 * point[2];
-            const length = Math.hypot(x - last[0], y - last[1]) * matrix.a;
-            const weight = e.type === 'pointerup' ? 1 : Math.min(1, .54 + length / 8);
-            point[0] = last[0] + weight * (x - last[0]);
-            point[1] = last[1] + weight * (y - last[1]);
-          }
-          state.stroke.points.push(point);
-          paintPoint(state.stroke, point, last);
-        }
+        if (state.stroke) state.stroke.points.push(point);
         else {
           for (const s of strokes) {
             if (state.removed.has(s) || !hit(s, state.last || point, point, 9 / matrix.a)) continue;
@@ -430,19 +390,20 @@
         }
         state.last = point;
       }
+      if (state.stroke?.points.length) {
+        if (!state.paint) state.paint = brush(layer, state.stroke);
+        else state.paint.draw();
+      }
     }
     function finish(cancel) {
       const state = current;
       current = null;
-      if (state.stroke) {
-        ctx.restore();
-        ctx.clearRect(0, 0, live.width, live.height);
-      }
       if (cancel) {
+        state.paint?.g.remove();
         for (const s of state.removed) nodes.get(s.id).style.display = '';
       } else if (state.stroke?.points.length) {
         strokes.push(state.stroke);
-        nodes.set(state.stroke.id, brush(layer, state.stroke).g);
+        nodes.set(state.stroke.id, state.paint.g);
         commit([state.stroke], []);
       } else if (state.removed.size) {
         strokes = strokes.filter(s => !state.removed.has(s));
@@ -478,21 +439,8 @@
       current = { id: e.pointerId, type: e.pointerType, matrix, inverse: matrix.inverse(), removed: new Set() };
       if (tool !== 'eraser') current.stroke = {
         version, target, id: uuid(), createdAt: Date.now(), tool, color,
-        width: (tool === 'pen' ? 2 : 15) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
+        width: (tool === 'pen' ? 3 : 18) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
       };
-      if (current.stroke) {
-        const r = view.getBoundingClientRect();
-        ctx.save();
-        ctx.scale(live.width / r.width, live.height / r.height);
-        ctx.translate(-r.left, -r.top);
-        ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f);
-        ctx.beginPath();
-        ctx.rect(box.x, box.y, box.width, box.height);
-        ctx.clip();
-        ctx.fillStyle = ctx.strokeStyle = color;
-        ctx.lineCap = 'round';
-        live.style.opacity = tool === 'pen' ? 1 : .36;
-      }
       update();
       sample(e);
     }, true);

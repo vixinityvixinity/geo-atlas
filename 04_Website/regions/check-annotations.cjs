@@ -89,7 +89,7 @@ const split = { width: 375, height: 780 };
       await dialog.locator('.ink-status').getByText(message).waitFor();
     }
     await open();
-    assert(await page.locator('.diagram-window:visible').first().evaluate(el => el.offsetWidth <= 380));
+    assert(await page.locator('#panelContent .ink-open').first().isVisible());
     const firstRequests = requests.length;
     await gesture([['down', 400, 300, 2, 'touch'], ['up', 420, 320, 2, 'touch']]);
     assert.equal(await count(), 0);
@@ -134,6 +134,34 @@ const split = { width: 375, height: 780 };
     assert.deepEqual(first.points[1].slice(2), [.75, 20, 10]);
     await control('Done').click();
     await page.locator('.ink-overlay .ink-stroke').first().waitFor({ state: 'attached' });
+    // The same diagram must survive changing layout, closing and reopening.
+    const selected = await page.evaluate(() => __atlas.world.selected);
+    const zoom = await page.evaluate(() => __atlas.world.camera.z);
+    await page.locator('.diagram.inline .zoom-ctl button').last().click();
+    await page.setViewportSize(landscape);
+    const dw = page.locator('.diagram-window:visible').first();
+    await dw.waitFor();
+    const windowRect = await dw.boundingBox();
+    const conceptRect = await page.locator('.concept-window.front').boundingBox();
+    assert(windowRect.width <= 380);
+    assert(windowRect.x + windowRect.width <= conceptRect.x || conceptRect.x + conceptRect.width <= windowRect.x);
+    await dw.getByRole('button', { name: 'Close diagram' }).click();
+    await page.locator('.diagram-thumb').first().click();
+    await dw.locator('.ink-stroke').first().waitFor({ state: 'attached' });
+    assert.equal(await dw.locator('.zoom-view').first().evaluate(v => v._zoom.s), 1.5);
+    for (const size of [portrait, { width: 620, height: 880 }, split, { width: 1024, height: 1366 }]) {
+      await page.setViewportSize(size);
+      await page.locator('#panelContent .diagram.inline .ink-stroke').first().waitFor({ state: 'attached' });
+      await page.waitForFunction(() => __atlas.sheet.open && document.querySelector('#panelContent .zoom-view')?._zoom.s === 1.5);
+      assert.equal(await page.locator('.concept-window:visible, .diagram-window:visible').count(), 0);
+      assert((await page.locator('#inspector').boundingBox()).y > size.height * .35);
+      assert.equal(await page.evaluate(() => __atlas.world.selected), selected);
+      assert(Math.abs(await page.evaluate(() => __atlas.world.camera.z) - zoom) < .01);
+    }
+    await page.evaluate(() => __atlas.locate('G003124'));
+    await page.locator('.sheet-close').click();
+    assert.equal(await page.evaluate(() => __atlas.world.selected), selected);
+    await page.setViewportSize(portrait);
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.model);
     await open();
@@ -165,8 +193,7 @@ const split = { width: 375, height: 780 };
     await control('Fit').click();
     const fitted = await scale();
     await gesture([['down', 100, 10], ['move', 110, -15], ['move', 120, 12]]);
-    assert(await dialog.locator('.ink-live').evaluate(c =>
-      c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)), 'live ink at edge');
+    assert.equal(await count(), 5, 'live ink at edge');
     await gesture([['cancel', 120, 12]]);
     assert.equal(await count(), 5, 'interrupted Pencil retains the samples already drawn');
     assert(await dialog.locator('.zoom-view').evaluate(el =>
