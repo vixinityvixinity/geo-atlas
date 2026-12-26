@@ -1,0 +1,2 @@
+## Deselecting a node no longer moves the map (desktop)
+- Clicking off a node, Esc, or closing a concept window returns the selection to the previously selected open concept instead of clearing it. The camera stays put unless that node is off screen (then an interruptible spring brings it back at the same zoom). With no earlier concept the selection just clears and the camera stays. Source: `04_Website/regions/src/atlas-app.js` (`selTrail`, `stepBack`).
