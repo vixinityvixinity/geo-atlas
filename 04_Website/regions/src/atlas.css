@@ -354,6 +354,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .inspector > .search-pill { position: static; flex: none; margin: .25rem 1rem .1rem; justify-content: flex-start; border-radius: 12px; background: var(--surface); color: var(--muted); box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .inspector > .search-pill kbd { margin-left: auto; }
 .inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
+@media (min-width: 1025px) and (max-width: 1260px) {
+  .workspace { --panel-w: clamp(270px, 26vw, 320px); }
+}
 @media (min-width: 1025px) {
   /* Floating diagrams are draggable across the entire viewport, including Browse. */
   .stage:has(.diagram-window:not([hidden])) { overflow: visible; }

@@ -818,7 +818,7 @@ function placeConcept(w, i, width, height) {
   w._sized = false; w.style.width = width + 'px'; w.style.height = height + 'px';
   placeAt(w, b, node);
 }
-function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
+function placeDiagram(dw, win, i, width, height, requested) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
   const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
   const widths = [...new Set([width, Math.min(width, 560), Math.min(width, 320)])].filter(v => v <= a.right - a.left);
   for (const w of widths) {
@@ -833,6 +833,13 @@ function placeDiagram(dw, win, i, width, height) { // adjacent to its concept wi
   const gapTo = (l, t, w, h) => Math.hypot(Math.max(0, r.left - (l + w), l - r.right), Math.max(0, r.top - (t + h), t - r.bottom));
   for (const w of widths) { const h = Math.min(height, a.bottom - a.top);
     for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
+  // An explicitly opened diagram must leave its own concept readable.
+  // If the node is in the way, panNodeClear can move it at the current zoom.
+  if (requested) {
+    const beside = cands.filter(c => (c.r <= r.left - g || c.l >= r.right + g) &&
+      c.l >= a.left && c.r <= a.right && c.t >= a.top && c.b <= a.bottom);
+    if (beside.length) return bestRect(beside, a, node, others, null);
+  }
   return bestRect(cands, a, node, others, null);
 }
 function openConceptWin(i) {
@@ -895,7 +902,7 @@ function sideDiagram(win, list, id, open, asked) {
     const preferred = compact ? clamp(innerWidth * .31, 280, 380) : 720;
     const width = Math.min(size?.w || preferred, a.right - a.left);
     const height = compact ? Math.min(innerHeight * .55, size?.h || 480) : Math.max(220, Math.min(560, r.height));
-    const spot = placeDiagram(null, win, win._i, width, height);
+    const spot = placeDiagram(null, win, win._i, width, height, asked);
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
@@ -918,6 +925,7 @@ function sideDiagram(win, list, id, open, asked) {
     requestAnimationFrame(() => {
       if (!dw.isConnected || dw.hidden || mobile.matches) return;
       fitDiagramHeight(dw); clampInto(dw);
+      if (asked && world.selected === win._i) panNodeClear(win._i);
       if (active) body.scrollTop = active.offsetTop - body.offsetTop;
       body.querySelectorAll('figure.diagram').forEach(fig => {
         fig.querySelector('.zoom-view')._zoom.restore();
@@ -1517,6 +1525,7 @@ document.addEventListener('keydown', e => {
 });
 mobile.addEventListener('change', () => {
   const selected = world.selected;
+  const zoom = world.camera.z;
   closePeek();
   sheet.full = false;
   world.setTop(mobile.matches ? 64 : 20);
@@ -1549,6 +1558,9 @@ mobile.addEventListener('change', () => {
     }
   }
   world.resize();
+  if (mobile.matches && selected >= 0) {
+    world.flyTo({ ...world.worldPosition(selected), z: zoom }, { instant: true });
+  }
 });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
 new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
