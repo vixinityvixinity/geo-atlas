@@ -1,0 +1,3 @@
+## Haiku judge for Wikipedia redirect names (alias-judge)
+
+`judge_aliases.py` (allowlisted job `alias-judge`, cap via paid-run, default $1) asks Haiku once per concept which Wikipedia redirect names are true synonyms and to suggest common names Wikipedia missed (e.g. "rotational slide"). `apply_judged.py` then removes every unjudged redirect alias and adds only the kept ones (max 8 per concept, source `wikipedia_redirect_judged`, provisional); model suggestions go to `03_Atlas_Core/proposals/aliases-judge/suggestions.json` for review and are not applied. `build_aliases.compute()` is now reusable and uncapped for the judge.

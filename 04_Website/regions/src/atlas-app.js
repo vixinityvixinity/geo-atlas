@@ -1214,6 +1214,12 @@ world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidde
 
 // ---------------------------------------------------------------- search
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
+// When the typed text matches an alternative name and not the visible name, say which name matched.
+function aliasHit(n, q) {
+  if (!q || fold(n.label.en).includes(q) || (n.label.th && fold(n.label.th).includes(q))) return '';
+  const a = ((n.concept && n.concept.aliases) || []).find(x => fold(x).includes(q));
+  return a ? 'Also called ' + a : '';
+}
 function buildSearch() {
   const idx = model.index;
   searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
@@ -1249,7 +1255,7 @@ function openSearch() {
       const seen = new Set(rows.map(r => r.i));
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
-      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (other(n) || n.type), () => locate(r.i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
+      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => locate(r.i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
     }
     input.addEventListener('input', update);
     input.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (e.key === 'Enter') list.firstElementChild?.click(); else list.firstElementChild?.focus(); } });
