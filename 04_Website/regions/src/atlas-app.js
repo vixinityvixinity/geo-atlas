@@ -486,7 +486,9 @@ function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
   const pending = !evidenceReady(concept.id) && !description?.en;
-  if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
+  const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
+  if (textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
+  else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
@@ -1067,7 +1069,7 @@ function peek(part, g, here) {
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
     const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
     peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
-    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part, .tl')) closePeek(); }, true);
   }
   document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
   peekPart = part; peekCard.dataset.here = here;
@@ -1207,6 +1209,12 @@ world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidde
 
 // ---------------------------------------------------------------- search
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
+// When the typed text matches an alternative name and not the visible name, say which name matched.
+function aliasHit(n, q) {
+  if (!q || fold(n.label.en).includes(q) || (n.label.th && fold(n.label.th).includes(q))) return '';
+  const a = ((n.concept && n.concept.aliases) || []).find(x => fold(x).includes(q));
+  return a ? 'Also called ' + a : '';
+}
 function buildSearch() {
   const idx = model.index;
   searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
@@ -1242,7 +1250,7 @@ function openSearch() {
       const seen = new Set(rows.map(r => r.i));
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
-      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
+      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
     }
     input.addEventListener('input', () => { expandPanel(); update(); });
     input.closest('.search-field').addEventListener('click', expandPanel);

@@ -79,7 +79,8 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
       const data = await page.evaluate(() => JSON.stringify([__atlas.data.concepts, __atlas.data.relationships, __atlas.data.claims, __atlas.data.scientific_findings]));
       // Concept text arrives grouped by concept, so claims and findings may be ordered differently from Core.
       const byId = rows => rows.slice().sort((a, b) => a.id < b.id ? -1 : 1);
-      assert.deepEqual(JSON.parse(data).map(byId), ['concepts', 'relationships', 'claims', 'scientific_findings'].map(name => byId(core(name))));
+      const plain = rows => rows.map(({ description_links, ...row }) => row); // in-text links are a separate layer, not Core data
+      assert.deepEqual(JSON.parse(data).map((rows, i) => i === 0 ? plain(rows) : rows).map(byId), ['concepts', 'relationships', 'claims', 'scientific_findings'].map(name => byId(core(name))));
       assert.deepEqual(errors, []);
       console.log(phone ? 'phone' : 'desktop', JSON.stringify(r));
       await page.close();
