@@ -102,7 +102,7 @@ def main():
             chunk = pend[i:i + 50]
             res = {st["pages"][t]["resolved"]: t for t in chunk}
             d = get(WD, {"action": "wbgetentities", "format": "json", "sites": "enwiki", "props": "aliases|sitelinks", "sitefilter": "enwiki",
-                         "languages": "en", "normalize": 1, "titles": "|".join(res)}, soft=True)
+                         "languages": "en", "titles": "|".join(res)}, soft=True)
             if d is None:
                 st["wd_skipped"] = True; print("wikidata unreachable; skipped", file=sys.stderr); break
             if "error" in d or not d.get("entities"):
