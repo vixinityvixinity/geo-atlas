@@ -1,0 +1,46 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A061",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Deforestation-co2-trade-by-product.svg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY 4.0",
+  "author": "Hannah Ritchie and Max Roser",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Deforestation-co2-trade-by-product.svg",
+  "attribution": "Hannah Ritchie and Max Roser, CC BY 4.0, via Wikimedia Commons",
+  "file_sha1": "4cefa3cb08a7fc01529d66b004a4c9bf0464ef27"
+ },
+ "main_concept": "G000806",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "rice",
+   "label_en": "Rice",
+   "region": {
+    "norm_polygon": [
+     [
+      0.146,
+      0.3028
+     ],
+     [
+      0.194,
+      0.3028
+     ],
+     [
+      0.194,
+      0.3431
+     ],
+     [
+      0.146,
+      0.3431
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001797",
+   "caption_en": "Rice demand has grown over recent decades because of changing dietary patterns and population growth.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

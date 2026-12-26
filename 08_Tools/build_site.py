@@ -172,8 +172,10 @@ def lab_files(site, records):
         if asset["kind"] != "simulation":
             continue
         legacy = asset.get("legacy_target", {}).get("legacy_id")
-        entries = [lab["entry"] for lab in labs if legacy and
-                   {"namespace": "tgeo.viewer", "id": legacy} in lab["conceptRefs"]]
+        nodes = {n.lower() for n in asset.get("nodes", [])}
+        entries = [lab["entry"] for lab in labs if
+                   (legacy and {"namespace": "tgeo.viewer", "id": legacy} in lab["conceptRefs"]) or
+                   (not legacy and nodes and nodes <= {r["id"] for r in lab["conceptRefs"] if r["namespace"] == "tgeo.core"})]
         if len(entries) != 1 or not re.fullmatch(r"[\w-]+\.html", entries[0]):
             raise ValueError(f"Unresolved GeoLab mapping for {asset['id']}")
         launches[asset["id"]] = "geolab/" + entries[0]

@@ -1,0 +1,43 @@
+name: Fetch synonym candidates
+# Manual only, free (no API key). Fetches Wikipedia redirect names serially, filters them with
+# 08_Tools/aliases/build_aliases.py, applies them to Core as provisional aliases and opens a draft PR.
+# Never merges, never writes main.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fetch:
+    if: github.actor == github.repository_owner || github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch redirects, build and apply
+        run: |
+          set -euo pipefail
+          python -B -X utf8 08_Tools/aliases/fetch_redirects.py --pause 1.5
+          python -B -X utf8 08_Tools/aliases/build_aliases.py --apply
+          (cd 05_Renderer && python -B -X utf8 build.py)
+          cp 03_Atlas_Core/data/concepts.json 05_Renderer/data/concepts.json
+          (cd 05_Renderer && python -B -X utf8 build.py)
+      - name: Push branch and open draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then echo "nothing new" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          b="claude/alias-fetch-$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          git add -A 03_Atlas_Core 05_Renderer
+          git commit -m "Provisional synonym names from Wikipedia redirects"
+          git push origin "$b"
+          gh pr create --draft --base "${{ github.ref_name }}" --head "$b" --title "Provisional synonym names from Wikipedia redirects" --body "Output of .github/workflows/alias-fetch.yml. Names are provisional (03_Atlas_Core/ingestion/aliases/alias-provenance.json). Not reviewed."

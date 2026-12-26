@@ -1,0 +1,104 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A042",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Soil_Salinization_Color.png",
+ "source": {
+  "origin": "commons",
+  "license": "CC0",
+  "author": "Dreamcabbage",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Soil_Salinization_Color.png",
+  "attribution": "Dreamcabbage, CC0, via Wikimedia Commons",
+  "file_sha1": "70e5e2dfaa535bc32fd11ea229ae9ae16ea0784a"
+ },
+ "main_concept": "G000825",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "in-the-soil",
+   "label_en": "in the soil.",
+   "region": {
+    "norm_polygon": [
+     [
+      0.8034,
+      0.4203
+     ],
+     [
+      0.9185,
+      0.4203
+     ],
+     [
+      0.9185,
+      0.4668
+     ],
+     [
+      0.8034,
+      0.4668
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000670",
+   "caption_en": "Soil is a mixture of organic matter, minerals, gases, water, and organisms that forms the substrate supporting life in terrestrial and freshwater ecosystems.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "the-amount-of-salt-in-the-topsoil-increa",
+   "label_en": "The amount of salt in the topsoil increases",
+   "region": {
+    "norm_polygon": [
+     [
+      0.4924,
+      0.6219
+     ],
+     [
+      0.9513,
+      0.6219
+     ],
+     [
+      0.9513,
+      0.6707
+     ],
+     [
+      0.4924,
+      0.6707
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001219",
+   "caption_en": "In most plowed Connecticut soils, topsoil is functionally defined as the depth mixed by normal cultivation, usually 5 to 12 inches.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "groundwater-contains-trace-amounts-of-sa",
+   "label_en": "Groundwater contains trace amounts of salt.",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2651,
+      0.8846
+     ],
+     [
+      0.7388,
+      0.8846
+     ],
+     [
+      0.7388,
+      0.9357
+     ],
+     [
+      0.2651,
+      0.9357
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000563",
+   "caption_en": "Groundwater is the water present beneath Earth's surface in rock and soil pore spaces and in the fractures of rock formations.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

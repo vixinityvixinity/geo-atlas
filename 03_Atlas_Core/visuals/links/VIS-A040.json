@@ -1,0 +1,394 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A040",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/20220726_Feedbacks_affecting_global_warming_and_climate_change_-_block_diagram.svg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 4.0",
+  "author": "RCraig09",
+  "source_url": "https://commons.wikimedia.org/wiki/File:20220726_Feedbacks_affecting_global_warming_and_climate_change_-_block_diagram.svg",
+  "attribution": "RCraig09, CC BY-SA 4.0, via Wikimedia Commons",
+  "file_sha1": "9ab69bc813379d856d4ad25b4acec9e0c776a2bc"
+ },
+ "main_concept": "G001403",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "climate-change-feedbacks",
+   "label_en": "Climate change feedbacks",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1893,
+      0.0313
+     ],
+     [
+      0.8107,
+      0.0313
+     ],
+     [
+      0.8107,
+      0.1072
+     ],
+     [
+      0.1893,
+      0.1072
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001674",
+   "caption_en": "A climate feedback is an interaction in which a change in one climate quantity causes a change in a second quantity that ultimately leads to an additional change in the first.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "carbon-dioxide",
+   "label_en": "– Carbon dioxide",
+   "region": {
+    "norm_polygon": [
+     [
+      0.0424,
+      0.1868
+     ],
+     [
+      0.2849,
+      0.1868
+     ],
+     [
+      0.2849,
+      0.2414
+     ],
+     [
+      0.0424,
+      0.2414
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001403",
+   "caption_en": "Carbon dioxide is an important greenhouse gas.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "greenhouse-gases",
+   "label_en": "Greenhouse gases",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3448,
+      0.1857
+     ],
+     [
+      0.6552,
+      0.1857
+     ],
+     [
+      0.6552,
+      0.2403
+     ],
+     [
+      0.3448,
+      0.2403
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000833",
+   "caption_en": "Greenhouse gases include carbon dioxide, water vapor, ozone and methane, while the bulk of the atmosphere (nitrogen and oxygen) does not absorb infrared radiation.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "carbon-dioxide-methane",
+   "label_en": "Carbon dioxide, methane,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3549,
+      0.2326
+     ],
+     [
+      0.6451,
+      0.2326
+     ],
+     [
+      0.6451,
+      0.2765
+     ],
+     [
+      0.3549,
+      0.2765
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001403",
+   "caption_en": "Carbon dioxide is an important greenhouse gas.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "nitrous-oxide-water-vapor",
+   "label_en": "nitrous oxide, water vapor, ...",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3385,
+      0.2666
+     ],
+     [
+      0.6615,
+      0.2666
+     ],
+     [
+      0.6615,
+      0.3106
+     ],
+     [
+      0.3385,
+      0.3106
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002190",
+   "caption_en": "Nitrous oxide is a colourless-to-odorless gas with a sweet taste at room temperature.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "water-vapor",
+   "label_en": "+ Water vapor",
+   "region": {
+    "norm_polygon": [
+     [
+      0.712,
+      0.2528
+     ],
+     [
+      0.9146,
+      0.2528
+     ],
+     [
+      0.9146,
+      0.3074
+     ],
+     [
+      0.712,
+      0.3074
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001175",
+   "caption_en": "Water vapor is a strong feedback contributor to the greenhouse effect, exceeding the core radiative forcing of non-condensing greenhouse gases by about a factor of three.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "positive-feedbacks",
+   "label_en": "Positive feedbacks",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5432,
+      0.4722
+     ],
+     [
+      0.9091,
+      0.4722
+     ],
+     [
+      0.9091,
+      0.5385
+     ],
+     [
+      0.5432,
+      0.5385
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000848",
+   "caption_en": "Positive feedback tends to cause system instability.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "into-space",
+   "label_en": "into space",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2174,
+      0.6319
+     ],
+     [
+      0.3404,
+      0.6319
+     ],
+     [
+      0.3404,
+      0.6759
+     ],
+     [
+      0.2174,
+      0.6759
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000068",
+   "caption_en": "Space is one of the core concepts of geography, along with place, time, and scale, and it concerns where things are located on Earth's surface.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "carbon-dioxide-from-the-air",
+   "label_en": "carbon dioxide from the air",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1292,
+      0.7395
+     ],
+     [
+      0.4287,
+      0.7395
+     ],
+     [
+      0.4287,
+      0.7834
+     ],
+     [
+      0.1292,
+      0.7834
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001403",
+   "caption_en": "Carbon dioxide is an important greenhouse gas.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "water-vapor-in-the-air",
+   "label_en": "water vapor in the air",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6002,
+      0.7395
+     ],
+     [
+      0.8396,
+      0.7395
+     ],
+     [
+      0.8396,
+      0.7834
+     ],
+     [
+      0.6002,
+      0.7834
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001175",
+   "caption_en": "Water vapor is a strong feedback contributor to the greenhouse effect, exceeding the core radiative forcing of non-condensing greenhouse gases by about a factor of three.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "oceans-remove",
+   "label_en": "Oceans remove",
+   "region": {
+    "norm_polygon": [
+     [
+      0.187,
+      0.8055
+     ],
+     [
+      0.3708,
+      0.8055
+     ],
+     [
+      0.3708,
+      0.8495
+     ],
+     [
+      0.187,
+      0.8495
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001128",
+   "caption_en": "Oceans cover the majority of Earth's surface and drive the water cycle that dominates land and atmosphere.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "carbon-dioxide-from-the-air-2",
+   "label_en": "carbon dioxide from the air",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1292,
+      0.8428
+     ],
+     [
+      0.4287,
+      0.8428
+     ],
+     [
+      0.4287,
+      0.8867
+     ],
+     [
+      0.1292,
+      0.8867
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001403",
+   "caption_en": "Carbon dioxide is an important greenhouse gas.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "wetlands-thawing-permafrost",
+   "label_en": "Wetlands, thawing permafrost",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5534,
+      0.8055
+     ],
+     [
+      0.8865,
+      0.8055
+     ],
+     [
+      0.8865,
+      0.8495
+     ],
+     [
+      0.5534,
+      0.8495
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001013",
+   "caption_en": "Wetlands are areas where water covers the soil or is present at or near the soil surface for all or part of the year, including during the growing season.",
+   "status": "accepted",
+   "role": "mention"
+  }
+ ]
+}
