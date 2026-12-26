@@ -287,11 +287,12 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram .part:focus-visible .hit { stroke: rgba(0, 113, 227, .8); stroke-width: 2; }
 .diagram-window.nudge { animation: nudge .45s cubic-bezier(.23, 1, .32, 1); }
 @keyframes nudge { 0% { transform: scale(1); } 30% { transform: scale(1.012); } 100% { transform: scale(1); } }
-.tl { cursor: pointer; border-radius: 4px; padding: 0 .14em; margin: 0 -.14em; background: rgba(0, 113, 227, .09); outline: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background .16s ease-out; -webkit-tap-highlight-color: transparent; }
+.definition { color: var(--ink); -webkit-text-fill-color: var(--ink); }
+.tl { --tl-ink: inherit; cursor: pointer; border-radius: 4px; padding: 0 .14em; margin: 0 -.14em; color: var(--tl-ink); -webkit-text-fill-color: var(--tl-ink); background: rgba(0, 113, 227, .09); text-decoration: underline; text-decoration-color: rgba(0, 113, 227, .45); text-decoration-thickness: 1px; text-underline-offset: .18em; outline: none; -webkit-tap-highlight-color: transparent; }
 .tl:hover { background: rgba(0, 113, 227, .16); }
 .tl:active { background: rgba(0, 113, 227, .3); }
 .tl:focus-visible { box-shadow: 0 0 0 2px rgba(0, 113, 227, .8); }
-:root[data-theme="dark"] .tl { color: #a9d4ff; background: rgba(90, 170, 255, .2); box-shadow: inset 0 -1px 0 rgba(140, 197, 255, .7); }
+:root[data-theme="dark"] .tl { --tl-ink: #a9d4ff; background: rgba(90, 170, 255, .2); text-decoration-color: rgba(140, 197, 255, .7); }
 :root[data-theme="dark"] .tl:hover { background: rgba(90, 170, 255, .32); }
 :root[data-theme="dark"] .tl:active { background: rgba(90, 170, 255, .45); }
 :root[data-theme="dark"] .tl:focus-visible { box-shadow: 0 0 0 2px #8cc5ff; }

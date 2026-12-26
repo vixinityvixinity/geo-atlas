@@ -1,0 +1,3 @@
+## Harden in-text link and paragraph colours in dark mode
+
+- Reported on iOS: concept links in a description showed dark blue on the dark window, and plain text between two links looked dim. Current main already had light blue dark-mode link colours and Chromium renders them correctly, so this change makes the colours robust in WebKit: the description and each link set `color` and `-webkit-text-fill-color` explicitly, the link underline is a real `text-decoration` instead of an inset box-shadow, and `box-decoration-break: clone` and the background transition are removed from links. Not reproduced in Safari (no WebKit here); needs a check on the phone.
