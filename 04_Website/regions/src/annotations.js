@@ -1130,7 +1130,7 @@
       parts.options.hidden = true;
       kit.closePop();
       if (!loaded || !kit.visible || !helpers.model()) return;
-      if (parts.status.textContent.startsWith('Pencil')) say('');
+      if (!failed) say(''); // hints make way once writing starts
       world.grab();
       try { canvas.setPointerCapture(e.pointerId); } catch {}
       current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, removed: new Set(), event: e };
