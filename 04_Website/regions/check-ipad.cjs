@@ -1,0 +1,148 @@
+// iPad layouts with real touch emulation (pointer: coarse): bottom sheet in portrait and Split View, column and windows in landscape.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium, webkit } = require('playwright');
+const backend = require('./test-backend.cjs');
+const url = pathToFileURL(path.join(__dirname, 'dist/index.html')).href;
+const shots = process.env.ATLAS_SHOTS;
+const A = 'G003546', B = 'G003124'; // A (calcite) has a diagram
+const portrait = { width: 820, height: 1180 }, landscape = { width: 1180, height: 820 };
+const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 };
+
+(async () => {
+  const browser = process.env.ATLAS_WEBKIT === '1' ? await webkit.launch() : await chromium.launch(backend.launch);
+  const errors = [];
+  async function start(viewport, touch = true) {
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    await backend.navigate(page, url);
+    await page.waitForFunction(() => window.__atlas?.model);
+    assert.equal(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), touch);
+    return page;
+  }
+  const settle = page => page.waitForTimeout(700);
+  const shot = (page, name) => shots && page.screenshot({ path: path.join(shots, name + '.png') });
+  const state = page => page.evaluate(() => {
+    const S = __atlas.world.state, box = document.getElementById('inspector').getBoundingClientRect();
+    const canvas = document.querySelector('#stage canvas').getBoundingClientRect();
+    const i = __atlas.world.selected, node = i >= 0 ? __atlas.world.position(i) : null;
+    return { left: S.left, selected: i >= 0 ? __atlas.model.nodes[i].id : null, z: __atlas.world.camera.z, node,
+      sheet: __atlas.sheet.open, full: __atlas.sheet.full, x: box.x, y: box.y, w: box.width, map: [canvas.x, canvas.width], title: document.getElementById('sheetTitle').textContent,
+      windows: [...document.querySelectorAll('.concept-window, .diagram-window')].filter(e => e.offsetParent).length };
+  });
+  const inView = locator => locator.evaluate(el => { // on screen and not covered by anything
+    const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && el.contains(hit);
+  });
+  async function sheetMode(page, size, concept) {
+    const s = await state(page);
+    assert.equal(s.left, 0, 'no covered strip under a sheet');
+    assert.deepEqual(s.map, [0, size.width], 'the map is full width');
+    assert(s.x <= 9 && s.w >= size.width - 20, 'the sheet spans the width: ' + JSON.stringify(s));
+    assert.equal(s.windows, 0);
+    if (!concept) return s;
+    assert.equal(s.selected, concept);
+    assert(s.sheet && !s.full && s.y > size.height * .35, 'half open: ' + s.y);
+    assert(s.node.x > 0 && s.node.x < size.width && s.node.y > 0 && s.node.y < s.y, 'the concept is visible above the sheet: ' + JSON.stringify(s.node));
+    return s;
+  }
+  const locate = async (page, id) => { await page.evaluate(id => __atlas.locate(id), id); await settle(page); };
+  try {
+    for (const size of [portrait, large, { width: 1024, height: 1366 }, split]) {
+      const page = await start(size), name = size.width + 'x' + size.height;
+      await sheetMode(page, size);
+      await page.locator('#sheetToggle').tap(); await settle(page);
+      assert(await inView(page.locator('#panelContent .list-button').first()), 'Browse opens in the sheet');
+      await shot(page, name + '-browse');
+      await locate(page, A);
+      await sheetMode(page, size, A);
+      assert(await inView(page.locator('.sheet-annotate')), 'Annotate needs no scrolling');
+      await shot(page, name + '-concept');
+      // Drag to full height; the next concept comes back to half height and replaces the content.
+      const bar = await page.locator('#sheetToggle').boundingBox();
+      await page.mouse.move(bar.x + 60, bar.y + 20); await page.mouse.down();
+      await page.mouse.move(bar.x + 60, 90, { steps: 8 }); await page.mouse.up(); await settle(page);
+      assert.equal((await state(page)).full, true, 'draggable to full height');
+      await locate(page, B);
+      await sheetMode(page, size, B);
+      await page.locator('.sheet-close').tap(); await settle(page);
+      await sheetMode(page, size, A);
+      await page.locator('.sheet-close').tap(); await settle(page);
+      const closed = await sheetMode(page, size);
+      assert.equal(closed.sheet, false); assert.equal(closed.selected, null); assert.equal(closed.title, 'Browse');
+      await page.context().close();
+    }
+
+    // Rotation both ways with a concept and its diagram open.
+    let page = await start(portrait);
+    await locate(page, B); await locate(page, A);
+    const z = (await state(page)).z;
+    await page.setViewportSize(landscape); await settle(page);
+    const dw = page.locator('.diagram-window:visible'), cw = page.locator('.concept-window.front');
+    await dw.waitFor();
+    let s = await state(page);
+    assert.equal(s.selected, A); assert(Math.abs(s.z - z) < .01, 'zoom kept');
+    assert.equal(s.w, 244, 'narrow column'); assert.equal((await cw.boundingBox()).width, 300);
+    assert(s.node.x > 0 && s.node.x < landscape.width && s.node.y > 0 && s.node.y < landscape.height, 'concept on screen');
+    assert(await inView(dw.locator('.ink-open').first()), 'Annotate needs no scrolling in landscape');
+    await shot(page, 'landscape-diagram');
+    await page.setViewportSize(portrait); await settle(page);
+    await sheetMode(page, portrait, A);
+    await page.locator('#panelContent .diagram.inline').first().waitFor();
+    await shot(page, 'portrait-after-rotation');
+    await page.locator('.sheet-close').tap(); await settle(page);
+    await sheetMode(page, portrait, B); // the reading history survived both rotations
+    await page.context().close();
+
+    page = await start(landscape);
+    await shot(page, 'landscape-browse');
+    assert.equal((await state(page)).w, 244);
+    assert((await state(page)).left > 200, 'the docked column covers its strip');
+    await locate(page, A);
+    const thumb = page.locator('.concept-window.front .diagram-thumb').first();
+    await page.locator('.diagram-window:visible .win-close').tap(); await settle(page);
+    assert.equal(await page.locator('.diagram-window:visible').count(), 0);
+    assert(await inView(thumb), 'closing folds to a visible thumbnail');
+    await shot(page, 'landscape-folded');
+    await thumb.tap(); await settle(page);
+    assert.equal(await page.locator('.diagram-window:visible').count(), 1);
+    // Tapping empty map folds it as well: nothing vanishes and Browse does not cover the thumbnail.
+    const spot = await page.evaluate(() => {
+      const w = __atlas.world, c = document.getElementById('map'), nodes = __atlas.model.nodes.map((n, i) => w.position(i));
+      let best = null, far = 30;
+      for (let y = 90; y < innerHeight - 90; y += 12) for (let x = 340; x < innerWidth - 30; x += 12) {
+        if (document.elementFromPoint(x, y) !== c) continue;
+        const d = Math.min(...nodes.map(p => Math.hypot(p.x - x, p.y - y)));
+        if (d > far) { far = d; best = { x, y }; }
+      }
+      return best;
+    });
+    assert(spot, 'an empty spot on the map');
+    await page.touchscreen.tap(spot.x, spot.y); await settle(page);
+    assert.equal((await state(page)).selected, null);
+    assert.equal(await page.locator('.diagram-window:visible').count(), 0);
+    assert(await inView(thumb), 'tapping the map leaves the thumbnail visible');
+    await shot(page, 'landscape-tapped-off');
+    await thumb.tap(); await settle(page);
+    assert.equal(await page.locator('.diagram-window:visible').count(), 1);
+    // A second concept, then Split View and back.
+    await locate(page, B);
+    await page.setViewportSize(split); await settle(page);
+    await sheetMode(page, split, B);
+    await page.locator('.sheet-close').tap(); await settle(page);
+    await sheetMode(page, split, A);
+    await page.setViewportSize(landscape); await settle(page);
+    assert.equal((await state(page)).selected, A);
+    await page.context().close();
+
+    // A mouse keeps the column at every width from 780 px, portrait-shaped windows included.
+    page = await start({ width: 900, height: 1100 }, false);
+    s = await state(page);
+    assert(s.w >= 300 && s.w < 400 && s.left > 300, 'PC column');
+    await page.context().close();
+    assert.deepEqual(errors, []);
+    console.log('iPad portrait sheet, landscape column, rotation and Split View passed');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
