@@ -582,7 +582,7 @@ async function showInkText(id, title, body) {
   showArticle(id, body);
   showDefinition(n.concept || {}, body, false);
 }
-const inkHelpers = { zoomable, element, button, spring, showInkText };
+const inkHelpers = { zoomable, element, button, spring, sample, velocity, showInkText };
 function loadInk() {
   // Classic script also works for the file:// preview. Share one request across figures.
   annotationLoader ||= new Promise((resolve, reject) => {

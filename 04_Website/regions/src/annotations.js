@@ -4,6 +4,7 @@
   'use strict';
   const version = 1;
   const colors = { Blue: '#0064dc', Red: '#dc283e', Yellow: '#ffbf00', Green: '#008855' };
+  const isColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
   const uuid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
   let connection;
   function database() {
@@ -46,7 +47,7 @@
     return s?.version === version && typeof s.id === 'string' && /^[a-f0-9]{32}$/.test(s.id)
       && typeof s.target?.kind === 'string' && typeof s.target.id === 'string' && s.target.kind && s.target.id
       && Number.isSafeInteger(s.createdAt) && ['pen', 'highlighter'].includes(s.tool)
-      && Object.values(colors).includes(s.color) && Number.isFinite(s.width) && s.width > 0 && s.width <= 1000
+      && isColor(s.color) && Number.isFinite(s.width) && s.width > 0 && s.width <= 1000
       && Array.isArray(s.points) && s.points.length && s.points.every(p =>
         Array.isArray(p) && (p.length === 3 || p.length === 5) && p.every(Number.isFinite)
         && Math.abs(p[0]) < 1e7 && Math.abs(p[1]) < 1e7 && p[2] >= 0 && p[2] <= 1
@@ -147,7 +148,13 @@
   function paperFrame(svg, editor = false) {
     const { x, y, width, height } = svg.viewBox.baseVal;
     const pad = Math.min(width, height) * .04;
+    let framed, count;
     return strokes => {
+      // Resizing the reader changes the viewport every frame, not the ink.
+      // Drawing appends, while erasing and history replace the array.
+      if (framed === strokes && count === strokes.length) return;
+      framed = strokes;
+      count = strokes.length;
       let mx = editor ? pad : 0, my = mx;
       for (const s of strokes) {
         const gap = s.width + pad / 4;
@@ -194,6 +201,7 @@
     'Show ink': 'M3 3l18 18 M2 12q2-3 4-4M10 5q7-1 12 7l-3 4 M2 12q5 8 13 6',
     'Ink options': 'M5 12h.1 M12 12h.1 M19 12h.1',
     book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
     export: 'M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7',
     import: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'
   };
@@ -273,7 +281,207 @@
     return move;
   }
 
-  function editor(d, origin, { element, button, zoomable, spring, showInkText }, conceptId) {
+  // The rail stays reachable when folded. Its travel follows the available
+  // editor space, including when Safari has already magnified the page.
+  function readerPanel(workspace, options, conceptId, helpers, dismiss) {
+    const { element, button, spring, sample, velocity, showInkText } = helpers;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // Touch can omit the synthetic click after a swipe. Handle physical taps
+    // at release, keeping click activation for keyboards and assistive input.
+    const grip = button('Text', e => { if (e.detail === 0) toggle(!open); }, workspace, 'ink-grip');
+    const reader = element('aside', '', workspace, 'ink-reader');
+    reader.id = 'ink-reader';
+    reader.setAttribute('aria-label', 'Concept text');
+    const bar = element('div', '', reader, 'ink-reader-bar');
+    const title = element('h2', 'Concept text', bar);
+    const close = button('×', () => toggle(false), bar);
+    close.setAttribute('aria-label', 'Close concept text');
+    const body = element('div', '', reader, 'ink-reading');
+    body.tabIndex = 0;
+    const menu = button('', () => toggle(!open), options);
+    for (const btn of [menu, grip]) btn.setAttribute('aria-controls', reader.id);
+    let open = false, vertical, length, min, max, grab;
+    let size = 0, speed = 0, target = 0, frame = 0, last = 0;
+    const preferred = { bottom: .34, side: .31 };
+    const axis = () => vertical ? 'bottom' : 'side';
+    const limit = n => Math.max(min, Math.min(max, n));
+    function show(value) {
+      open = value;
+      for (const btn of [menu, grip]) btn.setAttribute('aria-expanded', String(value));
+      icon(menu, 'book', value ? 'Hide concept text' : 'Show concept text');
+      grip.setAttribute('aria-label', value ? 'Collapse concept text' : 'Open concept text');
+      reader.inert = !value;
+      if (value && !body.hasChildNodes())
+        showInkText(conceptId, title, body).catch(() => { body.textContent = 'Couldn’t load the concept text.'; });
+    }
+    function paint() {
+      reader.hidden = size <= 0;
+      reader.style.flexBasis = Math.max(0, Math.min(max, size)) + 'px';
+    }
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = last = speed = 0;
+    }
+    function tick(now) {
+      [size, speed] = spring(size, speed, target, last ? Math.min(.05, (now-last)/1000) : 1/60, 22);
+      last = now;
+      if (reduced.matches || (Math.abs(size-target) < .3 && Math.abs(speed) < 5)) {
+        stop();
+        size = target;
+      } else frame = requestAnimationFrame(tick);
+      paint();
+    }
+    function toggle(value, next = preferred[axis()] * length) {
+      if (!length) { measure(); next = preferred[axis()] * length; }
+      dismiss();
+      show(value);
+      target = value ? limit(next) : 0;
+      if (!frame) tick(performance.now());
+      if (!value || reader.contains(document.activeElement) || options.contains(document.activeElement))
+        grip.focus({ preventScroll: true });
+    }
+    function measure() {
+      const column = getComputedStyle(workspace).flexDirection === 'column';
+      const extent = column ? workspace.clientHeight : workspace.clientWidth;
+      if (vertical === column && length === extent) return;
+      stop();
+      grab = null;
+      vertical = column;
+      length = extent;
+      max = length * (vertical ? .70 : .56);
+      min = Math.min(max, vertical ? 130 : 240);
+      size = target = open ? limit(preferred[axis()] * length) : 0;
+      paint();
+    }
+    function position(e) { return vertical ? e.clientY : e.clientX; }
+    function start(e) {
+      if (grab || e.button !== 0 || e.target.closest('.ink-reader-bar button')) return;
+      measure();
+      stop();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      grab = { id: e.pointerId, start: position(e), size, open, moved: false, samples: [],
+        scale: length / workspace.getBoundingClientRect()[vertical ? 'height' : 'width'] };
+      sample(grab.samples, 0, size, e.timeStamp);
+    }
+    function drag(e) {
+      if (!grab || grab.id !== e.pointerId) return;
+      const delta = (grab.start - position(e)) * grab.scale;
+      if (!grab.moved && Math.abs(delta) < 4) return;
+      grab.moved = true;
+      if (!open) show(true);
+      size = Math.max(0, Math.min(max, grab.size + delta));
+      sample(grab.samples, 0, size, e.timeStamp);
+      paint();
+    }
+    function release(e) {
+      if (!grab || grab.id !== e.pointerId) return;
+      const g = grab;
+      grab = null;
+      if (e.type !== 'pointerup') return toggle(g.open);
+      if (!g.moved) return toggle(e.currentTarget === grip ? !g.open : g.open);
+      speed = Math.max(-1800, Math.min(1800, velocity(g.samples, e.timeStamp).y));
+      const projected = size + speed * .14;
+      const expand = projected > min * .55 && !(speed < -800 && size < g.size);
+      if (expand) preferred[axis()] = limit(projected) / length;
+      toggle(expand);
+    }
+    for (const handle of [grip, bar]) {
+      handle.addEventListener('pointerdown', start);
+      handle.addEventListener('pointermove', drag);
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(name, release);
+    }
+    grip.addEventListener('keydown', e => {
+      const delta = vertical ? { ArrowUp: 40, ArrowDown: -40 } : { ArrowLeft: 40, ArrowRight: -40 };
+      if (!delta[e.key]) return;
+      e.preventDefault();
+      preferred[axis()] = limit(target + delta[e.key]) / length;
+      toggle(target + delta[e.key] > 0);
+    });
+    show(false);
+    reader.hidden = true;
+    const observer = new ResizeObserver(measure);
+    observer.observe(workspace);
+    return { collapse() { if (open) { toggle(false); return true; } return false; },
+      settle() {
+        if (grab) return false;
+        if (frame) { stop(); size = target; paint(); }
+        return true;
+      },
+      lock(active) { grip.disabled = active; bar.inert = active; },
+      disconnect() { stop(); observer.disconnect(); } };
+  }
+
+  // Presets are a local tool preference. Strokes retain their own exact RGB.
+  function colorPresets(tool) {
+    const key = 'tgeo.ink.colors.' + tool;
+    let values = Object.values(colors);
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved) && saved.length && saved.every(isColor)) values = saved;
+    } catch {}
+    return { values, selected: values[0], save() {
+      try { localStorage.setItem(key, JSON.stringify(values)); } catch {}
+    } };
+  }
+
+  function colorPicker(pop, presets, edit, choose, { element, button }) {
+    const previous = presets.selected;
+    const original = edit ? previous : '#8454ce';
+    element('strong', edit ? 'Edit color' : 'Add color', pop);
+    const samples = element('div', '', pop, 'ink-samples');
+    const row = element('div', '', pop, 'ink-custom');
+    const preview = element('label', '', row, 'ink-preview');
+    const wheel = element('input', '', preview);
+    wheel.type = 'color';
+    wheel.setAttribute('aria-label', 'Custom color');
+    const hex = element('input', '', row);
+    hex.type = 'text';
+    hex.setAttribute('aria-label', 'Hex color');
+    hex.maxLength = 7;
+    hex.spellcheck = false;
+    if (wheel.type !== 'color') {
+      wheel.hidden = true;
+      preview.onclick = () => hex.focus();
+    }
+    const save = button(edit ? 'Save' : 'Add', () => {
+      const value = wheel.value;
+      if (!presets.values.includes(value)) {
+        if (edit) presets.values.splice(presets.values.indexOf(previous), 1, value);
+        else presets.values.push(value);
+      }
+      presets.save();
+      choose(value);
+    }, row, 'ink-done');
+    function pick(value) {
+      wheel.value = value;
+      preview.style.backgroundColor = value;
+      hex.value = value.toUpperCase();
+      save.disabled = false;
+      hex.removeAttribute('aria-invalid');
+    }
+    for (const value of ['#202124', '#8454ce', '#e63680', '#ef701b', '#0c9fa9', '#82ba34']) {
+      const swatch = button('', () => pick(value), samples);
+      swatch.setAttribute('aria-label', 'Choose ' + value);
+      swatch.style.setProperty('--swatch', value);
+    }
+    hex.oninput = () => {
+      const value = '#' + hex.value.replace(/^#/, '');
+      save.disabled = !isColor(value);
+      hex.setAttribute('aria-invalid', String(save.disabled));
+      if (!save.disabled) preview.style.backgroundColor = wheel.value = value.toLowerCase();
+    };
+    hex.onkeydown = e => { if (e.key === 'Enter') save.click(); };
+    wheel.oninput = () => pick(wheel.value);
+    pick(original);
+    if (edit && presets.values.length > 1) button('Remove color', () => {
+      presets.values.splice(presets.values.indexOf(previous), 1);
+      presets.save();
+      choose(presets.values[0]);
+    }, pop, 'ink-danger');
+  }
+
+  function editor(d, origin, helpers, conceptId) {
+    const { element, button, zoomable, spring } = helpers;
     const target = { kind: 'diagram', id: d.id };
     const dialog = element('dialog', '', document.body, 'ink-editor');
     dialog.setAttribute('aria-label', 'Annotate diagram');
@@ -327,33 +535,12 @@
     options.id = 'ink-options';
     more.setAttribute('aria-controls', options.id);
     function toggleOptions(open) {
+      if (open) closePop();
       options.hidden = !open;
       more.setAttribute('aria-expanded', String(open));
     }
     toggleOptions(false);
-    const reader = element('aside', '', workspace, 'ink-reader');
-    reader.hidden = true;
-    reader.id = 'ink-reader';
-    reader.setAttribute('aria-label', 'Concept text');
-    const readerBar = element('div', '', reader, 'ink-reader-bar');
-    const title = element('h2', 'Concept text', readerBar);
-    const closeText = button('×', () => toggleText(false), readerBar);
-    closeText.setAttribute('aria-label', 'Close concept text');
-    const body = element('div', '', reader, 'ink-reading');
-    body.tabIndex = 0;
-    const textButton = button('', () => toggleText(reader.hidden), options);
-    textButton.setAttribute('aria-controls', reader.id);
-    function toggleText(open) {
-      toggleOptions(false);
-      reader.hidden = !open;
-      icon(textButton, 'book', open ? 'Hide concept text' : 'Show concept text');
-      textButton.setAttribute('aria-expanded', String(open));
-      if (open && !body.hasChildNodes()) {
-        showInkText(conceptId, title, body).catch(() => { body.textContent = 'Couldn’t load the concept text.'; });
-      }
-      (open ? closeText : more).focus({ preventScroll: true });
-    }
-    toggleText(false);
+    const reader = readerPanel(workspace, options, conceptId, helpers, () => toggleOptions(false));
     dialog.addEventListener('pointerdown', e => {
       if (!options.hidden && !options.contains(e.target) && !more.contains(e.target) && !view.contains(e.target))
         toggleOptions(false);
@@ -372,33 +559,86 @@
     const restore = button('', () => file.click(), options);
     icon(backup, 'export', 'Export all annotations');
     icon(restore, 'import', 'Import and merge…');
+    const clear = button('', clearMenu, options, 'ink-danger');
+    icon(clear, 'trash', 'Clear ink…');
     file.onchange = importFile;
     const status = element('div', '', dialog, 'ink-status');
     status.setAttribute('role', 'status');
     const warning = element('div', '', dialog, 'ink-warning');
     warning.setAttribute('role', 'alert');
-    const tools = element('div', '', dialog, 'ink-tools glass');
+    const dock = element('div', '', dialog, 'ink-dock');
+    const pop = element('div', '', dock, 'ink-pop glass');
+    pop.hidden = true;
+    pop.setAttribute('role', 'group');
+    function closePop() { pop.hidden = true; pop.replaceChildren(); }
+    function openPop(name) {
+      toggleOptions(false);
+      closePop();
+      pop.setAttribute('aria-label', name);
+      pop.hidden = false;
+    }
+    dialog.addEventListener('pointerdown', e => {
+      if (!pop.hidden && !pop.contains(e.target)) closePop();
+    }, true);
+    const tools = element('div', '', dock, 'ink-tools glass');
     tools.setAttribute('role', 'group');
     tools.setAttribute('aria-label', 'Drawing tools');
     const brushes = element('div', '', tools);
-    const swatches = element('div', '', tools, 'ink-colors');
+    const colorsBar = element('div', '', tools, 'ink-colors');
+    const swatches = element('div', '', colorsBar, 'ink-slots');
     const actions = element('div', '', tools);
-    let tool = 'pen', color = colors.Blue, visible = !hidden.has(target.id);
+    const presets = { pen: colorPresets('pen'), highlighter: colorPresets('highlighter') };
+    let tool = 'pen', brushTool = 'pen', color = presets.pen.selected, visible = !hidden.has(target.id);
     let strokes = [], nodes = new Map(), current, loaded = false, importing = false, failed = false;
     let undo = [], redo = [];
     const choices = new Map(), palette = new Map();
     for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
-      const btn = button('', () => { tool = value; visible = true; update(); }, brushes);
+      const btn = button('', () => {
+        if (tool === 'eraser' && value === 'eraser') return clearMenu();
+        tool = value;
+        visible = true;
+        if (tool !== 'eraser') {
+          brushTool = tool;
+          color = presets[tool].selected;
+          renderPalette();
+        }
+        update();
+      }, brushes);
       icon(btn, name, value === 'eraser' ? 'Eraser' : name, name);
+      if (value === 'eraser') btn.title = 'Stroke eraser · tap again to clear ink';
       choices.set(value, btn);
     }
-    for (const [name, value] of Object.entries(colors)) {
-      const btn = button('', () => { color = value; visible = true; if (tool === 'eraser') tool = 'pen'; update(); }, swatches);
-      btn.setAttribute('aria-label', name);
-      btn.title = name;
-      btn.style.setProperty('--swatch', value);
-      palette.set(value, btn);
+    function chooseColor(value) {
+      closePop();
+      tool = brushTool;
+      color = presets[tool].selected = value;
+      visible = true;
+      renderPalette();
+      update();
     }
+    function pickColor(edit) {
+      openPop('Color presets');
+      colorPicker(pop, presets[brushTool], edit, chooseColor, helpers);
+    }
+    function renderPalette() {
+      palette.clear();
+      swatches.replaceChildren();
+      for (const value of presets[brushTool].values) {
+        const btn = button('', () => {
+          if (tool !== 'eraser' && value === color) pickColor(true);
+          else chooseColor(value);
+        }, swatches);
+        const name = Object.keys(colors).find(key => colors[key] === value) || value.toUpperCase();
+        btn.setAttribute('aria-label', name);
+        btn.title = name;
+        btn.style.setProperty('--swatch', value);
+        palette.set(value, btn);
+      }
+      const selected = palette.get(color);
+      swatches.scrollLeft = selected.offsetLeft - (swatches.clientWidth - selected.offsetWidth) / 2;
+    }
+    const addColor = button('+', () => pickColor(false), colorsBar, 'ink-add');
+    addColor.setAttribute('aria-label', 'Add color');
     const back = button('', () => historyStep(undo, redo, true), actions);
     const forward = button('', () => historyStep(redo, undo, false), actions);
     const eye = button('', () => { visible = !visible; update(); }, actions);
@@ -414,10 +654,12 @@
       back.disabled = !visible || !undo.length;
       forward.disabled = !visible || !redo.length;
       tools.inert = !loaded || importing || !!current;
+      reader.lock(!!current);
       more.disabled = importing || !!current;
       done.disabled = importing;
       backup.disabled = restore.disabled = !loaded || importing;
       restore.disabled ||= failed;
+      clear.disabled = !loaded || importing || failed;
     }
     function reload(records) {
       strokes = records.sort(order);
@@ -447,6 +689,7 @@
     function historyStep(from, to, reverse) {
       const change = from.pop();
       if (!change) return;
+      if (change.all) return deviceHistory(change, from, to, reverse);
       to.push(change);
       const { add, remove } = reverse ? { add: change.remove, remove: change.add } : change;
       // Imports rehydrate objects and can restore an erased stroke. Apply
@@ -456,6 +699,52 @@
       const missing = add.filter(s => !byId.has(s.id));
       reload([...byId.values(), ...missing]);
       save(missing, remove);
+    }
+    function clearMenu() {
+      openPop('Clear ink');
+      element('strong', 'Clear ink', pop);
+      const here = button('Clear this diagram', () => {
+        closePop();
+        visible = true;
+        commit([], strokes);
+        reload([]);
+      }, pop, 'ink-danger');
+      here.disabled = !strokes.length || failed;
+      const all = button('All diagrams on this device…', () => {
+        openPop('Confirm clear');
+        element('strong', 'Clear all annotations?', pop);
+        element('p', 'This removes ink from every diagram in this browser. You can undo it until you close the editor.', pop);
+        button('Clear all annotations', () => deviceHistory({}, null, undo, false), pop, 'ink-danger');
+        button('Cancel', closePop, pop).focus({ preventScroll: true });
+      }, pop);
+      all.disabled = failed;
+    }
+    async function deviceHistory(change, from, to, reverse) {
+      closePop();
+      importing = true;
+      update();
+      try {
+        if (!from) {
+          // Snapshot and clear in the same transaction. Redo only removes
+          // the IDs in that snapshot, leaving later imports alone.
+          change.all = await transaction('readwrite', store => {
+            const snapshot = store.getAll();
+            store.clear();
+            return snapshot;
+          });
+          redo = [];
+        } else if (reverse) await merge({ version, strokes: change.all });
+        else await write([], change.all);
+        if (change.all.length) to.push(change);
+        visible = true;
+        reload(await read(target));
+      } catch {
+        if (from && to.at(-1) !== change) from.push(change);
+        warning.textContent = 'Couldn’t update all annotations. Check device storage.';
+      } finally {
+        importing = false;
+        update();
+      }
     }
     async function exportAll() {
       toggleOptions(false);
@@ -490,9 +779,9 @@
 
     dialog.addEventListener('cancel', e => {
       e.preventDefault();
-      if (current || importing || !options.hidden) toggleOptions(false);
-      else if (!reader.hidden) toggleText(false);
-      else transition(0);
+      if (!pop.hidden) closePop();
+      else if (current || importing || !options.hidden) toggleOptions(false);
+      else if (!reader.collapse()) transition(0);
     });
     dialog.addEventListener('close', () => {
       penEvents.abort();
@@ -500,11 +789,13 @@
       viewport?.removeEventListener('resize', fitViewport);
       viewport?.removeEventListener('scroll', fitViewport);
       disconnect();
+      reader.disconnect();
       resizePaper.disconnect();
       dialog.remove();
       refreshAll();
     });
     dialog.showModal();
+    renderPalette();
     const resizePaper = new ResizeObserver(() => {
       if (loaded && !current && view._zoom.s === 1) frame(strokes);
     });
@@ -580,6 +871,7 @@
     const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
     view.addEventListener('pointerdown', e => {
       if (!options.hidden) { toggleOptions(false); e.stopImmediatePropagation(); return; }
+      if (!reader.settle()) { e.stopImmediatePropagation(); return; }
       const pen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
       if (e.button !== 0 || (current?.type === 'pen' && !pen)) { e.stopImmediatePropagation(); return; }
       // A new tip contact is definitive even if the previous lift never
