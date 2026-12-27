@@ -1,0 +1,4 @@
+## The map fills the whole stage; the Browse panel floats over it (desktop and iPad)
+- The canvas no longer starts after a Browse column (a hard grid column made a blank strip when the panel was shorter than the screen). The panel now overlays the map's left edge; the camera centres, fits and flies to the uncovered part, so a chosen concept never lands behind it. Taps and drags on the map below a short panel reach the map. Folding or opening the panel moves nothing on screen. Phone layout unchanged.
+- The Browse column is narrower on tablets: `--panel-w` is now `clamp(300px, 34vw, 392px)` (300 px at iPad portrait, 392 px on wide screens).
+- Source: `atlas.css` (stage spans the grid, panel `z-index`), `atlas-world.js` (`setLeft`, `cx()`), `atlas-gpu.js` (origin), `atlas-app.js` (`syncCovered`, `freeArea`).
