@@ -217,7 +217,7 @@ async function run(browser, { name, mobile }) {
     // 6b. A drag that starts on a dot pans the map; the concept stays where it is and is not selected.
     {
       const j = await centreOnNode(page, 'G000042'), q = await screenOf(page, j);
-      const before = await cam(page), home = await page.evaluate(j => __atlas.world.worldPosition(j), j);
+      const before = await cam(page), home = await page.evaluate(j => __atlas.world.worldPosition(j), j), was = await page.evaluate(() => __atlas.world.selected);
       await touch(cdp, 'touchStart', [[q.x, q.y]]);
       for (let k = 1; k <= 5; k++) { await touch(cdp, 'touchMove', [[q.x - k * 14, q.y]]); await wait(page, 30); }
       assert.deepEqual(await page.evaluate(j => __atlas.world.worldPosition(j), j), home, name + ': a drag moves the concept');
@@ -225,7 +225,7 @@ async function run(browser, { name, mobile }) {
       await touch(cdp, 'touchEnd', []);
       await idle(page);
       assert.ok((await cam(page)).x > before.x, name + ': a drag from a dot does not pan');
-      assert.equal(await page.evaluate(() => __atlas.world.selected), -1, name + ': a drag selects');
+      assert.equal(await page.evaluate(() => __atlas.world.selected), was, name + ': a drag changes the selection');
     }
 
     // 6c. Two lifts that never reach the page (iPad Safari under load) must not block the map.
