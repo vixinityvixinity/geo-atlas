@@ -38,6 +38,8 @@ const split = { width: 375, height: 780 };
       assert.match(await dialog.locator('.ink-warning').innerText(), first ? /may clear/ : /^$/);
       assert.equal(await dialog.locator('.ink-status').innerText(), first ? 'Pencil draws' : '');
       assert.equal(await control('Stroke eraser').innerText(), 'Eraser');
+      for (const label of ['Pen', 'Highlighter', 'Undo', 'Redo'])
+        assert.equal(await control(label).innerText(), label);
       assert.equal(await dialog.locator('.diagram').evaluate(el => el.style.transform), '', 'reduced motion');
     }
     async function gesture(events) {
@@ -62,10 +64,10 @@ const split = { width: 375, height: 780 };
       }, events);
     }
     async function aligned() {
-      // Compare the first ink dot with an independent meet-fit of the 937 × 910 artwork.
+      // The 937 × 910 artwork has a writing gutter of 4% of the shorter side.
       const error = await dialog.locator('.ink-stroke path').first().evaluate(path => {
         const svg = path.closest('svg'), r = svg.getBoundingClientRect();
-        const k = Math.min(r.width / 937, r.height / 910);
+        const k = Math.min(r.width / (937 + 72.8), r.height / (910 + 72.8));
         const mark = path.getBBox();
         const dot = new DOMPoint(mark.x + mark.width/2, mark.y + mark.height/2).matrixTransform(path.getScreenCTM());
         return Math.hypot(dot.x - (r.left + r.width/2 + (455 - 937/2)*k),
@@ -108,6 +110,57 @@ const split = { width: 375, height: 780 };
     await page.setViewportSize(portrait);
     await open(true);
     assert.equal(await annotate.count(), 1, 'the pinned action replaces the inline button');
+    const reader = dialog.locator('.ink-reader');
+    const paper = dialog.locator('.zoom-view');
+    await control('Ink options').click();
+    await control('Show concept text').click();
+    await reader.locator('.definition').waitFor();
+    assert.equal(await reader.locator('h2').innerText(), 'Calcite');
+    assert.equal(await reader.locator('.definition').textContent(), await page.locator('#panelContent .definition').first().textContent());
+    assert(await reader.locator('.description-sources').count() > 0);
+    assert((await reader.boundingBox()).y > (await paper.boundingBox()).y);
+    // Begin in the top margin, wholly outside the original SVG, with text open.
+    await gesture([['down', 210, -26], ['move', 220, -25], ['up', 250, -24]]);
+    assert.equal(await count(), 1);
+    await page.setViewportSize(landscape);
+    await page.waitForFunction(() => document.querySelector('.ink-reader').getBoundingClientRect().left >
+      document.querySelector('.ink-editor .diagram').getBoundingClientRect().left);
+    await control('Close concept text').click();
+    await gesture([['down', -140, 470], ['up', -100, 480]]);
+    assert.equal(await count(), 2);
+    const marginBackup = await exportJSON();
+    assert(marginBackup.strokes.some(s => s.points[0][0] < -130));
+    assert(marginBackup.strokes.some(s => s.points[0][1] < -20));
+    await control('Done').click();
+    await dialog.waitFor({ state: 'detached' });
+    await dw.locator('.ink-overlay .ink-stroke').first().waitFor({ state: 'attached' });
+    assert(await dw.locator('.ink-overlay').first().evaluate(layer => {
+      const box = layer.ownerSVGElement.viewBox.baseVal;
+      return box.x < -140 && box.y < -26;
+    }), 'the regular diagram also includes margin notes');
+    await page.setViewportSize(portrait);
+    await page.reload();
+    await page.waitForFunction(() => window.__atlas?.model);
+    await open();
+    assert.equal(await count(), 2, 'margin ink persists');
+    await control('Zoom into diagram').click();
+    await control('Fit').click();
+    assert(await paper.evaluate(view => {
+      const r = view.getBoundingClientRect(), g = view.querySelector('.ink-drawing');
+      return getComputedStyle(g).clipPath === 'none' && [...g.children].every(mark => {
+        const m = mark.getBoundingClientRect();
+        return m.left >= r.left && m.right <= r.right && m.top >= r.top && m.bottom <= r.bottom;
+      });
+    }), 'Fit brings both margins into view');
+    await control('Stroke eraser').click();
+    await gesture([['down', -141, 470], ['up', -102, 479], ['down', 210, -26], ['up', 250, -24]]);
+    assert.equal(await count(), 0);
+    await importJSON(marginBackup, '2 strokes added.');
+    assert.equal(await count(), 2);
+    await gesture([['down', -141, 470], ['up', -102, 479], ['down', 210, -26], ['up', 250, -24]]);
+    assert.equal(await count(), 0, 'successive erases stay aligned after importing margin notes');
+    await control('Fit').click();
+    await control('Pen').click();
     // A missing release must never eat the next letter. Exercise both a reused
     // pointer ID and a new one, followed by capture loss during the next mark.
     await gesture([

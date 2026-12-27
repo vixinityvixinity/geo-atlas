@@ -488,12 +488,12 @@ function showArticle(id, parent) { // owner-authored article: its own layer, alw
   }
   return true;
 }
-function showDefinition(concept, parent) {
+function showDefinition(concept, parent, linkTerms = true) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
   const pending = !evidenceReady(concept.id) && !description?.en;
   const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
-  if (textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
+  if (linkTerms && textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
   else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
@@ -569,7 +569,20 @@ function fitParts(fig) {
   }
 }
 let annotationLoader;
-const inkHelpers = { zoomable, element, button, spring };
+// Read the same overview as the inspector, without navigating away from the editor.
+async function showInkText(id, title, body) {
+  const n = model.nodes[model.index.get(id)];
+  if (!n) { body.textContent = 'Concept unavailable.'; return; }
+  title.textContent = en(n);
+  if (!evidenceReady(id)) {
+    body.textContent = 'Loading text…';
+    await loadEvidence(id);
+    body.replaceChildren();
+  }
+  showArticle(id, body);
+  showDefinition(n.concept || {}, body, false);
+}
+const inkHelpers = { zoomable, element, button, spring, showInkText };
 function loadInk() {
   // Classic script also works for the file:// preview. Share one request across figures.
   annotationLoader ||= new Promise((resolve, reject) => {
@@ -586,7 +599,7 @@ function attachInk(fig, d) {
     if (fig.isConnected) ink.attach(fig, d, inkHelpers);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
 }
-function sheetAnnotateButton(d) {
+function sheetAnnotateButton(d, id) {
   const thumb = document.createElement('span');
   thumb.innerHTML = d.svg;
   thumb.inert = true;
@@ -597,7 +610,7 @@ function sheetAnnotateButton(d) {
     catch { launch.textContent = 'Retry ink'; return; }
     if (!launch.isConnected) return;
     sheetDiagram = d.id;
-    ink.open(d, thumb, inkHelpers);
+    ink.open(d, thumb, inkHelpers, id);
   }, sheetToggle.parentNode, 'sheet-annotate');
   launch.setAttribute('aria-label', 'Annotate ' + d.title);
   launch.dataset.diagram = d.id;
@@ -609,6 +622,7 @@ const diagramViews = new Map();
 function buildDiagram(d, id, parent, opts) {
   const fig = element('figure', '', parent, 'diagram');
   fig.dataset.diagram = d.id;
+  fig.dataset.concept = id;
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
   zoomable(fig, { ...opts, diagram: d.id });
   const cap = element('figcaption', d.title + ' · ', fig);
@@ -637,12 +651,8 @@ function zoomable(fig, opts = {}) {
     if (!w || !h) return;
     lastWidth = w; lastHeight = h;
     s = clamp(s, 1, 6);
-    // In a full-height editor, exclude the SVG's letterboxing from the pan range.
-    const box = svg.viewBox.baseVal;
-    const k = opts.direct ? Math.min(w / box.width, h / box.height) : 0;
-    const dx = k ? Math.min(w * (s - 1), (w - k * box.width) * s) / 2 : 0;
-    const dy = k ? Math.min(h * (s - 1), (h - k * box.height) * s) / 2 : 0;
-    tx = clamp(tx, w - w * s + dx, -dx); ty = clamp(ty, h - h * s + dy, -dy);
+    // The full editor surface, including its writable margins, pans as one sheet.
+    tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
     svg.style.transition = anim && !opts.direct && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
@@ -725,7 +735,7 @@ function renderDiagrams(id, parent, win) {
     for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
     // Keep a thumbnail and its action above the scrolling text, even if the
     // definition fills the sheet. Other figures retain their own controls.
-    if (list.length) sheetAnnotateButton(lifted || list.find(item => item.id === sheetDiagram) || list[0]);
+    if (list.length) sheetAnnotateButton(lifted || list.find(item => item.id === sheetDiagram) || list[0], id);
     const active = parent.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
     if (active) requestAnimationFrame(() => { if (active.isConnected) panel.scrollTop += active.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8; });
     return;
@@ -917,6 +927,7 @@ function sideDiagram(win, list, id, open) {
   if (!dw) { // the same diagram is already open for another concept: bring that window forward instead of opening a second one
     for (const o of conceptWins.values()) {
       const od = o !== win && o._diagram; if (!od || od._dkey !== key) continue;
+      if (open) od.querySelectorAll('figure.diagram').forEach(fig => { fig.dataset.concept = id; });
       if (open) { od.hidden = false; od.style.zIndex = ++topZ; od.classList.add('nudge'); setTimeout(() => od.classList.remove('nudge'), 500); requestAnimationFrame(() => { clampInto(od); od.querySelectorAll('figure.diagram').forEach(fitParts); }); }
       return;
     }
@@ -946,6 +957,7 @@ function sideDiagram(win, list, id, open) {
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
   if (open) {
     dw.hidden = false; dw.style.zIndex = ++topZ;
+    body.querySelectorAll('figure.diagram').forEach(fig => { fig.dataset.concept = id; });
     const active = body.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
     requestAnimationFrame(() => {
       if (!dw.isConnected || dw.hidden || mobile.matches) return;

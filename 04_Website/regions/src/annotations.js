@@ -142,15 +142,41 @@
     });
   }
 
+  // Remember the artwork's original bounds. Fit paper around the ink without
+  // rewriting any points or shifting the centre when only one side has notes.
+  function paperFrame(svg, editor = false) {
+    const { x, y, width, height } = svg.viewBox.baseVal;
+    const pad = Math.min(width, height) * .04;
+    return strokes => {
+      let mx = editor ? pad : 0, my = mx;
+      for (const s of strokes) {
+        const gap = s.width + pad / 4;
+        for (const [px, py] of s.points) {
+          mx = Math.max(mx, x - px + gap, px - x - width + gap);
+          my = Math.max(my, y - py + gap, py - y - height + gap);
+        }
+      }
+      if (!editor) {
+        // Preserve the aspect ratio of inline and floating diagram slots.
+        const extra = Math.max(mx / width, my / height);
+        mx = width * extra;
+        my = height * extra;
+      }
+      svg.setAttribute('viewBox', [x-mx, y-my, width+2*mx, height+2*my].join(' '));
+    };
+  }
+
   // Every instance (including an inline figure moved to a floating card) reads
   // by diagram ID. Repaint open copies after closing or importing a backup.
   const targets = new WeakMap();
   const hidden = new Set();
   const order = (a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id);
   async function refresh(layer) {
-    const target = targets.get(layer);
-    if (!target) return;
+    const entry = targets.get(layer);
+    if (!entry) return;
+    const { target, frame } = entry;
     const strokes = await read(target);
+    frame(hidden.has(target.id) ? [] : strokes);
     render(layer, strokes.sort(order));
     layer.style.display = hidden.has(target.id) ? 'none' : '';
   }
@@ -166,13 +192,21 @@
     Redo: 'M15 5l6 6-6 6 M20 11H10q-7 0-7 8',
     'Hide ink': 'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     'Show ink': 'M3 3l18 18 M2 12q2-3 4-4M10 5q7-1 12 7l-3 4 M2 12q5 8 13 6',
-    'Ink options': 'M5 12h.1 M12 12h.1 M19 12h.1'
+    'Ink options': 'M5 12h.1 M12 12h.1 M19 12h.1',
+    book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    export: 'M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7',
+    import: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'
   };
-  function icon(btn, label) {
-    btn.title = label;
-    btn.setAttribute('aria-label', label);
+  function icon(btn, label, caption, accessibleName = caption || label) {
+    btn.title = accessibleName;
+    btn.setAttribute('aria-label', accessibleName);
     btn.innerHTML = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'
       + (label === 'Ink options' ? 4 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + icons[label] + '"/></svg>';
+    if (caption) {
+      const text = document.createElement('span');
+      text.textContent = caption;
+      btn.append(text);
+    }
   }
 
   const shown = new Set();
@@ -239,21 +273,18 @@
     return move;
   }
 
-  function editor(d, origin, { element, button, zoomable, spring }) {
+  function editor(d, origin, { element, button, zoomable, spring, showInkText }, conceptId) {
     const target = { kind: 'diagram', id: d.id };
     const dialog = element('dialog', '', document.body, 'ink-editor');
     dialog.setAttribute('aria-label', 'Annotate diagram');
     dialog.addEventListener('keydown', e => e.stopPropagation());
     const head = element('header', '', dialog);
-    element('strong', d.title, head);
-    const fig = element('div', '', dialog, 'diagram');
+    const heading = element('strong', d.title, head);
+    const workspace = element('div', '', dialog, 'ink-workspace');
+    const fig = element('div', '', workspace, 'diagram');
     fig.innerHTML = d.svg;
-    const svg = fig.querySelector('svg'), box = svg.viewBox.baseVal;
-    // Distinguish the drawable figure from the margins in a tall or wide view.
-    const paper = document.createElementNS(svg.namespaceURI, 'rect');
-    for (const key of ['x','y','width','height']) paper.setAttribute(key, box[key]);
-    paper.setAttribute('fill', 'white');
-    svg.prepend(paper);
+    const svg = fig.querySelector('svg');
+    const frame = paperFrame(svg, true);
     svg.querySelectorAll('[tabindex]').forEach(el => el.removeAttribute('tabindex'));
     const layer = group(svg, 'ink-drawing');
     const disconnect = zoomable(fig, { direct: true, dblTap: false });
@@ -288,16 +319,45 @@
       touches.clear();
       view._zoom.release();
     }
-    button('Fit', () => { releaseInput(); view._zoom.reset(); }, head, 'ink-fit');
+    button('Fit', () => { releaseInput(); frame(strokes); view._zoom.reset(); }, head, 'ink-fit');
     const more = button('', () => toggleOptions(options.hidden), head, 'ink-more');
     icon(more, 'Ink options');
     const done = button('Done', () => { releaseInput(); transition(0); }, head, 'ink-done');
     const options = element('div', '', dialog, 'ink-options glass');
+    options.id = 'ink-options';
+    more.setAttribute('aria-controls', options.id);
     function toggleOptions(open) {
       options.hidden = !open;
       more.setAttribute('aria-expanded', String(open));
     }
     toggleOptions(false);
+    const reader = element('aside', '', workspace, 'ink-reader');
+    reader.hidden = true;
+    reader.id = 'ink-reader';
+    reader.setAttribute('aria-label', 'Concept text');
+    const readerBar = element('div', '', reader, 'ink-reader-bar');
+    const title = element('h2', 'Concept text', readerBar);
+    const closeText = button('×', () => toggleText(false), readerBar);
+    closeText.setAttribute('aria-label', 'Close concept text');
+    const body = element('div', '', reader, 'ink-reading');
+    body.tabIndex = 0;
+    const textButton = button('', () => toggleText(reader.hidden), options);
+    textButton.setAttribute('aria-controls', reader.id);
+    function toggleText(open) {
+      toggleOptions(false);
+      reader.hidden = !open;
+      icon(textButton, 'book', open ? 'Hide concept text' : 'Show concept text');
+      textButton.setAttribute('aria-expanded', String(open));
+      if (open && !body.hasChildNodes()) {
+        showInkText(conceptId, title, body).catch(() => { body.textContent = 'Couldn’t load the concept text.'; });
+      }
+      (open ? closeText : more).focus({ preventScroll: true });
+    }
+    toggleText(false);
+    dialog.addEventListener('pointerdown', e => {
+      if (!options.hidden && !options.contains(e.target) && !more.contains(e.target) && !view.contains(e.target))
+        toggleOptions(false);
+    }, true);
     const label = element('label', 'Draw with finger or mouse', options);
     const finger = document.createElement('input');
     finger.type = 'checkbox';
@@ -308,8 +368,10 @@
     file.hidden = true;
     file.type = 'file';
     file.accept = '.json,application/json';
-    const backup = button('Export all annotations', exportAll, options);
-    const restore = button('Import and merge…', () => file.click(), options);
+    const backup = button('', exportAll, options);
+    const restore = button('', () => file.click(), options);
+    icon(backup, 'export', 'Export all annotations');
+    icon(restore, 'import', 'Import and merge…');
     file.onchange = importFile;
     const status = element('div', '', dialog, 'ink-status');
     status.setAttribute('role', 'status');
@@ -327,11 +389,7 @@
     const choices = new Map(), palette = new Map();
     for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
       const btn = button('', () => { tool = value; visible = true; update(); }, brushes);
-      icon(btn, name);
-      if (value === 'eraser') {
-        btn.classList.add('ink-eraser');
-        element('span', 'Eraser', btn);
-      }
+      icon(btn, name, value === 'eraser' ? 'Eraser' : name, name);
       choices.set(value, btn);
     }
     for (const [name, value] of Object.entries(colors)) {
@@ -344,12 +402,13 @@
     const back = button('', () => historyStep(undo, redo, true), actions);
     const forward = button('', () => historyStep(redo, undo, false), actions);
     const eye = button('', () => { visible = !visible; update(); }, actions);
-    icon(back, 'Undo');
-    icon(forward, 'Redo');
+    icon(back, 'Undo', 'Undo');
+    icon(forward, 'Redo', 'Redo');
     function update() {
       visible ? hidden.delete(target.id) : hidden.add(target.id);
       layer.style.display = visible ? '' : 'none';
-      icon(eye, visible ? 'Hide ink' : 'Show ink');
+      const visibility = visible ? 'Hide ink' : 'Show ink';
+      if (eye.title !== visibility) icon(eye, visibility, visible ? 'Hide' : 'Show', visibility);
       for (const [value, btn] of choices) btn.setAttribute('aria-pressed', String(tool === value));
       for (const [value, btn] of palette) btn.setAttribute('aria-pressed', String(color === value && tool !== 'eraser'));
       back.disabled = !visible || !undo.length;
@@ -362,13 +421,17 @@
     }
     function reload(records) {
       strokes = records.sort(order);
+      if (!loaded || importing) frame(strokes);
       nodes = render(layer, strokes);
       loaded = true;
       update();
     }
     function save(add, remove) {
-      // Keep the drawing surface still when the first stroke ends.
-      if (status.textContent !== 'Pencil draws') status.textContent = '';
+      // Clearing a backup confirmation must not shift the paper between letters.
+      if (status.parentNode === head) {
+        heading.hidden = false;
+        status.textContent = '';
+      }
       write(add, remove).catch(() => {
         failed = true;
         warning.textContent = 'Couldn’t save ink on this device. Export before closing.';
@@ -414,14 +477,21 @@
       try {
         const count = await merge(JSON.parse(await source.text()));
         reload(await read(target));
+        head.prepend(status);
+        heading.hidden = true;
         status.textContent = count + (count === 1 ? ' stroke added.' : ' strokes added.');
-      } catch { status.textContent = 'Couldn’t import. Check the backup file and available storage.'; }
+      } catch {
+        heading.hidden = false;
+        warning.before(status);
+        status.textContent = 'Couldn’t import. Check the backup file and available storage.';
+      }
       finally { importing = false; update(); }
     }
 
     dialog.addEventListener('cancel', e => {
       e.preventDefault();
       if (current || importing || !options.hidden) toggleOptions(false);
+      else if (!reader.hidden) toggleText(false);
       else transition(0);
     });
     dialog.addEventListener('close', () => {
@@ -430,10 +500,15 @@
       viewport?.removeEventListener('resize', fitViewport);
       viewport?.removeEventListener('scroll', fitViewport);
       disconnect();
+      resizePaper.disconnect();
       dialog.remove();
       refreshAll();
     });
     dialog.showModal();
+    const resizePaper = new ResizeObserver(() => {
+      if (loaded && !current && view._zoom.s === 1) frame(strokes);
+    });
+    resizePaper.observe(view);
     const transition = thumbnailSpring(dialog, fig, origin, d.id, spring);
     transition(1);
     update();
@@ -458,8 +533,7 @@
       for (const e of batch?.length ? [...batch, event] : [event]) {
         const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse);
         if (!Number.isFinite(x + y)) continue;
-        // Keep following captured input outside the paper. Clip the result,
-        // so re-entering never draws a shortcut through the figure.
+        // The visible margins use the same coordinates as the figure.
         const point = [x, y, e.pressure || state.last?.[2] || .5];
         if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY))
           point.push(e.tiltX, e.tiltY);
@@ -519,8 +593,6 @@
       if (!pen && !touch && e.pointerType !== 'mouse') return;
       const matrix = svg.getScreenCTM();
       if (!matrix) return;
-      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
-      if (p.x < box.x || p.x > box.x + box.width || p.y < box.y || p.y > box.y + box.height) return;
       if (!touch) e.stopImmediatePropagation();
       e.preventDefault();
       current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, matrix, inverse: matrix.inverse(), removed: new Set() };
@@ -570,7 +642,7 @@
   function attach(fig, d, helpers) {
     const target = { kind: 'diagram', id: d.id };
     const layer = group(fig.querySelector('.zoom-view > svg'), 'ink-overlay');
-    targets.set(layer, target);
+    targets.set(layer, { target, frame: paperFrame(layer.ownerSVGElement) });
     // The sheet header already edits this figure, even when it floats.
     // Other diagrams in the same concept still need their own action.
     if (!fig.closest('.diagram-window') && document.querySelector('.sheet-annotate')?.dataset.diagram === d.id) {
@@ -578,7 +650,7 @@
       return;
     }
     const host = fig.closest('.pip') ? fig.querySelector('.zoom-ctl') : fig.querySelector('figcaption');
-    const launch = helpers.button('Annotate', () => editor(d, fig.querySelector('.zoom-view'), helpers), host, 'ink-open');
+    const launch = helpers.button('Annotate', () => editor(d, fig.querySelector('.zoom-view'), helpers, fig.dataset.concept), host, 'ink-open');
     launch.parentElement.prepend(launch);
     refresh(layer).catch(() => { launch.title = 'Couldn’t read annotations on this device'; });
   }
