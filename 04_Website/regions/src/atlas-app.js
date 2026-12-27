@@ -1463,7 +1463,7 @@ new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
 function syncCovered() {
   let v = 0;
   if (!mobile.matches && !workspace.classList.contains('floating') && !inspector.classList.contains('collapsed') && inspector.offsetParent) v = Math.max(0, inspector.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 8);
-  world.setLeft(v);
+  world.setLeft(v); workspace.style.setProperty('--covered', v + 'px');
 }
 new ResizeObserver(syncCovered).observe(inspector); new MutationObserver(syncCovered).observe(inspector, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(syncCovered).observe(workspace, { attributes: true, attributeFilter: ['class'] });
 mobile.addEventListener('change', syncCovered); addEventListener('resize', syncCovered);
