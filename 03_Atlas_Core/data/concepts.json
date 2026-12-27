@@ -7178,38 +7178,57 @@
     "provisional_id": "TGN-d0e65870af",
     "label_th_status": "claude_proposed_unverified",
     "description": {
-      "en": "Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering. Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species. If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.",
+      "en": "Environmental self-recovery is nature's ability to restore its balance, as long as human disturbance does not exceed the carrying capacity.",
       "sentences": [
         {
-          "text": "Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering.",
+          "text": "Environmental self-recovery is nature's ability to restore its balance, as long as human disturbance does not exceed the carrying capacity.",
           "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.",
-          "sources": [
-            "WEN"
+            "C000097"
           ]
         }
       ],
       "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Ecological resilience",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1388258719",
-          "revision": 1388258719,
-          "license": "CC BY-SA 4.0"
+        "C000097": {
+          "kind": "core_claim",
+          "claim_id": "C000097"
         }
       },
-      "status": "model_drafted_source_checked",
-      "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      "status": "model_drafted_source_checked_provisional",
+      "provenance": "textbook claim, fix round 2026-12-27",
+      "supersedes": {
+        "en": "Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering. Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species. If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.",
+        "sentences": [
+          {
+            "text": "Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.",
+            "sources": [
+              "WEN"
+            ]
+          }
+        ],
+        "sources": {
+          "WEN": {
+            "kind": "wikipedia_revision",
+            "title": "Ecological resilience",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1388258719",
+            "revision": 1388258719,
+            "license": "CC BY-SA 4.0"
+          }
+        },
+        "status": "model_drafted_source_checked",
+        "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      }
     }
   },
   {
@@ -18661,7 +18680,7 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-052d56ee44",
     "description": {
-      "en": "Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into preparedness, response, mitigation, and recovery to prevent disasters or reduce their harmful impacts.",
+      "en": "Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into mitigation, preparedness, response, and recovery to prevent disasters or reduce their harmful impacts.",
       "sentences": [
         {
           "text": "Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur.",
@@ -18676,7 +18695,7 @@
           ]
         },
         {
-          "text": "Activities are generally categorized into preparedness, response, mitigation, and recovery to prevent disasters or reduce their harmful impacts.",
+          "text": "Activities are generally categorized into mitigation, preparedness, response, and recovery to prevent disasters or reduce their harmful impacts.",
           "sources": [
             "WEN"
           ]
@@ -21418,61 +21437,46 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-39ecc0bae5",
     "description": {
-      "en": "Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid. The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object. Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long. Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.",
+      "en": "Areal extent is the size of the area a hazard covers, from small areas such as an avalanche chute to continental scale.",
       "sentences": [
         {
-          "text": "Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid.",
+          "text": "Areal extent is the size of the area a hazard covers, from small areas such as an avalanche chute to continental scale.",
           "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.",
-          "sources": [
-            "WEN"
+            "C000285"
           ]
         }
       ],
       "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Area",
-          "revision": 1386491061,
-          "license": "CC BY-SA 4.0",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1386491061"
+        "C000285": {
+          "kind": "core_claim",
+          "claim_id": "C000285"
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py",
+      "provenance": "textbook claim, fix round 2026-12-27",
       "supersedes": {
-        "en": "Area is the measure of a region's size on a surface. It is the two-dimensional analogue of the length of a curve or the volume of a solid. Surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
+        "en": "Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid. The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object. Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long. Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.",
         "sentences": [
           {
-            "text": "Area is the measure of a region's size on a surface.",
+            "text": "Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid.",
             "sources": [
               "WEN"
             ]
           },
           {
-            "text": "It is the two-dimensional analogue of the length of a curve or the volume of a solid.",
+            "text": "The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
             "sources": [
               "WEN"
             ]
           },
           {
-            "text": "Surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
+            "text": "Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.",
             "sources": [
               "WEN"
             ]
@@ -21482,13 +21486,47 @@
           "WEN": {
             "kind": "wikipedia_revision",
             "title": "Area",
-            "url": "https://en.wikipedia.org/w/index.php?oldid=1386491061",
             "revision": 1386491061,
-            "license": "CC BY-SA 4.0"
+            "license": "CC BY-SA 4.0",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1386491061"
           }
         },
-        "status": "model_drafted_source_checked",
-        "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+        "status": "model_drafted_source_checked_provisional",
+        "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py",
+        "supersedes": {
+          "en": "Area is the measure of a region's size on a surface. It is the two-dimensional analogue of the length of a curve or the volume of a solid. Surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
+          "sentences": [
+            {
+              "text": "Area is the measure of a region's size on a surface.",
+              "sources": [
+                "WEN"
+              ]
+            },
+            {
+              "text": "It is the two-dimensional analogue of the length of a curve or the volume of a solid.",
+              "sources": [
+                "WEN"
+              ]
+            },
+            {
+              "text": "Surface area refers to the area of an open surface or the boundary of a three-dimensional object.",
+              "sources": [
+                "WEN"
+              ]
+            }
+          ],
+          "sources": {
+            "WEN": {
+              "kind": "wikipedia_revision",
+              "title": "Area",
+              "url": "https://en.wikipedia.org/w/index.php?oldid=1386491061",
+              "revision": 1386491061,
+              "license": "CC BY-SA 4.0"
+            }
+          },
+          "status": "model_drafted_source_checked",
+          "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+        }
       }
     }
   },
@@ -21763,38 +21801,57 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-51eff2f677",
     "description": {
-      "en": "Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface. A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis. Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.",
+      "en": "Spatial dispersion is the distribution of hazard locations across the area considered, which may have a very high density of events in some places.",
       "sentences": [
         {
-          "text": "Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface.",
+          "text": "Spatial dispersion is the distribution of hazard locations across the area considered, which may have a very high density of events in some places.",
           "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.",
-          "sources": [
-            "WEN"
+            "C000289"
           ]
         }
       ],
       "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Spatial distribution",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1369657758",
-          "revision": 1369657758,
-          "license": "CC BY-SA 4.0"
+        "C000289": {
+          "kind": "core_claim",
+          "claim_id": "C000289"
         }
       },
-      "status": "model_drafted_source_checked",
-      "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      "status": "model_drafted_source_checked_provisional",
+      "provenance": "textbook claim, fix round 2026-12-27",
+      "supersedes": {
+        "en": "Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface. A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis. Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.",
+        "sentences": [
+          {
+            "text": "Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.",
+            "sources": [
+              "WEN"
+            ]
+          }
+        ],
+        "sources": {
+          "WEN": {
+            "kind": "wikipedia_revision",
+            "title": "Spatial distribution",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1369657758",
+            "revision": 1369657758,
+            "license": "CC BY-SA 4.0"
+          }
+        },
+        "status": "model_drafted_source_checked",
+        "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      }
     }
   },
   {
@@ -37548,45 +37605,70 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGP-63cdb66aee",
     "description": {
-      "en": "Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium. The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary. Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.",
+      "en": "Surface reflection depends on the surface roughness of an object. It is divided into specular reflection and diffuse reflection.",
       "sentences": [
         {
-          "text": "Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium.",
+          "text": "Surface reflection depends on the surface roughness of an object.",
           "sources": [
-            "WTH"
+            "C000494"
           ]
         },
         {
-          "text": "The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary.",
+          "text": "It is divided into specular reflection and diffuse reflection.",
           "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.",
-          "sources": [
-            "WEN"
+            "C000494"
           ]
         }
       ],
       "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Reflectance",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1369754040",
-          "revision": 1369754040,
-          "license": "CC BY-SA 4.0"
-        },
-        "WTH": {
-          "kind": "wikipedia_revision",
-          "title": "การสะท้อน (ฟิสิกส์)",
-          "url": "https://th.wikipedia.org/w/index.php?oldid=12890716",
-          "revision": 12890716,
-          "license": "CC BY-SA 4.0"
+        "C000494": {
+          "kind": "core_claim",
+          "claim_id": "C000494"
         }
       },
-      "status": "model_drafted_source_checked",
-      "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      "status": "model_drafted_source_checked_provisional",
+      "provenance": "textbook claim, fix round 2026-12-27",
+      "supersedes": {
+        "en": "Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium. The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary. Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.",
+        "sentences": [
+          {
+            "text": "Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium.",
+            "sources": [
+              "WTH"
+            ]
+          },
+          {
+            "text": "The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary.",
+            "sources": [
+              "WEN"
+            ]
+          },
+          {
+            "text": "Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.",
+            "sources": [
+              "WEN"
+            ]
+          }
+        ],
+        "sources": {
+          "WEN": {
+            "kind": "wikipedia_revision",
+            "title": "Reflectance",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1369754040",
+            "revision": 1369754040,
+            "license": "CC BY-SA 4.0"
+          },
+          "WTH": {
+            "kind": "wikipedia_revision",
+            "title": "การสะท้อน (ฟิสิกส์)",
+            "url": "https://th.wikipedia.org/w/index.php?oldid=12890716",
+            "revision": 12890716,
+            "license": "CC BY-SA 4.0"
+          }
+        },
+        "status": "model_drafted_source_checked",
+        "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      }
     }
   },
   {
