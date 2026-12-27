@@ -386,42 +386,44 @@ function renderSettings() {
   element('p', report.routing['index-only, no concept'] + ' approved records have no concept yet and stay index-only. ' + (report.routing['held: ontology review open'] || 0) + ' wait on an open ontology question.', box);
   for (const o of q.ontology_questions) { const d = element('details', '', box); element('summary', o.label.en + (o.label.th ? ' · ' + o.label.th : ''), d); element('p', o.question || 'Open question.', d); }
 }
-// Brightness and contrast belong to dark mode: a drop-down under the Dark mode row, closed by default. The CSS filter
-// exists only while dark mode is on and a value differs from 100%, so light mode and the default path cost nothing.
-// The ranges stop where body text still keeps about 4.5:1 contrast.
+// Brightness and contrast: a closed drop-down under the Dark mode row, with its own values for light and dark so tuning
+// one never changes the other. The CSS filter exists only while the current mode's value differs from 100%, so the
+// default path costs the map nothing. The ranges stop where body text still keeps about 4.5:1 contrast.
 const DISPLAY_KEY = 'geography-atlas-display', DISPLAY_RANGE = { b: [70, 130], c: [80, 130] };
-let displayState = null, displayBox = null;
+let displayState = null, displayRows = null, displayReset = null;
+const clampDisplay = d => ({ b: Math.min(130, Math.max(70, +d?.b || 100)), c: Math.min(130, Math.max(80, +d?.c || 100)) });
 function readDisplay() {
   try {
     const d = JSON.parse(localStorage.getItem(DISPLAY_KEY) || 'null');
-    if (d && Number.isFinite(d.b) && Number.isFinite(d.c)) return { b: Math.min(130, Math.max(70, d.b)), c: Math.min(130, Math.max(80, d.c)) };
+    if (d && (d.light || d.dark)) return { light: clampDisplay(d.light), dark: clampDisplay(d.dark) };
   } catch {}
-  return { b: 100, c: 100 };
+  return { light: { b: 100, c: 100 }, dark: { b: 100, c: 100 } };
 }
 function syncDisplay() {
-  const st = displayState || (displayState = readDisplay()), plain = st.b === 100 && st.c === 100;
-  document.documentElement.style.filter = dark && !plain ? 'brightness(' + st.b + '%) contrast(' + st.c + '%)' : '';
-  if (displayBox) displayBox.hidden = !dark;
+  const st = (displayState ||= readDisplay())[dark ? 'dark' : 'light'], plain = st.b === 100 && st.c === 100;
+  document.documentElement.style.filter = plain ? '' : 'brightness(' + st.b + '%) contrast(' + st.c + '%)';
+  if (!displayRows) return;
+  for (const k of ['b', 'c']) { displayRows[k].input.value = st[k]; displayRows[k].out.textContent = st[k] + '%'; displayRows[k].input.setAttribute('aria-valuetext', st[k] + ' percent'); }
+  displayReset.disabled = plain;
 }
 function displayAdjust(parent) {
-  const state = displayState = readDisplay(), box = displayBox = element('details', '', parent, 'display-adjust');
+  displayState = readDisplay();
+  const box = element('details', '', parent, 'display-adjust'), current = () => displayState[dark ? 'dark' : 'light'];
   element('summary', 'Brightness and contrast', box);
-  const rows = {};
-  const apply = () => {
-    for (const k of ['b', 'c']) { rows[k].input.value = state[k]; rows[k].out.textContent = state[k] + '%'; rows[k].input.setAttribute('aria-valuetext', state[k] + ' percent'); }
-    const plain = state.b === 100 && state.c === 100;
-    reset.disabled = plain;
-    try { if (plain) localStorage.removeItem(DISPLAY_KEY); else localStorage.setItem(DISPLAY_KEY, JSON.stringify(state)); } catch {}
+  displayRows = {};
+  const save = () => {
+    const plain = ['light', 'dark'].every(m => displayState[m].b === 100 && displayState[m].c === 100);
+    try { if (plain) localStorage.removeItem(DISPLAY_KEY); else localStorage.setItem(DISPLAY_KEY, JSON.stringify(displayState)); } catch {}
     syncDisplay();
   };
   for (const [k, label] of [['b', 'Brightness'], ['c', 'Contrast']]) {
     const row = element('label', '', box, 'display-row'); element('span', label, row); const out = element('output', '', row);
     const input = document.createElement('input'); input.type = 'range'; input.min = DISPLAY_RANGE[k][0]; input.max = DISPLAY_RANGE[k][1]; input.step = 5; row.append(input);
-    input.addEventListener('input', () => { state[k] = +input.value; apply(); });
-    rows[k] = { input, out };
+    input.addEventListener('input', () => { current()[k] = +input.value; save(); });
+    displayRows[k] = { input, out };
   }
-  const reset = button('Reset to default', () => { state.b = state.c = 100; apply(); }, box, 'display-reset');
-  apply();
+  displayReset = button('Reset to default', () => { current().b = current().c = 100; save(); }, box, 'display-reset');
+  syncDisplay();
 }
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 // Only a choice that differs from the device is remembered; otherwise the atlas keeps following the device.
