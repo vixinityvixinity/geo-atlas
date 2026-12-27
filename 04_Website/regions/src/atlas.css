@@ -373,11 +373,10 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
   /* The panel is as tall as its content (a search with two results is a short card), up to the full height; the content scrolls beyond that.
      A height the reader has dragged it to is set inline and still wins. */
-  /* Never taller than the room above Reset position (44px button + its margin + a gap), and at the top level no taller than the branch list
+  /* At the top level no taller than the branch list
      plus a peek of View (--browse-h, measured in JS): the rest is reached by scrolling inside the panel. */
-  :root { --reset-room: 4.9rem; }
+  :root { --reset-room: .75rem; } /* the panel's bottom margin; Reset position now sits beside the docked panel, so nothing more is reserved */
   .workspace:not(.floating) .inspector.glass { background: color-mix(in srgb, var(--glass) 100%, var(--paper)); background-color: var(--paper); } /* the map is behind the docked panel now: no title or label may show through it */
-  .workspace:not(.floating) .brand { left: calc(var(--panel-w) + 1.9rem); } /* the wordmark moves clear of the docked column instead of hiding under it */
   .workspace:not(.floating) .inspector { align-self: start; max-height: min(var(--browse-h, 100%), calc(100% - .75rem - var(--reset-room) - var(--surface-bottom, 0px))); }
   .workspace.floating .inspector { height: auto; max-height: min(var(--browse-h, 100%), calc(100% - .75rem - var(--reset-room) - var(--surface-bottom, 0px))); }
   .inspector:not(.collapsed).more .panel { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); } /* more below: the list fades out instead of ending in a hard edge */
