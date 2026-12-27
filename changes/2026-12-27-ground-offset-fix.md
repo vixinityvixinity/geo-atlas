@@ -1,0 +1,2 @@
+## Map shading no longer cut off while panning with the docked panel
+- With the map running under the Browse panel (PR 182), `territories()` centred its offscreen bitmaps (cached ground, nearby tile, Canvas overview) on `W/2 + S.left/2`, so the shading was drawn up to 160 px (half the panel) too far right and clipped at the bitmap's right edge. Offscreen bitmaps now centre on their own canvas; only the live view uses the panel offset. `check-ground-offset.cjs` (in CI) fails on the old code (x translation 1045 vs expected 885).

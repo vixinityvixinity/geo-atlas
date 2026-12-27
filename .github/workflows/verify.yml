@@ -101,6 +101,7 @@ jobs:
           python -B -X utf8 04_Website/build_regions.py
           node 04_Website/regions/check-regions.cjs
           node 04_Website/regions/check-provisional.cjs
+          node 04_Website/regions/check-ground-offset.cjs
           node 04_Website/regions/check-theme.cjs
           node 04_Website/regions/check-diagram-layout.cjs
           python -B -X utf8 08_Tools/descriptions/text_links.py check

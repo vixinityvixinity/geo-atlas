@@ -550,9 +550,9 @@
       const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
-      const drawBase = ground ? territories : baseLayer;
-      drawBase(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
-        b.minY + layer.height / (2*z), z, layer.height / 2, ground ? .34 : cacheZoom);
+      const args = [layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
+        b.minY + layer.height / (2*z), z, layer.height / 2, ground ? .34 : cacheZoom];
+      if (ground) territories(...args, undefined, layer.width / 2); else baseLayer(...args);
       layer.className = 'map-overview';
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
@@ -588,7 +588,7 @@
         const mx = left + (W / 2 + S.left / 2) / z + lead(cx - t.x, W), my = top + H / 2 / z + lead(cy - t.y, H);
         Object.assign(t, { W, H, z, left: mx - w / 2 / z, right: mx + w / 2 / z, top: my - h / 2 / z, bottom: my + h / 2 / z, x: cx, y: cy });
         t.layer.style.width = w + 'px'; t.layer.style.height = h + 'px';
-        territories(t.ctx, w, h, res, mx, my, z, h / 2, z, Math.min(W, H));
+        territories(t.ctx, w, h, res, mx, my, z, h / 2, z, Math.min(W, H), w / 2);
       }
       if (t.layer.hidden) t.layer.hidden = false;
       t.layer.style.transform = 'translate3d(' + (t.left - left) * z + 'px,' + (t.top - top) * z + 'px,0) scale(' + z / t.z + ')';
@@ -751,8 +751,10 @@
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
     }
-    function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom, span = Math.min(W, H)) {
-      const { dark } = S, hw = W / 2 + S.left / 2;
+    // hw is the screen x of the camera centre. Offscreen bitmaps (ground, nearby) centre on their own
+    // canvas, so they pass W / 2; only the live view shifts by the docked panel (S.left).
+    function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom, span = Math.min(W, H), hw = W / 2 + S.left / 2) {
+      const { dark } = S;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
@@ -775,10 +777,10 @@
       };
       const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
       if (S.gpu) S.lod.project(hh, radius);
-      else project(view, W, H, cx, cy, z, hh);
+      else project(view, W, H, view === S ? cx : cx + S.left / (2 * z), cy, z, hh);
       const { sx, sy, rad } = view;
       const dim = S.sel >= 0;
-      territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom);
+      territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom, undefined, ctx.canvas === canvas ? undefined : W / 2);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
       if (S.gpu) {
         ctx.globalAlpha = 1;
