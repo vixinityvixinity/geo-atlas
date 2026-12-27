@@ -14,6 +14,7 @@ import html
 import struct
 import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -119,6 +120,14 @@ def validate(lists, concepts):
             errors.append(f"{where}: source.origin must be original_drawing, commons or textbook")
         if d.get("main_concept") and d["main_concept"] not in concepts:
             errors.append(f"{where}: main_concept {d['main_concept']} not in Core")
+        if foreign(specs.get(vid, {}).get("title_en", "")) or any(foreign(p.get("label_en", "")) for p in d.get("parts", [])):
+            errors.append(f"{where}: title_en and label_en must be English; cover foreign text in the image with translation.labels")
+        if d.get("translation") and not (svg_path.is_file() and overlaid(d, svg_path)):
+            errors.append(f"{where}: translation applies only to a third-party image")
+        for c in d.get("translation", {}).get("labels", []):
+            box = c.get("box", [])
+            if len(box) != 4 or not (0 <= box[0] < box[2] <= 1 and 0 <= box[1] < box[3] <= 1) or not isinstance(c.get("en"), list) or not c.get("fill"):
+                errors.append(f"{where}: translation label needs box [x0,y0,x1,y1] in 0..1, en lines and fill")
         seen, present = set(), texts_in(svg)
         for p in d.get("parts", []):
             w = f"{vid}/{p.get('part')}"
@@ -209,10 +218,31 @@ def tag_svg(svg, parts):
     return svg
 
 
+def covers(d, w, h):
+    """English text drawn over a third-party image's non-English labels; the image itself is not edited."""
+    out = []
+    for c in d.get("translation", {}).get("labels", []):
+        x0, y0, x1, y1 = c["box"]
+        lines = c["en"]
+        lh = (y1 - y0) * h / max(1, len(lines))  # no lines: a plain patch over what is left of a label
+        size = min([12.5, lh * 0.8] + [(x1 - x0) * w / (0.54 * len(t)) for t in lines])
+        out.append(f'<g class="translated" style="pointer-events:none"><rect x="{x0 * w:.1f}" y="{y0 * h:.1f}" width="{(x1 - x0) * w:.1f}" height="{(y1 - y0) * h:.1f}" fill="{c["fill"]}"/>')
+        for i, t in enumerate(lines):
+            out.append(f'<text x="{x0 * w + 1:.1f}" y="{y0 * h + lh * (i + 0.5):.1f}" text-anchor="start" dominant-baseline="central" '
+                       f'style="font:{size:.1f}px Helvetica,Arial,sans-serif;fill:#231f20">{html.escape(t)}</text>')
+        out.append('</g>')
+    return "".join(out)
+
+
+def foreign(text):
+    """Letters outside the Latin and Greek alphabets: the Atlas is English-first."""
+    return any(ch.isalpha() and not unicodedata.name(ch, "").startswith(("LATIN", "GREEK", "MICRO")) for ch in text)
+
+
 def overlay_svg(d, w, h, href, alt):
     """The untouched image plus a layer of tappable regions on top, one per live part."""
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="overlay" role="img" aria-label="{html.escape(alt)}">',
-           f'<image href="{href}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="none"/>']
+           f'<image href="{href}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="none"/>', covers(d, w, h)]
     for p in d["parts"]:
         if not live(p) or "norm_polygon" not in p.get("region", {}):
             continue

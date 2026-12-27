@@ -38,5 +38,21 @@ class Duplicates(unittest.TestCase):
         self.assertNotEqual(D.name_key("Shield volcano 2"), D.name_key("Shield volcano"))
 
 
+
+class EnglishLabels(unittest.TestCase):
+    def test_foreign_scripts_only(self):
+        import links
+        self.assertTrue(links.foreign("પવન"))
+        self.assertFalse(links.foreign("δ18O in µm, Zürich"))
+
+    def test_turbine_overlay_carries_english_over_the_untouched_file(self):
+        import json
+        import links
+        d = json.loads((links.LINKS / "VIS-A048.json").read_text("utf-8"))
+        svg = links.overlay_svg(d, 320, 339, "x.svg", "alt")
+        self.assertIn(">Gearbox</text>", svg)
+        self.assertEqual(links.validate([d], links.load_core())[0], [])
+
+
 if __name__ == "__main__":
     unittest.main()
