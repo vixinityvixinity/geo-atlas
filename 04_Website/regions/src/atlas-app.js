@@ -846,7 +846,8 @@ function slotInColumn(w, width) {
   const r = inspector.getBoundingClientRect(), st = $('stage').getBoundingClientRect(), a = freeArea();
   const t = r.top + (inspector._h || r.height) + 8, h = Math.min(a.bottom - t, 720);
   if (h < 240) return false;
-  w._sized = false; w.style.width = r.width + 'px'; w.style.height = h + 'px';
+  const wide = Math.max(r.width, matchMedia('(pointer: coarse)').matches ? 300 : 0); // a touch device's column is narrow; the concept still needs a readable measure
+  w._sized = false; w.style.width = wide + 'px'; w.style.height = h + 'px';
   Object.assign(w.style, { left: (r.left - st.left) + 'px', top: (t - st.top) + 'px', right: 'auto' });
   w._pos = null; w.style.translate = '';
   if (!still() && w.animate) w.animate([{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: EASE });
