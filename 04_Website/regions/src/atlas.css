@@ -375,7 +375,11 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .inspector:not(.collapsed).more .panel { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); } /* more below: the list fades out instead of ending in a hard edge */
   .inspector .panel { flex: 0 1 auto; min-height: 0; }
   .inspector.collapsed #panelContent > :not(.search-field), .inspector.collapsed #browseBack { display: none; }
-  .inspector.collapsed .search-field { margin-top: 0; cursor: text; }
+  .inspector.collapsed .search-field { margin-top: 0; cursor: text; min-height: 44px; }
+  .inspector.collapsed .search-field input { min-height: 42px; }
+  .inspector.collapsed { min-height: 0 !important; } /* beats the resize helper's inline 110 px minimum: the folded bar is only as tall as its field */
+  .inspector.collapsed .panel { padding: .1rem .5rem .5rem; } /* the folded bar is only the field: 44 px touch target, grip above, no wasted padding */
+  .inspector.collapsed .inspector-grip { height: 12px; }
 }
 .concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }
