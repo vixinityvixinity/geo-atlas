@@ -370,6 +370,7 @@ function renderSettings() {
     ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
     : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
+  displayAdjust(view);
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
   row('dot', 'Core concept (in the atlas)', 'background:var(--accent)');
@@ -385,6 +386,45 @@ function renderSettings() {
   element('p', report.routing['index-only, no concept'] + ' approved records have no concept yet and stay index-only. ' + (report.routing['held: ontology review open'] || 0) + ' wait on an open ontology question.', box);
   for (const o of q.ontology_questions) { const d = element('details', '', box); element('summary', o.label.en + (o.label.th ? ' · ' + o.label.th : ''), d); element('p', o.question || 'Open question.', d); }
 }
+// Brightness and contrast: a closed drop-down under the Dark mode row, with its own values for light and dark so tuning
+// one never changes the other. The CSS filter exists only while the current mode's value differs from 100%, so the
+// default path costs the map nothing. The ranges stop where body text still keeps about 4.5:1 contrast.
+const DISPLAY_KEY = 'geography-atlas-display', DISPLAY_RANGE = { b: [70, 130], c: [80, 130] };
+let displayState = null, displayRows = null, displayReset = null;
+const clampDisplay = d => ({ b: Math.min(130, Math.max(70, +d?.b || 100)), c: Math.min(130, Math.max(80, +d?.c || 100)) });
+function readDisplay() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DISPLAY_KEY) || 'null');
+    if (d && (d.light || d.dark)) return { light: clampDisplay(d.light), dark: clampDisplay(d.dark) };
+  } catch {}
+  return { light: { b: 100, c: 100 }, dark: { b: 100, c: 100 } };
+}
+function syncDisplay() {
+  const st = (displayState ||= readDisplay())[dark ? 'dark' : 'light'], plain = st.b === 100 && st.c === 100;
+  document.documentElement.style.filter = plain ? '' : 'brightness(' + st.b + '%) contrast(' + st.c + '%)';
+  if (!displayRows) return;
+  for (const k of ['b', 'c']) { displayRows[k].input.value = st[k]; displayRows[k].out.textContent = st[k] + '%'; displayRows[k].input.setAttribute('aria-valuetext', st[k] + ' percent'); }
+  displayReset.disabled = plain;
+}
+function displayAdjust(parent) {
+  displayState = readDisplay();
+  const box = element('details', '', parent, 'display-adjust'), current = () => displayState[dark ? 'dark' : 'light'];
+  element('summary', 'Brightness and contrast', box);
+  displayRows = {};
+  const save = () => {
+    const plain = ['light', 'dark'].every(m => displayState[m].b === 100 && displayState[m].c === 100);
+    try { if (plain) localStorage.removeItem(DISPLAY_KEY); else localStorage.setItem(DISPLAY_KEY, JSON.stringify(displayState)); } catch {}
+    syncDisplay();
+  };
+  for (const [k, label] of [['b', 'Brightness'], ['c', 'Contrast']]) {
+    const row = element('label', '', box, 'display-row'); element('span', label, row); const out = element('output', '', row);
+    const input = document.createElement('input'); input.type = 'range'; input.min = DISPLAY_RANGE[k][0]; input.max = DISPLAY_RANGE[k][1]; input.step = 5; row.append(input);
+    input.addEventListener('input', () => { current()[k] = +input.value; save(); });
+    displayRows[k] = { input, out };
+  }
+  displayReset = button('Reset to default', () => { current().b = current().c = 100; save(); }, box, 'display-reset');
+  syncDisplay();
+}
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 // Only a choice that differs from the device is remembered; otherwise the atlas keeps following the device.
 function setDark(v) {
@@ -399,10 +439,10 @@ systemDark.addEventListener('change', e => {
 function applyDark(v) {
   dark = v; document.documentElement.dataset.theme = v ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]').content = v ? '#111b1b' : '#f5f4ee';
-  world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT);
+  world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay();
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.
-new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 // Every section starts open; opening or closing one applies to that section in every concept, now and later.
 const sectionPrefs = loadPrefSafe('tgeo.sections');
 let sectionHost = null; // a desktop concept window being filled, instead of the panel
