@@ -27,7 +27,7 @@
     const reducedQuery = !background && matchMedia('(prefers-reduced-motion: reduce)');
     const S = {
       model: null, N: 0, hx: null, hy: null, ox: null, oy: null, ovx: null, ovy: null,
-      W: 1, H: 1, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
+      W: 1, H: 1, left: 0, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
       dark: false, lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
       moving: new Set(), tug: new Map(), pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
@@ -198,9 +198,11 @@
 
     // ---------- camera ----------
     const midY = () => (S.top + S.H - S.inset) / 2;
-    const toScreenX = x => (x - S.cam.x) * S.cam.z + S.W / 2;
+    // The canvas fills the stage; a docked panel covers its left `left` px. The camera centres on the uncovered part: cx() is its middle.
+    const cx = () => S.W / 2 + S.left / 2;
+    const toScreenX = x => (x - S.cam.x) * S.cam.z + cx();
     const toScreenY = y => (y - S.cam.y) * S.cam.z + midY();
-    const toWorld = (x, y) => ({ x: (x - S.W / 2) / S.cam.z + S.cam.x, y: (y - midY()) / S.cam.z + S.cam.y });
+    const toWorld = (x, y) => ({ x: (x - cx()) / S.cam.z + S.cam.x, y: (y - midY()) / S.cam.z + S.cam.y });
     function boundsOf(list) {
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
       for (const i of list) { a = Math.min(a, S.hx[i]); c = Math.max(c, S.hx[i]); b = Math.min(b, S.hy[i]); d = Math.max(d, S.hy[i]); }
@@ -208,7 +210,7 @@
     }
     function viewFor(b, pad = 8) {
       const bw = Math.max(40, b.maxX - b.minX), bh = Math.max(40, b.maxY - b.minY);
-      const z = Math.min((S.W - pad * 2) / bw, (S.H - S.top - S.inset - pad * 2) / bh);
+      const z = Math.min((S.W - S.left - pad * 2) / bw, (S.H - S.top - S.inset - pad * 2) / bh);
       return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, z };
     }
     const zMin = () => S.fitZ * 0.7, zMax = () => 3.4;
@@ -234,7 +236,7 @@
       const e = v - target, b = vel + omega * e, d = Math.exp(-omega * dt);
       return [target + (e + b * dt) * d, (vel - omega * b * dt) * d];
     }
-    function zoomAt(f, sx = S.W / 2, sy = midY(), soft = true) {
+    function zoomAt(f, sx = cx(), sy = midY(), soft = true) {
       const before = toWorld(sx, sy);
       let z = S.cam.z * f;
       if (soft) { // rubber band beyond the limits
@@ -247,7 +249,7 @@
     }
     function settleLimits() {
       const lo = zMin(), hi = zMax(), z = clamp(S.cam.z, lo, hi);
-      const b = S.bounds, vw = S.W / z, vh = (S.H - S.top - S.inset) / z;
+      const b = S.bounds, vw = (S.W - S.left) / z, vh = (S.H - S.top - S.inset) / z;
       const x = clamp(S.cam.x, b.minX + vw * 0.15, b.maxX - vw * 0.15), y = clamp(S.cam.y, b.minY + vh * 0.15, b.maxY - vh * 0.15);
       const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
       const nx = (b.maxX - b.minX) < vw * 0.7 ? cx : x, ny = (b.maxY - b.minY) < vh * 0.7 ? cy : y;
@@ -265,11 +267,20 @@
     }
     function setInset(v) {
       if (v === S.inset) return;
-      const before = toWorld(S.W / 2, midY());
+      const before = toWorld(cx(), midY());
       S.inset = v; S.reservedAt = -1e9;
       // Keep the world point that was at the centre under the new centre.
-      if (!S.anim) { const after = toWorld(S.W / 2, midY()); S.cam.y += before.y - after.y; }
+      if (!S.anim) { const after = toWorld(cx(), midY()); S.cam.y += before.y - after.y; }
       invalidate();
+    }
+
+    // Cover the map's left `v` px (a docked panel): nothing on screen moves, only the camera's centre and fit area change.
+    function setLeft(v) {
+      v = Math.max(0, Math.round(v)); if (v === S.left) return;
+      const atFit = S.model && S.W > 1 && Math.abs(S.cam.z / S.fitZ - 1) < 0.02, d = (v - S.left) / 2;
+      S.left = v; S.reservedAt = -1e9;
+      if (S.model) { if (atFit && !S.anim) fit({ instant: true }); else { S.cam.x += d / S.cam.z; if (S.anim) S.anim.x += d / Math.exp(S.anim.lz); S.fitZ = clamp(viewFor(S.bounds).z, 0.02, 2); } }
+      invalidate(); emit('camera');
     }
 
     // ---------- selection ----------
@@ -424,7 +435,7 @@
       const conceptSize = n => Math.round(2 * clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14) * (phone ? 0.92 : 1)) / 2;
       const conceptFont = i => (i === S.sel || nodes[i].imp > 0.34 ? '600 ' : '500 ') + conceptSize(nodes[i]) + 'px ' + SANS;
       // Concepts: hierarchy and importance first, then nearness to the middle of the view.
-      const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
+      const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2 + S.left / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
       // Below every eligible zoom threshold only region names can appear.
       if (z >= 0.28) for (const i of S.visible) {
         const n = nodes[i];
@@ -557,7 +568,7 @@
     function moveNearby(cx, cy, z, hh) {
       const { W, H } = S;
       let t = S.nearby;
-      const left = cx - W / 2 / z, top = cy - hh / z, right = left + W / z, bottom = top + H / z;
+      const left = cx - (W / 2 + S.left / 2) / z, top = cy - hh / z, right = left + W / z, bottom = top + H / z;
       if (!t || t.W !== W || t.H !== H || z > t.z * 1.6 || z < t.z / 1.6 ||
           left < t.left || top < t.top || right > t.right || bottom > t.bottom) {
         const res = Math.min(S.DPR, 2), w = W * 1.6, h = H * 1.6;
@@ -574,7 +585,7 @@
         t.ctx.globalAlpha = 1;
         // Keep most of the margin on the side the camera is heading for.
         const lead = (d, size) => Math.sign(d) * Math.min(Math.abs(d) * z, size * 0.2) / z;
-        const mx = left + W / 2 / z + lead(cx - t.x, W), my = top + H / 2 / z + lead(cy - t.y, H);
+        const mx = left + (W / 2 + S.left / 2) / z + lead(cx - t.x, W), my = top + H / 2 / z + lead(cy - t.y, H);
         Object.assign(t, { W, H, z, left: mx - w / 2 / z, right: mx + w / 2 / z, top: my - h / 2 / z, bottom: my + h / 2 / z, x: cx, y: cy });
         t.layer.style.width = w + 'px'; t.layer.style.height = h + 'px';
         territories(t.ctx, w, h, res, mx, my, z, h / 2, z, Math.min(W, H));
@@ -609,7 +620,7 @@
       // An empty canvas still costs a full-screen blend. Zero opacity skips it and keeps its input.
       const bare = !!S.gpu && !still && !canvas.matches(':focus-visible');
       if (!model) return false;
-      const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY();
+      const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2 + S.left / 2, hh = midY();
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
@@ -733,7 +744,7 @@
       return fading;
     }
     function project({ sx, sy, rad, visible }, W, H, cx, cy, z, hh) {
-      const { N, model } = S, hw = W / 2, m = 24;
+      const { N, model } = S, hw = W / 2 + S.left / 2, m = 24;
       visible.length = 0;
       for (let i = 0; i < N; i++) {
         const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
@@ -741,7 +752,7 @@
       }
     }
     function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom, span = Math.min(W, H)) {
-      const { dark } = S, hw = W / 2;
+      const { dark } = S, hw = W / 2 + S.left / 2;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
@@ -1000,7 +1011,7 @@
           if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
-      on, setModel, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
+      on, setModel, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, setLang: l => { S.lang = l; S.labels.clear(); S.labelKey = ''; invalidate(); }, setShowLinks: v => { S.showLinks = v; invalidate(); }, setTop: v => { S.top = v; },
       get camera() { return S.cam; }, get selected() { return S.sel; }, get state() { return S; }, position: i => ({ x: toScreenX(px(i)), y: toScreenY(py(i)) }), worldPosition: i => ({ x: px(i), y: py(i) }),
     };

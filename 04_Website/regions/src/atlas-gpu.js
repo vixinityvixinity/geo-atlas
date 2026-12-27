@@ -300,7 +300,7 @@
       const w = Math.ceil(LW * strip.size), h = Math.ceil(LH * strip.size);
       const key = [z, w, h, d, dim, s.showLinks].join('|');
       // Offset of the screen inside the strip, in device pixels from its top left.
-      const at = () => [Math.round(((cam.x - strip.x) * z - W / 2) * d + w / 2), Math.round(((cam.y - strip.y) * z - midY) * d + h / 2)];
+      const at = () => [Math.round(((cam.x - strip.x) * z - (W / 2 + s.left / 2)) * d + w / 2), Math.round(((cam.y - strip.y) * z - midY) * d + h / 2)];
       let [left, top] = strip.key === key ? at() : [-1, -1];
       if (left < 0 || top < 0 || left + LW > w || top + LH > h) {
         strip.target ||= gl.createFramebuffer();
@@ -329,7 +329,7 @@
         gl.uniform3f(camera, x, y, z);
         strokeLinks(z, dim);
         gl.uniform2f(screen, W, H);
-        gl.uniform2f(origin, W / 2, midY);
+        gl.uniform2f(origin, W / 2 + s.left / 2, midY);
         gl.uniform3f(camera, cam.x, cam.y, z);
         gl.viewport(0, 0, LW, LH);
         [left, top] = at();
@@ -383,7 +383,7 @@
       const { x,y,z } = s.cam, dim = s.sel >= 0;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(screen,s.W,s.H);
-      gl.uniform2f(origin,s.W/2,midY);
+      gl.uniform2f(origin,s.W/2+s.left/2,midY);
       gl.uniform3f(camera,x,y,z);
       gl.uniform3fv(paper,rgb(bg));
       gl.uniform1f(aa,1/s.DPR);

@@ -659,7 +659,7 @@ function freeArea() {
   const stage = $('stage').getBoundingClientRect(), m = 12;
   const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
   const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools'), box('#reset')].filter(Boolean).map(r => r.top);
-  return { stage, m, left: stage.left + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
+  return { stage, m, left: stage.left + (world.state ? world.state.left : 0) + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
 }
 function frontWin(w) {
   for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
@@ -675,7 +675,7 @@ function nodeSpot(i) {
   const S = world.state, st = $('stage').getBoundingClientRect();
   if (i < 0 || !S) return null;
   if (!S.anim) { nodeBias = { x: 0, y: 0 }; const p = world.position(i); return { x: st.left + p.x, y: st.top + p.y }; } // camera at rest: the real position
-  return { x: st.left + S.W / 2 + nodeBias.x, y: st.top + (S.top + S.H - S.inset) / 2 + nodeBias.y }; // still flying: it will end at the middle (or where we pan it to)
+  return { x: st.left + S.W / 2 + S.left / 2 + nodeBias.x, y: st.top + (S.top + S.H - S.inset) / 2 + nodeBias.y }; // still flying: it will end at the middle (or where we pan it to)
 }
 // When a window covers the node, slide the map to the nearest spot where the node (plus padding) is clear of every window.
 function panNodeClear(i) {
@@ -1406,6 +1406,14 @@ document.addEventListener('keydown', e => {
 mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
 new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
+// The docked Browse panel overlays the map (the canvas fills the stage); the camera centres and fits on what it leaves uncovered.
+function syncCovered() {
+  let v = 0;
+  if (!mobile.matches && !workspace.classList.contains('floating') && !inspector.classList.contains('collapsed') && inspector.offsetParent) v = Math.max(0, inspector.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 8);
+  world.setLeft(v);
+}
+new ResizeObserver(syncCovered).observe(inspector); new MutationObserver(syncCovered).observe(inspector, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(syncCovered).observe(workspace, { attributes: true, attributeFilter: ['class'] });
+mobile.addEventListener('change', syncCovered); addEventListener('resize', syncCovered);
 function followAtlasLink() { const id = location.hash.slice(1); if (id && model && (model.index.has(id) || aliases.has(id))) locate(id); }
 // A touch, keyboard command, rotation or API call can precede the idle frame.
 // Finish the same graph in place before any handler can consume the records.

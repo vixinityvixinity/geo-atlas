@@ -345,9 +345,10 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .inspector > .search-pill kbd { margin-left: auto; }
 .inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
 @media (min-width: 780px) {
-  .workspace:not(.floating) { grid-template-columns: var(--panel-w) minmax(0, 1fr); }
-  .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; margin: .75rem 0 .75rem .75rem; }
-  .workspace:not(.floating) .stage { grid-column: 2; grid-row: 1; }
+  /* The map fills the whole stage; the docked Browse panel floats over its left edge (the camera, fit and fly-to treat that strip as covered). */
+  .workspace:not(.floating) { grid-template-columns: minmax(0, 1fr); }
+  .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; justify-self: start; z-index: 6; width: var(--panel-w); margin: .75rem 0 .75rem .75rem; }
+  .workspace:not(.floating) .stage { grid-column: 1; grid-row: 1; }
   .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
   /* The panel is as tall as its content (a search with two results is a short card), up to the full height; the content scrolls beyond that.
      A height the reader has dragged it to is set inline and still wins. */
@@ -355,8 +356,6 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .workspace.floating .inspector { height: auto; max-height: calc(100% - 1.5rem); }
   .inspector .panel { flex: 0 1 auto; min-height: 0; }
   .inspector.collapsed #panelContent > :not(.search-field), .inspector.collapsed #browseBack { display: none; }
-  .workspace:not(.floating):has(.inspector.collapsed) { grid-template-columns: 0 minmax(0, 1fr); } /* the map takes the column's width; the search bar floats over its corner */
-  .workspace:not(.floating):has(.inspector.collapsed) .inspector { width: var(--panel-w); z-index: 6; }
   .inspector.collapsed .search-field { margin-top: 0; cursor: text; }
 }
 .concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
