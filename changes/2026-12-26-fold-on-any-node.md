@@ -1,0 +1,2 @@
+## Browse column folds when a concept is reached by any route (desktop)
+- Reaching a concept by browsing subsections or clicking a node on the map now folds the left column to its search bar, as choosing a search result already did. Opening a subsection alone does not fold it. Closing the last concept window, or the Back arrow from search, returns to the subsection that was being browsed. Source: `04_Website/regions/src/atlas-app.js` (`collapsePanel`, `foldedFromBrowse`); test in `check-quickfind.cjs`.
