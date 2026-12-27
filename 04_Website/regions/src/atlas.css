@@ -240,8 +240,11 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .inspector { translate: none !important; width: auto !important; }
   .diagram.inline .zoom-view {
     width: min(100%, max(180px, (48dvh - 130px) / var(--figure-aspect)));
-    margin-inline: auto;
   }
+  /* left-aligned, so the label sits above the figure instead of over the artwork */
+  .media-slot .diagram.inline { display: flex; flex-direction: column; }
+  .diagram.inline figcaption .ink-open { display: flex; width: fit-content; margin-block: .25rem .4rem; }
+  .media-slot .diagram.inline > .media-tag { position: static; order: -1; align-self: flex-start; margin-bottom: .35rem; }
   .sheet-toggle { width: 100%; min-height: var(--dock); display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .55rem 1.1rem .15rem; position: relative; text-align: left; font-weight: 650; touch-action: none; }
   .grabber { position: absolute; top: .4rem; left: 50%; width: 2.4rem; height: 4px; border-radius: 4px; background: var(--border); transform: translateX(-50%); }
   #sheetTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; letter-spacing: -.01em; }
@@ -353,10 +356,6 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram.ctl-out { position: relative; }
 .diagram.ctl-out .zoom-ctl { right: 4px; bottom: 4px; }
 .diagram.ctl-out figcaption { padding-right: 92px; min-height: 44px; }
-.sheet-annotate { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; flex: none; border-radius: 14px; padding: 0 10px; margin-right: 4px; background: var(--accent); color: var(--paper); font-size: .86rem; font-weight: 600; }
-.sheet-annotate:active { opacity: .75; }
-.sheet-annotate .thumb-svg { width: 32px; }
-.sheet-annotate .thumb-svg svg { height: 30px; border-radius: 5px; }
 .diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
 .diagram-thumb:active { scale: .98; }
 .thumb-svg { flex: none; width: 92px; pointer-events: none; }

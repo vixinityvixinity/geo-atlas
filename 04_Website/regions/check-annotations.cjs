@@ -27,13 +27,9 @@ const split = { width: 375, height: 780 };
     const count = () => dialog.locator('.ink-stroke').count();
     async function open(first = false) {
       await page.evaluate(() => __atlas.locate('G003546'));
-      const pinned = page.locator('.sheet-annotate');
-      await pinned.waitFor();
-      await page.waitForFunction(() => {
-        const r = document.querySelector('.sheet-annotate').getBoundingClientRect();
-        return r.top > 0 && r.bottom <= innerHeight && document.elementFromPoint(r.x+10, r.y+20).closest('.sheet-annotate');
-      });
-      await pinned.tap();
+      const launch = page.locator('#panelContent .diagram.inline figcaption .ink-open').first();
+      await launch.scrollIntoViewIfNeeded();
+      await launch.tap();
       await dialog.locator('.ink-tools:not([inert])').waitFor();
       assert.match(await dialog.locator('.ink-warning').innerText(), first ? /may clear/ : /^$/);
       assert.equal(await dialog.locator('.ink-status').innerText(), first ? 'Pencil draws' : '');
@@ -102,7 +98,7 @@ const split = { width: 375, height: 780 };
     // Previously a collision with the selected node could suppress the diagram.
     await page.evaluate(() => __atlas.locate('G003546'));
     const dw = page.locator('.diagram-window:visible').first();
-    const annotate = page.locator('.sheet-annotate:visible, .ink-open:visible, .thumb-annotate:visible');
+    const annotate = page.locator('.ink-open:visible');
     await dw.locator('.ink-open').first().waitFor();
     assert.equal(await annotate.count(), 1);
     const initial = await dw.boundingBox();
@@ -110,7 +106,7 @@ const split = { width: 375, height: 780 };
     assert(initial.x + initial.width <= beside.x || initial.x >= beside.x + beside.width, 'the diagram opens beside its concept');
     await page.setViewportSize(portrait);
     await open(true);
-    assert.equal(await annotate.count(), 1, 'the pinned action replaces the inline button');
+    assert.equal(await annotate.count(), 1, 'one action, under the diagram');
     const reader = dialog.locator('.ink-reader');
     const paper = dialog.locator('.zoom-view');
     const grip = dialog.locator('.ink-grip');
