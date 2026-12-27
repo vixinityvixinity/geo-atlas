@@ -175,7 +175,72 @@
       + (label === 'Ink options' ? 4 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + icons[label] + '"/></svg>';
   }
 
-  function editor(d, target, { element, button, zoomable }) {
+  const shown = new Set();
+  function firstNotice(key, storage) {
+    if (shown.has(key)) return false;
+    shown.add(key);
+    try {
+      if (window[storage].getItem(key)) return false;
+      window[storage].setItem(key, '1');
+    } catch {} // Blocked web storage: the in-memory guard still covers this page.
+    return true;
+  }
+
+  // Animate the figure's container, leaving the ink and zoom transform alone.
+  function thumbnailSpring(dialog, fig, origin, id, spring) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let value = 0, speed = 0, target, frame, last, dx, dy, scale;
+    function settle() {
+      cancelAnimationFrame(frame);
+      frame = speed = 0;
+      value = target;
+      if (!target) dialog.close();
+      fig.style.transform = '';
+      dialog.style.removeProperty('--reveal');
+    }
+    function paint() {
+      const t = 1 - value;
+      fig.style.transform = 'translate(' + dx*t + 'px,' + dy*t + 'px) scale(' + (value + scale*t) + ')';
+      dialog.style.setProperty('--reveal', value);
+    }
+    function tick(now) {
+      [value, speed] = spring(value, speed, target, Math.max(0, now - last) / 1000, 24);
+      last = now;
+      if (Math.abs(value - target) < .001 && Math.abs(speed) < .025) return settle();
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+    function move(to) {
+      target = to;
+      if (reduced.matches) return settle();
+      if (frame) return; // Retarget in flight, carrying the current velocity.
+      // Rotation can replace the original thumbnail with a new one in the sheet.
+      const thumb = origin.matches('.thumb-svg') && origin.isConnected ? origin :
+        document.querySelector('[data-diagram="' + CSS.escape(id) + '"] .thumb-svg') || origin;
+      if (!to && thumb.closest('.diagram-thumb')) thumb.scrollIntoView({ block: 'nearest' });
+      const r = thumb.getBoundingClientRect(), bounds = dialog.getBoundingClientRect();
+      if (!r.width || !r.height) return settle();
+      const k = dialog.offsetWidth / bounds.width;
+      dx = (r.left + r.width/2 - bounds.left)*k - fig.offsetLeft - fig.offsetWidth/2;
+      dy = (r.top + r.height/2 - bounds.top)*k - fig.offsetTop - fig.offsetHeight/2;
+      scale = k * Math.min(r.width/fig.offsetWidth, r.height/fig.offsetHeight);
+      last = performance.now();
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+    dialog.addEventListener('pointerdown', e => {
+      if (!frame) return;
+      if (!target) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        move(1);
+      } else if (fig.contains(e.target)) settle(); // Stable coordinates before pen down.
+    }, true);
+    return move;
+  }
+
+  function editor(d, origin, { element, button, zoomable, spring }) {
+    const target = { kind: 'diagram', id: d.id };
     const dialog = element('dialog', '', document.body, 'ink-editor');
     dialog.setAttribute('aria-label', 'Annotate diagram');
     dialog.addEventListener('keydown', e => e.stopPropagation());
@@ -223,10 +288,10 @@
       touches.clear();
       view._zoom.release();
     }
-    button('Fit', () => { releaseInput(); view._zoom.reset(); }, zoom, 'ink-fit');
-    const more = button('', () => toggleOptions(options.hidden), head);
+    button('Fit', () => { releaseInput(); view._zoom.reset(); }, head, 'ink-fit');
+    const more = button('', () => toggleOptions(options.hidden), head, 'ink-more');
     icon(more, 'Ink options');
-    const done = button('Done', () => { releaseInput(); dialog.close(); }, head, 'ink-done');
+    const done = button('Done', () => { releaseInput(); transition(0); }, head, 'ink-done');
     const options = element('div', '', dialog, 'ink-options glass');
     function toggleOptions(open) {
       options.hidden = !open;
@@ -263,6 +328,10 @@
     for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
       const btn = button('', () => { tool = value; visible = true; update(); }, brushes);
       icon(btn, name);
+      if (value === 'eraser') {
+        btn.classList.add('ink-eraser');
+        element('span', 'Eraser', btn);
+      }
       choices.set(value, btn);
     }
     for (const [name, value] of Object.entries(colors)) {
@@ -298,7 +367,8 @@
       update();
     }
     function save(add, remove) {
-      status.textContent = '';
+      // Keep the drawing surface still when the first stroke ends.
+      if (status.textContent !== 'Pencil draws') status.textContent = '';
       write(add, remove).catch(() => {
         failed = true;
         warning.textContent = 'Couldn’t save ink on this device. Export before closing.';
@@ -316,8 +386,13 @@
       if (!change) return;
       to.push(change);
       const { add, remove } = reverse ? { add: change.remove, remove: change.add } : change;
-      reload(strokes.filter(s => !remove.includes(s)).concat(add));
-      save(add, remove);
+      // Imports rehydrate objects and can restore an erased stroke. Apply
+      // history by ID so both the view and IndexedDB keep a single copy.
+      const byId = new Map(strokes.map(s => [s.id, s]));
+      for (const s of remove) byId.delete(s.id);
+      const missing = add.filter(s => !byId.has(s.id));
+      reload([...byId.values(), ...missing]);
+      save(missing, remove);
     }
     async function exportAll() {
       toggleOptions(false);
@@ -345,7 +420,9 @@
     }
 
     dialog.addEventListener('cancel', e => {
-      if (current || importing || !options.hidden) { e.preventDefault(); toggleOptions(false); }
+      e.preventDefault();
+      if (current || importing || !options.hidden) toggleOptions(false);
+      else transition(0);
     });
     dialog.addEventListener('close', () => {
       penEvents.abort();
@@ -357,15 +434,21 @@
       refreshAll();
     });
     dialog.showModal();
+    const transition = thumbnailSpring(dialog, fig, origin, d.id, spring);
+    transition(1);
     update();
     status.textContent = 'Loading ink…';
-    read(target).then(records => { status.textContent = ''; reload(records); }).catch(() => {
+    read(target).then(records => {
+      status.textContent = firstNotice('tgeo.pencil-hint', 'localStorage') ? 'Pencil draws' : '';
+      reload(records);
+    }).catch(() => {
       warning.textContent = 'Device storage unavailable. Drawing is disabled to protect your ink.';
       status.textContent = '';
     });
     (async () => {
       try { if (await navigator.storage?.persist?.()) return; } catch {}
-      if (!warning.textContent) warning.textContent = 'Storage isn’t persistent. Safari may clear your ink. Export a backup in •••.';
+      if (dialog.open && !warning.textContent && firstNotice('tgeo.storage-warning', 'sessionStorage'))
+        warning.textContent = 'Storage isn’t persistent. Safari may clear your ink. Export a backup in •••.';
     })();
 
     function sample(event) {
@@ -489,9 +572,9 @@
     const layer = group(fig.querySelector('.zoom-view > svg'), 'ink-overlay');
     targets.set(layer, target);
     const host = fig.closest('.pip') ? fig.querySelector('.zoom-ctl') : fig.querySelector('figcaption');
-    const launch = helpers.button('Annotate', () => editor(d, target, helpers), host, 'ink-open');
+    const launch = helpers.button('Annotate', () => editor(d, fig.querySelector('.zoom-view'), helpers), host, 'ink-open');
     launch.parentElement.prepend(launch);
     refresh(layer).catch(() => { launch.title = 'Couldn’t read annotations on this device'; });
   }
-  window.AtlasAnnotations = { attach };
+  window.AtlasAnnotations = { attach, open: editor };
 })();

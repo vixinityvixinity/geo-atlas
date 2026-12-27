@@ -18,16 +18,23 @@
   overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .ink-editor[open] { display: flex; flex-direction: column; }
+.ink-editor::backdrop { background: transparent; }
+.ink-editor { background: color-mix(in srgb, var(--paper) calc(100% * var(--reveal, 1)), transparent); }
+.ink-editor > :not(.diagram) { opacity: var(--reveal, 1); }
 .ink-editor header { display: flex; align-items: center; min-height: 52px; gap: 4px; }
 .ink-editor header strong {
   flex: 1; margin-left: .5rem; font-size: .94rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
-.ink-editor .zoom-ctl { position: static; opacity: 1; background: var(--surface); box-shadow: none; }
-.ink-editor .zoom-ctl .ink-fit { width: auto; font-size: .9rem; font-weight: 600; }
+.ink-editor .zoom-ctl { position: static; gap: 0; opacity: 1; background: var(--surface); box-shadow: none; }
 .ink-editor button { min-width: 44px; min-height: 44px; border-radius: 12px; color: var(--accent); }
+.ink-editor .ink-fit, .ink-editor .ink-more {
+  display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border);
+  font-size: .94rem; font-weight: 600;
+}
 .ink-editor button:disabled { opacity: .36; cursor: default; }
 .ink-editor button:active:not(:disabled) { scale: .95; background: var(--surface-active); }
-.ink-editor .ink-done { font-weight: 650; padding-inline: 12px; }
+.ink-editor .ink-done { font-weight: 650; padding-inline: 12px; background: var(--accent); color: var(--paper); }
+.ink-editor .ink-done:active:not(:disabled) { color: var(--accent); }
 .ink-editor .diagram { flex: 1; min-height: 0; margin: 0; }
 .ink-editor .zoom-view { height: 100%; touch-action: none; cursor: crosshair; background: var(--surface); }
 .ink-drawing, .ink-overlay { clip-path: inset(0) view-box; }
@@ -38,6 +45,9 @@
   border-radius: 24px; padding: 4px; column-gap: 12px;
 }
 .ink-tools button { display: grid; place-items: center; border-radius: 50%; }
+.ink-tools .ink-eraser {
+  grid-template-rows: 23px 13px; align-content: center; border-radius: 12px; font-size: 11px; font-weight: 600;
+}
 .ink-tools > :first-child button[aria-pressed=true] { color: var(--paper); background: var(--accent); }
 .ink-colors button::before {
   content: ''; width: 24px; height: 24px; background: var(--swatch); border-radius: 50%;

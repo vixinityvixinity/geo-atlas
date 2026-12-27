@@ -25,13 +25,20 @@ const split = { width: 375, height: 780 };
     const dialog = page.locator('.ink-editor');
     const control = name => dialog.getByRole('button', { name, exact: true });
     const count = () => dialog.locator('.ink-stroke').count();
-    async function open() {
+    async function open(first = false) {
       await page.evaluate(() => __atlas.locate('G003546'));
-      await page.locator('.ink-open:visible, .diagram-thumb:visible').first().waitFor();
-      if (!await page.locator('.ink-open:visible').count()) await page.locator('.diagram-thumb:visible').first().click();
-      await page.locator('.ink-open:visible').first().click();
+      const pinned = page.locator('.sheet-annotate');
+      await pinned.waitFor();
+      await page.waitForFunction(() => {
+        const r = document.querySelector('.sheet-annotate').getBoundingClientRect();
+        return r.top > 0 && r.bottom <= innerHeight && document.elementFromPoint(r.x+10, r.y+20).closest('.sheet-annotate');
+      });
+      await pinned.tap();
       await dialog.locator('.ink-tools:not([inert])').waitFor();
-      assert.match(await dialog.locator('.ink-warning').innerText(), /may clear/);
+      assert.match(await dialog.locator('.ink-warning').innerText(), first ? /may clear/ : /^$/);
+      assert.equal(await dialog.locator('.ink-status').innerText(), first ? 'Pencil draws' : '');
+      assert.equal(await control('Stroke eraser').innerText(), 'Eraser');
+      assert.equal(await dialog.locator('.diagram').evaluate(el => el.style.transform), '', 'reduced motion');
     }
     async function gesture(events) {
       await dialog.locator('.zoom-view').evaluate((view, events) => {
@@ -89,7 +96,7 @@ const split = { width: 375, height: 780 };
       });
       await dialog.locator('.ink-status').getByText(message).waitFor();
     }
-    await open();
+    await open(true);
     assert(await page.locator('#panelContent .ink-open').first().isVisible());
     // A missing release must never eat the next letter. Exercise both a reused
     // pointer ID and a new one, followed by capture loss during the next mark.
@@ -150,7 +157,15 @@ const split = { width: 375, height: 780 };
     // The same diagram must survive changing layout, closing and reopening.
     const selected = await page.evaluate(() => __atlas.world.selected);
     const zoom = await page.evaluate(() => __atlas.world.camera.z);
-    await page.locator('.diagram.inline .zoom-ctl button').last().click();
+    const zoomIn = page.locator('.diagram.inline .zoom-ctl button').last();
+    // The sheet extends below the viewport, so reveal the control above the fold.
+    await zoomIn.evaluate(btn => { btn.closest('.panel').scrollTop += btn.getBoundingClientRect().y - innerHeight + 160; });
+    assert(await zoomIn.evaluate(btn => {
+      const r = btn.getBoundingClientRect();
+      return btn.offsetWidth === 36 && btn.offsetHeight === 36 && [-3, 39].every(x =>
+        [-3, 39].every(y => document.elementFromPoint(r.left + x, r.top + y) === btn));
+    }), '36px zoom button has a 44px touch target');
+    await zoomIn.click();
     await page.setViewportSize(landscape);
     const dw = page.locator('.diagram-window:visible').first();
     await dw.waitFor();
@@ -162,6 +177,23 @@ const split = { width: 375, height: 780 };
     await page.locator('.diagram-thumb').first().click();
     await dw.locator('.ink-stroke').first().waitFor({ state: 'attached' });
     assert.equal(await dw.locator('.zoom-view').first().evaluate(v => v._zoom.s), 1.5);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('.diagram-actions .thumb-annotate').first().tap();
+    await dialog.locator('.ink-tools:not([inert])').waitFor();
+    await page.waitForFunction(() => !document.querySelector('.ink-editor .diagram').style.transform);
+    assert.equal(await count(), 2);
+    assert(await dialog.evaluate(async el => {
+      el.querySelector('.ink-done').click();
+      const fig = el.querySelector('.diagram');
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      const shrinking = fig.offsetWidth > fig.getBoundingClientRect().width;
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      return shrinking;
+    }), 'Done shrinks toward thumbnail');
+    await page.waitForFunction(() => !document.querySelector('.ink-editor .diagram').style.transform);
+    await control('Done').click();
+    await dialog.waitFor({ state: 'detached' });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const size of [portrait, { width: 620, height: 880 }, split, { width: 1024, height: 1366 }]) {
       await page.setViewportSize(size);
       await page.locator('#panelContent .diagram.inline .ink-stroke').first().waitFor({ state: 'attached' });
@@ -185,8 +217,17 @@ const split = { width: 375, height: 780 };
     assert.equal(await count(), 1);
     await importJSON(backup, '1 stroke added.');
     assert.equal(await count(), 2);
+    await control('Undo').click();
+    assert.equal(await count(), 2, 'undo erase must not duplicate a stroke restored by import');
+    await control('Redo').click();
+    assert.equal(await count(), 1, 'redo erase finds the imported stroke by ID');
+    await control('Undo').click();
+    await control('Pen').click();
+    await gesture([['down', 200, 300], ['up', 250, 300]]);
     const extra = { ...first, id: 'a'.repeat(32), target: { kind: 'diagram', id: 'VIS-A002' } };
     await importJSON({ version: 1, strokes: [extra, extra, { ...first, color: '#dc283e' }] }, '1 stroke added.');
+    await control('Undo').click();
+    assert.equal(await count(), 2, 'undo draw finds the reloaded stroke by ID');
     await importJSON(backup, '0 strokes added.');
     await importJSON({ version: 1, strokes: [extra, {}] }, /Couldn’t import/);
     const merged = await exportJSON();

@@ -226,12 +226,10 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .sheet-top:has(.sheet-close:not([hidden])) #sheetTitle { opacity: 1; }
   .inspector .inspector-grip, .inspector > .rz { display: none; }
   .inspector { translate: none !important; width: auto !important; }
-  .diagram.inline .zoom-ctl { opacity: .9; }
   .diagram.inline .zoom-view {
     width: min(100%, max(180px, (48dvh - 130px) / var(--figure-aspect)));
     margin-inline: auto;
   }
-  .diagram.inline .zoom-ctl button { width: 44px; height: 44px; }
   .sheet-toggle { width: 100%; min-height: var(--dock); display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .55rem 1.1rem .15rem; position: relative; text-align: left; font-weight: 650; touch-action: none; }
   .grabber { position: absolute; top: .4rem; left: 50%; width: 2.4rem; height: 4px; border-radius: 4px; background: var(--border); transform: translateX(-50%); }
   #sheetTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; letter-spacing: -.01em; }
@@ -274,11 +272,13 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram svg { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
 .zoom-view { position: relative; overflow: hidden; background: #fff; border-radius: 14px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .zoom-view.zoomed { touch-action: none; cursor: grab; }
-.zoom-ctl { position: absolute; right: .4rem; bottom: .4rem; display: flex; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .5; transition: opacity .15s; }
+.zoom-ctl { position: absolute; right: 9px; bottom: 9px; display: flex; gap: 8px; border-radius: 12px; background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.14); opacity: .75; transition: opacity .15s; }
 .zoom-view:hover .zoom-ctl, .zoom-view.zoomed .zoom-ctl { opacity: 1; }
-.zoom-ctl button { width: 30px; height: 30px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
+.zoom-ctl button { position: relative; width: 36px; height: 36px; font-size: 1.1rem; color: #1d1d1f; transition: scale .1s ease-out; }
+/* Four transparent pixels on every side, with no shared hit area. */
+.diagram .zoom-ctl button::after { content: ''; position: absolute; inset: -4px; }
 .zoom-ctl button:active { scale: .92; background: rgba(0,0,0,.06); }
-.zoom-ctl button + button { border-left: 1px solid rgba(0,0,0,.1); }
+.diagram .zoom-ctl button + button::before { content: ''; position: absolute; left: -4px; inset-block: 5px; width: 1px; background: rgba(0,0,0,.12); }
 .diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
 .diagram figcaption a { color: inherit; }
 .diagram .part { cursor: pointer; outline: none; }
@@ -338,8 +338,15 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram-body { flex: 1; overflow: auto; padding: 0 .9rem .9rem; overscroll-behavior: contain; }
 .diagram-body .diagram { margin: 0 0 1rem; }
 .diagram.ctl-out { position: relative; }
-.diagram.ctl-out .zoom-ctl { right: 0; bottom: 0; opacity: .85; }
-.diagram.ctl-out figcaption { padding-right: 84px; min-height: 40px; }
+.diagram.ctl-out .zoom-ctl { right: 4px; bottom: 4px; }
+.diagram.ctl-out figcaption { padding-right: 92px; min-height: 44px; }
+.diagram-actions { display: flex; align-items: center; gap: 4px; }
+.diagram-actions .diagram-thumb { min-width: 0; overflow-wrap: anywhere; }
+.thumb-annotate { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; flex: none; border-radius: 14px; padding: 0 10px; background: var(--accent); color: var(--paper); font-size: .86rem; font-weight: 600; }
+.thumb-annotate:active { opacity: .75; }
+.sheet-annotate { margin-right: 4px; }
+.sheet-annotate .thumb-svg { width: 32px; }
+.sheet-annotate .thumb-svg svg { height: 30px; border-radius: 5px; }
 .diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
 .diagram-thumb:active { scale: .98; }
 .thumb-svg { flex: none; width: 92px; pointer-events: none; }
@@ -413,7 +420,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .diagram-window > header b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .diagram-window .win-close { flex: 0 0 44px; height: 44px; }
   .diagram-window .rz-n { height: 5px; }
-  .pip:not(.full) .zoom-ctl { display: flex; opacity: 1; }
+  .pip:not(.full) .zoom-ctl { display: flex; }
   .pip:not(.full) .zoom-ctl button:not(.ink-open) { display: none; }
 }
 .diagram-slot { transition: background-color .15s ease-out, border-color .15s ease-out; }

@@ -327,7 +327,11 @@ async function unpackEvidence(buffer) {
 // field, or typing brings the results back. The phone keeps its sheet as it is.
 const collapsePanel = () => { if (!mobile.matches && $('search')) inspector.classList.add('collapsed'); };
 const expandPanel = () => inspector.classList.remove('collapsed');
-function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
+function setPanel(title) {
+  sheetToggle.parentNode.querySelector('.sheet-annotate')?.remove();
+  expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title;
+  $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome();
+}
 function renderBrowse(open = false, headingFocus = false) {
   sheetClose.hidden = true;
   if (mobile.matches) { sheetConcept = -1; sheetHistory.length = 0; sheetDiagram = null; }
@@ -565,7 +569,8 @@ function fitParts(fig) {
   }
 }
 let annotationLoader;
-function attachInk(fig, d) {
+const inkHelpers = { zoomable, element, button, spring };
+function loadInk() {
   // Classic script also works for the file:// preview. Share one request across figures.
   annotationLoader ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -574,9 +579,24 @@ function attachInk(fig, d) {
     script.onerror = () => { annotationLoader = null; reject(); };
     document.head.append(script);
   });
-  annotationLoader.then(ink => {
-    if (fig.isConnected) ink.attach(fig, d, { zoomable, element, button });
+  return annotationLoader;
+}
+function attachInk(fig, d) {
+  loadInk().then(ink => {
+    if (fig.isConnected) ink.attach(fig, d, inkHelpers);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
+}
+function annotateButton(host, d, thumb) {
+  const launch = button('Annotate', async () => {
+    let ink;
+    try { ink = await loadInk(); }
+    catch { launch.textContent = 'Retry ink'; return; }
+    if (!launch.isConnected) return;
+    if (mobile.matches) sheetDiagram = d.id;
+    ink.open(d, thumb, inkHelpers);
+  }, host, 'thumb-annotate');
+  launch.setAttribute('aria-label', 'Annotate ' + d.title);
+  return launch;
 }
 // View state only. All representations of the same diagram use its own ID.
 const diagramViews = new Map();
@@ -697,6 +717,20 @@ function renderDiagrams(id, parent, win) {
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
     for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
+    // Keep a thumbnail and its action above the scrolling text, even if the
+    // definition fills the sheet. Other figures retain their own controls.
+    if (list.length) {
+      const d = lifted || list.find(item => item.id === sheetDiagram) || list[0];
+      const thumb = document.createElement('span');
+      thumb.innerHTML = d.svg;
+      thumb.inert = true;
+      thumb.className = 'thumb-svg';
+      const launch = annotateButton(sheetToggle.parentNode, d, thumb);
+      launch.classList.add('sheet-annotate');
+      launch.dataset.diagram = d.id;
+      launch.prepend(thumb);
+      sheetClose.before(launch);
+    }
     const active = parent.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
     if (active) requestAnimationFrame(() => { if (active.isConnected) panel.scrollTop += active.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8; });
     return;
@@ -705,6 +739,7 @@ function renderDiagrams(id, parent, win) {
   const returning = list.some(d => d.id === sheetDiagram);
   sideDiagram(win, list, id, list.length > 0 && (!win._folded || returning), returning);
   for (const d of list) {
+    const actions = element('div', '', parent, 'diagram-actions');
     const row = button('', () => {
       win._folded = false;
       sideDiagram(win, list, id, true, true);
@@ -713,10 +748,11 @@ function renderDiagrams(id, parent, win) {
         figure.parentElement.scrollTop = figure.offsetTop - figure.parentElement.offsetTop;
         figure.querySelector('.zoom-view')._zoom.restore();
       }
-    }, parent, 'diagram-thumb');
+    }, actions, 'diagram-thumb');
     row.dataset.diagram = d.id;
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-    element('span', d.title, row); element('span', 'Open', row, 'media-tag');
+    element('span', d.title, row);
+    annotateButton(actions, d, t);
   }
 }
 // Late-content placeholders. They fade in only after 150 ms (CSS), so content that arrives at once never shows one.
