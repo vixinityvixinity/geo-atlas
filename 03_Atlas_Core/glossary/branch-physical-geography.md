@@ -241,7 +241,7 @@ Links: depends_on Solar thermal collector (G004015); includes Thermal energy (G0
 
 Hydrology is the scientific study of the movement, distribution, and management of water on Earth and other planets. It encompasses the study of the water cycle, water resources, and drainage basin sustainability. The field involves collecting and analyzing data to solve water-related problems such as environmental preservation, natural disasters, and water management.
 
-Links: includes Hydrometry (G003213); contributes_to Delta (G000036); modulates Monsoon (G000037); exemplified_by Mekong basin (G000065); studied_by Drainage basin (G000811)
+Links: includes Hydrometry (G003213); exemplified_by Mekong basin (G000065); studied_by Drainage basin (G000811); includes Isotope hydrology (G002978); includes Routing (hydrology) (G003063)
 
 ## Hydrosphere · `G000329`
 *concept · system* · Physical geography
@@ -283,7 +283,7 @@ Links: part_of Earth's crust (G000518); composes Lithospheric plate (G000555); d
 
 A magnetosphere is the region around a planet dominated by the planet's magnetic field. The magnetosphere shields Earth from solar and cosmic particle radiation, as well as erosion of the atmosphere by the solar wind. The solar wind compresses the sun-facing side of the magnetosphere, forming the dayside.
 
-Links: contributes_to Outer core (G000550); occurs_in Space (G000068)
+Links: contributes_to Outer core (G000550)
 
 ## Meteorology · `G000029`
 *concept · discipline* · Physical geography
@@ -311,7 +311,7 @@ Links: contrasts_with Precession (G000609)
 
 Oceanography is the scientific study of the ocean, encompassing its physics, chemistry, biology, and geology. It is an Earth science that covers topics such as ocean currents, waves, ecosystem dynamics, and seabed geology. Oceanographers incorporate insights from various disciplines including astronomy, biology, chemistry, geography, geology, hydrology, meteorology, and physics to understand the world's oceans.
 
-Links: studied_by Ocean (G001128); modulates Delta (G000036); maps Temperature–salinity diagram (G003027); studied_by Wave (G000605); studied_by Ocean gyre (G000888)
+Links: studied_by Ocean (G001128); maps Temperature–salinity diagram (G003027); studied_by Wave (G000605); studied_by Ocean gyre (G000888); studied_by Sea (G001224)
 
 ## Oxygen cycle · `G002711` · P
 *concept · process* · Physical geography
@@ -332,7 +332,7 @@ Links: part_of Carbon cycle (G000398); part_of Earth's crust (G000518); part_of 
 
 Potential energy is the energy of an object or system due to its position relative to other objects or the configuration of its particles. This energy is equal to the work done against restoring forces, such as gravity, and is associated with conservative forces where the total work depends only on the initial and final positions. Common types include gravitational potential energy, elastic potential energy of a deformed spring, and electric potential energy. The unit for potential energy in the International System of Units is the joule.
 
-Links: contrasts_with Kinetic energy (G000659); drives Hydroelectric power (G000823); depends_on Hydropower (G001177); is_type_of Ocean heat content (G002164); depends_on Geopotential (G002425)
+Links: contrasts_with Kinetic energy (G000659); drives Hydroelectric power (G000823); depends_on Hydropower (G001177); depends_on Geopotential (G002425); depends_on Pumped-storage hydroelectricity (G003189)
 
 ## Radiation · `G000392`
 *concept · mechanism* · Physical geography
@@ -791,7 +791,7 @@ Groups topics on species distributions.
 
 The species–area relationship, or species–area curve, describes how the area of a habitat, or of part of a habitat, relates to the number of species found within it. Larger areas tend to hold more species, and the relative numbers seem to follow systematic mathematical relationships. Proposed factors for its slope and elevation include the balance between immigration and extinction, disturbance on small versus large areas, predator–prey dynamics, and clustering of individuals from dispersal limitation or habitat heterogeneity. Others argue the pattern may simply result from random sampling, so this needs testing. It is usually built for a single type of organism, is related to but not identical with the species discovery curve, and is often used in conservation science to predict extinction rates under habitat loss and fragmentation.
 
-Links: depends_on Region (G001046); studied_by Ecology (G001134); drives Immigration (G000787)
+Links: depends_on Region (G001046); studied_by Ecology (G001134)
 
 ## Standing crop · `G004029` · P
 *concept · property* · Physical geography › Biogeography
@@ -1250,6 +1250,13 @@ Links: exemplifies Extinction (G001292); is_type_of Extinction event (G001428)
 Ecosystem collapse occurs when destabilizing processes become strong or fast enough to cross a critical threshold, often described as an ecological 'tipping point', within an ecosystem. It does not mean the total disappearance of life from the area, but it does result in the loss of the original ecosystem's defining characteristics, typically including the ecosystem services it provided. Collapse is effectively irreversible more often than not, and even when reversal is possible it tends to be slow and difficult. Ecosystems with low resilience may collapse even in stable times, while even resilient ones may disappear during rapid environmental change, as the fossil record shows in the Carboniferous rainforest collapse. Today, the ongoing Holocene extinction is caused primarily by human impact, and habitat degradation and fragmentation have caused the greatest biodiversity loss so far.
 
 Links: exemplifies Ecosystem (G001006); contributes_to Biodiversity (G000313); drives Climate change (G000052)
+
+## Plietesials · `G003938` · P
+*concept · phenomenon* · Physical geography › Biogeography › Biodiversity › Flowering plant
+
+Plietesials are perennial flowering plants that grow for many years without flowering, then flower gregariously and synchronously, set seed, and die. The cycle usually lasts 8 to 16 years, as in the neelakurinji (Strobilanthes kunthiana), which flowers every 12 years in the Munnar region of Kerala, India, while some bamboos (Poaceae) have cycles of 40 to 50 years. This life history occurs in unrelated flowering plant families, including Arecaceae, Scrophulariaceae, Fabaceae, Apocynaceae and Acanthaceae, and is also described as gregarious flowering, mast seeding or supra-annual synchronized semelparity. It remains unclear why mass flowering after long intervals is so invariably followed by death, although both are associated with higher reproductive outputs.
+
+Links: exemplifies Flowering plant (G004252)
 
 ## Adventive plant · `G002873` · P
 *concept · classification* · Physical geography › Biogeography › Biome
@@ -1840,8 +1847,6 @@ Links: contrasts_with Primary succession (G001703)
 *concept · model* · Physical geography › Biogeography › Ecology
 
 Source–sink dynamics describe how surplus reproduction in productive habitats can maintain populations in habitats where local mortality exceeds local reproduction. Source populations are those where reproduction exceeds mortality, and their surplus individuals disperse to sink populations where mortality exceeds local reproduction. Sink populations cannot persist without immigration from source habitats.
-
-Links: depends_on Immigration (G000787)
 
 ## Speciation · `G003169` · P
 *concept · process* · Physical geography › Biogeography › Ecology
@@ -3101,7 +3106,7 @@ Links: contributes_to Latitude (G001027); depends_on Temperature (G000319)
 
 A humid continental climate is a climatic region defined by Wladimir Köppen in 1900, typified by four distinct seasons and large seasonal temperature differences, with warm to hot summers and cold, snowy winters. It is defined by temperature: the coldest month must have a mean below 0 °C or −3 °C depending on the isotherm, at least four months must have means at or above 10 °C, and the location must not be semi-arid or arid. Humid continental climates are generally found between latitudes 40° N and 60° N in the central and northeastern parts of North America, Europe and Asia, and occasionally at higher elevations above more temperate climate types. They are rare in the Southern Hemisphere and limited to isolated high-altitude locations, because of the larger ocean area, smaller land mass and greater maritime moderation at those latitudes. The cooler Dfb, Dwb and Dsb subtypes are also known as hemiboreal climates, and snow in winter is almost a guarantee even though snowfall is not part of the definition.
 
-Links: occurs_in Thunderstorm (G000724); occurs_in Tropical cyclone (G000454)
+Links: occurs_in Thunderstorm (G000724)
 
 ## Köppen climate classification · `G000566`
 *concept · classification* · Physical geography › Climatology › Climate classification
@@ -3677,7 +3682,7 @@ Concepts describing how materials and systems store, carry and release heat ener
 
 Accretion is the accumulation of matter into a massive object by gravitationally attracting more matter. If the matter is gaseous, the result is an accretion disc, while the accretion of solid matter such as dust will form larger solid objects. Most astronomical objects, such as galaxies, stars, and planets, are formed by accretion processes.
 
-Links: contributes_to Proto-earth (G000353); contributes_to Geothermal gradient (G001622); drives Insular Belt (G004185); contributes_to Extraterrestrial process (G000511); contributes_to Cuspate foreland (G002176)
+Links: contributes_to Proto-earth (G000353); contributes_to Geothermal gradient (G001622); contributes_to Extraterrestrial process (G000511)
 
 ## Adakite · `G002822` · P
 *concept · classification* · Physical geography › Geology
@@ -4043,8 +4048,6 @@ Links: composes Magma (G001031); is_type_of Igneous rock (G000532)
 
 A dike swarm is a large geological structure made of a major group of parallel, linear, or radially oriented magmatic dikes intruded within continental crust or central volcanoes in rift zones. The largest dike swarm known on Earth is the Mackenzie dike swarm in the Canadian Shield, more than 500 km wide and 3,000 km long.
 
-Links: composes Sandstone (G000621); composes Conglomerate (G000782)
-
 ## Dunite · `G002679` · P
 *concept · material* · Physical geography › Geology
 
@@ -4104,7 +4107,7 @@ Links: associated_with Earthquake (G000770); part_of Disaster management (G00048
 
 Effective stress is a fundamental concept in soil mechanics and geotechnical engineering that describes the part of the total stress in a soil mass carried by the solid soil skeleton rather than by the pore water. It is formally defined as the stress that, for any given pore pressure p, produces the same strain or strength response in a porous material as would be seen in a dry sample where p=0. Because it controls the mechanical behaviour of a porous body whatever the pore pressure, effective stress governs both strength and volume change (deformation). The concept applies to granular media such as sand, silt and clay, and also to porous materials such as rock, concrete, metal powders and biological tissues.
 
-Links: depends_on Groundwater-related subsidence (G001551); depends_on Consolidation (soil) (G003592); depends_on Specific storage (G002303); modulates Water (G004194)
+Links: depends_on Groundwater-related subsidence (G001551); depends_on Consolidation (soil) (G003592); depends_on Specific storage (G002303); modulates Water (G004194); modulates Landslide (G000332)
 
 ## Elastic-rebound theory · `G001985` · P
 *concept · theory* · Physical geography › Geology
@@ -4139,7 +4142,7 @@ Links: contrasts_with Orogeny (G001040); contributes_to Mountain (G001044)
 
 The epicenter can be located by trilateration using distances calculated from at least three seismographic stations. The deeper the hypocenter, the less shaking is felt at locations near the epicenter.
 
-Links: associated_with Hypocenter (G001097); depends_on Trilateration (G001662); modulates Earthquake intensity (G000433); depends_on Wave (G000605)
+Links: associated_with Hypocenter (G001097); depends_on Trilateration (G001662); modulates Earthquake intensity (G000433)
 
 ## Equatorial bulge · `G002829` · P
 *concept · phenomenon* · Physical geography › Geology
@@ -4313,7 +4316,7 @@ Links: depends_on Radiometric dating (G001866); studied_by Geologic time scale (
 
 A geologic hazard, or geohazard, is an adverse geologic condition capable of causing widespread damage or loss of property and life. Geohazards involve long-term or short-term geological processes. Some are triggered by careless siting of developments or by human activities such as drilling through overpressured zones, while in montane regions natural processes can set off complex chains of events, such as an avalanche hitting a lake and causing a debris flow, or volcanism creating a lahar. They can be small features or attain huge dimensions, such as submarine or surface landslides, and can strongly affect local and regional socio-economics, as tsunamis do. Marine geohazards are a fast-growing research sector because seismic, tectonic and volcanic processes there produce coastal submarine avalanches or tsunamis in densely populated areas, which calls for greater preparedness and mitigation.
 
-Links: exemplified_by Earthquake (G000770); exemplified_by Landslide (G000332); exemplified_by Volcanic eruption (G000725); exemplified_by Tsunami (G000324)
+Links: is_type_of Hazard (G000318); exemplified_by Earthquake (G000770); exemplified_by Landslide (G000332); exemplified_by Volcanic eruption (G000725); exemplified_by Tsunami (G000324)
 
 ## Geomagnetic reversal · `G002686` · P
 *concept · phenomenon* · Physical geography › Geology
@@ -4543,7 +4546,7 @@ Links: is_type_of Igneous rock (G000532); occurs_in Earth's crust (G000518); occ
 
 A large igneous province (LIP) is an extremely large accumulation of igneous rocks, including intrusive forms (sills, dikes) and extrusive forms (lava flows, tephra deposits). It arises when magma travels through the crust towards the surface, and its formation is variously attributed to mantle plumes or to processes associated with divergent plate tectonics. The formation of some LIPs in the past 500 million years coincides in time with mass extinctions and rapid climatic changes, which has led to numerous hypotheses about causal relationships. LIPs are fundamentally different from any other currently active volcanoes or volcanic systems.
 
-Links: measures Areal extent (G000519); composes Basalt (G000649); composes Rhyolite (G000637); contrasts_with Active volcano (G000610); is_type_of Columbia River Basalt Group (G004228)
+Links: composes Basalt (G000649); composes Rhyolite (G000637); contrasts_with Active volcano (G000610); is_type_of Columbia River Basalt Group (G004228)
 
 ## Lignite · `G001817` · P
 *concept · material* · Physical geography › Geology
@@ -4784,7 +4787,7 @@ Links: is_type_of Manganese nodule (G002369); composes Chert (G000781); composes
 
 Non-volcanic passive margins (NVPM) are one end member of the transitional crustal types beneath passive continental margins, the other being volcanic passive margins (VPM). Both types form during rifting, when a continent splits to form a new ocean basin, but NVPM lack volcanism and so have no intrusive magmatic structures. Their transitional crust, which welds continental crust to oceanic crust along the lines of continental break-up, is composed of stretched continental crust and exhumed upper mantle. NVPM are typically submerged and buried beneath thick sediments, so they must be studied with geophysical techniques or drilling, and their diagnostic seismic, gravity and magnetic characteristics distinguish them from VPM.
 
-Links: contrasts_with Volcanism (G000759); contrasts_with Basalt (G000649); contrasts_with Granite (G000644)
+Links: contrasts_with Volcanism (G000759)
 
 ## Oceanic plateau · `G002122` · P
 *concept · landform* · Physical geography › Geology
@@ -4991,7 +4994,7 @@ Groups concepts on rocks and the rock cycle, including rock types and metamorphi
 
 Rodinia was a Mesoproterozoic and Neoproterozoic supercontinent that assembled about 1.26 to 0.90 billion years ago and broke up 750 to 633 million years ago. Rodinia formed through accretion and collision of fragments produced by the breakup of the older supercontinent Columbia. Geological comparisons between Australia and North America have supported Rodinia reconstructions, but precisely dated palaeomagnetic support had been lacking.
 
-Links: exemplifies Supercontinent (G001587); contributes_to Accretion (G000515)
+Links: exemplifies Supercontinent (G001587)
 
 ## Saprolite · `G002853` · P
 *concept · material* · Physical geography › Geology
@@ -6031,8 +6034,6 @@ Links: occurs_in Subduction (G001039); occurs_in Earthquake (G000770); composes 
 
 The Scotia plate is a minor tectonic plate on the edge of the South Atlantic and Southern oceans, roughly rhomboid, about 800 km wide and 3,000 km long. It is thought to have formed in the late Eocene with the opening of the Drake Passage between Antarctica and South America, and its movement is largely controlled by the surrounding Antarctic and South American plates. The plate is made of oceanic crust and continental fragments around the Scotia Sea, which before about 40 million years ago formed a continuous landmass from Patagonia to the Antarctic Peninsula and served as one end of the Antarctic land bridge. Its boundaries are the East Scotia Ridge, North Scotia Ridge, South Scotia Ridge and Shackleton fracture zone, and today it is almost completely submerged apart from South Georgia and the southern tip of South America.
 
-Links: part_of Land bridge (G002217)
-
 ## South American plate · `G004309` · P
 *concept · entity* · Physical geography › Geology › Internal structure of the Earth › Lithospheric plate
 
@@ -6566,7 +6567,7 @@ Links: exemplifies Orogeny (G001040); includes Mountain (G001044); part_of Basem
 
 During the collision, the rocks of the Insular Belt were crushed, folded and stacked together to form a thick welt along the new edge of the continent. The Insular Belt formed when the Insular Islands collided with the edge of the North American continent. The Insular Belt is a physiogeological region on the northwestern North American coast.
 
-Links: drives Accretion (G000515); includes Island (G001225)
+Links: includes Island (G001225)
 
 ## Intermontane Belt · `G004186` · P
 *concept · region* · Physical geography › Geology › Orogenic belt
@@ -6742,7 +6743,7 @@ Links: occurs_in Sea-floor spreading (G000647); occurs_in Divergent plate motion
 
 Obduction is a geological process in which denser oceanic crust, and even upper mantle, is scraped off a descending ocean plate at a convergent plate boundary and thrust on top of an adjacent plate. Normally the denser oceanic crust sinks beneath continental crust by subduction, so obduction is the less common outcome; it occurs in plate collisions at orogenic belts or in back-arc basins, or where a fragment of continental crust is caught in a subduction zone. Obduction often occurs where a small tectonic plate is caught between two larger plates, welding island arc and oceanic crust onto an adjacent continent as a new terrane, and it is often part of the orogeny when two continental plates collide. Obduction of oceanic lithosphere produces an ophiolite, an assemblage of deep-marine sedimentary rock, volcanic rocks such as pillow lavas and gabbros, and peridotite from the mantle.
 
-Links: depends_on Ophiolite (G002347); contributes_to Accretion (G000515)
+Links: depends_on Ophiolite (G002347)
 
 ## Oceanic trench · `G001098` · P
 *concept · landform* · Physical geography › Geology › Plate tectonics
@@ -7474,8 +7475,6 @@ Links: includes Cupola (cave formation) (G003604)
 
 Malpaís are rough, barren landscapes of relict, largely uneroded lava fields that show recognizable lava flows, volcanic cones and other volcanic landforms. The terrain is extremely rough and difficult to traverse, and it is characteristic of arid environments because in more humid climates erosion and vegetation smooth such rough terrain. The term is strongly associated with Spanish-speaking countries and the Southwestern United States, where Spanish settlers named the landform. Although the term describes many xeric places, it refers specifically to relict lava-field landscapes, which are made difficult to navigate by features such as collapsed lava tubes, sinkholes and jagged ʻaʻā surfaces.
 
-Links: includes Sinkhole (G000682)
-
 ## Phreatomagmatic eruption · `G003259` · P
 *concept · phenomenon* · Physical geography › Geology › Volcanic eruption
 
@@ -7608,7 +7607,7 @@ Links: associated_with Volcanic gas (G000709)
 
 A lahar is a violent mudflow or debris flow made of a slurry of pyroclastic material, rocky debris and water, which flows down from a volcano, typically along a river valley. They can flow tens of metres per second and reach up to 140 metres in depth, and large flows tend to destroy any structures in their path. Notable lahars include those at Mount Pinatubo in the Philippines and Nevado del Ruiz in Colombia, the latter killing more than 20,000 people in the Armero tragedy.
 
-Links: composes Water (G004194)
+Links: composes Water (G004194); is_type_of Mass movement (G000866)
 
 ## Maar · `G002338` · P
 *concept · landform* · Physical geography › Geology › Volcano
@@ -7707,7 +7706,7 @@ Groups types of volcanic landforms and structures, from shield volcanoes and str
 
 The volcanic explosivity index (VEI) is a scale for measuring the size of explosive volcanic eruptions, devised by Christopher Newhall and Stephen Self in 1982. The explosivity value is determined from the volume of products, the eruption cloud height and qualitative observations, with terms ranging from "gentle" to "mega-colossal". The scale is open-ended: 0 marks non-explosive eruptions with less than 10,000 m3 of tephra, and 8 marks a supervolcanic eruption that can eject 1.0×10^12 m3 of tephra with a cloud column over 20 km high. It is logarithmic, so each interval is a tenfold increase in the observed ejecta criteria, except between VEI-0, VEI-1 and VEI-2.
 
-Links: is_type_of Scale (G000070); measures Volcanic eruption (G000725)
+Links: measures Volcanic eruption (G000725)
 
 ## Volcanic hazard · `G001767` · P
 *concept · phenomenon* · Physical geography › Geology › Volcano
@@ -7994,7 +7993,7 @@ Links: part_of Soil (G000670); contributes_to Weathering (G000592); contributes_
 
 Cleavage, in structural geology and petrology, is a type of planar rock feature that develops as a result of deformation and metamorphism. The degree of deformation and metamorphism, together with rock type, determines which kind of cleavage develops. These structures generally form in fine grained rocks made of minerals affected by pressure solution. Cleavage is a type of secondary foliation, meaning foliation in rocks that undergo metamorphism as a result of deformation, and it is associated with fine grained rocks. Following Passchier and Trouw (2005), it is characterized by planar fabric elements in a preferred orientation, although some authors use the term for any secondary foliation. It belongs to the wider family of rock foliation, which also includes primary foliation in igneous and sedimentary rocks. For coarser grained rocks, the term schistosity is used instead of cleavage for secondary foliation.
 
-Links: associated_with Slate (G000628); depends_on Scale (G000070)
+Links: associated_with Slate (G000628)
 
 ## Cliff · `G001176` · P
 *concept · landform* · Physical geography › Geomorphology
@@ -8504,7 +8503,7 @@ Links: is_type_of Delta (G000036); associated_with Glacier (G000503); drives Mel
 
 A kettle is a depression or hole in an outwash plain formed by retreating glaciers or draining floodwaters. Kettles form when blocks of dead ice left by retreating glaciers become surrounded by meltwater sediment. When the buried ice melts, a depression is left that gives the outwash plain a dimpled appearance.
 
-Links: drives Dead ice (G003280); occurs_in Outwash plain (G000473); contributes_to Glacier (G000503); contributes_to Flood (G000505); occurs_in Glacial till (G000459)
+Links: drives Dead ice (G003280); occurs_in Outwash plain (G000473); contributes_to Glacier (G000503); occurs_in Glacial till (G000459)
 
 ## Laccolith · `G001619` · P
 *concept · landform* · Physical geography › Geomorphology
@@ -8601,7 +8600,7 @@ Links: includes Biogenous ooze (G003116); composes Sand (G000022); composes Silt
 
 Mass movement is the downslope movement of rock or soil under the force of gravity. Mass movement differs from other erosion processes because the transported debris is not carried by a moving medium such as water, wind, or ice. Mass wasting is the downslope movement of rock or soil driven by gravity.
 
-Links: is_type_of Earth flow (G000863); contributes_to Continental rise (G001652); is_type_of Gelifluction (G001993); includes Landslide (G000332); exemplifies Mudflow (G000378)
+Links: is_type_of Earth flow (G000863); contributes_to Continental rise (G001652); is_type_of Gelifluction (G001993); is_type_of Solifluction (G000894); is_type_of Avalanche (G000901)
 
 ## Massif · `G002334` · P
 *concept · landform* · Physical geography › Geomorphology
@@ -10078,7 +10077,7 @@ Links: includes Dune (G000015); includes Spit (G000737); drives Wind (G000003)
 
 A groyne (or groin) is a rigid aquatic structure built perpendicularly from an ocean shore or a river bank, interrupting water flow and limiting the movement of sediment. It is usually made of wood, concrete or stone, may be straight or of other plan shapes, and may be permeable or impermeable. On the coast, a groyne builds up a beach on its updrift side by trapping sediment and reduces erosion on the downdrift side by reducing wave energy. It prevents beach erosion caused by longshore drift where this is the dominant process, although cross-shore movement longer than the groyne limits its effectiveness. In a river, groynes slow erosion and prevent ice-jamming, which aids navigation. Groynes are often used together with seawalls and other coastal engineering features, though they may make a shoreline look unnatural.
 
-Links: associated_with Beach (G000860); contributes_to Accretion (G000515)
+Links: associated_with Beach (G000860)
 
 ## Hard engineering · `G002073` · P
 *concept · technique* · Physical geography › Geomorphology › Hydrogeomorphology
@@ -10487,7 +10486,7 @@ Links: exemplifies Karst (G001037); is_type_of Valley (G001045); contributes_to 
 
 In geography, a cape is a headland, peninsula or promontory extending into a body of water, usually a sea. A cape usually represents a marked change in trend of the coastline. This change makes capes important landmarks in sea navigation. It also makes them prone to natural erosion, mainly by tidal actions, which gives them a relatively short geological lifespan.
 
-Links: contributes_to Erosion (G000035); contributes_to Glacier (G000503)
+Links: contributes_to Erosion (G000035)
 
 ## Cay · `G003225` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology › Coast
@@ -10525,7 +10524,7 @@ Terms on coastal landforms and shape, such as capes, fjards, promontories, sea o
 
 Cuspate forelands, also called cuspate barriers or nesses in Britain, are geographical features of coastlines and lakeshores that are created primarily by longshore drift. They form by accretion and progradation of sand and shingle, and extend outwards from the shoreline in a triangular shape. Some are stabilised by vegetation, while others migrate down the shoreline. Because some provide an important habitat for flora and fauna, they need effective management against human activities and physical factors such as climate change and sea level rise.
 
-Links: depends_on Wind (G000003); contributes_to Accretion (G000515); contributes_to Wave (G000605); contributes_to Spit (G000737); composes Sand (G000022)
+Links: depends_on Wind (G000003); contributes_to Wave (G000605); contributes_to Spit (G000737); composes Sand (G000022)
 
 ## Estuary · `G001007` · P
 *concept · environment* · Physical geography › Geomorphology › Hydrogeomorphology › Coast
@@ -10695,7 +10694,7 @@ Links: contributes_to Erosion (G000035); contributes_to Wave (G000605)
 
 A strait is a water body connecting two seas or water basins, and most commonly it is a narrow channel lying between two land masses. The surface water is mostly at the same elevation on both sides, so it can flow through the strait in either direction, although the topography generally constricts the flow somewhat. Some straits have a dominant directional current. Straits are loci for sediment accumulation, with sand-sized deposits usually occurring at the two exits and forming subaqueous fans or deltas. Some straits are not navigable because they are too narrow, too shallow, or blocked by a reef or archipelago.
 
-Links: is_type_of Gut (coastal geography) (G003048); occurs_in Lessepsian migration (G002726); occurs_in Delta (G000036)
+Links: is_type_of Gut (coastal geography) (G003048); occurs_in Lessepsian migration (G002726)
 
 ## Strandflat · `G002296` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology › Coast
@@ -10742,7 +10741,7 @@ Links: contributes_to Constructive wave (G000460); contrasts_with Shingle beach 
 
 Swash, or forewash, is a turbulent layer of water that washes up on the beach after an incoming wave has broken. Its action moves beach materials up and down the beach, producing cross-shore sediment exchange, and its time-scale ranges from seconds to minutes depending on beach type, with greater swash generally on flatter beaches. Swash plays the primary role in forming morphological features and their changes in the swash zone, and it is one of the instantaneous processes in wider coastal morphodynamics. Swash is described either as the collapse of high-frequency bores on the beachface or as standing low-frequency motion, and the surf similarity parameter predicts which prevails: values above 20 are dissipative with standing long waves, and values below 2.5 are reflective and bore-dominated.
 
-Links: contributes_to Longshore drift (G000836); contributes_to Accretion (G000515); contributes_to Erosion (G000035)
+Links: contributes_to Longshore drift (G000836); contributes_to Erosion (G000035)
 
 ## Swash zone · `G004314` · P
 *concept · region* · Physical geography › Geomorphology › Hydrogeomorphology › Coast › Beach
@@ -10775,7 +10774,7 @@ Landforms of indented coastline, including bays, bights, bayheads and sea lochs.
 
 Active volcanic islands are particularly vulnerable to multi-risk natural hazards, many of which are expected to become more severe due to climate change. Natural isolation and strong dependence on external supply chains tend to make volcanic island economies fragile and their communities highly vulnerable. Volcanic islands' main monetary incomes often come from the tourism industry and local economic activities such as fishing or viticulture.
 
-Links: depends_on Atoll (G000859); is_type_of Island (G001225); depends_on Supply chain (G001604)
+Links: depends_on Atoll (G000859); is_type_of Island (G001225)
 
 ## Marine erosion features · `NAV-fill-marine-erosion-features` · P
 *heading* · Physical geography › Geomorphology › Hydrogeomorphology › Coast › Rocky coasts
@@ -11143,6 +11142,8 @@ Links: includes Weathering (G000592)
 
 Solifluction is a collective name for gradual processes in which a mass moves down a slope, related to freeze-thaw activity. Slow solifluction operates at relatively low rates, slower than some geochemical fluxes and other erosion processes.
 
+Links: is_type_of Mass movement (G000866)
+
 ## Coastal plain · `G001485` · P
 *concept · landform* · Physical geography › Geomorphology › Plain
 
@@ -11413,7 +11414,7 @@ Links: is_type_of Convergence zone (G001937); associated_with Equator (G000771);
 
 A monsoon is a seasonal reversing wind accompanied by corresponding changes in precipitation. It is caused by the difference in temperature between land and water, where air moves to replace cooler air over continents or oceans depending on the season. The term is commonly used to refer to the rainy phase of a seasonally changing pattern, although it technically includes a dry phase.
 
-Links: drives Tropical monsoon climate (Am) (G000743); contributes_to Discharge (G000404); contributes_to Flood (G000505); modulates Agricultural geography (G000045); modulates Hydrology (G000030)
+Links: drives Tropical monsoon climate (Am) (G000743); contributes_to Discharge (G000404); contributes_to Flood (G000505); modulates Agricultural geography (G000045); occurs_in Southeast Asia (G000064)
 
 ## Okhotsk High · `G003906` · P
 *concept · system* · Physical geography › Global atmospheric circulation
@@ -12661,7 +12662,7 @@ Links: drives Gap (landform) (G003717); depends_on Temperature (G000319); contri
 
 Hack's law is an empirical relationship between the length of streams and the area of their basins. It is written L = C·A^h, where L is the length of the longest stream in a basin, A is the basin area and C is a constant; the exponent h is slightly less than 0.6 in most basins. The exponent varies slightly from region to region and decreases slightly for larger basins (over about 20,720 km²). The law has also been observed on small unchanneled surfaces when morphology is measured at high resolution, and river-delta distributary networks follow it, with channel length scaling with nourishment area, the counterpart of drainage area. It is named after the American geomorphologist John Tilton Hack.
 
-Links: measures Stream (G001246); occurs_in Delta (G000036)
+Links: measures Stream (G001246)
 
 ## Horton overland flow · `G001553` · P
 *concept · process* · Physical geography › Hydrology › Catchment hydrology
@@ -12974,7 +12975,7 @@ Links: associated_with Flood (G000505); includes Climate change adaptation (G000
 
 A glacial lake outburst flood (GLOF) is a type of outburst flood caused by the failure of a dam that contains a glacial lake. The dam can be made of glacier ice or a terminal moraine, and it can fail through erosion, a buildup of water pressure, a rock or heavy-snow avalanche, an earthquake or cryoseism, volcanic eruptions under the ice, or a large displacement of lake water when part of an adjacent glacier collapses into it. Increasing glacial melting and other effects of climate change, such as permafrost melting, mean glaciated regions are likely to face higher GLOF flood risks, especially in the geologically active Himalayas. A 2023 study found 15 million people at risk, mostly in China, India, Nepal, Pakistan, and Peru. A similar event, in which water held by a glacier melts or overflows the glacier, is called a jökulhlaup.
 
-Links: drives Earthquake (G000770); contributes_to Climate change (G000052); occurs_in Floodplain (G000689)
+Links: is_type_of Hazard (G000318); drives Earthquake (G000770); contributes_to Climate change (G000052); occurs_in Floodplain (G000689)
 
 ## Outburst flood · `G002884` · P
 *concept · event* · Physical geography › Hydrology › Catchment hydrology › Flood
@@ -13570,7 +13571,7 @@ Links: measures evaporation (G000400); observed_using evaporation (G000400)
 
 Discharge is the volumetric flow rate of a stream, representing the volume of fluid passing a point per unit of time. It is calculated as the product of the average flow velocity and the cross-sectional area of the stream. The measurement includes water along with suspended solids, dissolved chemicals, or biological material.
 
-Links: measures Hazard magnitude (G000565); exemplifies Ratio scale (G000402); modulates Stream erosion (G000626); modulates Sediment transport (G000004); contributes_to Surface runoff (G000567)
+Links: measures Hazard magnitude (G000565); modulates Stream erosion (G000626); modulates Sediment transport (G000004); contributes_to Surface runoff (G000567); contributes_to Flood (G000505)
 
 ## Drainage pattern · `G000593`
 *concept · classification* · Physical geography › Hydrosphere
@@ -14525,7 +14526,7 @@ Links: exemplifies Scale (G000070); includes Weather (G000333); contributes_to C
 
 The TORRO tornado intensity scale, or T-Scale, measures tornado intensity from T0 to T11. It was proposed by Terence Meaden of the Tornado and Storm Research Organisation (TORRO), a meteorological organisation in the United Kingdom. The scale was devised as an extension of the Beaufort scale.
 
-Links: contrasts_with Fujita scale (G001451); measures Tornado intensity (G002067); is_type_of Scale (G000070); measures Wind speed (G000020)
+Links: contrasts_with Fujita scale (G001451); measures Tornado intensity (G002067); measures Wind speed (G000020)
 
 ## Temperature gradient · `G003234` · P
 *concept · property* · Physical geography › Meteorology
@@ -15005,7 +15006,7 @@ Groups concepts on clouds and precipitation, including cloud classification by a
 
 A cold spell is defined as an event below a temperature threshold lasting a minimum duration of 2 days. Extremely cold periods may be classified as cold air outbreaks depending on their magnitude and duration. Cold air outbreaks occur in many regions and can be detrimental to agriculture and human health, especially in less prepared regions.
 
-Links: is_type_of Weather (G000333); includes Extreme weather (G004250)
+Links: is_type_of Hazard (G000318); is_type_of Weather (G000333); includes Extreme weather (G004250)
 
 ## Condensation trail · `G000908` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -15110,7 +15111,7 @@ Links: drives Wind (G000003); depends_on Temperature (G000319)
 
 The Harmattan is a West African season between the end of November and the middle of March, marked by a dry, dusty northeasterly trade wind of the same name that blows from the Sahara into the Gulf of Guinea. It occurs in the dry season, the months with the lowest sun, when the subtropical ridge of high pressure stays over the central Sahara and the low-pressure Intertropical Convergence Zone stays over the Gulf of Guinea. On its passage over the Sahara the wind picks up fine dust and sand particles between 0.5 and 10 micrometres in size. Temperatures are usually cold at night but can be very hot by day in some places, and the wind is also called the "doctor wind" because its invigorating dryness contrasts with oppressive humid tropical air.
 
-Links: is_type_of Wind (G000003); is_type_of Trade wind (G000761); contributes_to Tornado (G000586)
+Links: is_type_of Wind (G000003); is_type_of Trade wind (G000761)
 
 ## Heat dome · `G002735` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -15174,13 +15175,6 @@ Links: contrasts_with Windward side (G000418); associated_with Rain shadow (G000
 Noctilucent clouds (night-shining clouds) are tenuous cloud-like phenomena of water ice crystals in the upper atmosphere, near the summer polar mesopause. Seen from space they are called polar mesospheric clouds. They are too faint to see in daylight. They are visible from the ground only during astronomical twilight, when the observer and the lower atmosphere are in Earth's shadow while these very high clouds are still in sunlight. They are most often observed in summer at latitudes between about ±50° and ±70°. Recent studies suggest that more atmospheric methane produces extra water vapour through chemical reactions once it reaches the mesosphere, creating or reinforcing noctilucent clouds.
 
 Links: occurs_in Mesopause (G003855); occurs_in Atmosphere (G000334)
-
-## Plietesials · `G003938` · P
-*concept · phenomenon* · Physical geography › Meteorology › Weather
-
-Plietesials are perennial flowering plants that grow for many years without flowering, then flower gregariously and synchronously, set seed, and die. The cycle usually lasts 8 to 16 years, as in the neelakurinji (Strobilanthes kunthiana), which flowers every 12 years in the Munnar region of Kerala, India, while some bamboos (Poaceae) have cycles of 40 to 50 years. This life history occurs in unrelated flowering plant families, including Arecaceae, Scrophulariaceae, Fabaceae, Apocynaceae and Acanthaceae, and is also described as gregarious flowering, mast seeding or supra-annual synchronized semelparity. It remains unclear why mass flowering after long intervals is so invariably followed by death, although both are associated with higher reproductive outputs.
-
-Links: exemplifies Flowering plant (G004252)
 
 ## Polar stratospheric cloud · `G002659` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -15358,14 +15352,14 @@ Links: includes Heat wave (G000552); includes Cold wave (G002219); includes Drou
 
 A heat wave is a period of abnormally hot weather that lasts for multiple days. It is measured relative to the usual climate and normal temperatures for the season in a specific area. Heat waves form when a high-pressure area in the upper atmosphere strengthens and remains over a region, trapping heat near the earth's surface. Climate change has caused these events to become more frequent and intense over land across almost every area on Earth.
 
-Links: depends_on Temperature (G000319); associated_with Duration (G000525); contributes_to Atmospheric pressure (G000504); contributes_to Climate change (G000052); contributes_to Drought (G000880)
+Links: depends_on Temperature (G000319); associated_with Duration (G000525); contributes_to Atmospheric pressure (G000504); contributes_to Climate change (G000052); exemplifies Hazard (G000318)
 
 ## Storm surge · `G000762`
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Adverse weather
 
 A storm surge is a coastal flood or tsunami-like phenomenon of rising water commonly associated with low-pressure weather systems, such as tropical cyclones. The main meteorological factor contributing to a storm surge is high-speed wind pushing water towards the coast over a long fetch, while atmospheric pressure drops and water depth also affect its severity. It is measured as the rise in water level above the normal tidal level and does not include waves.
 
-Links: drives Tropical cyclone (G000454); drives Wind (G000003); modulates Wind speed (G000020); contributes_to Flood (G000505); contrasts_with Tsunami (G000324)
+Links: drives Tropical cyclone (G000454); drives Wind (G000003); modulates Wind speed (G000020); contributes_to Flood (G000505); exemplifies Hazard (G000318)
 
 ## Thunderstorm · `G000724`
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Adverse weather
@@ -16570,7 +16564,7 @@ Links: drives Wind (G000003); drives Coriolis force (G000751); drives Westerlies
 
 Upper ocean heat content is the heat stored in the top 2000 meters of the ocean. Ocean heat content is a key climate indicator because the oceans store 90% of the excess heat in the Earth system. Thermal expansion from increased ocean heat content accounts for 30–40% of global sea-level rise from 1900 to 2020.
 
-Links: is_type_of Potential energy (G000667); studied_by Oceanography (G000031)
+Links: studied_by Oceanography (G000031)
 
 ## Ocean observations · `NAV-fill-ocean-observations` · P
 *heading* · Physical geography › Oceanography
@@ -16857,7 +16851,7 @@ Links: maps Seawater (G001185); maps Oceanography (G000031); maps Temperature (G
 
 A thermocline is the transition layer between the warmer mixed water at the surface and the cooler deep water below. In the ocean, the depth and strength of the thermocline vary with season and year. A seasonal thermocline is established each year by surface heating in summer and destroyed the following winter by surface cooling and wind-driven mixing.
 
-Links: observed_using Bathythermograph (G003495); includes Ocean (G001128); occurs_in Atmosphere (G000334)
+Links: observed_using Bathythermograph (G003495); includes Ocean (G001128)
 
 ## Thermohaline circulation · `G000664`
 *concept · phenomenon* · Physical geography › Oceanography
@@ -16871,7 +16865,7 @@ Links: modulates Temperature (G000319); includes Ocean current (G000887); associ
 
 Tidal range is measured as the difference between low tide and high tide height (mean low water to mean high water in NOAA usage). Tidal range is largest during spring tides, when the Moon and Sun gravitational forces are aligned.
 
-Links: associated_with Spring tide (G000988); depends_on Tidal barrage (G000990); depends_on Tidal bore (G002345); contrasts_with Amphidromic point (G002433); modulates Wind (G000003)
+Links: associated_with Spring tide (G000988); depends_on Tidal barrage (G000990); depends_on Tidal bore (G002345); contrasts_with Amphidromic point (G002433)
 
 ## Tide · `G000896` · P
 *concept · phenomenon* · Physical geography › Oceanography
@@ -16969,7 +16963,7 @@ Links: contributes_to Mass movement (G000866); contributes_to Deposition (geolog
 
 Much of the shelf was exposed during glacial periods when sea level dropped.
 
-Links: part_of Continental margin (G001478); contrasts_with Oceanic zone (G001718); overlaps Neritic zone (G002150); contributes_to Erosion (G000035); contributes_to Earthquake (G000770)
+Links: part_of Continental margin (G001478); contrasts_with Oceanic zone (G001718); overlaps Neritic zone (G002150); contributes_to Erosion (G000035)
 
 ## Marine pressures · `NAV-fill-marine-pressures` · P
 *heading* · Physical geography › Oceanography › Human uses and impacts

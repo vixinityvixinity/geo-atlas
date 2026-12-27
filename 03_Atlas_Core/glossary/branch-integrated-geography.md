@@ -61,14 +61,14 @@ Links: occurs_in Atmosphere (G000334); studied_by Meteorology (G000029)
 
 An avalanche is a rapid flow of snow down a slope such as a hill or mountain, made up mainly of flowing snow and air. It can start spontaneously through increased precipitation or snowpack weakening, or be set off externally by human activity, other animals or earthquakes. Once released, it usually accelerates rapidly and grows as it picks up more snow. Avalanches occur in two general forms or combinations of them: slab avalanches, in which a weak underlying snow layer collapses beneath tightly packed snow, and loose snow avalanches. A fast-moving avalanche may mix snow with air to form a powder snow avalanche. They can occur in any mountain range with an enduring snowpack, most often in winter or spring, and are among the most serious natural hazards to life and property in mountain areas. They are distinct from slush flows, mudslides, rock slides, serac collapses and large-scale ice movements.
 
-Links: is_type_of Hazard (G000318); contributes_to Solar radiation (G000772); contributes_to Earthquake (G000770)
+Links: is_type_of Mass movement (G000866); is_type_of Hazard (G000318); contributes_to Solar radiation (G000772); contributes_to Earthquake (G000770)
 
 ## Behavioral geography · `G001274` · P
 *concept · discipline* · Integrated geography
 
 Behavioral geography is an approach to human geography that examines human behavior by separating it into different parts. It uses the methods and assumptions of behaviorism to determine the cognitive processes involved in an individual's perception of, and response to, their environment. Behavioral geographers focus on the cognitive processes underlying spatial reasoning, decision making and behavior, including environmental perception, wayfinding and the construction of cognitive maps. It is described as a branch of human science that studies cognitive processes and their response to the environment through behaviorism.
 
-Links: is_type_of Human geography (G000038)
+Links: studied_by Hazard (G000318); is_type_of Human geography (G000038)
 
 ## Bioaccumulation · `G001331` · P
 *concept · phenomenon* · Integrated geography
@@ -89,6 +89,8 @@ Biodegradation is the breakdown of organic matter by microorganisms such as bact
 *concept · entity* · Integrated geography
 
 A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.
+
+Links: is_type_of Hazard (G000318)
 
 ## Biological pollution · `G003513` · P
 *concept · phenomenon* · Integrated geography
@@ -201,7 +203,7 @@ Links: associated_with Waste (G001410); includes Recycling (G002102)
 
 An early warning system is an adaptive measure for climate change that uses integrated communication systems to help communities prepare for hazardous climate-related events. A complete and effective early warning system supports four main functions: risk analysis, monitoring and warning, dissemination and communication, and a response capability.
 
-Links: depends_on Climate change (G000052)
+Links: depends_on Climate change (G000052); part_of Disaster management (G000485)
 
 ## Ecological light pollution · `G003014` · P
 *concept · phenomenon* · Integrated geography
@@ -287,7 +289,7 @@ Links: is_type_of Stabilization and solidification (G000656); depends_on Waste (
 ## Environmental self-recovery · `G000331`
 *concept · process* · Integrated geography
 
-Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering. Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species. If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.
+Environmental self-recovery is nature's ability to restore its balance, as long as human disturbance does not exceed the carrying capacity.
 
 Links: depends_on Ecosystem (G001006); depends_on Disturbance (ecology) (G001924)
 
@@ -669,9 +671,9 @@ Links: contrasts_with Hazard (G000318); modulates Vulnerability (G000312); obser
 ## Disaster management · `G000485`
 *concept · process* · Integrated geography › Disaster risk
 
-Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into preparedness, response, mitigation, and recovery to prevent disasters or reduce their harmful impacts.
+Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into mitigation, preparedness, response, and recovery to prevent disasters or reduce their harmful impacts.
 
-Links: modulates Speed of onset (G000545); modulates Duration (G000525); exemplified_by Flood (G000505); exemplified_by Earthquake (G000770); part_of Earthquake preparedness (G002015)
+Links: modulates Speed of onset (G000545); modulates Duration (G000525); part_of Early warning system (G001954); depends_on Hazard (G000318); part_of Earthquake preparedness (G002015)
 
 ## Hazard · `G000318`
 *concept · concept* · Integrated geography › Disaster risk
@@ -704,16 +706,16 @@ Links: modulates Disaster (G000327); contributes_to One-commodity country (G0039
 ## Areal extent · `G000519`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
-Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid. The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object. Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long. Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.
+Areal extent is the size of the area a hazard covers, from small areas such as an avalanche chute to continental scale.
 
-Links: measures Large igneous province (G001211); contrasts_with Spatial dispersion (G000523)
+Links: contrasts_with Spatial dispersion (G000523)
 
 ## Duration · `G000525`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Duration is how long a hazard lasts in the environment. It ranges from a few hours, such as smog, to centuries.
 
-Links: associated_with Heat wave (G000552); modulates Disaster management (G000485); includes Intensity-duration-frequency curve (G003054); modulates Irrigation (G000816); modulates Flash flood (G001454)
+Links: associated_with Heat wave (G000552); modulates Disaster management (G000485); includes Intensity-duration-frequency curve (G003054); modulates Flash flood (G001454)
 
 ## Hazard magnitude · `G000565`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
@@ -739,7 +741,7 @@ Links: measures Flood (G000505)
 ## Spatial dispersion · `G000523`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
-Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface. A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis. Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.
+Spatial dispersion is the distribution of hazard locations across the area considered, which may have a very high density of events in some places.
 
 Links: studied_by Environmental statistics (G002502); contrasts_with Areal extent (G000519)
 

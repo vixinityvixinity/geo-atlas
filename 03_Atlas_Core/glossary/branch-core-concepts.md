@@ -28,7 +28,7 @@ Links: associated_with Solstice (G001806); occurs_in Polar night (G003939); exem
 
 Biocapacity is an estimate of an ecosystem's production of biological materials such as natural resources, and of its absorption and filtering of other materials such as carbon dioxide from the atmosphere. It is expressed in global hectares per person, so it depends on human population. A global hectare is an adjusted unit representing the average biological productivity of all productive hectares on Earth in a given year. It is calculated from United Nations population and land use data and can be reported for a city, a country or the whole world. For example, about 12.2 billion productive hectares shared among 7.4 billion people in 2016 gave 1.6 global hectares per person, including areas for wild species. Biocapacity is used together with ecological footprint to measure human impact on the environment, and both tools were created by the Global Footprint Network for sustainability studies.
 
-Links: associated_with Ecological footprint (G000947); measures Resources (G000050); measures Ecosystem (G001006); depends_on Population geography (G000039)
+Links: associated_with Ecological footprint (G000947); measures Resources (G000050); measures Ecosystem (G001006)
 
 ## Distance decay · `G001055` · P
 *concept · phenomenon* · Core concepts

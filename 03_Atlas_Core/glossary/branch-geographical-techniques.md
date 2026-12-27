@@ -476,8 +476,6 @@ Links: maps Orthographic map projection (G001933)
 
 Viewers encode values less accurately from color in a heat map than from position or length in bar plots or scatterplots.
 
-Links: maps Temperature (G000319)
-
 ## Hypsometric tints · `G001543` · P
 *concept · technique* · Geographical techniques › Cartography › Map
 
@@ -1424,7 +1422,7 @@ Links: depends_on GNSS (G000058); is_type_of Earth-centered, Earth-fixed coordin
 
 A geographic data model is a mathematical and digital structure for representing phenomena over the Earth. For example, the vector graphic data model represents geography as collections of points, lines, and arrays. Geospatial data are incomplete approximations of the world, because the world is far more complex than a computer can represent.
 
-Links: depends_on GIS data (G000379); includes Zoning (G000461)
+Links: depends_on GIS data (G000379)
 
 ## Data structures and services · `NAV-fill-data-structures-and-services` · P
 *heading* · Geographical techniques › Geographic information system (GIS)
@@ -2674,7 +2672,7 @@ Links: modulates Wavelength (G000451); depends_on NDVI (G000061)
 ## Surface reflection · `G000728`
 *concept · process* · Geographical techniques › Remote sensing › Energy-matter interaction in remote sensing
 
-Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium. The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary. Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.
+Surface reflection depends on the surface roughness of an object. It is divided into specular reflection and diffuse reflection.
 
 Links: contrasts_with Absorption (G000453)
 
@@ -3074,7 +3072,7 @@ Links: associated_with Land use and land cover classification (G000798); part_of
 ## Shadow (interpretation element) · `G000722`
 *concept · concept* · Geographical techniques › Remote sensing › Visual image interpretation › Elements of image interpretation
 
-A shadow is a dark area on a surface where light from a light source is blocked by an object. The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light. The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.
+Shadow is one of the basic elements of image interpretation, listed with location, size, shape, tone/color, texture, pattern, height/depth and site/situation/association. The elements are used to examine airborne and spaceborne photographic images so as to identify objects and judge their significance, a practice common in military aerial reconnaissance. The principles behind these elements have been developed empirically for more than 150 years and are routinely used on aerial photos and photo-like images. An experienced interpreter applies shadow and the other elements intuitively, whereas a beginner must evaluate each element consciously and in relation to the image's other objects and phenomena.
 
 Links: contributes_to Size (interpretation element) (G000449); part_of Visual image interpretation (G000342); includes Elements of image interpretation (G000570)
 
@@ -3207,7 +3205,7 @@ Groups headings on quantitative methods, including denominator data and min–ma
 
 Regression analysis estimates the relationship between a dependent variable and one or more independent variables. The most common form of regression analysis is linear regression, which finds the line or hyperplane that most closely fits the data under a specific mathematical criterion. Modern regression analysis was introduced by R. A. Fisher in 1922 by combining the regression theory of Pearson and Yule with Gauss's least squares theory.
 
-Links: is_type_of Linear regression (G001859); modulates Scale (G000070); modulates Zoning (G000461)
+Links: is_type_of Linear regression (G001859); modulates Scale (G000070)
 
 ## Semivariogram · `G003997` · P
 *concept · technique* · Geographical techniques › Spatial statistics
@@ -3282,7 +3280,7 @@ Links: contrasts_with Nominal scale (G000401); contrasts_with Interval scale (G0
 
 Ratio scale is a level of measurement that allows true ranking, comparison, and measurement of differences. It has a true zero, which means the absence of the quantity being measured.
 
-Links: contrasts_with Interval scale (G000396); is_type_of Quantitative data (G000631); exemplifies Discharge (G000404); exemplifies Wind speed (G000020)
+Links: contrasts_with Interval scale (G000396); is_type_of Quantitative data (G000631); exemplifies Wind speed (G000020)
 
 ## Classification and dimension reduction · `NAV-fill-data-classification` · P
 *heading* · Geographical techniques › Spatial statistics › Quantitative methods
