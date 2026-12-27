@@ -77,6 +77,11 @@ jobs:
           python -B -X utf8 08_Tools/review/test_apply_scan_check.py
       - name: Taxonomy audit tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools/taxonomy -p "test_*.py" -v
+      - name: No diagram appears twice
+        run: |
+          pip install --quiet pillow
+          python -B -X utf8 08_Tools/diagrams/test_duplicates.py
+          python -B -X utf8 08_Tools/diagrams/duplicates.py
       - name: Atlas world staging tests
         run: |
           python -B -X utf8 -m unittest discover -s 08_Tools/atlas_world -p "test_*.py" -v

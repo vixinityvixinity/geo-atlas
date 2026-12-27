@@ -28,6 +28,7 @@ TEXT_RE = re.compile(r"<text\b([^>]*)>([^<]*)</text>")
 
 sys.path.insert(0, str(Path(__file__).parent))
 import subjects as S  # noqa: E402
+import duplicates as D  # noqa: E402
 
 
 def load_core():
@@ -161,7 +162,11 @@ def validate(lists, concepts):
             for p in d["parts"]:  # a subject part unrelated to the others in the Atlas is the signature of a mislink: needs a human reviewed flag
                 if p.get("role") == "subject" and p.get("status") == "accepted" and p["concept"] not in keep and not p.get("reviewed"):
                     errors.append(f"{vid}/{p['part']}: subject {p['concept']} is unconnected to the diagram's other subjects; fix the link, mark role 'mention', or set reviewed:true")
-    return errors, gaps
+    titles = {k: v.get("title_en", "") for k, v in specs.items()}
+    dup_errors, warnings = D.check(lists, titles)
+    for w in warnings:
+        print("warn ", w)
+    return errors + dup_errors, gaps
 
 
 def is_subject(p):
@@ -229,6 +234,7 @@ def build(lists, concepts):
     specs = {i["id"]: i for i in json.loads((VIS / "diagrams/specs.json").read_text("utf-8"))["items"]}
     reverse, bundle = {}, []
     graph = S.Graph()
+    lists = [d for d in lists if not D.retired(d)]  # retired duplicates keep their ID and file but are not shown
     for d in lists:
         src = ROOT / d["file"]
         if overlaid(d, src):
