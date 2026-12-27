@@ -507,7 +507,10 @@ def accept(a):
                "main_concept": main,
                "authored_by": "annotate.py: labels and boxes read by %s, matched by name or by %s; accepted by the owner on review.html" % (HAIKU, HAIKU),
                "parts": parts}
-        (VIS / "links" / (vid + ".json")).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        target = VIS / "links" / (vid + ".json")
+        if target.exists():  # a re-accept keeps the duplicate decisions
+            doc.update({k: v for k, v in read_json(target).items() if k in ("retired", "distinct_from")})
+        target.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", "utf-8")
         text = (it["context"] or it["title"]).strip()
         by_id[vid] = {"id": vid, "kind": "diagram", "visual_type": "third_party_labelled_illustration", "title_en": it["title"],
                       "nodes": [main], "file": it["file"], "shows": text[:300], "alt_en": (it["title"] + ": " + text)[:300],

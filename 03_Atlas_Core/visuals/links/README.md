@@ -22,6 +22,8 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
 - Pilot VIS-P008: USGS water cycle (public domain, Commons), 16 linked regions + 1 gap, hotspots placed by eye.
 - Pilot lists are agent-authored (`authored_by`), pending independent review.
 
+- No figure twice: `validate` also runs `08_Tools/diagrams/duplicates.py` (identical files, colour/grayscale or re-saved images, SVG copies, titles or file names that differ only by a colour or language suffix). Resolve a pair with `"retired": {"duplicate_of": "VIS-…", "reason": "…"}` (hidden from the site, ID and file kept, its subject links must exist on the kept diagram) or `"distinct_from": {"VIS-…": "why"}`.
+
 Commands (no model calls): `python3 08_Tools/diagrams/links.py validate|build`.
 Build writes `diagrams/linked/*.svg` (tagged copies of our SVGs; `VIS-*.overlay.svg` = original image + hotspot layer; sources untouched), `links/reverse_index.json` (concept -> diagrams) and `links/preview.html` (phone prototype: peek card, Go to concept, back chip, appears-in list).
 
