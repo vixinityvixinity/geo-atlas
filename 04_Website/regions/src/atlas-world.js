@@ -348,6 +348,7 @@
       S.frames++;
       S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
+      emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
     }
 
     // ---------- text ----------
@@ -858,6 +859,10 @@
       if (!dropped) return;
       S.gesture = null; S.drag = null; clearTimeout(S.hold); S.labelKey = ''; settleLimits(); invalidate();
     }
+    // For a layer that takes the pen over the map: stop any motion and drop contacts already down (a resting palm),
+    // or take over a contact that layer had been using, so a second finger can still pinch.
+    function grab() { release(); S.anim = null; S.inertia = null; S.vel.x = S.vel.y = S.vel.z = 0; }
+    function adopt(e) { const p = { ...pos(e), type: e.pointerType }; S.pointers.set(e.pointerId, p); S.drag = { id: e.pointerId, hit: -1, start: p, last: p, moved: true, samples: [] }; }
     if (!background) {
       addEventListener('blur', () => release());
       addEventListener('pagehide', () => release());
@@ -979,6 +984,7 @@
     }
 
     return {
+      grab, adopt, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
       relationships: i => adjacency().relationships(i),
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU

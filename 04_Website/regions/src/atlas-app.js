@@ -680,6 +680,21 @@ function loadInk() {
   });
   return annotationLoader;
 }
+// Notes written on the map share the diagram ink file and store. It loads when the reader first writes, or at
+// idle when this device already has notes, so it stays off the startup path.
+function startNotes() {
+  const open = element('button', '', document.querySelector('.map-tools'), 'note-tool glass');
+  open.type = 'button'; open.title = 'Write on the map'; open.setAttribute('aria-label', 'Write on the map');
+  open.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
+  let notes;
+  const load = () => notes ||= loadInk().then(ink => ink.map({
+    ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch: open
+  })).catch(error => { notes = null; throw error; });
+  open.onclick = () => load().then(n => n.start(), () => { open.title = 'Couldn’t load notes. Tap to retry.'; });
+  let saved = false;
+  try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
+  if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+}
 function attachInk(fig, d) {
   loadInk().then(ink => {
     if (fig.isConnected) ink.attach(fig, d, inkHelpers);
@@ -1777,6 +1792,7 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   let q = null; try { q = new URLSearchParams(location.search).get('data'); } catch {}
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
+  startNotes();
   followAtlasLink();
 })();
 

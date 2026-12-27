@@ -360,7 +360,7 @@ const split = { width: 375, height: 780 };
     await control('Cancel').click();
     assert.deepEqual((await exportJSON()).strokes, merged.strokes);
     await confirmAll();
-    await control('Clear all annotations').click();
+    await control('Clear all diagram ink').click();
     assert.equal((await exportJSON()).strokes.length, 0);
     await control('Undo').click();
     assert.deepEqual((await exportJSON()).strokes, merged.strokes);

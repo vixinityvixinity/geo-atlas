@@ -95,7 +95,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .reset-position.away { opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .brand b, .brand .provnote { transition: opacity .2s var(--ease-out); }
 .brand.quiet b, .brand.quiet .provnote { opacity: 0; }
-@media (pointer: coarse) { .map-tools { display: none; } }
+@media (pointer: coarse) { .map-tools .zoom-controls { display: none; } }
 .lang-switch { margin-top: .5rem; min-height: 44px; padding: 0 .8rem; border-radius: 12px; background: var(--surface); font-size: .82rem; font-weight: 600; color: var(--muted); }
 .lang-switch:active { background: var(--surface-active); }
 @media (hover: hover) { .reset-position:hover, .search-pill:hover { background: var(--surface); } }
@@ -108,6 +108,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .zoom-controls { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
 .zoom-controls .tool { border-radius: 0; }
 .zoom-controls .tool + .tool { border-top: 1px solid var(--border); }
+
+/* Write on the map. While writing, the tool bar takes the place of the corner buttons. */
+.note-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
+.note-tool:active { background: var(--surface-active); scale: .97; }
+.noting .reset-position, .noting .map-tools { display: none; }
 
 /* ---- inspector ---- */
 .inspector {

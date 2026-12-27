@@ -26,15 +26,15 @@
   flex: 1; margin-left: .5rem; font-size: .94rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .ink-editor .zoom-ctl { position: static; gap: 0; opacity: 1; background: var(--surface); box-shadow: none; }
-.ink-editor button { min-width: 44px; min-height: 44px; border-radius: 12px; color: var(--accent); }
-.ink-editor .ink-fit, .ink-editor .ink-more {
+.ink-ui button { min-width: 44px; min-height: 44px; border-radius: 12px; color: var(--accent); }
+.ink-ui .ink-fit, .ink-ui .ink-more {
   display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border);
   font-size: .94rem; font-weight: 600;
 }
-.ink-editor button:disabled { opacity: .36; cursor: default; }
-.ink-editor button:active:not(:disabled) { scale: .95; background: var(--surface-active); }
-.ink-editor .ink-done { font-weight: 650; padding-inline: 12px; background: var(--accent); color: var(--paper); }
-.ink-editor .ink-done:active:not(:disabled) { color: var(--accent); }
+.ink-ui button:disabled { opacity: .36; cursor: default; }
+.ink-ui button:active:not(:disabled) { scale: .95; background: var(--surface-active); }
+.ink-ui .ink-done { font-weight: 650; padding-inline: 12px; background: var(--accent); color: var(--paper); }
+.ink-ui .ink-done:active:not(:disabled) { color: var(--accent); }
 .ink-workspace { flex: 1; min-height: 0; display: flex; }
 .ink-editor .diagram { flex: 1; min-width: 0; min-height: 0; margin: 0; }
 .ink-editor .zoom-view { height: 100%; touch-action: none; cursor: crosshair; background: white; }
@@ -105,7 +105,7 @@
 .ink-pop p { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
 .ink-pop > button { display: block; width: 100%; font-weight: 570; }
 .ink-pop > button + button { border-top: 1px solid var(--border); border-radius: 0; }
-.ink-editor .ink-danger, .ink-options .ink-danger svg { color: light-dark(#b3252d, #ff928b); }
+.ink-ui .ink-danger, .ink-options .ink-danger svg { color: light-dark(#b3252d, #ff928b); }
 .ink-samples, .ink-custom { display: flex; justify-content: space-evenly; align-items: center; }
 .ink-samples button { display: grid; place-items: center; }
 .ink-custom { gap: 8px; padding: 6px 4px; }
@@ -115,7 +115,7 @@
 .ink-preview input { width: 100%; opacity: 0; cursor: pointer; }
 .ink-custom input[type=text] { text-align: center; font-variant-numeric: tabular-nums; }
 .ink-custom input[aria-invalid=true] { border-color: #d82641; }
-.ink-editor .ink-more[aria-expanded=true] { color: var(--paper); background: var(--accent); }
+.ink-ui .ink-more[aria-expanded=true] { color: var(--paper); background: var(--accent); }
 .ink-options {
   border-radius: 18px; overscroll-behavior: contain; touch-action: pan-y;
   position: absolute; z-index: 1; top: calc(env(safe-area-inset-top) + 50px); right: max(10px, env(safe-area-inset-right));
@@ -144,3 +144,19 @@
   .ink-tools { width: 340px; column-gap: 6px; }
   .ink-tools .ink-colors { order: 1; border: 0; }
 }
+
+/* Notes on the map. The layer sits over the map's canvases and under its buttons; it never takes input. */
+.ink-map { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ink-map-bar {
+  position: absolute; z-index: 4; bottom: calc(var(--inset, 0px) + .6rem + var(--surface-bottom));
+  left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-inline: 8px;
+  pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transform: translateY(var(--sheet-follow, 0px));
+}
+.ink-map-bar > * { pointer-events: auto; }
+.ink-map-bar .ink-dock { margin-top: 0; }
+.ink-map-head { display: flex; gap: 8px; padding: 4px; border-radius: 18px; }
+.ink-map-head .ink-more { width: 44px; }
+.ink-map-bar .ink-options { position: static; max-height: 44dvh; pointer-events: auto; }
+.ink-map-bar .ink-status:empty { display: none; }
+.ink-map-bar .ink-status { padding: 6px 12px; border-radius: 14px; }

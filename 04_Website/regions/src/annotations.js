@@ -37,7 +37,12 @@
     return transaction('readonly', store => target
       ? store.index('target').getAll([target.kind, target.id]) : store.getAll());
   }
+  // Tells the map, on its next visit, that this device has notes to load.
+  function markNotes(strokes) {
+    if (strokes.some(s => s.target.kind === 'map')) try { localStorage.setItem('tgeo.map-notes', '1'); } catch {}
+  }
   function write(add, remove) {
+    markNotes(add);
     return transaction('readwrite', store => {
       for (const stroke of add) store.put(stroke);
       for (const stroke of remove) store.delete(stroke.id);
@@ -51,7 +56,9 @@
       && Array.isArray(s.points) && s.points.length && s.points.every(p =>
         Array.isArray(p) && (p.length === 3 || p.length === 5) && p.every(Number.isFinite)
         && Math.abs(p[0]) < 1e7 && Math.abs(p[1]) < 1e7 && p[2] >= 0 && p[2] <= 1
-        && p.slice(3).every(n => Math.abs(n) <= 90));
+        && p.slice(3).every(n => Math.abs(n) <= 90))
+      // A map note also says which concept it was written beside, and where that concept was.
+      && (s.target.kind !== 'map' || (typeof s.anchor?.id === 'string' && Number.isFinite(s.anchor.x) && Number.isFinite(s.anchor.y)));
   }
   async function merge(data) {
     if (data?.version !== version || !Array.isArray(data.strokes) || !data.strokes.every(valid))
@@ -65,6 +72,7 @@
         lookup.onsuccess = () => { if (lookup.result === undefined) { store.add(stroke); added++; } };
       }
     });
+    markNotes(data.strokes);
     return added;
   }
   function download(strokes) {
@@ -92,6 +100,17 @@
     const tilt = p.length === 5 ? Math.hypot(p[3], p[4]) / 90 : 0;
     return s.width * (s.tool === 'pen' ? .23 + .54 * p[2] : .45 + .1 * p[2] + .12 * tilt);
   }
+  function outline(s, index) {
+    const p = s.points[index], [x, y] = p, r = radius(s, p);
+    const prev = s.points[index - 1];
+    let d = '';
+    if (prev) {
+      const [a, b] = prev, len = Math.hypot(y - b, x - a) || 1;
+      const u = (b - y) / len, v = (x - a) / len, k = radius(s, prev);
+      d = 'M' + [a+u*k,b+v*k] + 'L' + [a-u*k,b-v*k,x-u*r,y-v*r,x+u*r,y+v*r] + 'Z';
+    }
+    return d + 'M' + [x-r,y] + 'a' + [r,r,0,1,1,2*r,0] + 'a' + [r,r,0,1,1,-2*r,0] + 'Z';
+  }
   function brush(layer, s) {
     const g = group(layer, 'ink-stroke');
     g.setAttribute('fill', s.color);
@@ -105,14 +124,7 @@
           g.append(path);
           d = '';
         }
-        const p = s.points[index], [x, y] = p, r = radius(s, p);
-        const prev = s.points[index - 1];
-        if (prev) {
-          const [a, b] = prev, len = Math.hypot(y - b, x - a) || 1;
-          const u = (b - y) / len, v = (x - a) / len, k = radius(s, prev);
-          d += 'M' + [a+u*k,b+v*k] + 'L' + [a-u*k,b-v*k,x-u*r,y-v*r,x+u*r,y+v*r] + 'Z';
-        }
-        d += 'M' + [x-r,y] + 'a' + [r,r,0,1,1,2*r,0] + 'a' + [r,r,0,1,1,-2*r,0] + 'Z';
+        d += outline(s, index);
       }
       path.setAttribute('d', d);
     }
@@ -480,10 +492,98 @@
     }, pop, 'ink-danger');
   }
 
+  function inkDock(parent, helpers, hooks) {
+    const { element, button } = helpers;
+    const dock = element('div', '', parent, 'ink-dock');
+    const pop = element('div', '', dock, 'ink-pop glass');
+    pop.hidden = true;
+    pop.setAttribute('role', 'group');
+    function closePop() { pop.hidden = true; pop.replaceChildren(); }
+    function openPop(name) {
+      hooks.beforePop();
+      closePop();
+      pop.setAttribute('aria-label', name);
+      pop.hidden = false;
+    }
+    const tools = element('div', '', dock, 'ink-tools glass');
+    tools.setAttribute('role', 'group');
+    tools.setAttribute('aria-label', 'Drawing tools');
+    const brushes = element('div', '', tools);
+    const colorsBar = element('div', '', tools, 'ink-colors');
+    const swatches = element('div', '', colorsBar, 'ink-slots');
+    const actions = element('div', '', tools);
+    const presets = { pen: colorPresets('pen'), highlighter: colorPresets('highlighter') };
+    const state = { dock, pop, tools, openPop, closePop, tool: 'pen', color: presets.pen.selected, visible: true };
+    let brushTool = 'pen';
+    const choices = new Map(), palette = new Map();
+    for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
+      const btn = button('', () => {
+        if (state.tool === 'eraser' && value === 'eraser') return hooks.clear();
+        state.tool = value;
+        state.visible = true;
+        if (value !== 'eraser') {
+          brushTool = value;
+          state.color = presets[value].selected;
+          renderPalette();
+        }
+        hooks.change();
+      }, brushes);
+      icon(btn, name, value === 'eraser' ? 'Eraser' : name, name);
+      if (value === 'eraser') btn.title = 'Stroke eraser · tap again to clear ink';
+      choices.set(value, btn);
+    }
+    function chooseColor(value) {
+      closePop();
+      state.tool = brushTool;
+      state.color = presets[brushTool].selected = value;
+      state.visible = true;
+      renderPalette();
+      hooks.change();
+    }
+    function pickColor(edit) {
+      openPop('Color presets');
+      colorPicker(pop, presets[brushTool], edit, chooseColor, helpers);
+    }
+    function renderPalette() {
+      palette.clear();
+      swatches.replaceChildren();
+      for (const value of presets[brushTool].values) {
+        const btn = button('', () => {
+          if (state.tool !== 'eraser' && value === state.color) pickColor(true);
+          else chooseColor(value);
+        }, swatches);
+        const name = Object.keys(colors).find(key => colors[key] === value) || value.toUpperCase();
+        btn.setAttribute('aria-label', name);
+        btn.title = name;
+        btn.style.setProperty('--swatch', value);
+        palette.set(value, btn);
+      }
+      const selected = palette.get(state.color);
+      if (selected) swatches.scrollLeft = selected.offsetLeft - (swatches.clientWidth - selected.offsetWidth) / 2;
+    }
+    const addColor = button('+', () => pickColor(false), colorsBar, 'ink-add');
+    addColor.setAttribute('aria-label', 'Add color');
+    const back = button('', () => hooks.undo(), actions);
+    const forward = button('', () => hooks.redo(), actions);
+    const eye = button('', () => { state.visible = !state.visible; hooks.change(); }, actions);
+    icon(back, 'Undo', 'Undo');
+    icon(forward, 'Redo', 'Redo');
+    state.renderPalette = renderPalette;
+    state.paint = (undo, redo) => {
+      const visibility = state.visible ? 'Hide ink' : 'Show ink';
+      if (eye.title !== visibility) icon(eye, visibility, state.visible ? 'Hide' : 'Show', visibility);
+      for (const [value, btn] of choices) btn.setAttribute('aria-pressed', String(state.tool === value));
+      for (const [value, btn] of palette) btn.setAttribute('aria-pressed', String(state.color === value && state.tool !== 'eraser'));
+      back.disabled = !state.visible || !undo.length;
+      forward.disabled = !state.visible || !redo.length;
+    };
+    return state;
+  }
+
   function editor(d, origin, helpers, conceptId) {
     const { element, button, zoomable, spring } = helpers;
     const target = { kind: 'diagram', id: d.id };
-    const dialog = element('dialog', '', document.body, 'ink-editor');
+    const dialog = element('dialog', '', document.body, 'ink-editor ink-ui');
     dialog.setAttribute('aria-label', 'Annotate diagram');
     dialog.addEventListener('keydown', e => e.stopPropagation());
     const head = element('header', '', dialog);
@@ -566,93 +666,21 @@
     status.setAttribute('role', 'status');
     const warning = element('div', '', dialog, 'ink-warning');
     warning.setAttribute('role', 'alert');
-    const dock = element('div', '', dialog, 'ink-dock');
-    const pop = element('div', '', dock, 'ink-pop glass');
-    pop.hidden = true;
-    pop.setAttribute('role', 'group');
-    function closePop() { pop.hidden = true; pop.replaceChildren(); }
-    function openPop(name) {
-      toggleOptions(false);
-      closePop();
-      pop.setAttribute('aria-label', name);
-      pop.hidden = false;
-    }
+    const kit = inkDock(dialog, helpers, {
+      beforePop: () => toggleOptions(false), change: () => update(), clear: () => clearMenu(),
+      undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
+    });
+    const { pop, tools, openPop, closePop } = kit;
+    kit.visible = !hidden.has(target.id);
     dialog.addEventListener('pointerdown', e => {
       if (!pop.hidden && !pop.contains(e.target)) closePop();
     }, true);
-    const tools = element('div', '', dock, 'ink-tools glass');
-    tools.setAttribute('role', 'group');
-    tools.setAttribute('aria-label', 'Drawing tools');
-    const brushes = element('div', '', tools);
-    const colorsBar = element('div', '', tools, 'ink-colors');
-    const swatches = element('div', '', colorsBar, 'ink-slots');
-    const actions = element('div', '', tools);
-    const presets = { pen: colorPresets('pen'), highlighter: colorPresets('highlighter') };
-    let tool = 'pen', brushTool = 'pen', color = presets.pen.selected, visible = !hidden.has(target.id);
     let strokes = [], nodes = new Map(), current, loaded = false, importing = false, failed = false;
     let undo = [], redo = [];
-    const choices = new Map(), palette = new Map();
-    for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
-      const btn = button('', () => {
-        if (tool === 'eraser' && value === 'eraser') return clearMenu();
-        tool = value;
-        visible = true;
-        if (tool !== 'eraser') {
-          brushTool = tool;
-          color = presets[tool].selected;
-          renderPalette();
-        }
-        update();
-      }, brushes);
-      icon(btn, name, value === 'eraser' ? 'Eraser' : name, name);
-      if (value === 'eraser') btn.title = 'Stroke eraser · tap again to clear ink';
-      choices.set(value, btn);
-    }
-    function chooseColor(value) {
-      closePop();
-      tool = brushTool;
-      color = presets[tool].selected = value;
-      visible = true;
-      renderPalette();
-      update();
-    }
-    function pickColor(edit) {
-      openPop('Color presets');
-      colorPicker(pop, presets[brushTool], edit, chooseColor, helpers);
-    }
-    function renderPalette() {
-      palette.clear();
-      swatches.replaceChildren();
-      for (const value of presets[brushTool].values) {
-        const btn = button('', () => {
-          if (tool !== 'eraser' && value === color) pickColor(true);
-          else chooseColor(value);
-        }, swatches);
-        const name = Object.keys(colors).find(key => colors[key] === value) || value.toUpperCase();
-        btn.setAttribute('aria-label', name);
-        btn.title = name;
-        btn.style.setProperty('--swatch', value);
-        palette.set(value, btn);
-      }
-      const selected = palette.get(color);
-      swatches.scrollLeft = selected.offsetLeft - (swatches.clientWidth - selected.offsetWidth) / 2;
-    }
-    const addColor = button('+', () => pickColor(false), colorsBar, 'ink-add');
-    addColor.setAttribute('aria-label', 'Add color');
-    const back = button('', () => historyStep(undo, redo, true), actions);
-    const forward = button('', () => historyStep(redo, undo, false), actions);
-    const eye = button('', () => { visible = !visible; update(); }, actions);
-    icon(back, 'Undo', 'Undo');
-    icon(forward, 'Redo', 'Redo');
     function update() {
-      visible ? hidden.delete(target.id) : hidden.add(target.id);
-      layer.style.display = visible ? '' : 'none';
-      const visibility = visible ? 'Hide ink' : 'Show ink';
-      if (eye.title !== visibility) icon(eye, visibility, visible ? 'Hide' : 'Show', visibility);
-      for (const [value, btn] of choices) btn.setAttribute('aria-pressed', String(tool === value));
-      for (const [value, btn] of palette) btn.setAttribute('aria-pressed', String(color === value && tool !== 'eraser'));
-      back.disabled = !visible || !undo.length;
-      forward.disabled = !visible || !redo.length;
+      kit.visible ? hidden.delete(target.id) : hidden.add(target.id);
+      layer.style.display = kit.visible ? '' : 'none';
+      kit.paint(undo, redo);
       tools.inert = !loaded || importing || !!current;
       reader.lock(!!current);
       more.disabled = importing || !!current;
@@ -705,7 +733,7 @@
       element('strong', 'Clear ink', pop);
       const here = button('Clear this diagram', () => {
         closePop();
-        visible = true;
+        kit.visible = true;
         commit([], strokes);
         reload([]);
       }, pop, 'ink-danger');
@@ -713,8 +741,8 @@
       const all = button('All diagrams on this device…', () => {
         openPop('Confirm clear');
         element('strong', 'Clear all annotations?', pop);
-        element('p', 'This removes ink from every diagram in this browser. You can undo it until you close the editor.', pop);
-        button('Clear all annotations', () => deviceHistory({}, null, undo, false), pop, 'ink-danger');
+        element('p', 'This removes ink from every diagram in this browser. Map notes stay. You can undo it until you close the editor.', pop);
+        button('Clear all diagram ink', () => deviceHistory({}, null, undo, false), pop, 'ink-danger');
         button('Cancel', closePop, pop).focus({ preventScroll: true });
       }, pop);
       all.disabled = failed;
@@ -727,16 +755,18 @@
         if (!from) {
           // Snapshot and clear in the same transaction. Redo only removes
           // the IDs in that snapshot, leaving later imports alone.
-          change.all = await transaction('readwrite', store => {
+          change.all = (await transaction('readwrite', store => {
             const snapshot = store.getAll();
-            store.clear();
+            snapshot.onsuccess = () => {
+              for (const s of snapshot.result) if (s.target.kind === 'diagram') store.delete(s.id);
+            };
             return snapshot;
-          });
+          })).filter(s => s.target.kind === 'diagram');
           redo = [];
         } else if (reverse) await merge({ version, strokes: change.all });
         else await write([], change.all);
         if (change.all.length) to.push(change);
-        visible = true;
+        kit.visible = true;
         reload(await read(target));
       } catch {
         if (from && to.at(-1) !== change) from.push(change);
@@ -793,9 +823,10 @@
       resizePaper.disconnect();
       dialog.remove();
       refreshAll();
+      mapReload?.(); // a backup imported here may hold map notes
     });
     dialog.showModal();
-    renderPalette();
+    kit.renderPalette();
     const resizePaper = new ResizeObserver(() => {
       if (loaded && !current && view._zoom.s === 1) frame(strokes);
     });
@@ -881,16 +912,16 @@
       if (touch) touches.add(e.pointerId);
       if (current?.type === 'touch' && touches.size > 1) finish(true);
       if (palm(e)) return; // contact size may also describe a thumb in a pinch
-      if (!loaded || importing || !visible || current || (!pen && (!finger.checked || touches.size > 1 || !e.isPrimary))) return;
+      if (!loaded || importing || !kit.visible || current || (!pen && (!finger.checked || touches.size > 1 || !e.isPrimary))) return;
       if (!pen && !touch && e.pointerType !== 'mouse') return;
       const matrix = svg.getScreenCTM();
       if (!matrix) return;
       if (!touch) e.stopImmediatePropagation();
       e.preventDefault();
       current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, matrix, inverse: matrix.inverse(), removed: new Set() };
-      if (tool !== 'eraser') current.stroke = {
-        version, target, id: uuid(), createdAt: Date.now(), tool, color,
-        width: (tool === 'pen' ? 3 : 18) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
+      if (kit.tool !== 'eraser') current.stroke = {
+        version, target, id: uuid(), createdAt: Date.now(), tool: kit.tool, color: kit.color,
+        width: (kit.tool === 'pen' ? 3 : 18) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
       };
       update();
       sample(e);
@@ -927,6 +958,333 @@
     view.addEventListener('wheel', e => { if (current) e.stopImmediatePropagation(); }, true);
   }
 
+  // Notes on the map. Points are kept in map units, measured from the concept the note was written beside, so
+  // a note pans and zooms with the map and follows that concept if a later build moves it.
+  let mapReload, mapNotes;
+  function map(helpers) {
+    if (mapNotes) return mapNotes;
+    const { element, button, world, canvas, launch } = helpers;
+    const target = { kind: 'map', id: 'atlas' };
+    const stage = canvas.parentElement, S = world.state;
+    const layer = element('canvas', '', stage, 'ink-map');
+    stage.insertBefore(layer, stage.querySelector('.brand'));
+    layer.setAttribute('aria-hidden', 'true');
+    layer.hidden = true;
+    const pen = layer.getContext('2d');
+    let strokes = [], undo = [], redo = [], current, active = false, loaded = false, failed = false, drawn = '', bar, kit, parts;
+    const shapes = new WeakMap(); // stroke -> its canvas path and box, both measured from the anchor
+
+    function shape(s) {
+      let made = shapes.get(s);
+      if (!made) shapes.set(s, made = { path: new Path2D(), count: 0, x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+      for (; made.count < s.points.length; made.count++) {
+        const [x, y] = s.points[made.count], r = radius(s, s.points[made.count]);
+        made.path.addPath(new Path2D(outline(s, made.count)));
+        made.x0 = Math.min(made.x0, x - r); made.y0 = Math.min(made.y0, y - r);
+        made.x1 = Math.max(made.x1, x + r); made.y1 = Math.max(made.y1, y + r);
+      }
+      return made;
+    }
+    function originOf(s) {
+      const i = helpers.indexOf(s.anchor.id);
+      return i === undefined ? [s.anchor.x, s.anchor.y] : [S.hx[i], S.hy[i]];
+    }
+    function paint(force) {
+      if (!helpers.model()) return;
+      const o = world.origin(), W = S.W, H = S.H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const key = [o.x, o.y, o.z, W, H, dpr].join();
+      if (!force && key === drawn) return;
+      drawn = key;
+      const show = strokes.length && (!kit || kit.visible);
+      layer.hidden = !show;
+      if (!show) return;
+      const w = Math.round(W * dpr), h = Math.round(H * dpr);
+      if (layer.width !== w || layer.height !== h) { layer.width = w; layer.height = h; }
+      else { pen.resetTransform(); pen.clearRect(0, 0, w, h); }
+      for (const s of strokes) {
+        if (current?.removed.has(s)) continue;
+        const made = shape(s), [ax, ay] = originOf(s), x = o.x + ax * o.z, y = o.y + ay * o.z;
+        if (x + made.x1 * o.z < 0 || x + made.x0 * o.z > W || y + made.y1 * o.z < 0 || y + made.y0 * o.z > H) continue;
+        pen.setTransform(dpr * o.z, 0, 0, dpr * o.z, dpr * x, dpr * y);
+        pen.globalAlpha = s.tool === 'highlighter' ? .36 : 1;
+        pen.fillStyle = s.color;
+        pen.fill(made.path);
+      }
+    }
+    function update() {
+      if (parts) {
+        kit.paint(undo, redo);
+        kit.tools.inert = !loaded || !!current;
+        parts.done.disabled = parts.more.disabled = !!current;
+        parts.backup.disabled = !loaded;
+        parts.restore.disabled = parts.clear.disabled = !loaded || failed;
+      }
+      paint(true);
+    }
+    function save(add, remove) {
+      write(add, remove).catch(() => {
+        failed = true;
+        say('Couldn’t save notes on this device. Export before closing.');
+        update();
+      });
+    }
+    function say(text) { if (parts) parts.status.textContent = text; }
+    function commit(add, remove) {
+      if (!add.length && !remove.length) return;
+      undo.push({ add, remove });
+      redo = [];
+      save(add, remove);
+    }
+    function historyStep(from, to, reverse) {
+      const change = from.pop();
+      if (!change) return;
+      to.push(change);
+      const { add, remove } = reverse ? { add: change.remove, remove: change.add } : change;
+      const byId = new Map(strokes.map(s => [s.id, s]));
+      for (const s of remove) byId.delete(s.id);
+      const missing = add.filter(s => !byId.has(s.id));
+      strokes = [...byId.values(), ...missing].sort(order);
+      update();
+      save(missing, remove);
+    }
+    async function reload() {
+      strokes = (await read(target)).sort(order);
+      loaded = true;
+      update();
+    }
+    mapReload = () => { if (loaded) reload().catch(() => {}); };
+
+    // A new stroke joins the note already under the pen, so one word never splits between two concepts.
+    // Otherwise it is tied to the nearest concept.
+    function anchorAt(x, y, z) {
+      let near = 48 / z, anchor;
+      for (const s of strokes) {
+        const b = shape(s), [ax, ay] = originOf(s);
+        const d = Math.hypot(Math.max(ax + b.x0 - x, 0, x - ax - b.x1), Math.max(ay + b.y0 - y, 0, y - ay - b.y1));
+        if (d < near) { near = d; anchor = s.anchor; }
+      }
+      if (anchor) return anchor;
+      let best = 0, least = Infinity;
+      for (let i = 0; i < S.N; i++) {
+        const d = (S.hx[i] - x) ** 2 + (S.hy[i] - y) ** 2;
+        if (d < least) { least = d; best = i; }
+      }
+      return { id: helpers.model().nodes[best].id, x: S.hx[best], y: S.hy[best] };
+    }
+    function point(e) {
+      const r = canvas.getBoundingClientRect(), o = world.origin();
+      return { x: (e.clientX - r.left - o.x) / o.z, y: (e.clientY - r.top - o.y) / o.z, z: o.z };
+    }
+    function sample(event) {
+      const state = current;
+      const batch = event.getCoalescedEvents?.();
+      for (const e of batch?.length ? [...batch, event] : [event]) {
+        const at = point(e), [ox, oy] = state.stroke ? state.origin : [0, 0];
+        const next = [at.x - ox, at.y - oy, e.pressure || state.last?.[2] || .5];
+        if (!Number.isFinite(next[0] + next[1])) continue;
+        if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY)) next.push(e.tiltX, e.tiltY);
+        if (state.last && next[0] === state.last[0] && next[1] === state.last[1]) continue;
+        if (state.stroke) state.stroke.points.push(next);
+        else for (const s of strokes) {
+          if (state.removed.has(s)) continue;
+          const [ax, ay] = originOf(s), tolerance = 9 / at.z, b = shape(s);
+          const a = state.last || next, x = next[0] - ax, y = next[1] - ay, px = a[0] - ax, py = a[1] - ay;
+          if (Math.max(x, px) < b.x0 - tolerance || Math.min(x, px) > b.x1 + tolerance ||
+              Math.max(y, py) < b.y0 - tolerance || Math.min(y, py) > b.y1 + tolerance) continue;
+          if (hit(s, [px, py], [x, y], tolerance)) state.removed.add(s);
+        }
+        state.last = next;
+      }
+      paint(true);
+    }
+    function finish(cancel) {
+      const state = current;
+      if (!state) return;
+      current = null;
+      if (cancel) {
+        if (state.stroke) strokes = strokes.filter(s => s !== state.stroke);
+      } else if (state.stroke) commit([state.stroke], []);
+      else if (state.removed.size) {
+        strokes = strokes.filter(s => !state.removed.has(s));
+        commit([], [...state.removed]);
+      }
+      update();
+    }
+    const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
+    const swallow = e => { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); };
+    // Capture on the stage runs before the map's own listeners, so a stroke never pans or selects.
+    function down(e) {
+      if (e.target !== canvas) return;
+      const isPen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
+      // A new tip contact is definitive even if the previous lift never arrived.
+      if (isPen && current) finish(current.type !== 'pen');
+      if (current?.type === 'pen') return swallow(e); // a resting hand
+      if (current?.type === 'touch' && touch) {
+        if (e.isPrimary) finish(false); // the earlier finger's lift went missing
+        else { world.adopt(current.event); finish(true); return; } // second finger: pinch instead
+      }
+      if (current) return swallow(e);
+      if (palm(e)) return swallow(e);
+      if (e.button !== 0 || (touch && (!parts.finger.checked || !e.isPrimary))) return;
+      swallow(e);
+      parts.options.hidden = true;
+      kit.closePop();
+      if (!loaded || !kit.visible || !helpers.model()) return;
+      if (parts.status.textContent.startsWith('Pencil')) say('');
+      world.grab();
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+      current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, removed: new Set(), event: e };
+      if (kit.tool !== 'eraser') {
+        const at = point(e), anchor = anchorAt(at.x, at.y, at.z);
+        current.origin = originOf({ anchor });
+        current.stroke = {
+          version, target, anchor, id: uuid(), createdAt: Date.now(), tool: kit.tool, color: kit.color,
+          width: Math.min(1000, (kit.tool === 'pen' ? 3 : 18) / at.z), points: []
+        };
+        strokes.push(current.stroke);
+      }
+      sample(e);
+      update();
+    }
+    function follow(e) {
+      if (!current || e.pointerId !== current.id || e.timeStamp < current.start) return;
+      e.stopImmediatePropagation();
+      current.event = e; // where a finger is now, should the map need to take it over
+      const lifted = e.type === 'pointermove' && !e.buttons && !e.pressure; // the lift itself went missing
+      if (palm(e)) return finish(true);
+      if (!lifted && e.type !== 'pointercancel') sample(e);
+      // A finger the system takes back was not a note; Pencil ink already on the glass is kept.
+      if (lifted || e.type !== 'pointermove') finish(e.type === 'pointercancel' && current.type !== 'pen');
+    }
+    // Safari's Scribble and callouts would otherwise claim the Pencil.
+    function stylus(e) {
+      if (e.cancelable && [...e.changedTouches].some(t => t.touchType === 'stylus')) e.preventDefault();
+    }
+    let listening;
+    function listen() {
+      listening = new AbortController();
+      const signal = listening.signal, capture = { capture: true, signal };
+      stage.addEventListener('pointerdown', down, capture);
+      for (const type of ['pointermove', 'pointerup', 'pointercancel']) document.addEventListener(type, follow, capture);
+      for (const type of ['touchstart', 'touchmove']) canvas.addEventListener(type, stylus, { passive: false, signal });
+      canvas.addEventListener('contextmenu', e => e.preventDefault(), { signal });
+      stage.addEventListener('wheel', e => { if (current) swallow(e); }, { capture: true, passive: false, signal });
+      for (const type of ['blur', 'pagehide']) window.addEventListener(type, () => finish(false), { signal });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) finish(false); }, { signal });
+      document.addEventListener('pointerdown', e => {
+        if (!kit.pop.hidden && !kit.pop.contains(e.target)) kit.closePop();
+        if (!parts.options.hidden && !parts.options.contains(e.target) && !parts.more.contains(e.target)) parts.options.hidden = true;
+      }, capture);
+      document.addEventListener('keydown', e => {
+        if (e.target.matches('input, textarea') || e.target.closest('dialog')) return;
+        const z = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z';
+        if (e.key !== 'Escape' && !z) return;
+        swallow(e);
+        if (e.key === 'Escape') stop();
+        else if (!current) e.shiftKey ? historyStep(redo, undo, false) : historyStep(undo, redo, true);
+      }, capture);
+    }
+
+    function build() {
+      bar = element('div', '', stage, 'ink-map-bar ink-ui');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Map notes');
+      const options = element('div', '', bar, 'ink-options glass');
+      options.hidden = true;
+      const label = element('label', 'Draw with finger', options);
+      const finger = document.createElement('input');
+      finger.type = 'checkbox';
+      finger.setAttribute('role', 'switch');
+      label.append(finger);
+      element('small', 'Leave off for Apple Pencil: fingers pan and pinch the map. A mouse always draws.', options);
+      const file = element('input', '', options);
+      file.hidden = true;
+      file.type = 'file';
+      file.accept = '.json,application/json';
+      const backup = button('', async () => {
+        options.hidden = true;
+        try { download(await read()); }
+        catch { download(strokes); say('Storage unavailable. Only the map notes were exported.'); }
+      }, options);
+      const restore = button('', () => file.click(), options);
+      const clear = button('', () => {
+        options.hidden = true;
+        clearMenu();
+      }, options, 'ink-danger');
+      icon(backup, 'export', 'Export all annotations');
+      icon(restore, 'import', 'Import and merge…');
+      icon(clear, 'trash', 'Clear map notes…');
+      file.onchange = async () => {
+        const source = file.files[0];
+        if (!source) return;
+        file.value = '';
+        options.hidden = true;
+        try {
+          const count = await merge(JSON.parse(await source.text()));
+          await reload();
+          refreshAll();
+          say(count + (count === 1 ? ' stroke added.' : ' strokes added.'));
+        } catch { say('Couldn’t import. Check the backup file and available storage.'); }
+      };
+      const status = element('div', '', bar, 'ink-status glass');
+      status.setAttribute('role', 'status');
+      const head = element('div', '', bar, 'ink-map-head glass');
+      const more = button('', () => { kit.closePop(); options.hidden = !options.hidden; }, head, 'ink-more');
+      icon(more, 'Ink options');
+      const done = button('Done', () => stop(), head, 'ink-done');
+      kit = inkDock(bar, helpers, {
+        beforePop: () => { options.hidden = true; }, change: update, clear: clearMenu,
+        undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
+      });
+      parts = { options, finger, backup, restore, clear, status, more, done };
+    }
+    function clearMenu() {
+      kit.openPop('Clear map notes');
+      element('strong', 'Clear every note on the map?', kit.pop);
+      element('p', 'Diagram ink stays. You can undo this until you reload the page.', kit.pop);
+      const all = button('Clear map notes', () => {
+        kit.closePop();
+        kit.visible = true;
+        commit([], strokes);
+        strokes = [];
+        update();
+      }, kit.pop, 'ink-danger');
+      all.disabled = !strokes.length || failed;
+      button('Cancel', kit.closePop, kit.pop);
+    }
+    function start() {
+      if (active) return;
+      active = true;
+      if (!bar) build();
+      bar.hidden = false;
+      document.body.classList.add('noting');
+      launch.hidden = true;
+      kit.visible = true;
+      kit.renderPalette();
+      say(firstNotice('tgeo.note-hint', 'localStorage') ? 'Pencil writes. Fingers move the map.' : '');
+      listen();
+      update();
+      if (!loaded) reload().catch(() => say('Device storage unavailable. Writing is off to protect your notes.'));
+      navigator.storage?.persist?.().then(kept => {
+        if (!kept && firstNotice('tgeo.storage-warning', 'sessionStorage'))
+          say('Storage isn’t persistent. Safari may clear your notes. Export a backup in •••.');
+      }, () => {});
+    }
+    function stop() {
+      if (!active) return;
+      finish(current?.type !== 'pen');
+      active = false;
+      listening.abort();
+      bar.hidden = true;
+      document.body.classList.remove('noting');
+      launch.hidden = false;
+      paint(true);
+    }
+    world.on('frame', () => paint());
+    reload().catch(() => {});
+    return mapNotes = { start, stop, reload };
+  }
+
   const styles = document.createElement('link');
   styles.rel = 'stylesheet';
   styles.href = 'annotations.css';
@@ -940,5 +1298,5 @@
     launch.parentElement.prepend(launch);
     refresh(layer).catch(() => { launch.title = 'Couldn’t read annotations on this device'; });
   }
-  window.AtlasAnnotations = { attach, open: editor };
+  window.AtlasAnnotations = { attach, open: editor, map };
 })();
