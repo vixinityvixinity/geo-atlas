@@ -37126,47 +37126,87 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-ed9d3d832a",
     "description": {
-      "en": "A shadow is a dark area on a surface where light from a light source is blocked by an object. The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light. The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.",
+      "en": "Shadow is one of the basic elements of image interpretation, listed with location, size, shape, tone/color, texture, pattern, height/depth and site/situation/association. The elements are used to examine airborne and spaceborne photographic images so as to identify objects and judge their significance, a practice common in military aerial reconnaissance. The principles behind these elements have been developed empirically for more than 150 years and are routinely used on aerial photos and photo-like images. An experienced interpreter applies shadow and the other elements intuitively, whereas a beginner must evaluate each element consciously and in relation to the image's other objects and phenomena.",
       "sentences": [
         {
-          "text": "A shadow is a dark area on a surface where light from a light source is blocked by an object.",
+          "text": "Shadow is one of the basic elements of image interpretation, listed with location, size, shape, tone/color, texture, pattern, height/depth and site/situation/association.",
           "sources": [
-            "WEN",
-            "WTH"
+            "WEN"
           ]
         },
         {
-          "text": "The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light.",
+          "text": "The elements are used to examine airborne and spaceborne photographic images so as to identify objects and judge their significance, a practice common in military aerial reconnaissance.",
           "sources": [
-            "WEN",
-            "WTH"
+            "WEN"
           ]
         },
         {
-          "text": "The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.",
+          "text": "The principles behind these elements have been developed empirically for more than 150 years and are routinely used on aerial photos and photo-like images.",
           "sources": [
-            "WTH"
+            "WEN"
+          ]
+        },
+        {
+          "text": "An experienced interpreter applies shadow and the other elements intuitively, whereas a beginner must evaluate each element consciously and in relation to the image's other objects and phenomena.",
+          "sources": [
+            "WEN"
           ]
         }
       ],
       "sources": {
         "WEN": {
           "kind": "wikipedia_revision",
-          "title": "Shadow",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1382676566",
-          "revision": 1382676566,
-          "license": "CC BY-SA 4.0"
-        },
-        "WTH": {
-          "kind": "wikipedia_revision",
-          "title": "เงา",
-          "url": "https://th.wikipedia.org/w/index.php?oldid=11171974",
-          "revision": 11171974,
-          "license": "CC BY-SA 4.0"
+          "title": "Aerial photographic and satellite image interpretation",
+          "revision": 1367788339,
+          "license": "CC BY-SA 4.0",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1367788339"
         }
       },
-      "status": "model_drafted_source_checked",
-      "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      "status": "model_drafted_source_checked_provisional",
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)",
+      "supersedes": {
+        "en": "A shadow is a dark area on a surface where light from a light source is blocked by an object. The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light. The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.",
+        "sentences": [
+          {
+            "text": "A shadow is a dark area on a surface where light from a light source is blocked by an object.",
+            "sources": [
+              "WEN",
+              "WTH"
+            ]
+          },
+          {
+            "text": "The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light.",
+            "sources": [
+              "WEN",
+              "WTH"
+            ]
+          },
+          {
+            "text": "The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.",
+            "sources": [
+              "WTH"
+            ]
+          }
+        ],
+        "sources": {
+          "WEN": {
+            "kind": "wikipedia_revision",
+            "title": "Shadow",
+            "url": "https://en.wikipedia.org/w/index.php?oldid=1382676566",
+            "revision": 1382676566,
+            "license": "CC BY-SA 4.0"
+          },
+          "WTH": {
+            "kind": "wikipedia_revision",
+            "title": "เงา",
+            "url": "https://th.wikipedia.org/w/index.php?oldid=11171974",
+            "revision": 11171974,
+            "license": "CC BY-SA 4.0"
+          }
+        },
+        "status": "model_drafted_source_checked",
+        "provenance": "03_Atlas_Core/proposals/descriptions-night1 (PR 72), written by 08_Tools/descriptions/apply_descriptions.py"
+      }
     }
   },
   {
@@ -46927,7 +46967,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {
@@ -150189,7 +150229,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {
@@ -157911,7 +157951,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {
@@ -196824,7 +196864,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {
@@ -213951,7 +213991,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {
@@ -240364,7 +240404,7 @@
         }
       },
       "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
+      "provenance": "03_Atlas_Core/proposals/misfit-rewrite, written by 08_Tools/descriptions/misfit_rewrite.py (verdict: wrong_sense)"
     }
   },
   {

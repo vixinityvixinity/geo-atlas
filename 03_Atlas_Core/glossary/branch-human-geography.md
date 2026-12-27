@@ -198,7 +198,7 @@ Links: includes Human geography (G000038)
 
 Urban geography is a subdiscipline of geography that derives from the study of cities and urban processes. It examines various aspects of urban life and the built environment, including physical, social, and economic dimensions. The study involves analyzing resource flows, development patterns, infrastructure, governance, and the decay or renewal of urban areas.
 
-Links: modulates Migration (G000047); drives Land-use change (G000051); studied_by Built environment (G001210)
+Links: studied_by Built environment (G001210)
 
 ## Animism · `G003460` · P
 *concept · concept* · Human geography › Cultural geography
@@ -1431,7 +1431,7 @@ Links: includes Localization and Urbanization Economies (G002080); studied_by Ec
 
 Agricultural geography is a sub-discipline of human geography concerned with the spatial relationships between agriculture and humans, studying the phenomena and effects that lead to the formation of the Earth's top surface in different regions. It is traditionally considered the branch of economic geography that investigates the parts of the Earth's surface transformed by humans through primary sector activities for consumption. It examines the different structures of agricultural landscapes and asks which cultural, social, economic, political and environmental processes lead to these spatial patterns. Research can be nomothetic, such as the distribution of spatial agricultural patterns and processes, or idiographic, such as human-environment interaction and the shaping of agricultural landscapes, and the latter approach is often applied within regional geography.
 
-Links: contributes_to Delta (G000036); modulates Monsoon (G000037); modulates Soil geography (G000033)
+Links: modulates Monsoon (G000037); modulates Soil geography (G000033)
 
 ## Air source heat pump · `G003442` · P
 *concept · system* · Human geography › Economic geography
@@ -1702,7 +1702,7 @@ Links: associated_with Energy intensity (G001956); measures Energy consumption (
 
 Energy intensity is a measure of the energy inefficiency of an economy, calculated as units of energy per unit of GDP or some other measure of economic output. High energy intensity indicates a high price or cost of converting energy into GDP, while low energy intensity indicates a lower cost of doing so. It is affected by climate, economic structure (such as services versus manufacturing), trade, and the energy efficiency of buildings, vehicles and industry. A country's energy intensity differs from its energy efficiency, and high intensity is associated with a high share of industrial output in GDP, whereas low intensity signifies a labor-intensive economy.
 
-Links: associated_with Energy elasticity (G003653); modulates Disaster (G000327)
+Links: associated_with Energy elasticity (G003653)
 
 ## Energy policy · `G003215` · P
 *concept · concept* · Human geography › Economic geography
@@ -2262,7 +2262,7 @@ Links: contrasts_with Economic growth (G000881)
 
 A supply chain is a complex logistics system of facilities that convert raw materials into finished products and distribute them to end consumers or customers. Supply chain management focuses on optimizing the flow of goods through the chain's distribution channels to ensure efficiency. Suppliers are often organized into tiers: first-tier or direct suppliers provide goods or services directly to the client, second-tier suppliers supply the first tier, and so on, forming a hierarchical supply network. In sophisticated systems, used products may re-enter the chain at any point where their residual value is recyclable, and supply chains are linked to value chains. A logistics network is the interconnected physical web of facilities such as warehouses, airports, ports and plants through which goods are stored, moved and distributed, and it can be studied by network science.
 
-Links: depends_on Life cycle assessment (G000338); measures EIO-LCA (G003640); depends_on Volcanic island (G004324)
+Links: depends_on Life cycle assessment (G000338); measures EIO-LCA (G003640)
 
 ## Surface mining · `G001913` · P
 *concept · process* · Human geography › Economic geography
@@ -3522,7 +3522,7 @@ Mechanised agriculture is the use of machinery and equipment, from simple hand t
 
 The Neolithic Revolution, or First Agricultural Revolution, was the wide-scale transition of many human cultures in Afro-Eurasia from hunting and gathering to agriculture and settlement. Settled communities could observe and experiment with plants, and this knowledge led to the domestication of plants into crops. Archaeological data show that domestication of plants and animals happened in separate places worldwide, starting in the Holocene about 11,700 years ago after the last Ice Age. It greatly narrowed the diversity of available foods, lowering nutritional quality compared with hunting and foraging, yet more efficient food production freed people for other activities and laid the foundation for later industrialization and sustained economic growth.
 
-Links: drives Agriculture (G001026); contributes_to Population geography (G000039)
+Links: drives Agriculture (G001026)
 
 ## No-till farming · `G002111` · P
 *concept · technique* · Human geography › Economic geography › Agricultural geography › Agriculture
@@ -3902,6 +3902,8 @@ The wind lens is a modification of the wind turbine created by Professor Ohya of
 *concept · phenomenon* · Human geography › Health geography
 
 An epidemic is the rapid spread of disease to a large number of hosts in a given population within a short period of time, and the word comes from Greek epi ("upon or above") and demos ("people"). Infectious epidemics generally arise from a change in the ecology of the host population, a genetic change in the pathogen reservoir, or the introduction of an emerging pathogen to a host population. An epidemic occurs when host immunity is suddenly reduced below the level found in the endemic equilibrium and the transmission threshold is exceeded. Declaring an epidemic usually requires a baseline rate of incidence, so a few cases of a very rare disease may count as an epidemic while many cases of the common cold would not. An epidemic may stay in one location, but if it spreads to other countries or continents and affects a substantial number of people it may be called a pandemic, and it can cause enormous financial and economic losses as well as loss of life.
+
+Links: is_type_of Hazard (G000318)
 
 ## Epidemiological transition · `G000952` · P
 *concept · theory* · Human geography › Health geography
@@ -5751,7 +5753,7 @@ Patterns of tourism and travel, from mass tourism and staycations to hypermobili
 
 Urban tourism is a type of tourism activity that takes place in an urban space, characterized by a non-agricultural economy and by being nodal points of transport. Urban tourist activities include visits to buildings and sites within a city, such as museums, art galleries, religious temples, and monuments.
 
-Links: occurs_in Urban area (G000517); contributes_to Sustainable Development Goals (G000352); drives Development (G000044)
+Links: occurs_in Urban area (G000517); contributes_to Sustainable Development Goals (G000352)
 
 ## Visiting friends and relatives · `G002960` · P
 *concept · process* · Human geography › Tourism geography
@@ -6923,7 +6925,7 @@ Links: drives Open space (G000424); contributes_to Urban sprawl (G000733)
 
 A land-use conflict occurs when conflicting views on land-use policy arise, such as when population growth creates competing demands for land that harm nearby land uses. Property rights and wealth distribution issues set rural producers and landowners against each other. Land-use conflicts at the rural-urban fringe fall into three groups: lifestyle issues, infrastructure, and property rights with wealth distribution.
 
-Links: drives Population geography (G000039); occurs_in Urban area (G000517)
+Links: occurs_in Urban area (G000517)
 
 ## Landscape urbanism · `G002461` · P
 *concept · theory* · Human geography › Urban geography › Urban planning
@@ -6996,8 +6998,6 @@ Links: depends_on Zoning (G000461)
 *concept · classification* · Human geography › Urban geography › Urban planning
 
 A planned community, also called a planned city, town or settlement, is a community carefully planned from its inception and typically built on previously undeveloped land. It contrasts with settlements that evolve organically. The term new town refers in particular to planned communities of the new towns movement, mainly in the United Kingdom. Building to a plan was also common during European colonization of the Americas, on fresh ground or on the ruins of earlier Native American villages, and a model city is a planned city designed to a high standard for others to imitate.
-
-Links: drives Population geography (G000039)
 
 ## Planned settlements · `NAV-fill-planned-settlements` · P
 *heading* · Human geography › Urban geography › Urban planning
@@ -7075,7 +7075,7 @@ Urban renewal is a set of government or private initiatives aimed at addressing 
 
 Gentrification is the process whereby the character of a neighborhood changes through the influx of more affluent residents and investment. This process typically results from an increasing attraction to an area by people with higher incomes than local residents, followed by increased commercial investments and infrastructure development. While it often increases the economic value of a neighborhood, it can lead to changing demographic compositions and the potential displacement of incumbent residents.
 
-Links: contributes_to Urban rehabilitation (G000408); is_type_of Development (G000044); studied_by Human geography (G000038); occurs_in Urban area (G000517); contributes_to Climate change (G000052)
+Links: contributes_to Urban rehabilitation (G000408); studied_by Human geography (G000038); occurs_in Urban area (G000517); contributes_to Climate change (G000052); occurs_in Inner city (G001723)
 
 ## Green belt · `G000456`
 *concept · concept* · Human geography › Urban geography › Urban planning › Land use control measure

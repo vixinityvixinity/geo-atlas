@@ -66,8 +66,7 @@
   "key_links": [
    "associated_with Ecological footprint (G000947)",
    "measures Resources (G000050)",
-   "measures Ecosystem (G001006)",
-   "depends_on Population geography (G000039)"
+   "measures Ecosystem (G001006)"
   ]
  },
  {
@@ -1622,9 +1621,7 @@
   "description": "Viewers encode values less accurately from color in a heat map than from position or length in bar plots or scatterplots.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": [
-   "maps Temperature (G000319)"
-  ]
+  "key_links": []
  },
  {
   "id": "G001543",
@@ -3899,8 +3896,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "depends_on GIS data (G000379)",
-   "includes Zoning (G000461)"
+   "depends_on GIS data (G000379)"
   ]
  },
  {
@@ -6886,7 +6882,7 @@
   "type": "process",
   "branch": "Geographical techniques",
   "path": "Geographical techniques › Remote sensing › Energy-matter interaction in remote sensing",
-  "description": "Surface reflection is the change in direction of a wavefront at the boundary of two different media, causing it to return toward the first medium. The reflectance of a material represents its effectiveness in reflecting radiant energy, specifically the fraction of incident electromagnetic power reflected at the boundary. Reflectance is influenced by the frequency or wavelength of the light, its polarization, and the angle of incidence.",
+  "description": "Surface reflection depends on the surface roughness of an object. It is divided into specular reflection and diffuse reflection.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
@@ -7860,7 +7856,7 @@
   "type": "concept",
   "branch": "Geographical techniques",
   "path": "Geographical techniques › Remote sensing › Visual image interpretation › Elements of image interpretation",
-  "description": "A shadow is a dark area on a surface where light from a light source is blocked by an object. The cross-section of a shadow is a two-dimensional silhouette or a reverse projection of the object blocking the light. The length of a shadow changes based on the angle or apparent altitude of the sun, where a smaller angle results in a longer shadow.",
+  "description": "Shadow is one of the basic elements of image interpretation, listed with location, size, shape, tone/color, texture, pattern, height/depth and site/situation/association. The elements are used to examine airborne and spaceborne photographic images so as to identify objects and judge their significance, a practice common in military aerial reconnaissance. The principles behind these elements have been developed empirically for more than 150 years and are routinely used on aerial photos and photo-like images. An experienced interpreter applies shadow and the other elements intuitively, whereas a beginner must evaluate each element consciously and in relation to the image's other objects and phenomena.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
@@ -8181,8 +8177,7 @@
   "provisional": true,
   "key_links": [
    "is_type_of Linear regression (G001859)",
-   "modulates Scale (G000070)",
-   "modulates Zoning (G000461)"
+   "modulates Scale (G000070)"
   ]
  },
  {
@@ -8360,7 +8355,6 @@
   "key_links": [
    "contrasts_with Interval scale (G000396)",
    "is_type_of Quantitative data (G000631)",
-   "exemplifies Discharge (G000404)",
    "exemplifies Wind speed (G000020)"
   ]
  },
@@ -9418,8 +9412,6 @@
   "description_source": "description",
   "provisional": false,
   "key_links": [
-   "modulates Migration (G000047)",
-   "drives Land-use change (G000051)",
    "studied_by Built environment (G001210)"
   ]
  },
@@ -12359,7 +12351,6 @@
   "description_source": "description",
   "provisional": false,
   "key_links": [
-   "contributes_to Delta (G000036)",
    "modulates Monsoon (G000037)",
    "modulates Soil geography (G000033)"
   ]
@@ -13000,8 +12991,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "associated_with Energy elasticity (G003653)",
-   "modulates Disaster (G000327)"
+   "associated_with Energy elasticity (G003653)"
   ]
  },
  {
@@ -14320,8 +14310,7 @@
   "provisional": true,
   "key_links": [
    "depends_on Life cycle assessment (G000338)",
-   "measures EIO-LCA (G003640)",
-   "depends_on Volcanic island (G004324)"
+   "measures EIO-LCA (G003640)"
   ]
  },
  {
@@ -17334,8 +17323,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "drives Agriculture (G001026)",
-   "contributes_to Population geography (G000039)"
+   "drives Agriculture (G001026)"
   ]
  },
  {
@@ -18293,7 +18281,9 @@
   "description": "An epidemic is the rapid spread of disease to a large number of hosts in a given population within a short period of time, and the word comes from Greek epi (\"upon or above\") and demos (\"people\"). Infectious epidemics generally arise from a change in the ecology of the host population, a genetic change in the pathogen reservoir, or the introduction of an emerging pathogen to a host population. An epidemic occurs when host immunity is suddenly reduced below the level found in the endemic equilibrium and the transmission threshold is exceeded. Declaring an epidemic usually requires a baseline rate of incidence, so a few cases of a very rare disease may count as an epidemic while many cases of the common cold would not. An epidemic may stay in one location, but if it spreads to other countries or continents and affects a substantial number of people it may be called a pandemic, and it can cause enormous financial and economic losses as well as loss of life.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "is_type_of Hazard (G000318)"
+  ]
  },
  {
   "id": "G000952",
@@ -22757,8 +22747,7 @@
   "provisional": true,
   "key_links": [
    "occurs_in Urban area (G000517)",
-   "contributes_to Sustainable Development Goals (G000352)",
-   "drives Development (G000044)"
+   "contributes_to Sustainable Development Goals (G000352)"
   ]
  },
  {
@@ -25574,7 +25563,6 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "drives Population geography (G000039)",
    "occurs_in Urban area (G000517)"
   ]
  },
@@ -25747,9 +25735,7 @@
   "description": "A planned community, also called a planned city, town or settlement, is a community carefully planned from its inception and typically built on previously undeveloped land. It contrasts with settlements that evolve organically. The term new town refers in particular to planned communities of the new towns movement, mainly in the United Kingdom. Building to a plan was also common during European colonization of the Americas, on fresh ground or on the ruins of earlier Native American villages, and a model city is a planned city designed to a high standard for others to imitate.",
   "description_source": "description",
   "provisional": true,
-  "key_links": [
-   "drives Population geography (G000039)"
-  ]
+  "key_links": []
  },
  {
   "id": "NAV-fill-planned-settlements",
@@ -25943,10 +25929,10 @@
   "provisional": false,
   "key_links": [
    "contributes_to Urban rehabilitation (G000408)",
-   "is_type_of Development (G000044)",
    "studied_by Human geography (G000038)",
    "occurs_in Urban area (G000517)",
-   "contributes_to Climate change (G000052)"
+   "contributes_to Climate change (G000052)",
+   "occurs_in Inner city (G001723)"
   ]
  },
  {
@@ -26342,6 +26328,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Mass movement (G000866)",
    "is_type_of Hazard (G000318)",
    "contributes_to Solar radiation (G000772)",
    "contributes_to Earthquake (G000770)"
@@ -26359,6 +26346,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "studied_by Hazard (G000318)",
    "is_type_of Human geography (G000038)"
   ]
  },
@@ -26412,7 +26400,9 @@
   "description": "A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "is_type_of Hazard (G000318)"
+  ]
  },
  {
   "id": "G003513",
@@ -26681,7 +26671,8 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "depends_on Climate change (G000052)"
+   "depends_on Climate change (G000052)",
+   "part_of Disaster management (G000485)"
   ]
  },
  {
@@ -26889,7 +26880,7 @@
   "type": "process",
   "branch": "Integrated geography",
   "path": "Integrated geography",
-  "description": "Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering. Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species. If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.",
+  "description": "Environmental self-recovery is nature's ability to restore its balance, as long as human disturbance does not exceed the carrying capacity.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
@@ -27815,14 +27806,14 @@
   "type": "process",
   "branch": "Integrated geography",
   "path": "Integrated geography › Disaster risk",
-  "description": "Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into preparedness, response, mitigation, and recovery to prevent disasters or reduce their harmful impacts.",
+  "description": "Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into mitigation, preparedness, response, and recovery to prevent disasters or reduce their harmful impacts.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
    "modulates Speed of onset (G000545)",
    "modulates Duration (G000525)",
-   "exemplified_by Flood (G000505)",
-   "exemplified_by Earthquake (G000770)",
+   "part_of Early warning system (G001954)",
+   "depends_on Hazard (G000318)",
    "part_of Earthquake preparedness (G002015)"
   ]
  },
@@ -27910,11 +27901,10 @@
   "type": "variable",
   "branch": "Integrated geography",
   "path": "Integrated geography › Disaster risk › Hazard",
-  "description": "Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid. The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object. Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long. Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.",
+  "description": "Areal extent is the size of the area a hazard covers, from small areas such as an avalanche chute to continental scale.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
-   "measures Large igneous province (G001211)",
    "contrasts_with Spatial dispersion (G000523)"
   ]
  },
@@ -27933,7 +27923,6 @@
    "associated_with Heat wave (G000552)",
    "modulates Disaster management (G000485)",
    "includes Intensity-duration-frequency curve (G003054)",
-   "modulates Irrigation (G000816)",
    "modulates Flash flood (G001454)"
   ]
  },
@@ -27991,7 +27980,7 @@
   "type": "variable",
   "branch": "Integrated geography",
   "path": "Integrated geography › Disaster risk › Hazard",
-  "description": "Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface. A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis. Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.",
+  "description": "Spatial dispersion is the distribution of hazard locations across the area considered, which may have a very high density of events in some places.",
   "description_source": "description",
   "provisional": false,
   "key_links": [
@@ -30291,10 +30280,10 @@
   "provisional": false,
   "key_links": [
    "includes Hydrometry (G003213)",
-   "contributes_to Delta (G000036)",
-   "modulates Monsoon (G000037)",
    "exemplified_by Mekong basin (G000065)",
-   "studied_by Drainage basin (G000811)"
+   "studied_by Drainage basin (G000811)",
+   "includes Isotope hydrology (G002978)",
+   "includes Routing (hydrology) (G003063)"
   ]
  },
  {
@@ -30399,8 +30388,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "contributes_to Outer core (G000550)",
-   "occurs_in Space (G000068)"
+   "contributes_to Outer core (G000550)"
   ]
  },
  {
@@ -30469,10 +30457,10 @@
   "provisional": false,
   "key_links": [
    "studied_by Ocean (G001128)",
-   "modulates Delta (G000036)",
    "maps Temperature–salinity diagram (G003027)",
    "studied_by Wave (G000605)",
-   "studied_by Ocean gyre (G000888)"
+   "studied_by Ocean gyre (G000888)",
+   "studied_by Sea (G001224)"
   ]
  },
  {
@@ -30525,8 +30513,8 @@
    "contrasts_with Kinetic energy (G000659)",
    "drives Hydroelectric power (G000823)",
    "depends_on Hydropower (G001177)",
-   "is_type_of Ocean heat content (G002164)",
-   "depends_on Geopotential (G002425)"
+   "depends_on Geopotential (G002425)",
+   "depends_on Pumped-storage hydroelectricity (G003189)"
   ]
  },
  {
@@ -31631,8 +31619,7 @@
   "provisional": true,
   "key_links": [
    "depends_on Region (G001046)",
-   "studied_by Ecology (G001134)",
-   "drives Immigration (G000787)"
+   "studied_by Ecology (G001134)"
   ]
  },
  {
@@ -32747,6 +32734,21 @@
    "exemplifies Ecosystem (G001006)",
    "contributes_to Biodiversity (G000313)",
    "drives Climate change (G000052)"
+  ]
+ },
+ {
+  "id": "G003938",
+  "name": "Plietesials",
+  "name_th": "พลีเอทีเซียล (plietesial)",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Biogeography › Biodiversity › Flowering plant",
+  "description": "Plietesials are perennial flowering plants that grow for many years without flowering, then flower gregariously and synchronously, set seed, and die. The cycle usually lasts 8 to 16 years, as in the neelakurinji (Strobilanthes kunthiana), which flowers every 12 years in the Munnar region of Kerala, India, while some bamboos (Poaceae) have cycles of 40 to 50 years. This life history occurs in unrelated flowering plant families, including Arecaceae, Scrophulariaceae, Fabaceae, Apocynaceae and Acanthaceae, and is also described as gregarious flowering, mast seeding or supra-annual synchronized semelparity. It remains unclear why mass flowering after long intervals is so invariably followed by death, although both are associated with higher reproductive outputs.",
+  "description_source": "description",
+  "provisional": true,
+  "key_links": [
+   "exemplifies Flowering plant (G004252)"
   ]
  },
  {
@@ -34172,9 +34174,7 @@
   "description": "Source–sink dynamics describe how surplus reproduction in productive habitats can maintain populations in habitats where local mortality exceeds local reproduction. Source populations are those where reproduction exceeds mortality, and their surplus individuals disperse to sink populations where mortality exceeds local reproduction. Sink populations cannot persist without immigration from source habitats.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": [
-   "depends_on Immigration (G000787)"
-  ]
+  "key_links": []
  },
  {
   "id": "G003169",
@@ -37237,8 +37237,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "occurs_in Thunderstorm (G000724)",
-   "occurs_in Tropical cyclone (G000454)"
+   "occurs_in Thunderstorm (G000724)"
   ]
  },
  {
@@ -38633,9 +38632,7 @@
   "key_links": [
    "contributes_to Proto-earth (G000353)",
    "contributes_to Geothermal gradient (G001622)",
-   "drives Insular Belt (G004185)",
-   "contributes_to Extraterrestrial process (G000511)",
-   "contributes_to Cuspate foreland (G002176)"
+   "contributes_to Extraterrestrial process (G000511)"
   ]
  },
  {
@@ -39508,10 +39505,7 @@
   "description": "A dike swarm is a large geological structure made of a major group of parallel, linear, or radially oriented magmatic dikes intruded within continental crust or central volcanoes in rift zones. The largest dike swarm known on Earth is the Mackenzie dike swarm in the Canadian Shield, more than 500 km wide and 3,000 km long.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": [
-   "composes Sandstone (G000621)",
-   "composes Conglomerate (G000782)"
-  ]
+  "key_links": []
  },
  {
   "id": "G002679",
@@ -39661,7 +39655,8 @@
    "depends_on Groundwater-related subsidence (G001551)",
    "depends_on Consolidation (soil) (G003592)",
    "depends_on Specific storage (G002303)",
-   "modulates Water (G004194)"
+   "modulates Water (G004194)",
+   "modulates Landslide (G000332)"
   ]
  },
  {
@@ -39743,8 +39738,7 @@
   "key_links": [
    "associated_with Hypocenter (G001097)",
    "depends_on Trilateration (G001662)",
-   "modulates Earthquake intensity (G000433)",
-   "depends_on Wave (G000605)"
+   "modulates Earthquake intensity (G000433)"
   ]
  },
  {
@@ -40158,6 +40152,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Hazard (G000318)",
    "exemplified_by Earthquake (G000770)",
    "exemplified_by Landslide (G000332)",
    "exemplified_by Volcanic eruption (G000725)",
@@ -40697,7 +40692,6 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "measures Areal extent (G000519)",
    "composes Basalt (G000649)",
    "composes Rhyolite (G000637)",
    "contrasts_with Active volcano (G000610)",
@@ -41280,9 +41274,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "contrasts_with Volcanism (G000759)",
-   "contrasts_with Basalt (G000649)",
-   "contrasts_with Granite (G000644)"
+   "contrasts_with Volcanism (G000759)"
   ]
  },
  {
@@ -41779,8 +41771,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "exemplifies Supercontinent (G001587)",
-   "contributes_to Accretion (G000515)"
+   "exemplifies Supercontinent (G001587)"
   ]
  },
  {
@@ -44263,9 +44254,7 @@
   "description": "The Scotia plate is a minor tectonic plate on the edge of the South Atlantic and Southern oceans, roughly rhomboid, about 800 km wide and 3,000 km long. It is thought to have formed in the late Eocene with the opening of the Drake Passage between Antarctica and South America, and its movement is largely controlled by the surrounding Antarctic and South American plates. The plate is made of oceanic crust and continental fragments around the Scotia Sea, which before about 40 million years ago formed a continuous landmass from Patagonia to the Antarctic Peninsula and served as one end of the Antarctic land bridge. Its boundaries are the East Scotia Ridge, North Scotia Ridge, South Scotia Ridge and Shackleton fracture zone, and today it is almost completely submerged apart from South Georgia and the southern tip of South America.",
   "description_source": "description",
   "provisional": true,
-  "key_links": [
-   "part_of Land bridge (G002217)"
-  ]
+  "key_links": []
  },
  {
   "id": "G004309",
@@ -45584,7 +45573,6 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "drives Accretion (G000515)",
    "includes Island (G001225)"
   ]
  },
@@ -46014,8 +46002,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "depends_on Ophiolite (G002347)",
-   "contributes_to Accretion (G000515)"
+   "depends_on Ophiolite (G002347)"
   ]
  },
  {
@@ -47850,9 +47837,7 @@
   "description": "Malpaís are rough, barren landscapes of relict, largely uneroded lava fields that show recognizable lava flows, volcanic cones and other volcanic landforms. The terrain is extremely rough and difficult to traverse, and it is characteristic of arid environments because in more humid climates erosion and vegetation smooth such rough terrain. The term is strongly associated with Spanish-speaking countries and the Southwestern United States, where Spanish settlers named the landform. Although the term describes many xeric places, it refers specifically to relict lava-field landscapes, which are made difficult to navigate by features such as collapsed lava tubes, sinkholes and jagged ʻaʻā surfaces.",
   "description_source": "description",
   "provisional": true,
-  "key_links": [
-   "includes Sinkhole (G000682)"
-  ]
+  "key_links": []
  },
  {
   "id": "G003259",
@@ -48168,7 +48153,8 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "composes Water (G004194)"
+   "composes Water (G004194)",
+   "is_type_of Mass movement (G000866)"
   ]
  },
  {
@@ -48403,7 +48389,6 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "is_type_of Scale (G000070)",
    "measures Volcanic eruption (G000725)"
   ]
  },
@@ -49083,8 +49068,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "associated_with Slate (G000628)",
-   "depends_on Scale (G000070)"
+   "associated_with Slate (G000628)"
   ]
  },
  {
@@ -50329,7 +50313,6 @@
    "drives Dead ice (G003280)",
    "occurs_in Outwash plain (G000473)",
    "contributes_to Glacier (G000503)",
-   "contributes_to Flood (G000505)",
    "occurs_in Glacial till (G000459)"
   ]
  },
@@ -50563,8 +50546,8 @@
    "is_type_of Earth flow (G000863)",
    "contributes_to Continental rise (G001652)",
    "is_type_of Gelifluction (G001993)",
-   "includes Landslide (G000332)",
-   "exemplifies Mudflow (G000378)"
+   "is_type_of Solifluction (G000894)",
+   "is_type_of Avalanche (G000901)"
   ]
  },
  {
@@ -54175,8 +54158,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "associated_with Beach (G000860)",
-   "contributes_to Accretion (G000515)"
+   "associated_with Beach (G000860)"
   ]
  },
  {
@@ -55134,8 +55116,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "contributes_to Erosion (G000035)",
-   "contributes_to Glacier (G000503)"
+   "contributes_to Erosion (G000035)"
   ]
  },
  {
@@ -55225,7 +55206,6 @@
   "provisional": true,
   "key_links": [
    "depends_on Wind (G000003)",
-   "contributes_to Accretion (G000515)",
    "contributes_to Wave (G000605)",
    "contributes_to Spit (G000737)",
    "composes Sand (G000022)"
@@ -55638,8 +55618,7 @@
   "provisional": true,
   "key_links": [
    "is_type_of Gut (coastal geography) (G003048)",
-   "occurs_in Lessepsian migration (G002726)",
-   "occurs_in Delta (G000036)"
+   "occurs_in Lessepsian migration (G002726)"
   ]
  },
  {
@@ -55752,7 +55731,6 @@
   "provisional": true,
   "key_links": [
    "contributes_to Longshore drift (G000836)",
-   "contributes_to Accretion (G000515)",
    "contributes_to Erosion (G000035)"
   ]
  },
@@ -55834,8 +55812,7 @@
   "provisional": true,
   "key_links": [
    "depends_on Atoll (G000859)",
-   "is_type_of Island (G001225)",
-   "depends_on Supply chain (G001604)"
+   "is_type_of Island (G001225)"
   ]
  },
  {
@@ -56725,7 +56702,9 @@
   "description": "Solifluction is a collective name for gradual processes in which a mass moves down a slope, related to freeze-thaw activity. Slow solifluction operates at relatively low rates, slower than some geochemical fluxes and other erosion processes.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "is_type_of Mass movement (G000866)"
+  ]
  },
  {
   "id": "G001485",
@@ -57399,7 +57378,7 @@
    "contributes_to Discharge (G000404)",
    "contributes_to Flood (G000505)",
    "modulates Agricultural geography (G000045)",
-   "modulates Hydrology (G000030)"
+   "occurs_in Southeast Asia (G000064)"
   ]
  },
  {
@@ -60373,8 +60352,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "measures Stream (G001246)",
-   "occurs_in Delta (G000036)"
+   "measures Stream (G001246)"
   ]
  },
  {
@@ -61124,6 +61102,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Hazard (G000318)",
    "drives Earthquake (G000770)",
    "contributes_to Climate change (G000052)",
    "occurs_in Floodplain (G000689)"
@@ -62616,10 +62595,10 @@
   "provisional": false,
   "key_links": [
    "measures Hazard magnitude (G000565)",
-   "exemplifies Ratio scale (G000402)",
    "modulates Stream erosion (G000626)",
    "modulates Sediment transport (G000004)",
-   "contributes_to Surface runoff (G000567)"
+   "contributes_to Surface runoff (G000567)",
+   "contributes_to Flood (G000505)"
   ]
  },
  {
@@ -64897,7 +64876,6 @@
   "key_links": [
    "contrasts_with Fujita scale (G001451)",
    "measures Tornado intensity (G002067)",
-   "is_type_of Scale (G000070)",
    "measures Wind speed (G000020)"
   ]
  },
@@ -66083,6 +66061,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
+   "is_type_of Hazard (G000318)",
    "is_type_of Weather (G000333)",
    "includes Extreme weather (G004250)"
   ]
@@ -66330,8 +66309,7 @@
   "provisional": true,
   "key_links": [
    "is_type_of Wind (G000003)",
-   "is_type_of Trade wind (G000761)",
-   "contributes_to Tornado (G000586)"
+   "is_type_of Trade wind (G000761)"
   ]
  },
  {
@@ -66475,21 +66453,6 @@
   "key_links": [
    "occurs_in Mesopause (G003855)",
    "occurs_in Atmosphere (G000334)"
-  ]
- },
- {
-  "id": "G003938",
-  "name": "Plietesials",
-  "name_th": "พลีเอทีเซียล (plietesial)",
-  "kind": "concept",
-  "type": "phenomenon",
-  "branch": "Physical geography",
-  "path": "Physical geography › Meteorology › Weather",
-  "description": "Plietesials are perennial flowering plants that grow for many years without flowering, then flower gregariously and synchronously, set seed, and die. The cycle usually lasts 8 to 16 years, as in the neelakurinji (Strobilanthes kunthiana), which flowers every 12 years in the Munnar region of Kerala, India, while some bamboos (Poaceae) have cycles of 40 to 50 years. This life history occurs in unrelated flowering plant families, including Arecaceae, Scrophulariaceae, Fabaceae, Apocynaceae and Acanthaceae, and is also described as gregarious flowering, mast seeding or supra-annual synchronized semelparity. It remains unclear why mass flowering after long intervals is so invariably followed by death, although both are associated with higher reproductive outputs.",
-  "description_source": "description",
-  "provisional": true,
-  "key_links": [
-   "exemplifies Flowering plant (G004252)"
   ]
  },
  {
@@ -66936,7 +66899,7 @@
    "associated_with Duration (G000525)",
    "contributes_to Atmospheric pressure (G000504)",
    "contributes_to Climate change (G000052)",
-   "contributes_to Drought (G000880)"
+   "exemplifies Hazard (G000318)"
   ]
  },
  {
@@ -66955,7 +66918,7 @@
    "drives Wind (G000003)",
    "modulates Wind speed (G000020)",
    "contributes_to Flood (G000505)",
-   "contrasts_with Tsunami (G000324)"
+   "exemplifies Hazard (G000318)"
   ]
  },
  {
@@ -69831,7 +69794,6 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "is_type_of Potential energy (G000667)",
    "studied_by Oceanography (G000031)"
   ]
  },
@@ -70527,8 +70489,7 @@
   "provisional": true,
   "key_links": [
    "observed_using Bathythermograph (G003495)",
-   "includes Ocean (G001128)",
-   "occurs_in Atmosphere (G000334)"
+   "includes Ocean (G001128)"
   ]
  },
  {
@@ -70565,8 +70526,7 @@
    "associated_with Spring tide (G000988)",
    "depends_on Tidal barrage (G000990)",
    "depends_on Tidal bore (G002345)",
-   "contrasts_with Amphidromic point (G002433)",
-   "modulates Wind (G000003)"
+   "contrasts_with Amphidromic point (G002433)"
   ]
  },
  {
@@ -70806,8 +70766,7 @@
    "part_of Continental margin (G001478)",
    "contrasts_with Oceanic zone (G001718)",
    "overlaps Neritic zone (G002150)",
-   "contributes_to Erosion (G000035)",
-   "contributes_to Earthquake (G000770)"
+   "contributes_to Erosion (G000035)"
   ]
  },
  {
