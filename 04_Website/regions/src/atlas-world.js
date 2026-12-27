@@ -277,9 +277,9 @@
     // Cover the map's left `v` px (a docked panel): nothing on screen moves, only the camera's centre and fit area change.
     function setLeft(v) {
       v = Math.max(0, Math.round(v)); if (v === S.left) return;
-      const atFit = S.model && S.W > 1 && Math.abs(S.cam.z / S.fitZ - 1) < 0.02, d = (v - S.left) / 2;
+      const tz = S.anim ? Math.exp(S.anim.lz) : S.cam.z, atFit = S.model && S.W > 1 && Math.abs(tz / S.fitZ - 1) < 0.02, d = (v - S.left) / 2;
       S.left = v; S.reservedAt = -1e9;
-      if (S.model) { if (atFit && !S.anim) fit({ instant: true }); else { S.cam.x += d / S.cam.z; if (S.anim) S.anim.x += d / Math.exp(S.anim.lz); S.fitZ = clamp(viewFor(S.bounds).z, 0.02, 2); } }
+      if (S.model) { if (atFit) fit({ instant: !S.anim }); else { S.cam.x += d / S.cam.z; if (S.anim) S.anim.x += d / Math.exp(S.anim.lz); S.fitZ = clamp(viewFor(S.bounds).z, 0.02, 2); } }
       invalidate(); emit('camera');
     }
 
