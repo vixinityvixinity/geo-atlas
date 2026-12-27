@@ -26,10 +26,10 @@
     const ctx = canvas.getContext('2d');
     const reducedQuery = !background && matchMedia('(prefers-reduced-motion: reduce)');
     const S = {
-      model: null, N: 0, hx: null, hy: null, ox: null, oy: null, ovx: null, ovy: null,
+      model: null, N: 0, hx: null, hy: null,
       W: 1, H: 1, left: 0, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
       dark: false, lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
-      moving: new Set(), tug: new Map(), pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
+      pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
       regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, heldTimer: 0, heldKey: null, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
       visible: [], frameMs: [], drawMs: [], frames: 0, listeners: {}, colors: [], inertia: null,
@@ -87,11 +87,10 @@
     // ---------- model ----------
     function setModel(model, hx, hy, colors, regions) {
       S.model = model; S.N = model.nodes.length; S.hx = hx; S.hy = hy; S.colors = colors;
-      S.ox = new Float32Array(S.N); S.oy = new Float32Array(S.N); S.ovx = new Float32Array(S.N); S.ovy = new Float32Array(S.N);
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
       S.labelView = null;
-      S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
-      // Keep the first drag independent of graph size on the WebGL path.
+      S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
+      // Keep the first gesture independent of graph size on the WebGL path.
       S.adj = S.gpu ? root.AtlasGraph.adjacency(model) : null;
       S.initialLabels = true;
       setRegions(regions);
@@ -181,7 +180,7 @@
       S.ink = S.colors.map(c => blend(c, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58));
     }
     const subOf = v => { const nodes = S.model.nodes; let g = 0; while (v >= 0 && nodes[v].depth > 1 && g++ < 80) v = nodes[v].parent; return v; };
-    const px = i => S.hx[i] + S.ox[i], py = i => S.hy[i] + S.oy[i];
+    const px = i => S.hx[i], py = i => S.hy[i];
     function regrid() {
       S.grid.clear();
       for (let i = 0; i < S.N; i++) {
@@ -310,7 +309,6 @@
       const test = i => { if (seen.has(i)) return; seen.add(i); const d = Math.hypot(toScreenX(px(i)) - sx, toScreenY(py(i)) - sy); if (d <= reach) out.push({ i, d }); };
       const x0 = Math.floor((w.x - rw) / CELL), x1 = Math.floor((w.x + rw) / CELL), y0 = Math.floor((w.y - rw) / CELL), y1 = Math.floor((w.y + rw) / CELL);
       for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) { const c = S.grid.get(gx + ',' + gy); if (c) for (const i of c) test(i); }
-      for (const i of S.moving) test(i);
       return out.sort((a, b) => a.d - b.d);
     }
     // A dot under the pointer, then a painted name, then the nearest dot in reach.
@@ -339,17 +337,6 @@
         if (Math.hypot(S.inertia.x, S.inertia.y) < 12) { S.inertia = null; settleLimits(); }
         emit('camera');
       }
-      // Elastic drag: the held concept follows the finger, its neighbours lean after it, all return to
-      // their world positions. Nothing else in the map moves.
-      const held = S.drag && S.drag.moved ? S.drag.n : -1;
-      for (const i of S.moving) {
-        if (i === held) continue;
-        if (reduced()) { S.ox[i] = S.oy[i] = S.ovx[i] = S.ovy[i] = 0; S.moving.delete(i); continue; }
-        const w = held >= 0 ? S.tug.get(i) || 0 : 0, tx = w ? S.ox[held] * w : 0, ty = w ? S.oy[held] * w : 0, k = 170, c = 17;
-        S.ovx[i] += (k * (tx - S.ox[i]) - c * S.ovx[i]) * sdt; S.ovy[i] += (k * (ty - S.oy[i]) - c * S.ovy[i]) * sdt;
-        S.ox[i] += S.ovx[i] * sdt; S.oy[i] += S.ovy[i] * sdt;
-        if (!w && Math.hypot(S.ox[i], S.oy[i]) < 0.15 && Math.hypot(S.ovx[i], S.ovy[i]) < 1.2) { S.ox[i] = S.oy[i] = S.ovx[i] = S.ovy[i] = 0; S.moving.delete(i); }
-      }
     }
     function frame(t) {
       S.raf = 0;
@@ -360,7 +347,7 @@
       const fading = draw(dt, t0);
       S.frames++;
       S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
-      if (S.anim || S.inertia || S.moving.size || fading) invalidate(); else S.last = 0;
+      if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
     }
 
     // ---------- text ----------
@@ -609,7 +596,7 @@
       const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, ink = dark ? INK.dark : INK.light;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       // Under WebGL this canvas holds only the territories. Leave it alone while the
-      // camera rests (names fading in, a dragged concept) and while it is empty under
+      // camera rests (names fading in) and while it is empty under
       // a moving bitmap: touching it makes the browser present a full-screen layer.
       const view = [cam.x, cam.y, cam.z, W, H, DPR, S.inset, S.top].join('|');
       const still = !!S.gpu && S.inked === view;
@@ -621,12 +608,12 @@
       const bare = !!S.gpu && !still && !canvas.matches(':focus-visible');
       if (!model) return false;
       const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2 + S.left / 2, hh = midY();
-      const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
+      const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
       let tp1;
       const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
-        !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
+        !dim && !S.showLinks;
       if (S.firstBase) {
         const tile = S.firstBase;
         S.firstBase = null;
@@ -639,11 +626,11 @@
         tile.bitmap.close();
       }
       // Cache only the territory background across moving frames. All GL layers
-      // still track the live positions, including during a pinch or node drag.
+      // still track the live positions, including during a pinch.
       // At branch scale use the same ground at rest and in motion. A first
       // gesture should not rasterize a second copy of the entire world.
       const dragging = S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey));
-      const inMotion = S.inMotion = !!(S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging) && !still;
+      const inMotion = S.inMotion = !!(S.bench || S.anim || S.inertia || S.wheeling || S.gesture || dragging) && !still;
       // The cached ground is a low-resolution bitmap; past a 2.5x upscale its outlines turn to blur,
       // so deeper moving views use a sharp bitmap of the area around the screen instead.
       const sharp = S.bounds && z / Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(S.bounds.maxX - S.bounds.minX, S.bounds.maxY - S.bounds.minY)) <= 2.5;
@@ -685,7 +672,7 @@
       // Names
       // Keep labels attached through motion. A short pause with a finger still
       // down deserves the same full placement as releasing the pointer.
-      const held = S.pointers.size && !S.moving.size && stamp !== S.labelKey ? stamp : null;
+      const held = S.pointers.size && stamp !== S.labelKey ? stamp : null;
       if (S.heldKey !== held) {
         clearTimeout(S.heldTimer);
         S.heldKey = held;
@@ -747,7 +734,7 @@
       const { N, model } = S, hw = W / 2 + S.left / 2, m = 24;
       visible.length = 0;
       for (let i = 0; i < N; i++) {
-        const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
+        const x = (S.hx[i] - cx) * z + hw, y = (S.hy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
     }
@@ -862,27 +849,36 @@
       if (!last || !first) return { x: 0, y: 0 }; const d = last.t - first.t;
       return d >= 6 && t - last.t < 80 ? { x: (last.x - first.x) * 1000 / d, y: (last.y - first.y) * 1000 / d } : { x: 0, y: 0 };
     }
-    function startTug(n) {
-      S.tug.clear(); S.moving.add(n);
-      for (const a of adjacency().neighbors(n, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
+    // A lift can go missing (iPad Safari under load, a system gesture). A primary pointer means no other contact
+    // of its kind is down, so anything still held from that kind is stale; without this, two of them would block
+    // the map until a reload.
+    function release(type) {
+      let dropped = false;
+      for (const [id, q] of S.pointers) if (!type || q.type === type) { S.pointers.delete(id); dropped = true; }
+      if (!dropped) return;
+      S.gesture = null; S.drag = null; clearTimeout(S.hold); S.labelKey = ''; settleLimits(); invalidate();
+    }
+    if (!background) {
+      addEventListener('blur', () => release());
+      addEventListener('pagehide', () => release());
+      document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
     }
     canvas.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || S.pointers.size >= 2) return;
-      const p = pos(e); canvas.setPointerCapture(e.pointerId); S.pointers.set(e.pointerId, p);
+      if (e.button !== 0) return;
+      if (e.isPrimary) release(e.pointerType);
+      if (S.pointers.size >= 2) return;
+      const p = { ...pos(e), type: e.pointerType }; canvas.setPointerCapture(e.pointerId); S.pointers.set(e.pointerId, p);
       S.anim = null; S.inertia = null; S.vel.x = S.vel.y = S.vel.z = 0; // grab: interrupt any motion
       if (S.pointers.size === 2) {
         const [a, b] = [...S.pointers.values()]; S.gesture = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
         S.drag = null; return;
       }
       const touch = e.pointerType === 'touch', hit = hitTest(p.x, p.y, touch ? 22 : 12);
-      // A finger pans unless it starts on a dot that is drawn large enough to aim at.
-      const grab = hit.i >= 0 && !hit.label && (touch ? S.cam.z >= 0.75 && hit.dot <= 15 : true);
-      S.drag = { id: e.pointerId, hit: hit.i, n: grab ? hit.i : -1, many: hit.many, label: hit.label, start: p, last: p, moved: false, rx: 0, ry: 0, samples: [] };
-      if (grab) { S.drag.rx = S.ox[hit.i]; S.drag.ry = S.oy[hit.i]; }
+      S.drag = { id: e.pointerId, hit: hit.i, many: hit.many, label: hit.label, start: p, last: p, moved: false, samples: [] };
       samples(S.drag.samples, p.x, p.y, e.timeStamp);
       // Pen or finger held still on empty map: ask the app for quick find at that spot (nothing is selected or deselected).
       clearTimeout(S.hold);
-      if (!grab && hit.i < 0 && !hit.label) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
+      if (hit.i < 0 && !hit.label) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
       invalidate();
     });
     canvas.addEventListener('pointermove', e => {
@@ -891,36 +887,29 @@
         if (e.pointerType === 'mouse') { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
         return;
       }
-      S.pointers.set(e.pointerId, p);
+      S.pointers.set(e.pointerId, Object.assign(p, { type: e.pointerType }));
       if (S.pointers.size === 2 && S.gesture) {
         const [a, b] = [...S.pointers.values()], d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
         S.cam.x -= (x - S.gesture.x) / S.cam.z; S.cam.y -= (y - S.gesture.y) / S.cam.z; zoomAt(d / S.gesture.d, x, y); S.gesture = { d, x, y }; return;
       }
       const d = S.drag; if (!d || d.id !== e.pointerId) return;
       const dx = p.x - d.last.x, dy = p.y - d.last.y;
-      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; if (d.n >= 0) startTug(d.n); }
+      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; }
       if (d.moved) clearTimeout(S.hold);
       samples(d.samples, p.x, p.y, e.timeStamp);
       if (d.moved) {
-        if (d.n >= 0) { // resistance grows with distance: the concept belongs where it is
-          d.rx += dx / S.cam.z; d.ry += dy / S.cam.z; const l = Math.hypot(d.rx, d.ry), k = 1 / (1 + l / 320); S.ox[d.n] = d.rx * k; S.oy[d.n] = d.ry * k; S.moving.add(d.n);
-        } else {
-          const b = S.bounds, over = (v, lo, hi) => v < lo ? lo - (lo - v) * 0.35 : v > hi ? hi + (v - hi) * 0.35 : v;
-          S.cam.x = over(S.cam.x - dx / S.cam.z, b.minX, b.maxX); S.cam.y = over(S.cam.y - dy / S.cam.z, b.minY, b.maxY);
-          emit('camera');
-        }
+        const b = S.bounds, over = (v, lo, hi) => v < lo ? lo - (lo - v) * 0.35 : v > hi ? hi + (v - hi) * 0.35 : v;
+        S.cam.x = over(S.cam.x - dx / S.cam.z, b.minX, b.maxX); S.cam.y = over(S.cam.y - dy / S.cam.z, b.minY, b.maxY);
+        emit('camera');
         invalidate();
       }
       d.last = p;
     });
     function endPointer(e, cancel) {
       S.pointers.delete(e.pointerId);
-      if (S.gesture) { if (S.pointers.size < 2) { S.gesture = null; const rem = [...S.pointers]; if (rem.length) S.drag = { id: rem[0][0], hit: -1, n: -1, start: rem[0][1], last: rem[0][1], moved: true, samples: [] }; else settleLimits(); } S.labelKey = ''; invalidate(); return; }
-      const d = S.drag; if (!d || d.id !== e.pointerId) return; S.drag = null; clearTimeout(S.hold); S.tug.clear(); S.labelKey = '';
-      if (d.n >= 0 && d.moved) {
-        if (!cancel && !reduced()) { const v = velocityOf(d.samples, e.timeStamp); S.ovx[d.n] = clamp(v.x / S.cam.z, -900, 900); S.ovy[d.n] = clamp(v.y / S.cam.z, -900, 900); }
-        S.moving.add(d.n);
-      } else if (d.moved && !cancel && !reduced()) {
+      if (S.gesture) { if (S.pointers.size < 2) { S.gesture = null; const rem = [...S.pointers]; if (rem.length) S.drag = { id: rem[0][0], hit: -1, start: rem[0][1], last: rem[0][1], moved: true, samples: [] }; else settleLimits(); } S.labelKey = ''; invalidate(); return; }
+      const d = S.drag; if (!d || d.id !== e.pointerId) return; S.drag = null; clearTimeout(S.hold); S.labelKey = '';
+      if (d.moved && !cancel && !reduced()) {
         const v = velocityOf(d.samples, e.timeStamp);
         if (Math.hypot(v.x, v.y) > 80) S.inertia = { x: clamp(v.x, -4000, 4000), y: clamp(v.y, -4000, 4000) }; else settleLimits();
       } else if (d.moved) settleLimits();
@@ -1010,7 +999,7 @@
         invalidate();
         // Avoid constructing a large offscreen canvas on the first pointer move.
         if (!S.gpu && S.N >= 1000) window.requestIdleCallback?.(() => {
-          if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
+          if (!S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
       on, setModel, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,

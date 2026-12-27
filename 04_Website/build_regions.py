@@ -38,11 +38,13 @@ if not args.core_only:
 diagrams = site.parent / "03_Atlas_Core/visuals/links/diagrams.json"
 if diagrams.exists():  # owner-accepted diagram links ship in every build, release included
     packed["diagrams"] = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
-    for d in packed["diagrams"]:  # a third-party image travels unmodified as a data URI under its overlay
+    sys.path.insert(0, str(site.parent / "08_Tools/diagrams"))
+    import display_copies  # oversized images are shown as screen-sized copies; the source files stay as they are
+    for d in packed["diagrams"]:  # a third-party image travels as a data URI under its overlay
         if d.get("image"):
             ext = d["image"].lower().rsplit(".", 1)[-1]
             kind = {"png": "png", "gif": "gif", "svg": "svg+xml"}.get(ext, "jpeg")
-            uri = "data:image/%s;base64,%s" % (kind, base64.b64encode((site.parent / d["image"]).read_bytes()).decode())
+            uri = "data:image/%s;base64,%s" % (kind, base64.b64encode(display_copies.shown(d["image"]).read_bytes()).decode())
             d["svg"] = d["svg"].replace("__TGEO_IMAGE__", uri)
 text_links = site.parent / "03_Atlas_Core/text_links/description-links.json"
 if text_links.exists():  # in-text concept links (08_Tools/descriptions/text_links.py): offsets into description.en, dropped when the text changed

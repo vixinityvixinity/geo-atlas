@@ -28,7 +28,7 @@ async function exercise(browser, phone, mode) {
     await page.waitForFunction(() => window.__atlas?.model && __atlas.world.state.regions.every(r=>r.outer && r.inner));
     const idle = () => page.waitForFunction(() => {
       const s = __atlas.world.state;
-      return !s.raf && !s.anim && !s.inertia && !s.moving.size && !__atlas.sheet.frame;
+      return !s.raf && !s.anim && !s.inertia && !__atlas.sheet.frame;
     });
     const backend = () => page.evaluate(() => [!!__atlas.world.state.gpu,
       document.documentElement.hasAttribute('data-atlas-gpu'), window.glAttempts]);

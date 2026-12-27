@@ -42,8 +42,8 @@
         p = mix(a,b,corner.x) + vec2(-d.y,d.x) * (local.y/len);
         params = vec4(width*.5,style.y,0,0);
       } else if (mode == 3) {
-        // One immutable instance per model index. The position texture also
-        // tracks displaced nodes. Keep subpixel dots above the sampling floor.
+        // One immutable instance per model index. Positions come from the
+        // position texture. Keep subpixel dots above the sampling floor.
         float z = camera.z;
         float size = box.x < 0. ? 5.4 : 2.2 + box.x * (3. + min(2.,z));
         float r = max(.65 * aa, min(size * clamp(.46+.56*z,.5,1.25),11.8*z));
@@ -230,11 +230,10 @@
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     const tree = batch(0, true), links = batch(0, true), selected = batch(0), nodes = batch(1), names = batch(2);
     const dots = batch(3, true);
-    let palette, coords, linksReady, displaced = new Set();
+    let palette, coords, linksReady;
     function install() {
       palette = s.tint;
       coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
-      displaced.clear();
       tree.reserve(s.N);
       dots.reserve(s.N);
       s.model.nodes.forEach((n,i) => {
@@ -263,19 +262,6 @@
       links.upload();
       linksReady = true;
     }
-    function move() {
-      if (!s.moving.size && !displaced.size) return;
-      for (const i of s.moving) displaced.add(i);
-      const rows = new Set();
-      for (const i of displaced) {
-        coords[2*i] = s.hx[i] + s.ox[i];
-        coords[2*i+1] = s.hy[i] + s.oy[i];
-        rows.add(i >> 10);
-      }
-      displaced = new Set(s.moving);
-      gl.activeTexture(gl.TEXTURE0);
-      for (const y of rows) gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,1024,1,gl.RG,gl.FLOAT,coords,y*2048);
-    }
     // Rasterize dense crossings at CSS resolution. Selection, nodes and text
     // stay at device scale, including the smallest overview dots.
     let surface, colorBuffer, width, height;
@@ -291,11 +277,11 @@
     }
     // A pan at a fixed zoom moves every line by the same amount. Draw the lines once
     // for the screen plus a margin, then copy the visible part, aligned to device
-    // pixels so nothing softens. Zooming and dragged concepts take the direct path.
+    // pixels so nothing softens. Zooming takes the direct path.
     const strip = { size: 1.5, key: '' };
     let lastZ = 0;
     function panLinks(midY, z, dim) {
-      if (strip.failed || !s.inMotion || z !== lastZ || s.moving.size) return false;
+      if (strip.failed || !s.inMotion || z !== lastZ) return false;
       const { W, H, DPR: d, cam } = s, LW = layer.width, LH = layer.height;
       const w = Math.ceil(LW * strip.size), h = Math.ceil(LH * strip.size);
       const key = [z, w, h, d, dim, s.showLinks].join('|');
@@ -379,7 +365,6 @@
         gl.viewport(0,0,layer.width,layer.height);
       }
       if (palette !== s.tint) { install(); strip.key = ''; }
-      move();
       const { x,y,z } = s.cam, dim = s.sel >= 0;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(screen,s.W,s.H);
