@@ -24,6 +24,8 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
 
 - No figure twice: `validate` also runs `08_Tools/diagrams/duplicates.py` (identical files, colour/grayscale or re-saved images, SVG copies, titles or file names that differ only by a colour or language suffix). Resolve a pair with `"retired": {"duplicate_of": "VIS-…", "reason": "…"}` (hidden from the site, ID and file kept, its subject links must exist on the kept diagram) or `"distinct_from": {"VIS-…": "why"}`.
 
+- English only: `validate` fails a title or label in a non-Latin script. A third-party image with such text keeps its bytes; add `"translation": {"status": "proposed", "from": "gu", "labels": [{"box": [x0,y0,x1,y1], "en": ["Blades"], "original": "…", "fill": "#ffffff"}]}` and the overlay covers each original label with the English one.
+
 Commands (no model calls): `python3 08_Tools/diagrams/links.py validate|build`.
 Build writes `diagrams/linked/*.svg` (tagged copies of our SVGs; `VIS-*.overlay.svg` = original image + hotspot layer; sources untouched), `links/reverse_index.json` (concept -> diagrams) and `links/preview.html` (phone prototype: peek card, Go to concept, back chip, appears-in list).
 
