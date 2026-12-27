@@ -19,8 +19,9 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   const pen = (type, x, y) => cdp.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, pointerType: 'pen' });
   await page.evaluate(() => __atlas.world.select(-1, { silent: true }));
   await page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia; });
-  const empty = await page.evaluate(() => { const w = __atlas.world, r = document.getElementById('map').getBoundingClientRect(), pts = []; for (let i = 0; i < __atlas.model.nodes.length; i++) pts.push(w.position(i));
+  const findEmpty = () => page.evaluate(() => { const w = __atlas.world, r = document.getElementById('map').getBoundingClientRect(), pts = []; for (let i = 0; i < __atlas.model.nodes.length; i++) pts.push(w.position(i));
     let best = null, bd = 0; for (let y = r.height * .2; y < r.height * .8; y += 10) for (let x = r.width * .4; x < r.width - 30; x += 10) { if (document.elementFromPoint(r.left + x, r.top + y) !== document.getElementById('map')) continue; let d = 1e9; for (const p of pts) d = Math.min(d, Math.hypot(p.x - x, p.y - y)); if (d > bd) { bd = d; best = { x: r.left + x, y: r.top + y }; } } return best; });
+  let empty = await findEmpty();
   assert.ok(empty, 'empty map spot');
   // 1. a pen held still on empty map opens quick find there, with recents first
   const before = await page.evaluate(() => ({ sel: __atlas.world.selected, cam: { ...__atlas.world.camera } }));
@@ -43,6 +44,8 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   await page.locator('.win-close').first().click();
   while (await page.locator('.win-close').count()) await page.locator('.win-close').first().click();
   assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false, 'column returns');
+  await page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia; });
+  empty = await findEmpty(); // closing the window may have moved the camera: pick a spot that is empty now
   // 4. typing on the map opens it; Esc closes it; recents show next time
   await page.evaluate(() => document.getElementById('map').focus());
   await page.keyboard.press('d');
@@ -54,6 +57,25 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   await page.keyboard.press('Escape');
   await pen('mousePressed', empty.x, empty.y); await wait(page, 80); await pen('mouseReleased', empty.x, empty.y); await wait(page, 600);
   assert.equal(await page.locator('.quick').count(), 0, 'short tap leaves it closed');
+  // 3b. reaching a concept by browsing subsections folds the column too, and closing the last window returns to that subsection
+  await page.evaluate(() => { const a = __atlas; a.openSearch(); document.getElementById('browseBack').click(); });
+  const sub = await page.evaluate(() => { const m = __atlas.model; const l = m.nodes.find(n => n.parent >= 0 && m.nodes[n.parent].parent >= 0 && !m.nodes.some(c => c.parent === n.i)); return l ? l.parent : -1; });
+  assert.ok(sub >= 0, 'a sub-heading with a leaf exists');
+  {
+    await page.evaluate(i => __atlas.focusOn(i), sub);
+    assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false, 'opening a subsection does not fold');
+    const title = await page.evaluate(() => document.querySelector('#panelContent h2').textContent);
+    const leaf = await page.evaluate(i => { const m = __atlas.model; return m.nodes.find(n => n.parent === i && !m.nodes.some(c => c.parent === n.i))?.i ?? -1; }, sub);
+    assert.ok(leaf >= 0, 'a leaf exists');
+    {
+      await page.evaluate(i => __atlas.locate(i), leaf);
+      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), true, 'reaching a concept folds the column');
+      assert.ok(await page.locator('#search').isVisible(), 'search bar shows while folded');
+      while (await page.locator('.win-close').count()) await page.locator('.win-close').first().click();
+      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false);
+      assert.equal(await page.evaluate(() => document.querySelector('#panelContent h2').textContent), title, 'back at the subsection');
+    }
+  }
   assert.deepEqual(errors, []);
   console.log('quick find: ok'); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
