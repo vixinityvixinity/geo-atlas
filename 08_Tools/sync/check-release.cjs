@@ -46,7 +46,7 @@ async function check(browser, mobile) {
     const w = __atlas.world, s = w.state;
     return !location.hash && !s.anim && !s.inertia && w.selected === -1 &&
       Math.abs(w.camera.z - s.fitZ) < 1e-6 &&
-      Math.abs(w.camera.x - ((s.bounds.minX + s.bounds.maxX) / 2 + (s.left || 0) / 2 / w.camera.z)) < 1e-4 && // a docked panel covers the map's left strip: the fit centres on what is left
+      Math.abs(w.camera.x - (s.bounds.minX + s.bounds.maxX) / 2) < 1e-4 &&
       Math.abs(w.camera.y - (s.bounds.minY + s.bounds.maxY) / 2) < 1e-4;
   });
   assert.equal(await page.locator('#sheetToggle').getAttribute('aria-expanded'), 'false');
