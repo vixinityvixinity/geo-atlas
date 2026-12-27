@@ -11,7 +11,7 @@ const release = process.env.ATLAS_RELEASE_DIST;
 const url = pathToFileURL(path.join(release || path.join(__dirname, 'dist'), 'index.html')).href;
 
 const S = () => __atlas.world.state;                       // evaluated in the page
-const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia && s.moving.size === 0; }, null, { timeout: 8000 });
+const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia; }, null, { timeout: 8000 });
 const cam = page => page.evaluate(() => ({ ...__atlas.world.camera }));
 const touch = (cdp, type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1 })) });
 const wait = (page, ms) => page.waitForTimeout(ms);
@@ -88,7 +88,7 @@ async function checkPanLayers(page, cdp, mobile) {
   else await page.mouse.move(x + dx, y);
   await page.waitForFunction(t => {
     const s = __atlas.world.state;
-    return s.drag?.moved && s.drag.n < 0 && s.labelAt > t && !s.raf;
+    return s.drag?.moved && s.labelAt > t && !s.raf;
   }, before.labels, { timeout: 4000 });
   const pan = await page.evaluate(() => ({ ...layerCounts, names: __atlas.world.state.labelRects.length }));
   assert.ok(pan.fills > 2 && pan.lines > 2 && pan.names, 'layers missing during pan');
@@ -136,7 +136,7 @@ async function run(browser, { name, mobile }) {
     await page.mouse.move(cx, cy); await page.mouse.wheel(0, -400); await wait(page, 250); await idle(page);
     assert.ok((await cam(page)).z > z0, name + ': wheel does not zoom in');
     const c1 = await cam(page);
-    const free = await emptySpot(page);                      // a drag that starts on a node moves the node, not the map
+    const free = await emptySpot(page);                      // a drag from empty map (one that starts on a dot is checked below)
     assert.ok(free, name + ': no free spot on the map to drag from');
     await page.mouse.move(free.x, free.y); await page.mouse.down(); await page.mouse.move(free.x + 120, free.y + 40, { steps: 8 }); await page.mouse.up(); await idle(page);
     const c2 = await cam(page);
@@ -213,6 +213,39 @@ async function run(browser, { name, mobile }) {
     await touch(cdp, 'touchCancel', []);
     await idle(page);
     assert.equal(await page.evaluate(() => __atlas.world.state.pointers.size + (__atlas.world.state.drag ? 1 : 0)), 0, name + ': cancel leaves a drag');
+
+    // 6b. A drag that starts on a dot pans the map; the concept stays where it is and is not selected.
+    {
+      const j = await centreOnNode(page, 'G000042'), q = await screenOf(page, j);
+      const before = await cam(page), home = await page.evaluate(j => __atlas.world.worldPosition(j), j);
+      await touch(cdp, 'touchStart', [[q.x, q.y]]);
+      for (let k = 1; k <= 5; k++) { await touch(cdp, 'touchMove', [[q.x - k * 14, q.y]]); await wait(page, 30); }
+      assert.deepEqual(await page.evaluate(j => __atlas.world.worldPosition(j), j), home, name + ': a drag moves the concept');
+      await wait(page, 120);
+      await touch(cdp, 'touchEnd', []);
+      await idle(page);
+      assert.ok((await cam(page)).x > before.x, name + ': a drag from a dot does not pan');
+      assert.equal(await page.evaluate(() => __atlas.world.selected), -1, name + ': a drag selects');
+    }
+
+    // 6c. Two lifts that never reach the page (iPad Safari under load) must not block the map.
+    {
+      await page.evaluate(() => {
+        window.dropLifts = true;
+        for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) window.addEventListener(n, e => { if (window.dropLifts) e.stopImmediatePropagation(); }, true);
+      });
+      for (let k = 0; k < 2; k++) { await touch(cdp, 'touchStart', [[cx, cy]]); await touch(cdp, 'touchEnd', []); await idle(page); }
+      await page.evaluate(() => { window.dropLifts = false; });
+      const before = await cam(page);
+      await touch(cdp, 'touchStart', [[cx, cy]]);
+      for (let k = 1; k <= 5; k++) { await touch(cdp, 'touchMove', [[cx + k * 14, cy]]); await wait(page, 30); }
+      await wait(page, 120);
+      await touch(cdp, 'touchEnd', []);
+      await idle(page);
+      const after = await cam(page);
+      assert.ok(after.x < before.x && Math.abs(after.z - before.z) < 1e-6, name + ': lost lifts block the map');
+      assert.equal(await page.evaluate(() => __atlas.world.state.pointers.size), 0, name + ': lost lifts stay held');
+    }
 
     // 7. Tap selects a concept and opens its details; double tap zooms in; tap on empty space clears.
     const i = await centreOnNode(page, 'G000042'), p = await screenOf(page, i);

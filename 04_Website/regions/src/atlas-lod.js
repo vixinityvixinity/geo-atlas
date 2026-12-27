@@ -27,11 +27,10 @@
       function visit(t) {
         if (t.x > right || t.y > bottom || t.x + t.size < left || t.y + t.size < top) return;
         if (t.ids) {
-          for (const i of t.ids) if (!s.moving.has(i)) add(i);
+          for (const i of t.ids) add(i);
         } else for (const child of t.children) visit(child);
       }
       visit(tree);
-      for (const i of s.moving) add(i);
     }
     function project(midY, radius) {
       const { W, H, cam: { x, y, z }, sx, sy, rad, visible } = s;
@@ -41,7 +40,7 @@
       frame++;
       function add(i) {
         if (stamp[i] === frame) return;
-        const u = hx[i] + s.ox[i], v = hy[i] + s.oy[i];
+        const u = hx[i], v = hy[i];
         if (u < left || v < top || u > right || v > bottom) return;
         stamp[i] = frame;
         sx[i] = (u - x) * z + W / 2;
@@ -50,16 +49,13 @@
         visible.push(i);
       }
       if (z >= .28) query(left, top, right, bottom, add);
-      else {
-        for (const i of anchors) add(i);
-        for (const i of s.moving) add(i);
-      }
+      else for (const i of anchors) add(i);
       for (const i of s.nbr) add(i);
       // Offscreen region anchors can still have their names placed inside the viewport.
       for (const r of s.regions) if (r.depth <= 1 && stamp[r.v] !== frame) {
         const i = r.v;
-        sx[i] = (hx[i] + s.ox[i] - x) * z + W / 2;
-        sy[i] = (hy[i] + s.oy[i] - y) * z + midY;
+        sx[i] = (hx[i] - x) * z + W / 2;
+        sy[i] = (hy[i] - y) * z + midY;
         rad[i] = radius(nodes[i], z);
       }
     }

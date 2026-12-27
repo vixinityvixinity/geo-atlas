@@ -21,7 +21,7 @@ async function capture(browser, dist, phone) {
   async function snapshot(name) {
     await page.waitForFunction(() => {
       const s = __atlas.world.state;
-      return !s.raf && !s.anim && !s.inertia && !s.moving.size && !__atlas.sheet.frame;
+      return !s.raf && !s.anim && !s.inertia && !__atlas.sheet.frame;
     });
     await page.evaluate(() => document.fonts.ready);
     // Wait for Chromium's transient scroll indicator to fade after a list changes.

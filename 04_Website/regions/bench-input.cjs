@@ -72,7 +72,7 @@ async function trial(browser, drag, warm = false) {
     }, replay);
     const idle = () => page.waitForFunction(() => {
       const s = __atlas.world.state;
-      return !s.raf && !s.anim && !s.moving.size && !s.inertia;
+      return !s.raf && !s.anim && !s.inertia;
     });
     await idle();
     if (replay) {
@@ -109,7 +109,7 @@ async function trial(browser, drag, warm = false) {
     await touch('touchStart', 0);
     if (drag) {
       await touch('touchMove', 60);
-      await page.waitForFunction(i => __atlas.world.state.ox[i] > 10, id);
+      await page.waitForFunction(() => __atlas.world.state.drag?.moved);
     }
     await touch('touchEnd');
     await idle();
@@ -127,7 +127,7 @@ async function trial(browser, drag, warm = false) {
     }
     const result = await page.evaluate(({ id, drag }) => {
       const { model, world } = __atlas, s = world.state;
-      if (!s.gpu || s.ox[id] || s.oy[id] || !Number.isFinite(window.dispatchMs)) throw Error('Gesture failed');
+      if (!s.gpu || !Number.isFinite(window.dispatchMs)) throw Error('Gesture failed');
       if (!drag) {
         const indices = model.edges.flatMap((e,k) => e.a === id || e.b === id ? [k] : []);
         const selected = s.nbrEdges.filter(e => e.kind === 'rel').map(e => e.k);
