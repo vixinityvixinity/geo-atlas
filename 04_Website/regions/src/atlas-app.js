@@ -358,7 +358,6 @@ const expandPanel = () => {
   if (!still() && inspector.animate) { const h1 = inspector.offsetHeight; if (h1 > h0 + 2) inspector.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 280, easing: EASE }); }
 };
 function setPanel(title) {
-  sheetToggle.parentNode.querySelector('.sheet-annotate')?.remove();
   expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome();
 }
 function renderBrowse(open = false, headingFocus = false) {
@@ -685,24 +684,6 @@ function attachInk(fig, d) {
     if (fig.isConnected) ink.attach(fig, d, inkHelpers);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
 }
-function sheetAnnotateButton(d, id) {
-  const thumb = document.createElement('span');
-  thumb.innerHTML = d.svg;
-  thumb.inert = true;
-  thumb.className = 'thumb-svg';
-  const launch = button('Annotate', async () => {
-    let ink;
-    try { ink = await loadInk(); }
-    catch { launch.textContent = 'Retry ink'; return; }
-    if (!launch.isConnected) return;
-    sheetDiagram = d.id;
-    ink.open(d, thumb, inkHelpers, id);
-  }, sheetToggle.parentNode, 'sheet-annotate');
-  launch.setAttribute('aria-label', 'Annotate ' + d.title);
-  launch.dataset.diagram = d.id;
-  launch.prepend(thumb);
-  sheetClose.before(launch);
-}
 // View state only. All representations of the same diagram use its own ID.
 const diagramViews = new Map();
 function buildDiagram(d, id, parent, opts) {
@@ -819,9 +800,6 @@ function renderDiagrams(id, parent, win) {
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
     for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
-    // Keep a thumbnail and its action above the scrolling text, even if the
-    // definition fills the sheet. Other figures retain their own controls.
-    if (list.length) sheetAnnotateButton(lifted || list.find(item => item.id === sheetDiagram) || list[0], id);
     const active = parent.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
     if (active) requestAnimationFrame(() => { if (active.isConnected) panel.scrollTop += active.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8; });
     return;
