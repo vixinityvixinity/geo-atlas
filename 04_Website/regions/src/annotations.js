@@ -571,6 +571,12 @@
     const target = { kind: 'diagram', id: d.id };
     const layer = group(fig.querySelector('.zoom-view > svg'), 'ink-overlay');
     targets.set(layer, target);
+    // The sheet header already edits this figure, even when it floats.
+    // Other diagrams in the same concept still need their own action.
+    if (!fig.closest('.diagram-window') && document.querySelector('.sheet-annotate')?.dataset.diagram === d.id) {
+      refresh(layer).catch(() => {});
+      return;
+    }
     const host = fig.closest('.pip') ? fig.querySelector('.zoom-ctl') : fig.querySelector('figcaption');
     const launch = helpers.button('Annotate', () => editor(d, fig.querySelector('.zoom-view'), helpers), host, 'ink-open');
     launch.parentElement.prepend(launch);

@@ -12,7 +12,7 @@ const split = { width: 375, height: 780 };
 (async () => {
   const browser = process.env.ATLAS_WEBKIT === '1' ? await webkit.launch() : await chromium.launch(backend.launch);
   try {
-    const page = await browser.newPage({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width: 1025, height: 768 }, hasTouch: true, reducedMotion: 'reduce' });
     const errors = [], requests = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', req => requests.push(req.url()));
@@ -96,8 +96,18 @@ const split = { width: 375, height: 780 };
       });
       await dialog.locator('.ink-status').getByText(message).waitFor();
     }
+    // Start at the narrowest window layout without first opening the sheet.
+    // Previously a collision with the selected node could suppress the diagram.
+    await page.evaluate(() => __atlas.locate('G003546'));
+    const dw = page.locator('.diagram-window:visible').first();
+    const annotate = page.locator('.sheet-annotate:visible, .ink-open:visible, .thumb-annotate:visible');
+    await dw.locator('.ink-open').first().waitFor();
+    assert.equal(await annotate.count(), 1);
+    const initial = await dw.boundingBox();
+    assert(initial.x + initial.width <= (await page.locator('.concept-window.front').boundingBox()).x);
+    await page.setViewportSize(portrait);
     await open(true);
-    assert(await page.locator('#panelContent .ink-open').first().isVisible());
+    assert.equal(await annotate.count(), 1, 'the pinned action replaces the inline button');
     // A missing release must never eat the next letter. Exercise both a reused
     // pointer ID and a new one, followed by capture loss during the next mark.
     await gesture([
@@ -167,18 +177,19 @@ const split = { width: 375, height: 780 };
     }), '36px zoom button has a 44px touch target');
     await zoomIn.click();
     await page.setViewportSize(landscape);
-    const dw = page.locator('.diagram-window:visible').first();
     await dw.waitFor();
     const windowRect = await dw.boundingBox();
     const conceptRect = await page.locator('.concept-window.front').boundingBox();
     assert(windowRect.width <= 380);
     assert(windowRect.x + windowRect.width <= conceptRect.x || conceptRect.x + conceptRect.width <= windowRect.x);
     await dw.getByRole('button', { name: 'Close diagram' }).click();
+    assert.equal(await annotate.count(), 0, 'a folded thumbnail only reopens the diagram');
     await page.locator('.diagram-thumb').first().click();
     await dw.locator('.ink-stroke').first().waitFor({ state: 'attached' });
     assert.equal(await dw.locator('.zoom-view').first().evaluate(v => v._zoom.s), 1.5);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.locator('.diagram-actions .thumb-annotate').first().tap();
+    assert.equal(await annotate.count(), 1);
+    await dw.locator('.ink-open').first().tap();
     await dialog.locator('.ink-tools:not([inert])').waitFor();
     await page.waitForFunction(() => !document.querySelector('.ink-editor .diagram').style.transform);
     assert.equal(await count(), 2);
@@ -199,6 +210,7 @@ const split = { width: 375, height: 780 };
       await page.locator('#panelContent .diagram.inline .ink-stroke').first().waitFor({ state: 'attached' });
       await page.waitForFunction(() => __atlas.sheet.open && document.querySelector('#panelContent .zoom-view')?._zoom.s === 1.5);
       assert.equal(await page.locator('.concept-window:visible, .diagram-window:visible').count(), 0);
+      assert.equal(await annotate.count(), 1);
       assert((await page.locator('#inspector').boundingBox()).y > size.height * .35);
       assert.equal(await page.evaluate(() => __atlas.world.selected), selected);
       assert(Math.abs(await page.evaluate(() => __atlas.world.camera.z) - zoom) < .01);

@@ -586,17 +586,23 @@ function attachInk(fig, d) {
     if (fig.isConnected) ink.attach(fig, d, inkHelpers);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
 }
-function annotateButton(host, d, thumb) {
+function sheetAnnotateButton(d) {
+  const thumb = document.createElement('span');
+  thumb.innerHTML = d.svg;
+  thumb.inert = true;
+  thumb.className = 'thumb-svg';
   const launch = button('Annotate', async () => {
     let ink;
     try { ink = await loadInk(); }
     catch { launch.textContent = 'Retry ink'; return; }
     if (!launch.isConnected) return;
-    if (mobile.matches) sheetDiagram = d.id;
+    sheetDiagram = d.id;
     ink.open(d, thumb, inkHelpers);
-  }, host, 'thumb-annotate');
+  }, sheetToggle.parentNode, 'sheet-annotate');
   launch.setAttribute('aria-label', 'Annotate ' + d.title);
-  return launch;
+  launch.dataset.diagram = d.id;
+  launch.prepend(thumb);
+  sheetClose.before(launch);
 }
 // View state only. All representations of the same diagram use its own ID.
 const diagramViews = new Map();
@@ -719,40 +725,27 @@ function renderDiagrams(id, parent, win) {
     for (const d of list) { if (d === lifted) dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)); else element('span', 'Diagram', inlineDiagram(d, id, parent), 'media-tag'); }
     // Keep a thumbnail and its action above the scrolling text, even if the
     // definition fills the sheet. Other figures retain their own controls.
-    if (list.length) {
-      const d = lifted || list.find(item => item.id === sheetDiagram) || list[0];
-      const thumb = document.createElement('span');
-      thumb.innerHTML = d.svg;
-      thumb.inert = true;
-      thumb.className = 'thumb-svg';
-      const launch = annotateButton(sheetToggle.parentNode, d, thumb);
-      launch.classList.add('sheet-annotate');
-      launch.dataset.diagram = d.id;
-      launch.prepend(thumb);
-      sheetClose.before(launch);
-    }
+    if (list.length) sheetAnnotateButton(lifted || list.find(item => item.id === sheetDiagram) || list[0]);
     const active = parent.querySelector('figure[data-diagram="' + sheetDiagram + '"]');
     if (active) requestAnimationFrame(() => { if (active.isConnected) panel.scrollTop += active.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8; });
     return;
   }
   if (!win) return;
   const returning = list.some(d => d.id === sheetDiagram);
-  sideDiagram(win, list, id, list.length > 0 && (!win._folded || returning), returning);
+  sideDiagram(win, list, id, !win._folded || returning);
   for (const d of list) {
-    const actions = element('div', '', parent, 'diagram-actions');
     const row = button('', () => {
       win._folded = false;
-      sideDiagram(win, list, id, true, true);
+      sideDiagram(win, list, id, true);
       const figure = win._diagram?.querySelector('figure[data-diagram="' + d.id + '"]');
       if (figure) {
         figure.parentElement.scrollTop = figure.offsetTop - figure.parentElement.offsetTop;
         figure.querySelector('.zoom-view')._zoom.restore();
       }
-    }, actions, 'diagram-thumb');
+    }, parent, 'diagram-thumb');
     row.dataset.diagram = d.id;
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-    element('span', d.title, row);
-    annotateButton(actions, d, t);
+    element('span', d.title, row); element('span', 'Open', row, 'media-tag');
   }
 }
 // Late-content placeholders. They fade in only after 150 ms (CSS), so content that arrives at once never shows one.
@@ -854,7 +847,7 @@ function placeConcept(w, i, width, height) {
   w._sized = false; w.style.width = width + 'px'; w.style.height = height + 'px';
   placeAt(w, b, node);
 }
-function placeDiagram(dw, win, i, width, height, requested) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
+function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
   const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
   const widths = [...new Set([width, Math.min(width, 560), Math.min(width, 320)])].filter(v => v <= a.right - a.left);
   for (const w of widths) {
@@ -869,14 +862,11 @@ function placeDiagram(dw, win, i, width, height, requested) { // adjacent to its
   const gapTo = (l, t, w, h) => Math.hypot(Math.max(0, r.left - (l + w), l - r.right), Math.max(0, r.top - (t + h), t - r.bottom));
   for (const w of widths) { const h = Math.min(height, a.bottom - a.top);
     for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
-  // An explicitly opened diagram must leave its own concept readable.
-  // If the node is in the way, panNodeClear can move it at the current zoom.
-  if (requested) {
-    const beside = cands.filter(c => (c.r <= r.left - g || c.l >= r.right + g) &&
-      c.l >= a.left && c.r <= a.right && c.t >= a.top && c.b <= a.bottom);
-    if (beside.length) return bestRect(beside, a, node, others, null);
-  }
-  return bestRect(cands, a, node, others, null);
+  // Keep the pair together on first open as well as on thumbnail taps.
+  // panNodeClear can move the selected node without changing the zoom.
+  const beside = cands.filter(c => (c.r <= r.left - g || c.l >= r.right + g) &&
+    c.l >= a.left && c.r <= a.right && c.t >= a.top && c.b <= a.bottom);
+  return bestRect(beside.length ? beside : cands, a, node, others, null);
 }
 function openConceptWin(i) {
   let w = conceptWins.get(i);
@@ -919,8 +909,8 @@ function fitDiagramHeight(dw) {
   const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max));
   if (Math.abs(target - dw.offsetHeight) > 1) dw.style.height = target + 'px';
 }
-// The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
-function sideDiagram(win, list, id, open, asked) {
+// Only an explicit fold should leave the concept with just its thumbnail.
+function sideDiagram(win, list, id, open) {
   let dw = win._diagram;
   if (!list.length) { dw?.remove(); win._diagram = null; return; }
   const key = list.map(d => d.id || d.title).join('|');
@@ -935,11 +925,10 @@ function sideDiagram(win, list, id, open, asked) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
     const compact = matchMedia('(any-pointer: coarse)').matches;
-    const preferred = compact ? clamp(innerWidth * .31, 280, 380) : 720;
+    const preferred = compact ? clamp(innerWidth * .31, 320, 380) : 720;
     const width = Math.min(size?.w || preferred, a.right - a.left);
     const height = compact ? Math.min(innerHeight * .55, size?.h || 480) : Math.max(220, Math.min(560, r.height));
-    const spot = placeDiagram(null, win, win._i, width, height, asked);
-    if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
+    const spot = placeDiagram(null, win, win._i, width, height);
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
     button('×', () => foldDiagram(win), bar, 'win-close').setAttribute('aria-label', 'Close diagram');
@@ -961,7 +950,7 @@ function sideDiagram(win, list, id, open, asked) {
     requestAnimationFrame(() => {
       if (!dw.isConnected || dw.hidden || mobile.matches) return;
       fitDiagramHeight(dw); clampInto(dw);
-      if (asked && world.selected === win._i) panNodeClear(win._i);
+      if (world.selected === win._i) panNodeClear(win._i);
       if (active) body.scrollTop = active.offsetTop - body.offsetTop;
       body.querySelectorAll('figure.diagram').forEach(fig => {
         fig.querySelector('.zoom-view')._zoom.restore();

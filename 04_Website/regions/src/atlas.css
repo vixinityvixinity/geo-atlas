@@ -340,11 +340,8 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram.ctl-out { position: relative; }
 .diagram.ctl-out .zoom-ctl { right: 4px; bottom: 4px; }
 .diagram.ctl-out figcaption { padding-right: 92px; min-height: 44px; }
-.diagram-actions { display: flex; align-items: center; gap: 4px; }
-.diagram-actions .diagram-thumb { min-width: 0; overflow-wrap: anywhere; }
-.thumb-annotate { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; flex: none; border-radius: 14px; padding: 0 10px; background: var(--accent); color: var(--paper); font-size: .86rem; font-weight: 600; }
-.thumb-annotate:active { opacity: .75; }
-.sheet-annotate { margin-right: 4px; }
+.sheet-annotate { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; flex: none; border-radius: 14px; padding: 0 10px; margin-right: 4px; background: var(--accent); color: var(--paper); font-size: .86rem; font-weight: 600; }
+.sheet-annotate:active { opacity: .75; }
 .sheet-annotate .thumb-svg { width: 32px; }
 .sheet-annotate .thumb-svg svg { height: 30px; border-radius: 5px; }
 .diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
