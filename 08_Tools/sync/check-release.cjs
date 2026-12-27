@@ -3,6 +3,9 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const fs = require('node:fs');
+const labsArchived = require('../../03_Atlas_Core/data/assets.json')
+  .filter(a => a.kind === 'simulation').every(a => a.status === 'archived');
 
 async function check(browser, mobile) {
   const page = await browser.newPage({
@@ -91,10 +94,18 @@ async function check(browser, mobile) {
     }
   }
   await page.evaluate(() => __atlas.locate('G000015'));
-  await activate(page.getByRole('button', {name: 'Open Dune Wind Lab'}));
-  await page.locator('.lab-window iframe.lab-frame, .lab-card iframe.lab-frame').waitFor({state: 'visible'});
-  await page.frameLocator('iframe.lab-frame').locator('canvas').first().waitFor({state: 'attached'});
-  assert.ok(page.frames().some(f => f.url() === new URL('geolab/dune-wind-lab.html', url).href));
+  if (labsArchived) { // GeoLab V1 (06_GeoLab/ARCHIVED.md): no trace of it on the page or in the package
+    await page.locator(detail + ' .definition').waitFor();
+    assert.equal(await page.locator('#labsTool').isHidden(), true);
+    assert.equal(await page.locator('.lab-tile, .lab-window, .lab-card').count(), 0);
+    assert.doesNotMatch(await page.locator(detail).textContent(), /Dune Wind Lab|GeoLab/);
+    assert.equal(fs.existsSync(path.resolve(process.env.ATLAS_RELEASE_DIST, 'geolab')), false);
+  } else {
+    await activate(page.getByRole('button', {name: 'Open Dune Wind Lab'}));
+    await page.locator('.lab-window iframe.lab-frame, .lab-card iframe.lab-frame').waitFor({state: 'visible'});
+    await page.frameLocator('iframe.lab-frame').locator('canvas').first().waitFor({state: 'attached'});
+    assert.ok(page.frames().some(f => f.url() === new URL('geolab/dune-wind-lab.html', url).href));
+  }
   assert.deepEqual(errors, []);
   await page.close();
   console.log(mobile ? 'Phone PASS' : 'Desktop PASS');

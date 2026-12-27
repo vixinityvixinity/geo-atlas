@@ -170,7 +170,7 @@ def lab_files(site, records):
     labs = read(site / "src/geolab/simulation-assets.json")["assets"]
     launches = {}
     for asset in records["assets"]:
-        if asset["kind"] != "simulation":
+        if asset["kind"] != "simulation" or asset["status"] == "archived":  # GeoLab V1: 06_GeoLab/ARCHIVED.md
             continue
         legacy = asset.get("legacy_target", {}).get("legacy_id")
         nodes = {n.lower() for n in asset.get("nodes", [])}
@@ -180,7 +180,7 @@ def lab_files(site, records):
         if len(entries) != 1 or not re.fullmatch(r"[\w-]+\.html", entries[0]):
             raise ValueError(f"Unresolved GeoLab mapping for {asset['id']}")
         launches[asset["id"]] = "geolab/" + entries[0]
-    if not launches:
+    if not launches and not any(a.get("status") == "archived" for a in records["assets"]):
         raise ValueError("Missing GeoLab integration")
     return launches
 
