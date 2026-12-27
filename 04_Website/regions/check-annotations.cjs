@@ -306,7 +306,8 @@ const split = { width: 375, height: 780 };
       await page.waitForFunction(() => __atlas.sheet.open && document.querySelector('#panelContent .zoom-view')?._zoom.s === 1.5);
       assert.equal(await page.locator('.concept-window:visible, .diagram-window:visible').count(), 0);
       assert.equal(await annotate.count(), 1);
-      assert((await page.locator('#inspector').boundingBox()).y > size.height * .35);
+      // The sheet moves on the resize event, which can land after the checks above (already true at the old size).
+      await page.waitForFunction(h => document.getElementById('inspector').getBoundingClientRect().y > h * .35, size.height);
       assert.equal(await page.evaluate(() => __atlas.world.selected), selected);
       assert(Math.abs(await page.evaluate(() => __atlas.world.camera.z) - zoom) < .01);
     }
