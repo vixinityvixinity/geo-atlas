@@ -332,10 +332,28 @@ const collapsePanel = () => {
   if (mobile.matches) return;
   if (!$('search')) { foldedFromBrowse = true; openSearch(true); }
   if (inspector.classList.contains('collapsed')) return;
+  const h0 = inspector.offsetHeight;
+  inspector.getAnimations().forEach(a => a.cancel());
   inspector.classList.add('collapsed');
+  inspector._h = inspector.offsetHeight; // the resting height; a running animation changes what getBoundingClientRect reports
+  settleColumn(h0);
   world.resize(); // the map is wider now: the camera and the new windows should see that at once, not a frame later
 };
-const expandPanel = () => inspector.classList.remove('collapsed');
+// The column is one object: Browse's tall card eases down to the search bar while the new content fades in, instead of snapping.
+// Motion rules (Emil: discrete transition, strong ease-out under 300 ms; Apple: nothing jumps, reduced motion keeps only opacity).
+const EASE = 'cubic-bezier(.23, 1, .32, 1)', still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function settleColumn(h0) {
+  if (still() || !inspector.animate || !h0) return;
+  const h1 = inspector.offsetHeight;
+  if (h1 < h0 - 2) inspector.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 280, easing: EASE });
+  panelContent.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+}
+const expandPanel = () => {
+  if (!inspector.classList.contains('collapsed')) return;
+  const h0 = inspector.offsetHeight;
+  inspector.classList.remove('collapsed');
+  if (!still() && inspector.animate) { const h1 = inspector.offsetHeight; if (h1 > h0 + 2) inspector.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 280, easing: EASE }); }
+};
 function setPanel(title) { expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   foldedFromBrowse = false;
@@ -357,9 +375,25 @@ function renderBrowse(open = false, headingFocus = false) {
       () => leaf ? locate(i) : focusOn(i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '', next: !leaf });
   });
   if (!f) renderSettings();
+  fitBrowse(f ? null : list);
   if (open) setSheet(true);
   if (headingFocus) h.focus({ preventScroll: true });
 }
+// Desktop: the top level of Browse is only as tall as its list of main branches, plus a peek of the next section so it reads as scrollable.
+function fitBrowse(list) {
+  inspector.style.removeProperty('--browse-h'); inspector.classList.remove('more');
+  if (mobile.matches) return;
+  if (!list) { requestAnimationFrame(scrollCue); return; }
+  const measure = () => {
+    if (!list || !list.isConnected) return;
+    const top = inspector.getBoundingClientRect().top, panelRect = panel.getBoundingClientRect(), bottom = list.getBoundingClientRect().bottom;
+    inspector.style.setProperty('--browse-h', Math.ceil(bottom - top + 52 + (inspector.getBoundingClientRect().bottom - panelRect.bottom)) + 'px');
+    scrollCue();
+  };
+  measure(); requestAnimationFrame(measure);
+}
+const scrollCue = () => inspector.classList.toggle('more', panel.scrollTop + panel.clientHeight < panel.scrollHeight - 6);
+panel.addEventListener('scroll', scrollCue, { passive: true });
 function focusOn(i) {
   focus = i < 0 ? -1 : i; renderBrowse(true, false);
   if (focus < 0) world.fit(); else world.fitNodes(subtreeOf(focus));
@@ -804,6 +838,20 @@ function placeDiagram(dw, win, i, width, height) { // adjacent to its concept wi
     for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
   return bestRect(cands, a, node, others, null);
 }
+// The first concept opens where Browse was: same column, same width, directly under the search bar the column folded to.
+// It fades up from just below (the list it replaces is already gone), so the column reads as one thing changing content.
+// Later concepts keep the free-spot placement; a window the reader has moved is never pulled back.
+function slotInColumn(w, width) {
+  if (conceptWins.size || mobile.matches || !inspector.offsetWidth) return false;
+  const r = inspector.getBoundingClientRect(), st = $('stage').getBoundingClientRect(), a = freeArea();
+  const t = r.top + (inspector._h || r.height) + 8, h = Math.min(a.bottom - t, 720);
+  if (h < 240) return false;
+  w._sized = false; w.style.width = r.width + 'px'; w.style.height = h + 'px';
+  Object.assign(w.style, { left: (r.left - st.left) + 'px', top: (t - st.top) + 'px', right: 'auto' });
+  w._pos = null; w.style.translate = '';
+  if (!still() && w.animate) w.animate([{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: EASE });
+  return true;
+}
 function openConceptWin(i) {
   let w = conceptWins.get(i);
   if (!w) {
@@ -815,7 +863,7 @@ function openConceptWin(i) {
     w._body = element('div', '', w, 'concept-body'); w._i = i;
     const a = freeArea(), size = loadPref('tgeo.size.concept');
     const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
-    placeConcept(w, i, width, height);
+    if (!slotInColumn(w, width)) placeConcept(w, i, width, height);
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
     makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
