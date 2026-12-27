@@ -5,6 +5,10 @@ Writes 03_Atlas_Core/text_links/description-links.json:
 Offsets index description.en as stored, so the sourced text is never altered. These links are reading aids only;
 they are separate from the typed relationships in Core. Rules:
   * longest match first, first mention of each target only, never the concept itself;
+  * whole terms only: a link never starts or ends inside a hyphenated word, and hyphenation does not matter
+    ("non-renewable resources" is Nonrenewable resource, not "renewable resources");
+  * a shared last word counts as a mention: in "renewable or non-renewable resources", "renewable" links too;
+  * provisional search synonyms (ingestion/aliases/alias-provenance.json) are not used for links;
   * a name that fits one concept is linked when it has two or more words, or when the target is near the source
     (a typed relationship within two steps, or the same or a sibling heading);
   * a name that fits several concepts is linked only when exactly one of them is near the source;
@@ -19,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "03_Atlas_Core" / "data"
 OUT = ROOT / "03_Atlas_Core" / "text_links" / "description-links.json"
 SCHEMA = "tgeo-text-links-0.1"
+SYNONYMS = ROOT / "03_Atlas_Core" / "ingestion" / "aliases" / "alias-provenance.json"
+PREFIXES = r"(non|semi|sub|inter|anti|post|pre|multi|micro|macro)"
 MIN_LEN = 4
 # Words that name a concept but are ordinary English elsewhere: linked only when near, never as a loose match.
 HOPS = 2
@@ -32,10 +38,10 @@ def text_hash(text):
     return format(zlib.crc32(text.encode("utf-8")), "08x")
 
 
-def names_of(concept):
+def names_of(concept, synonyms=frozenset()):
     out = set()
     label = (concept.get("label") or {}).get("en") or ""
-    for raw in [label] + list(concept.get("aliases") or []):
+    for raw in [label] + [a for a in concept.get("aliases") or [] if (concept["id"], a.lower()) not in synonyms]:
         raw = re.sub(r"\s*\([^)]*\)", "", raw).strip()
         if not raw or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '\-/]*", raw) or len(raw) < MIN_LEN:
             continue
@@ -71,39 +77,92 @@ def near_set(src, adj, siblings):
     return (seen | siblings.get(src, set())) - {src}
 
 
+def key_of(term):
+    return re.sub(r"[ \-]", "", term.lower())
+
+
+def plurals(name):
+    out = [name, name + "s", name + "es"]
+    if re.search(r"[^aeiou]y$", name):
+        out.append(name[:-1] + "ies")
+    return out
+
+
+def pattern_of(name):
+    """The name as a regex: a space may be a hyphen, a hyphen (or a prefix join) may be absent."""
+    parts = re.split(r"([ \-])", re.sub(r"\b" + PREFIXES + r"(?=[a-z]{3})", r"\1-", name))
+    return "".join("[ -]" if p == " " else "[ -]?" if p == "-" else re.escape(p) for p in parts)
+
+
+def matcher(concepts, synonyms=frozenset()):
+    """-> (regex over every name, matched key -> target ids, matched key -> name)"""
+    by_key, name_of, forms = defaultdict(set), {}, set()
+    for c in concepts:
+        for n in names_of(c, synonyms):
+            for form in plurals(n):
+                by_key[key_of(form)].add(c["id"]); name_of.setdefault(key_of(form), n); forms.add(form)
+    alternatives = "|".join(pattern_of(f) for f in sorted(forms, key=lambda f: (-len(f), f)))
+    # a hyphen joins a word, so a term may neither start after one nor stop before one
+    pattern = re.compile(r"(?<![A-Za-z0-9])(?<![A-Za-z0-9]-)(?:" + alternatives + r")(?![A-Za-z0-9]|-[A-Za-z0-9])", re.I)
+    return pattern, by_key, name_of
+
+
+def shared_head(text, start, term, by_key):
+    """Earlier items of "A or B head" / "A, B and C head" that stand for "A head": [(start, end, key)]."""
+    words = term.split()
+    out = []
+    if len(words) < 2:
+        return out
+    head, at, joiner = words[-1], start, r"(?:,? and |,? or | and/or )"
+    while True:
+        m = re.search(r"(?<![A-Za-z0-9-])([A-Za-z][A-Za-z-]+)" + joiner + "$", text[:at])
+        # "climate and climate change" is not a shared word: the earlier item stands on its own
+        if not m or m.group(1).lower() == words[0].lower() or key_of(m.group(1) + head) not in by_key:
+            return out
+        out.append((m.start(1), m.end(1), key_of(m.group(1) + head)))
+        at, joiner = m.start(1), ", "
+
+
+def find_links(cid, text, pattern, by_key, name_of, near):
+    spans = []  # (start, end, key); shared-head items win over a looser one-word match on the same letters
+    heads = []
+    for m in pattern.finditer(text):
+        key = key_of(m.group(0))
+        spans.append((m.start(), m.end(), key))
+        heads += shared_head(text, m.start(), m.group(0), by_key)
+    spans = heads + [x for x in spans if not any(x[0] < e and s < x[1] for s, e, _ in heads)]
+    used, found, last = {cid}, [], 0
+    for start, end, key in sorted(spans):
+        targets = by_key[key] - {cid}
+        if start < last or not targets:
+            continue
+        close = targets & near
+        if len(targets) == 1:
+            t = next(iter(targets))
+            shared = (start, end, key) in heads
+            if not (shared or " " in name_of[key] or "-" in name_of[key] or t in near):
+                continue
+        elif len(close) == 1:
+            t = next(iter(close))
+        else:
+            continue
+        if t in used:
+            continue
+        used.add(t); found.append([start, end, t]); last = end
+    return found
+
+
 def build():
     concepts = load("concepts"); rel = load("relationships"); heads = load("headings")
     adj, sib = neighbourhood(concepts, rel, heads)
-    by_name = defaultdict(set)
-    for c in concepts:
-        for n in names_of(c):
-            by_name[n].add(c["id"])
-    # longest names first; one alternation regex over all names
-    names = sorted(by_name, key=lambda n: (-len(n), n))
-    pattern = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(re.escape(n) for n in names) + r")(?:s|es)?(?![A-Za-z0-9])", re.I)
+    synonyms = {(a["concept"], a["alias"].lower()) for a in json.loads(SYNONYMS.read_text(encoding="utf-8"))["aliases"]}
+    pattern, by_key, name_of = matcher(concepts, synonyms)
     links = {}
     for c in concepts:
         text = (c.get("description") or {}).get("en")
         if not text:
             continue
-        near = near_set(c["id"], adj, sib)
-        taken, used, found = [], {c["id"]}, []
-        for m in pattern.finditer(text):
-            name = m.group(1).lower(); targets = by_name[name] - {c["id"]}
-            if not targets:
-                continue
-            close = targets & near
-            if len(targets) == 1:
-                t = next(iter(targets))
-                if not (" " in name or "-" in name or t in near):
-                    continue
-            elif len(close) == 1:
-                t = next(iter(close))
-            else:
-                continue
-            if t in used:
-                continue
-            used.add(t); found.append([m.start(), m.end(), t])
+        found = find_links(c["id"], text, pattern, by_key, name_of, near_set(c["id"], adj, sib))
         if found:
             links[c["id"]] = {"h": text_hash(text), "l": found}
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -121,6 +180,7 @@ def check():
         last = -1
         for s, e, t in v["l"]:
             assert s >= last and e <= len(text) and t in concepts and t != cid, (cid, s, e, t)
+            assert not re.search(r"[A-Za-z0-9]-?$", text[:s]) and not re.match(r"-?[A-Za-z0-9]", text[e:]), f"{cid}: partial term {text[s:e]!r}"
             last = e
     print("ok", len(data["links"]))
 
