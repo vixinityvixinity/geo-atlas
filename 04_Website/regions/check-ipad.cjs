@@ -114,6 +114,8 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       let best = null, far = 30;
       for (let y = 90; y < innerHeight - 90; y += 12) for (let x = 340; x < innerWidth - 30; x += 12) {
         if (document.elementFromPoint(x, y) !== c) continue;
+        const box = c.getBoundingClientRect(), px = x - box.x, py = y - box.y; // a drawn name is a tap target too, and names differ with the fonts
+        if (w.state.labelRects.some(r => px > r.x0 - 12 && px < r.x1 + 12 && py > r.y0 - 12 && py < r.y1 + 12)) continue;
         const d = Math.min(...nodes.map(p => Math.hypot(p.x - x, p.y - y)));
         if (d > far) { far = d; best = { x, y }; }
       }
