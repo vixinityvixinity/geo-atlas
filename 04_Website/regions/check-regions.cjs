@@ -23,6 +23,7 @@ const views = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { vi
       if (vn === 'desktop') { await page.mouse.move(box.x + 500, box.y + 400); await page.mouse.wheel(0, -400); await page.mouse.down(); await page.mouse.move(box.x + 400, box.y + 350, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(500); interact = await page.evaluate(() => window.__atlas.world.camera.z.toFixed(2)); }
       out[[name, vn, key].join('|')] = { readyMs, nodes: m.base.nodes, regions: m.base.regions, labels: m.base.labels, labelOverlaps: m.base.labelOverlaps, labelsUnderControls: m.base.labelsUnderControls, drawP95: m.bench.drawMsP95, frameP95: m.bench.frameMsP95, zoomAfterInteraction: interact, errors: errors.length };
       if (errors.length) fails.push(name + ' ' + vn + ' ' + key + ': ' + errors[0]);
+      if (name === 'regions' && m.base.clippedOutline) fails.push('regions ' + vn + ' ' + key + ': ' + m.base.clippedOutline + ' outline points outside the cached map bitmap');
       if (name === 'regions' && (m.base.labelOverlaps || m.base.labelsUnderControls)) fails.push('regions ' + vn + ' ' + key + ': label overlaps ' + m.base.labelOverlaps + ', under controls ' + m.base.labelsUnderControls);
       if (process.env.ATLAS_SHOTS && key === 'staged') await page.screenshot({ path: path.join(process.env.ATLAS_SHOTS, name + '-' + vn + '.png') });
     } catch (e) { out[[name, vn, key].join('|')] = { error: String(e).slice(0, 160) }; if (name === 'regions') fails.push('regions ' + vn + ' ' + key + ': ' + String(e).slice(0, 120)); }

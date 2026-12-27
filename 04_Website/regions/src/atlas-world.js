@@ -99,7 +99,7 @@
       const grow = (x, y) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); };
       for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
       for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
-      S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
+      S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 }; S.cacheBox = null;
       if (S.gpu) S.lod = root.AtlasLOD.create(S);
       if (S.firstBase) {
         // The bitmap already contains every dot. Branch labels only need
@@ -112,7 +112,7 @@
     function setRegions(regions) {
       S.regions = (regions || []).map(r => ({ ...r, size: Math.sqrt(Math.max(1, areaOf(r.coarse))) }))
         .sort((a, b) => a.depth - b.depth);
-      S.regionOf = new Map(S.regions.map(r => [r.v, r]));
+      S.regionOf = new Map(S.regions.map(r => [r.v, r])); S.cacheBox = null;
     }
     function trail(loops) {
       const p = new Path2D();
@@ -159,7 +159,7 @@
       S.ground?.layer.remove();
       S.ground = null;
       S.overview?.layer.remove();
-      S.overview = null;
+      S.overview = null; S.cacheBox = null;
       const map = new Map(); S.tint = [];
       const nodes = S.model.nodes, top = new Int32Array(S.N).fill(-1), kids = new Map();
       for (let i = 0; i < S.N; i++) { let v = i, g = 0; while (v >= 0 && nodes[v].depth > 1 && g++ < 80) v = nodes[v].parent; top[i] = v >= 0 && nodes[v].depth === 1 ? v : -1; }
@@ -532,10 +532,20 @@
     // The texture resolution may be much lower than its display zoom. Bake
     // detail through the whole cached range so motion never drops a layer.
     const cacheZoom = 0.65;
+    // The bitmap must cover everything the outlines paint, not just the node dots:
+    // territory fills reach past the outermost concepts, and a bitmap cut at the
+    // dots' extent clips them along one straight line. S.bounds stays the dots'
+    // extent for fitting and camera limits.
+    function cacheBox() {
+      const b = S.bounds;
+      let { minX, maxX, minY, maxY } = b;
+      for (const r of S.regions) { const x = r.box; if (!x) continue; minX = Math.min(minX, x[0]); minY = Math.min(minY, x[1]); maxX = Math.max(maxX, x[2]); maxY = Math.max(maxY, x[3]); }
+      return { minX: minX - 4, maxX: maxX + 4, minY: minY - 4, maxY: maxY + 4 };
+    }
     function overview(ground = false) {
       const key = ground ? 'ground' : 'overview';
       if (S[key]) return S[key];
-      const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
+      const b = S.cacheBox ||= cacheBox(), w = b.maxX - b.minX, h = b.maxY - b.minY;
       const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
@@ -635,7 +645,7 @@
       const inMotion = S.inMotion = !!(S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging) && !still;
       // The cached ground is a low-resolution bitmap; past a 2.5x upscale its outlines turn to blur,
       // so deeper moving views use a sharp bitmap of the area around the screen instead.
-      const sharp = S.bounds && z / Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(S.bounds.maxX - S.bounds.minX, S.bounds.maxY - S.bounds.minY)) <= 2.5;
+      const cb0 = S.bounds && (S.cacheBox ||= cacheBox()), sharp = cb0 && z / Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(cb0.maxX - cb0.minX, cb0.maxY - cb0.minY)) <= 2.5;
       const useGround = S.gpu && N >= 1000 && (z < .15 || (inMotion && dt < 1000 && sharp));
       const useNearby = S.gpu && !useGround && !still && N >= 1000 && inMotion && dt < 1000;
       if (S.nearby && !useNearby && !S.nearby.layer.hidden) S.nearby.layer.hidden = true;
@@ -654,7 +664,7 @@
         const { layer, z: scale } = overview(!!useGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
-        const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
+        const cb = S.cacheBox ||= cacheBox(), left = hw + (cb.minX - cx) * z, top = hh + (cb.minY - cy) * z;
         layer.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) scale(' + z / scale + ')';
         tp1 = performance.now();
         if (useGround) {
@@ -957,7 +967,10 @@
       for (let a = 0; a < L.length; a++) { for (let b = a + 1; b < L.length; b++) if (hits(L[a], L[b])) overlaps++; if (S.reserved.some(r => hits(L[a], r))) under++; if (L[a].x0 < 0 || L[a].x1 > S.W) cut++; }
       for (const r of L) if (r.kind === 2) for (const i of vis) if (i !== r.i && S.sx[i] > r.x0 && S.sx[i] < r.x1 && S.sy[i] > r.y0 && S.sy[i] < r.y1) { covers++; break; }
       const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0, pct = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * p))] : 0; }, f = v => +v.toFixed(2);
-      return { nodes: S.N, visibleNodes, labelCandidates: vis.length, labels: L.length, branchNames: L.filter(r => r.kind === 0).length, subjectNames: L.filter(r => r.kind === 1).length, labelOverlaps: overlaps, labelsUnderControls: under, labelsOffEdge: cut, conceptLabelsCoveringDots: covers, closePairs12px: close12, overlappingDots: overlapDots, indistinctTapTargets: indistinct, regions: S.regions.length,
+      // Outline vertices the cached bitmap would cut off (must be 0).
+      let clipped = 0;
+      { const cb = S.cacheBox ||= cacheBox(); for (const r of S.regions) for (const loops of [r.outer, r.coarse]) for (const l of loops || []) for (let k = 0; k < l.length; k += 2) if (l[k] < cb.minX || l[k] > cb.maxX || l[k + 1] < cb.minY || l[k + 1] > cb.maxY) clipped++; }
+      return { clippedOutline: clipped, nodes: S.N, visibleNodes, labelCandidates: vis.length, labels: L.length, branchNames: L.filter(r => r.kind === 0).length, subjectNames: L.filter(r => r.kind === 1).length, labelOverlaps: overlaps, labelsUnderControls: under, labelsOffEdge: cut, conceptLabelsCoveringDots: covers, closePairs12px: close12, overlappingDots: overlapDots, indistinctTapTargets: indistinct, regions: S.regions.length,
         zoom: +S.cam.z.toFixed(3), W: S.W, H: S.H, drawMsAvg: f(avg(S.drawMs)), drawMsP95: f(pct(S.drawMs, 0.95)), frameMsAvg: f(avg(S.frameMs)), frameMsP95: f(pct(S.frameMs, 0.95)), profileMs: S.prof ? { territoriesAndLines: f(S.prof.under), concepts: f(S.prof.nodes), names: f(S.prof.labels) } : null };
     }
     // Scripted camera sweep: pan across the world and zoom in and out, measuring real frames.
@@ -984,13 +997,17 @@
         const sameGround = S.ground && regions.filter(r => r.depth < 2).length ===
           S.regions.filter(r => r.depth < 2).length &&
           regions.every(r => r.depth >= 2 || S.regionOf.get(r.v)?.coarse === r.coarse);
+        // A kept ground bitmap was drawn into the old box; keep using that box with it.
+        const box = sameGround ? S.cacheBox : null;
         setRegions(regions);
+        if (box) S.cacheBox = box;
         dropNearby();
         S.labelKey = '';
         // An early gesture may have populated the cache before contours arrived.
         S.overview?.layer.remove();
         S.overview = null;
         if (!sameGround) {
+          S.cacheBox = null;
           S.ground?.layer.remove();
           S.ground = null;
         }
