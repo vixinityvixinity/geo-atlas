@@ -53,6 +53,7 @@ let sources, categories;
 function prepareInspector() {
   const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}'); // release build: asset id -> lab file
   for (const asset of original.assets || []) {
+    if (asset.status === 'archived') continue; // e.g. GeoLab V1: kept in Core, not shown
     const file = packagedLabs[asset.id];
     const a = file ? { ...asset, file, status: 'integrated' } : asset;
     for (const id of a.nodes) {
