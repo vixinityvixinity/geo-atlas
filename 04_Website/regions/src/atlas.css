@@ -357,6 +357,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .inspector > .search-pill kbd { margin-left: auto; }
 .inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
 @media (min-width: 780px) {
+  :root { --panel-w: clamp(300px, 34vw, 392px); } /* iPad portrait (about 820px) gets a 300px column instead of 392px; wide screens are unchanged */
   /* The map fills the whole stage; the docked Browse panel floats over its left edge (the camera, fit and fly-to treat that strip as covered). */
   .workspace:not(.floating) { grid-template-columns: minmax(0, 1fr); }
   .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; justify-self: start; z-index: 6; width: var(--panel-w); margin: .75rem 0 .75rem .75rem; }
