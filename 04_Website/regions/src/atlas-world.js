@@ -212,7 +212,8 @@
       const z = Math.min((S.W - S.left - pad * 2) / bw, (S.H - S.top - S.inset - pad * 2) / bh);
       return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, z };
     }
-    const zMin = () => S.fitZ * 0.7, zMax = () => 3.4;
+    // The outline view sets names into the space around each concept, so it may zoom in further to read them.
+    const zMin = () => S.fitZ * 0.7, zMax = () => S.outline ? 5 : 3.4;
     function fit(opts = {}) {
       if (!S.bounds) return;
       const v = viewFor(S.bounds);
@@ -348,6 +349,8 @@
       S.frames++;
       S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
+      S.outline?.follow();
+      emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
     }
 
     // ---------- text ----------
@@ -402,7 +405,7 @@
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
       S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
-      for (const q of ['.map-tools', '.reset-position', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
+      for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
     // Returns false when a time budget (ms) ran out before the names were measured.
@@ -858,6 +861,18 @@
       if (!dropped) return;
       S.gesture = null; S.drag = null; clearTimeout(S.hold); S.labelKey = ''; settleLimits(); invalidate();
     }
+    // For a layer that takes the pen over the map: stop any motion and drop contacts already down (a resting palm),
+    // or take over a contact that layer had been using, so a second finger can still pinch.
+    function grab() { release(); S.anim = null; S.inertia = null; S.vel.x = S.vel.y = S.vel.z = 0; }
+    function hush() { clearTimeout(S.hold); if (S.drag) S.drag.held = true; }
+    // A click that layer received but did not mean as ink: open the concept under it, if there is one.
+    function pick(e) {
+      const p = pos(e), i = hitTest(p.x, p.y, e.pointerType === 'touch' ? 22 : 12).i;
+      if (S.outline) { S.outline.tap(p, e.pointerType); return true; }
+      if (i >= 0) select(i);
+      return i >= 0;
+    }
+    function adopt(e) { const p = { ...pos(e), type: e.pointerType }; S.pointers.set(e.pointerId, p); S.drag = { id: e.pointerId, hit: -1, start: p, last: p, moved: true, samples: [] }; }
     if (!background) {
       addEventListener('blur', () => release());
       addEventListener('pagehide', () => release());
@@ -878,13 +893,13 @@
       samples(S.drag.samples, p.x, p.y, e.timeStamp);
       // Pen or finger held still on empty map: ask the app for quick find at that spot (nothing is selected or deselected).
       clearTimeout(S.hold);
-      if (hit.i < 0 && !hit.label) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
+      if (S.outline || (hit.i < 0 && !hit.label)) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
       invalidate();
     });
     canvas.addEventListener('pointermove', e => {
       const p = pos(e);
       if (!S.pointers.has(e.pointerId)) { // hover (mouse)
-        if (e.pointerType === 'mouse') { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
+        if (e.pointerType === 'mouse' && !S.outline) { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
         return;
       }
       S.pointers.set(e.pointerId, Object.assign(p, { type: e.pointerType }));
@@ -894,7 +909,7 @@
       }
       const d = S.drag; if (!d || d.id !== e.pointerId) return;
       const dx = p.x - d.last.x, dy = p.y - d.last.y;
-      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; }
+      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > (e.pointerType === 'touch' ? 12 : e.pointerType === 'pen' ? 10 : 6)) { d.moved = true; }
       if (d.moved) clearTimeout(S.hold);
       samples(d.samples, p.x, p.y, e.timeStamp);
       if (d.moved) {
@@ -916,11 +931,12 @@
       if (!cancel && !d.moved && !d.held) {
         const now = performance.now();
         if (S.lastTap && now - S.lastTap.t < 320 && Math.hypot(S.lastTap.x - d.start.x, S.lastTap.y - d.start.y) < 24) { // double tap: zoom in at point
-          S.lastTap = null; const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
+          S.lastTap = null; S.outline?.takeBack(); const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
         } else {
           S.lastTap = { t: now, x: d.start.x, y: d.start.y };
+          if (S.outline) S.outline.tap(d.start, e.pointerType);
           // Several dots under one finger in a far view: move closer instead of guessing.
-          if (d.hit >= 0 && !d.label && d.many > 1 && S.cam.z < 0.75 && e.pointerType === 'touch') { const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.4) }); }
+          else if (d.hit >= 0 && !d.label && d.many > 1 && S.cam.z < 0.75 && e.pointerType === 'touch') { const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.4) }); }
           else if (d.hit >= 0) select(d.hit);
           else if (S.sel >= 0) select(-1);
         }
@@ -979,6 +995,7 @@
     }
 
     return {
+      grab, adopt, hush, pick, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
       relationships: i => adjacency().relationships(i),
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU

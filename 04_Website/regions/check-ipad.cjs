@@ -58,12 +58,10 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       await shot(page, name + '-browse');
       await locate(page, A);
       await sheetMode(page, size, A);
-      const launch = page.locator('#panelContent .diagram.inline .ink-open').first();
-      await launch.scrollIntoViewIfNeeded();
-      const [fig, view, btn] = await Promise.all([page.locator('#panelContent .diagram.inline').first(),
-        page.locator('#panelContent .diagram.inline .zoom-view').first(), launch].map(l => l.boundingBox()));
-      assert(Math.abs(view.x - fig.x) < 1 && Math.abs(btn.x - fig.x) < 1, 'diagram and Annotate are left aligned');
-      assert(btn.y >= view.y + view.height && btn.y - view.y - view.height < 24, 'Annotate sits right under the diagram');
+      const inline = page.locator('#panelContent .diagram.inline').first();
+      await inline.locator('.zoom-view').scrollIntoViewIfNeeded();
+      const [fig, view] = await Promise.all([inline, inline.locator('.zoom-view')].map(l => l.boundingBox()));
+      assert(Math.abs(view.x - fig.x) < 1, 'diagram is left aligned');
       await page.locator('#inspector .panel').evaluate(el => { el.scrollTop = 0; });
       await shot(page, name + '-concept');
       // Drag to full height; the next concept comes back to half height and replaces the content.
@@ -92,7 +90,6 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     assert.equal(s.selected, A); assert(Math.abs(s.z - z) < .01, 'zoom kept');
     assert.equal(s.w, 244, 'narrow column'); assert.equal((await cw.boundingBox()).width, 300);
     assert(s.node.x > 0 && s.node.x < landscape.width && s.node.y > 0 && s.node.y < landscape.height, 'concept on screen');
-    assert(await inView(dw.locator('.ink-open').first()), 'Annotate needs no scrolling in landscape');
     await shot(page, 'landscape-diagram');
     await page.setViewportSize(portrait); await settle(page);
     await sheetMode(page, portrait, A);
@@ -100,6 +97,35 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     await shot(page, 'portrait-after-rotation');
     await page.locator('.sheet-close').tap(); await settle(page);
     await sheetMode(page, portrait, B); // the reading history survived both rotations
+    await page.context().close();
+
+    // A finger never lands perfectly still: a tap that wanders a few pixels is still a tap.
+    page = await start(landscape);
+    await locate(page, B);
+    const cdp = await page.context().newCDPSession(page);
+    const finger = async (x, y, dx, dy) => {
+      const send = (type, px, py) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 1 }] });
+      await send('touchStart', x, y); for (let k = 1; k <= 4; k++) await send('touchMove', x + dx * k / 4, y + dy * k / 4); await send('touchEnd');
+      await settle(page);
+    };
+    const resetAt = async () => { const r = await page.locator('#reset').boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+    const home = await resetAt();
+    await finger(home.x, home.y, -60, -40); // even a long slide never carries a button off under a finger
+    assert.deepEqual(await resetAt(), home, 'a finger moved the Reset button');
+    await locate(page, B); await page.evaluate(() => __atlas.world.select(-1)); await settle(page);
+    const dot = await page.evaluate(id => { const w = __atlas.world, i = __atlas.model.nodes.findIndex(n => n.id === id), p = w.position(i), r = document.querySelector('#stage canvas').getBoundingClientRect(); return { x: p.x + r.x, y: p.y + r.y }; }, B);
+    const before = await page.evaluate(() => ({ ...__atlas.world.camera }));
+    await finger(dot.x, dot.y, 7, 6);
+    assert.equal((await state(page)).selected, B, 'a slightly wandering tap selects the concept');
+    assert(Math.abs((await page.evaluate(() => __atlas.world.camera.z)) - before.z) < .01);
+    // Only reading text can be selected: a held finger or a drag never turns the controls or the whole screen blue.
+    await locate(page, A);
+    const selectable = sel => page.locator(sel).first().evaluate(el => getComputedStyle(el).userSelect);
+    for (const s of ['body', '#reset', '.concept-window.front > header', '.concept-window.front summary']) assert.equal(await selectable(s), 'none', s);
+    assert.equal(await selectable('.concept-window.front .definition'), 'text');
+    await page.keyboard.press('Control+a');
+    const picked = await page.evaluate(() => String(getSelection()));
+    assert(!/Reset position/.test(picked), 'select all reaches the controls');
     await page.context().close();
 
     page = await start(landscape);

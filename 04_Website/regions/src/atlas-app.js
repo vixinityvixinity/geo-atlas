@@ -655,20 +655,7 @@ function fitParts(fig) {
   }
 }
 let annotationLoader;
-// Read the same overview as the inspector, without navigating away from the editor.
-async function showInkText(id, title, body) {
-  const n = model.nodes[model.index.get(id)];
-  if (!n) { body.textContent = 'Concept unavailable.'; return; }
-  title.textContent = en(n);
-  if (!evidenceReady(id)) {
-    body.textContent = 'Loading text…';
-    await loadEvidence(id);
-    body.replaceChildren();
-  }
-  showArticle(id, body);
-  showDefinition(n.concept || {}, body, false);
-}
-const inkHelpers = { zoomable, element, button, spring, sample, velocity, showInkText };
+const inkHelpers = { element, button };
 function loadInk() {
   // Classic script also works for the file:// preview. Share one request across figures.
   annotationLoader ||= new Promise((resolve, reject) => {
@@ -680,9 +667,41 @@ function loadInk() {
   });
   return annotationLoader;
 }
+// Notes written on the map share the diagram ink file and store. It loads when the reader first writes, or at
+// idle when this device already has notes, so it stays off the startup path.
+function startNotes() {
+  const open = element('button', '', document.querySelector('.map-tools'), 'note-tool glass');
+  open.type = 'button'; open.title = 'Annotate'; open.setAttribute('aria-label', 'Annotate');
+  open.innerHTML = '<svg class="check" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="pen" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
+  // A full-height phone sheet covers the corner buttons, so it carries its own pen.
+  const inSheet = open.cloneNode(true); inSheet.classList.add('in-sheet'); $('inspector').append(inSheet);
+  const launch = [open, inSheet];
+  let notes;
+  const load = () => notes ||= loadInk().then(ink => ink.map({
+    ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch
+  })).catch(error => { notes = null; throw error; });
+  api.reloadNotes = () => load().then(n => n.reload());
+  for (const btn of launch) btn.onclick = () => load().then(n => n.toggle(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
+  let saved = false;
+  try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
+  if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+}
+// Outline view: the same map as region outlines and concept names only, where study progress is marked.
+function startOutline() {
+  const tools = document.querySelector('.map-tools'), toggle = element('button', '', tools, 'outline-tool glass');
+  tools.insertBefore(toggle, tools.querySelector('.note-tool'));
+  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Outline view'); toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4c4-2 6 1 9 1.500s4 3 3 6-0 5-3 7-6 2-9 0-5-4-4-7.500 1-5.500 4-7z"/><path d="M8.500 10.500h7M9.500 14h5"/></svg>';
+  // Backups carry the pen notes too, which live in the notes file's own store.
+  const ink = {
+    read: () => loadInk().then(async notes => ({ version: notes.version, strokes: await notes.read() })),
+    merge: data => loadInk().then(async notes => { const n = await notes.merge({ version: data.version, strokes: data.strokes }); if (api.reloadNotes) await api.reloadNotes(); return n; }),
+  };
+  api.outline = AtlasSkeleton.create({ world, canvas, button: toggle, ink, nameOf: i => { const l = model.nodes[i].label || {}; return ((lang === 'th' && l.th) || l.en || l.th || model.nodes[i].id).trim(); } });
+}
 function attachInk(fig, d) {
   loadInk().then(ink => {
-    if (fig.isConnected) ink.attach(fig, d, inkHelpers);
+    if (fig.isConnected) ink.attach(fig, d);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
 }
 // View state only. All representations of the same diagram use its own ID.
@@ -721,14 +740,14 @@ function zoomable(fig, opts = {}) {
     s = clamp(s, 1, 6);
     // The full editor surface, including its writable margins, pans as one sheet.
     tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
-    svg.style.transition = anim && !opts.direct && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
     if (opts.diagram) diagramViews.set(opts.diagram, { s, x: tx / w, y: ty / h });
   };
   const zoomAt = (f, cx, cy, anim) => {
-    const r = view.getBoundingClientRect(), k = opts.direct ? view.clientWidth / r.width : 1;
-    const x = (cx - r.left) * k, y = (cy - r.top) * k, ns = clamp(s * f, 1, 6);
+    const r = view.getBoundingClientRect();
+    const x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6);
     tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim);
   };
   const reset = () => { s = 1; tx = ty = 0; apply(true); };
@@ -737,39 +756,29 @@ function zoomable(fig, opts = {}) {
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
   view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
-  const localPoint = e => {
-    const k = opts.direct ? view.clientWidth / view.getBoundingClientRect().width : 1;
-    return { x: e.clientX, y: e.clientY, k };
-  };
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl')) return;
-    quiet = false; const point = localPoint(e); pts.set(e.pointerId, point); moved = false;
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
     if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
-    else if (pts.size === 1) pan = { x: e.clientX * point.k - tx, y: e.clientY * point.k - ty, sx: e.clientX, sy: e.clientY };
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
+    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
   });
   view.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
-    const point = localPoint(e); pts.set(e.pointerId, point);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && pts.size >= 2) {
       const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      if (opts.direct) { tx += (cx - pinch.cx) * point.k; ty += (cy - pinch.cy) * point.k; pinch.cx = cx; pinch.cy = cy; }
       moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
     }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < dragSlop(e, 5)) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
-    if (opts.direct && pts.size === 1) {
-      const [p] = pts.values();
-      pan = { x: p.x * p.k - tx, y: p.y * p.k - ty, sx: p.x, sy: p.y };
-    }
     if (moved) { quiet = true; return; }
     if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  if (opts.direct) view.addEventListener('lostpointercapture', e => { if (pts.has(e.pointerId)) up(e); });
   function restore() {
     if (!view.clientWidth || !view.clientHeight) return;
     const saved = diagramViews.get(opts.diagram);
@@ -843,7 +852,7 @@ const conceptWins = new Map(), MAX_WINS = 6;
 function freeArea() {
   const stage = $('stage').getBoundingClientRect(), m = 12;
   const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
-  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools'), box('#reset')].filter(Boolean).map(r => r.top);
+  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools')].filter(Boolean).map(r => r.top);
   return { stage, m, left: stage.left + (world.state ? world.state.left : 0) + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
 }
 function frontWin(w) {
@@ -1132,7 +1141,8 @@ function inlineDiagram(d, id, parent, before) {
   let hold = 0, at = null, from = null, lifted = false;
   const cancel = () => { clearTimeout(hold); hold = 0; at = null; view.classList.remove('pressing'); };
   view.addEventListener('pointerdown', e => {
-    if (e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
+    // A writing finger must not lift the card it is writing on.
+    if (document.body.classList.contains('finger-ink') || e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
     at = from = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
     hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; haptic(); liftDiagram(d, id, fig, e.pointerId, at); }, HOLD_MS);
   });
@@ -1250,7 +1260,7 @@ function buildPip() {
       return;
     }
     if (!start || (pipZoom()?.s || 1) > 1.01) return; // zoomed: one finger pans the diagram instead
-    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
+    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < dragSlop(e, 6)) return;
     if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
     moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
     const slot = dropSlot();
@@ -1291,15 +1301,21 @@ function clampInto(el) {
 }
 let topZ = 6;
 function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref(POS_KEY + el._key, el._pos);  if (el === inspector) followPanel(); }
+// A finger or Pencil never lands perfectly still, so it may wander further than a mouse before a tap becomes a drag.
+const dragSlop = (e, mouse) => e.pointerType === 'touch' ? 12 : e.pointerType === 'pen' ? 10 : mouse;
 function draggable(el, key, handle = el, onFirst, persist = true) {
   el._key = persist ? key : null; el._dragKey = key; el.classList.add('draggable');
-  const saved = persist ? loadPref(POS_KEY + key) : null;
+  // The map buttons are moved with a mouse only, so a touch screen also forgets where a stray tap once left them.
+  const stray = key === 'tools' && matchMedia('(pointer: coarse)').matches;
+  const saved = persist && !stray ? loadPref(POS_KEY + key) : null;
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
     if (mobile.matches || start || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    quiet = false; // a new press is never swallowed because of an earlier drag
+    if (e.pointerType !== 'mouse' && e.target.closest('button:not(.drag-handle)')) return; // under a finger or Pencil a button is only a button
     if (key === 'cdiagram') {
       handle.setPointerCapture(e.pointerId);
       const before = el.getBoundingClientRect();
@@ -1313,7 +1329,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
     if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
-    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
+    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < dragSlop(e, 5)) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
   });
   const end = e => {
@@ -1348,7 +1364,6 @@ function setupDesktop() {
   makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable(document.querySelector('.map-tools'), 'tools');
-  draggable($('reset'), 'reset');
 }
 setupDesktop();
 // Desktop: Search lives at the top of the Browse panel, as a field; the phone keeps it floating over the map.
@@ -1777,6 +1792,8 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   let q = null; try { q = new URLSearchParams(location.search).get('data'); } catch {}
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
+  startNotes();
+  startOutline();
   followAtlasLink();
 })();
 

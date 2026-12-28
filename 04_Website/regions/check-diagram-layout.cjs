@@ -18,7 +18,7 @@ const SIZES = [[800, 700], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [
     for (const state of ['home', 'concept']) {
       if (state === 'concept') { await page.evaluate(i => __atlas.locate(i), id); await page.waitForTimeout(700); }
       const hits = await page.evaluate(() => {
-        const sel = ['.brand', '.stage > #searchTrigger', '.map-tools', '#reset', '#inspector', '.concept-window', '.diagram-window'], R = {};
+        const sel = ['.brand', '.stage > #searchTrigger', '.map-tools', '#inspector', '.concept-window', '.diagram-window'], R = {};
         for (const s of sel) { const e = document.querySelector(s); if (e && !e.hidden && e.offsetParent) { const r = e.getBoundingClientRect(); if (r.width) R[s] = r; } }
         const out = [], k = Object.keys(R);
         for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { const a = R[k[i]], b = R[k[j]]; if (k[i] === '.brand' && k[j] === '#inspector' && document.querySelector('#inspector.collapsed')) continue; /* the folded search bar sits over the title, which fades once a concept is open */
