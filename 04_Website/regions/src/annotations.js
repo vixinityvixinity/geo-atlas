@@ -157,7 +157,7 @@
 
   // Remember the artwork's original bounds. Fit paper around the ink without
   // rewriting any points or shifting the centre when only one side has notes.
-  function paperFrame(svg, editor = false) {
+  function paperFrame(svg) {
     const { x, y, width, height } = svg.viewBox.baseVal;
     const pad = Math.min(width, height) * .04;
     let framed, count;
@@ -167,7 +167,7 @@
       if (framed === strokes && count === strokes.length) return;
       framed = strokes;
       count = strokes.length;
-      let mx = editor ? pad : 0, my = mx;
+      let mx = 0, my = 0;
       for (const s of strokes) {
         const gap = s.width + pad / 4;
         for (const [px, py] of s.points) {
@@ -175,32 +175,49 @@
           my = Math.max(my, y - py + gap, py - y - height + gap);
         }
       }
-      if (!editor) {
-        // Preserve the aspect ratio of inline and floating diagram slots.
-        const extra = Math.max(mx / width, my / height);
-        mx = width * extra;
-        my = height * extra;
-      }
+      // Preserve the aspect ratio of inline and floating diagram slots.
+      const extra = Math.max(mx / width, my / height);
+      mx = width * extra;
+      my = height * extra;
       svg.setAttribute('viewBox', [x-mx, y-my, width+2*mx, height+2*my].join(' '));
     };
   }
 
   // Every instance (including an inline figure moved to a floating card) reads
-  // by diagram ID. Repaint open copies after closing or importing a backup.
-  const targets = new WeakMap();
-  const hidden = new Set();
+  // by diagram ID. All open copies are repainted together.
+  const targets = new WeakMap(); // overlay layer -> { target, frame, strokes, nodes }
+  let inkVisible = true, writing = false; // one switch for the map and every diagram
   const order = (a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id);
+  // The paper is only refitted while nobody is writing, so it never moves under the pen.
+  function show(layer, entry) {
+    if (!writing) entry.frame(inkVisible ? entry.strokes : []);
+    entry.nodes = render(layer, entry.strokes);
+    layer.style.display = inkVisible ? '' : 'none';
+  }
   async function refresh(layer) {
     const entry = targets.get(layer);
     if (!entry) return;
-    const { target, frame } = entry;
-    const strokes = await read(target);
-    frame(hidden.has(target.id) ? [] : strokes);
-    render(layer, strokes.sort(order));
-    layer.style.display = hidden.has(target.id) ? 'none' : '';
+    entry.strokes = (await read(entry.target)).sort(order);
+    show(layer, entry);
   }
+  const layers = () => [...document.querySelectorAll('.ink-overlay')].filter(layer => targets.has(layer));
   function refreshAll() {
-    document.querySelectorAll('.ink-overlay').forEach(layer => refresh(layer).catch(() => {}));
+    layers().forEach(layer => refresh(layer).catch(() => {}));
+  }
+  // Apply one change to the open copies without re-reading, so a stroke in progress is never repainted away.
+  function patch(add, remove) {
+    for (const layer of layers()) {
+      const entry = targets.get(layer), mine = s => s.target.kind === 'diagram' && s.target.id === entry.target.id;
+      if (!entry.strokes || ![...add, ...remove].some(mine)) continue;
+      const gone = new Set(remove.map(s => s.id));
+      for (const id of gone) { entry.nodes.get(id)?.remove(); entry.nodes.delete(id); }
+      entry.strokes = entry.strokes.filter(s => !gone.has(s.id));
+      for (const stroke of add) if (mine(stroke) && !entry.nodes.has(stroke.id)) {
+        entry.strokes.push(stroke);
+        entry.nodes.set(stroke.id, brush(layer, stroke).g);
+      }
+      if (!writing) show(layer, entry);
+    }
   }
 
   const icons = {
@@ -212,7 +229,6 @@
     'Hide ink': 'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     'Show ink': 'M3 3l18 18 M2 12q2-3 4-4M10 5q7-1 12 7l-3 4 M2 12q5 8 13 6',
     'Ink options': 'M5 12h.1 M12 12h.1 M19 12h.1',
-    book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
     export: 'M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7',
     import: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'
@@ -238,189 +254,6 @@
       window[storage].setItem(key, '1');
     } catch {} // Blocked web storage: the in-memory guard still covers this page.
     return true;
-  }
-
-  // Animate the figure's container, leaving the ink and zoom transform alone.
-  function thumbnailSpring(dialog, fig, origin, id, spring) {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let value = 0, speed = 0, target, frame, last, dx, dy, scale;
-    function settle() {
-      cancelAnimationFrame(frame);
-      frame = speed = 0;
-      value = target;
-      if (!target) dialog.close();
-      fig.style.transform = '';
-      dialog.style.removeProperty('--reveal');
-    }
-    function paint() {
-      const t = 1 - value;
-      fig.style.transform = 'translate(' + dx*t + 'px,' + dy*t + 'px) scale(' + (value + scale*t) + ')';
-      dialog.style.setProperty('--reveal', value);
-    }
-    function tick(now) {
-      [value, speed] = spring(value, speed, target, Math.max(0, now - last) / 1000, 24);
-      last = now;
-      if (Math.abs(value - target) < .001 && Math.abs(speed) < .025) return settle();
-      paint();
-      frame = requestAnimationFrame(tick);
-    }
-    function move(to) {
-      target = to;
-      if (reduced.matches) return settle();
-      if (frame) return; // Retarget in flight, carrying the current velocity.
-      // Rotation can replace the original thumbnail with a new one in the sheet.
-      const thumb = origin.matches('.thumb-svg') && origin.isConnected ? origin :
-        document.querySelector('[data-diagram="' + CSS.escape(id) + '"] .thumb-svg') || origin;
-      if (!to && thumb.closest('.diagram-thumb')) thumb.scrollIntoView({ block: 'nearest' });
-      const r = thumb.getBoundingClientRect(), bounds = dialog.getBoundingClientRect();
-      if (!r.width || !r.height) return settle();
-      const k = dialog.offsetWidth / bounds.width;
-      dx = (r.left + r.width/2 - bounds.left)*k - fig.offsetLeft - fig.offsetWidth/2;
-      dy = (r.top + r.height/2 - bounds.top)*k - fig.offsetTop - fig.offsetHeight/2;
-      scale = k * Math.min(r.width/fig.offsetWidth, r.height/fig.offsetHeight);
-      last = performance.now();
-      paint();
-      frame = requestAnimationFrame(tick);
-    }
-    dialog.addEventListener('pointerdown', e => {
-      if (!frame) return;
-      if (!target) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        move(1);
-      } else if (fig.contains(e.target)) settle(); // Stable coordinates before pen down.
-    }, true);
-    return move;
-  }
-
-  // The rail stays reachable when folded. Its travel follows the available
-  // editor space, including when Safari has already magnified the page.
-  function readerPanel(workspace, options, conceptId, helpers, dismiss) {
-    const { element, button, spring, sample, velocity, showInkText } = helpers;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    // Touch can omit the synthetic click after a swipe. Handle physical taps
-    // at release, keeping click activation for keyboards and assistive input.
-    const grip = button('Text', e => { if (e.detail === 0) toggle(!open); }, workspace, 'ink-grip');
-    const reader = element('aside', '', workspace, 'ink-reader');
-    reader.id = 'ink-reader';
-    reader.setAttribute('aria-label', 'Concept text');
-    const bar = element('div', '', reader, 'ink-reader-bar');
-    const title = element('h2', 'Concept text', bar);
-    const close = button('×', () => toggle(false), bar);
-    close.setAttribute('aria-label', 'Close concept text');
-    const body = element('div', '', reader, 'ink-reading');
-    body.tabIndex = 0;
-    const menu = button('', () => toggle(!open), options);
-    for (const btn of [menu, grip]) btn.setAttribute('aria-controls', reader.id);
-    let open = false, vertical, length, min, max, grab;
-    let size = 0, speed = 0, target = 0, frame = 0, last = 0;
-    const preferred = { bottom: .34, side: .31 };
-    const axis = () => vertical ? 'bottom' : 'side';
-    const limit = n => Math.max(min, Math.min(max, n));
-    function show(value) {
-      open = value;
-      for (const btn of [menu, grip]) btn.setAttribute('aria-expanded', String(value));
-      icon(menu, 'book', value ? 'Hide concept text' : 'Show concept text');
-      grip.setAttribute('aria-label', value ? 'Collapse concept text' : 'Open concept text');
-      reader.inert = !value;
-      if (value && !body.hasChildNodes())
-        showInkText(conceptId, title, body).catch(() => { body.textContent = 'Couldn’t load the concept text.'; });
-    }
-    function paint() {
-      reader.hidden = size <= 0;
-      reader.style.flexBasis = Math.max(0, Math.min(max, size)) + 'px';
-    }
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = last = speed = 0;
-    }
-    function tick(now) {
-      [size, speed] = spring(size, speed, target, last ? Math.min(.05, (now-last)/1000) : 1/60, 22);
-      last = now;
-      if (reduced.matches || (Math.abs(size-target) < .3 && Math.abs(speed) < 5)) {
-        stop();
-        size = target;
-      } else frame = requestAnimationFrame(tick);
-      paint();
-    }
-    function toggle(value, next = preferred[axis()] * length) {
-      if (!length) { measure(); next = preferred[axis()] * length; }
-      dismiss();
-      show(value);
-      target = value ? limit(next) : 0;
-      if (!frame) tick(performance.now());
-      if (!value || reader.contains(document.activeElement) || options.contains(document.activeElement))
-        grip.focus({ preventScroll: true });
-    }
-    function measure() {
-      const column = getComputedStyle(workspace).flexDirection === 'column';
-      const extent = column ? workspace.clientHeight : workspace.clientWidth;
-      if (vertical === column && length === extent) return;
-      stop();
-      grab = null;
-      vertical = column;
-      length = extent;
-      max = length * (vertical ? .70 : .56);
-      min = Math.min(max, vertical ? 130 : 240);
-      size = target = open ? limit(preferred[axis()] * length) : 0;
-      paint();
-    }
-    function position(e) { return vertical ? e.clientY : e.clientX; }
-    function start(e) {
-      if (grab || e.button !== 0 || e.target.closest('.ink-reader-bar button')) return;
-      measure();
-      stop();
-      e.currentTarget.setPointerCapture(e.pointerId);
-      grab = { id: e.pointerId, start: position(e), size, open, moved: false, samples: [],
-        scale: length / workspace.getBoundingClientRect()[vertical ? 'height' : 'width'] };
-      sample(grab.samples, 0, size, e.timeStamp);
-    }
-    function drag(e) {
-      if (!grab || grab.id !== e.pointerId) return;
-      const delta = (grab.start - position(e)) * grab.scale;
-      if (!grab.moved && Math.abs(delta) < 4) return;
-      grab.moved = true;
-      if (!open) show(true);
-      size = Math.max(0, Math.min(max, grab.size + delta));
-      sample(grab.samples, 0, size, e.timeStamp);
-      paint();
-    }
-    function release(e) {
-      if (!grab || grab.id !== e.pointerId) return;
-      const g = grab;
-      grab = null;
-      if (e.type !== 'pointerup') return toggle(g.open);
-      if (!g.moved) return toggle(e.currentTarget === grip ? !g.open : g.open);
-      speed = Math.max(-1800, Math.min(1800, velocity(g.samples, e.timeStamp).y));
-      const projected = size + speed * .14;
-      const expand = projected > min * .55 && !(speed < -800 && size < g.size);
-      if (expand) preferred[axis()] = limit(projected) / length;
-      toggle(expand);
-    }
-    for (const handle of [grip, bar]) {
-      handle.addEventListener('pointerdown', start);
-      handle.addEventListener('pointermove', drag);
-      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(name, release);
-    }
-    grip.addEventListener('keydown', e => {
-      const delta = vertical ? { ArrowUp: 40, ArrowDown: -40 } : { ArrowLeft: 40, ArrowRight: -40 };
-      if (!delta[e.key]) return;
-      e.preventDefault();
-      preferred[axis()] = limit(target + delta[e.key]) / length;
-      toggle(target + delta[e.key] > 0);
-    });
-    show(false);
-    reader.hidden = true;
-    const observer = new ResizeObserver(measure);
-    observer.observe(workspace);
-    return { collapse() { if (open) { toggle(false); return true; } return false; },
-      settle() {
-        if (grab) return false;
-        if (frame) { stop(); size = target; paint(); }
-        return true;
-      },
-      lock(active) { grip.disabled = active; bar.inert = active; },
-      disconnect() { stop(); observer.disconnect(); } };
   }
 
   // Presets are a local tool preference. Strokes retain their own exact RGB.
@@ -580,392 +413,15 @@
     return state;
   }
 
-  function editor(d, origin, helpers, conceptId) {
-    const { element, button, zoomable, spring } = helpers;
-    const target = { kind: 'diagram', id: d.id };
-    const dialog = element('dialog', '', document.body, 'ink-editor ink-ui');
-    dialog.setAttribute('aria-label', 'Annotate diagram');
-    dialog.addEventListener('keydown', e => e.stopPropagation());
-    const head = element('header', '', dialog);
-    const heading = element('strong', d.title, head);
-    const workspace = element('div', '', dialog, 'ink-workspace');
-    const fig = element('div', '', workspace, 'diagram');
-    fig.innerHTML = d.svg;
-    const svg = fig.querySelector('svg');
-    const frame = paperFrame(svg, true);
-    svg.querySelectorAll('[tabindex]').forEach(el => el.removeAttribute('tabindex'));
-    const layer = group(svg, 'ink-drawing');
-    const disconnect = zoomable(fig, { direct: true, dblTap: false });
-    const view = fig.querySelector('.zoom-view');
-    const zoom = view.querySelector('.zoom-ctl');
-    head.append(zoom);
-    // The browser's visual viewport can already be zoomed when Annotate opens.
-    // Keep dialog controls inside it without changing the reader's page zoom.
-    const viewport = window.visualViewport;
-    function fitViewport() {
-      if (!viewport) return;
-      const scale = Math.max(1, viewport.scale || 1);
-      Object.assign(dialog.style, {
-        left: viewport.offsetLeft + 'px', top: viewport.offsetTop + 'px',
-        width: viewport.width * scale + 'px', height: viewport.height * scale + 'px',
-        transform: scale === 1 ? 'none' : 'scale(' + 1 / scale + ')'
-      });
-    }
-    viewport?.addEventListener('resize', fitViewport);
-    viewport?.addEventListener('scroll', fitViewport);
-    fitViewport();
-    // iPad Safari may dispatch a page gesture before the second pointer move.
-    // Cancel native magnification only inside the modal. Pointer Events still
-    // drive the same zoom controller as the +/- buttons.
-    function localGesture(e) {
-      if (e.cancelable && (!e.touches || e.touches.length > 1)) e.preventDefault();
-    }
-    for (const name of ['gesturestart', 'gesturechange', 'gestureend', 'touchstart', 'touchmove'])
-      dialog.addEventListener(name, localGesture, { passive: false, capture: true });
-    function releaseInput() {
-      if (current) finish(current.type !== 'pen');
-      touches.clear();
-      view._zoom.release();
-    }
-    button('Fit', () => { releaseInput(); frame(strokes); view._zoom.reset(); }, head, 'ink-fit');
-    const more = button('', () => toggleOptions(options.hidden), head, 'ink-more');
-    icon(more, 'Ink options');
-    const done = button('Done', () => { releaseInput(); transition(0); }, head, 'ink-done');
-    const options = element('div', '', dialog, 'ink-options glass');
-    options.id = 'ink-options';
-    more.setAttribute('aria-controls', options.id);
-    function toggleOptions(open) {
-      if (open) closePop();
-      options.hidden = !open;
-      more.setAttribute('aria-expanded', String(open));
-    }
-    toggleOptions(false);
-    const reader = readerPanel(workspace, options, conceptId, helpers, () => toggleOptions(false));
-    dialog.addEventListener('pointerdown', e => {
-      if (!options.hidden && !options.contains(e.target) && !more.contains(e.target) && !view.contains(e.target))
-        toggleOptions(false);
-    }, true);
-    const label = element('label', 'Draw with finger or mouse', options);
-    const finger = document.createElement('input');
-    finger.type = 'checkbox';
-    finger.setAttribute('role', 'switch');
-    label.append(finger);
-    element('small', 'Leave off for Apple Pencil. One finger pans when zoomed. Pinch with two fingers.', options);
-    const file = element('input', '', options);
-    file.hidden = true;
-    file.type = 'file';
-    file.accept = '.json,application/json';
-    const backup = button('', exportAll, options);
-    const restore = button('', () => file.click(), options);
-    icon(backup, 'export', 'Export all annotations');
-    icon(restore, 'import', 'Import and merge…');
-    const clear = button('', clearMenu, options, 'ink-danger');
-    icon(clear, 'trash', 'Clear ink…');
-    file.onchange = importFile;
-    const status = element('div', '', dialog, 'ink-status');
-    status.setAttribute('role', 'status');
-    const warning = element('div', '', dialog, 'ink-warning');
-    warning.setAttribute('role', 'alert');
-    const kit = inkDock(dialog, helpers, {
-      beforePop: () => toggleOptions(false), change: () => update(), clear: () => clearMenu(),
-      undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
-    });
-    const { pop, tools, openPop, closePop } = kit;
-    kit.visible = !hidden.has(target.id);
-    dialog.addEventListener('pointerdown', e => {
-      if (!pop.hidden && !pop.contains(e.target)) closePop();
-    }, true);
-    let strokes = [], nodes = new Map(), current, loaded = false, importing = false, failed = false;
-    let undo = [], redo = [];
-    function update() {
-      kit.visible ? hidden.delete(target.id) : hidden.add(target.id);
-      layer.style.display = kit.visible ? '' : 'none';
-      kit.paint(undo, redo);
-      tools.inert = !loaded || importing || !!current;
-      reader.lock(!!current);
-      more.disabled = importing || !!current;
-      done.disabled = importing;
-      backup.disabled = restore.disabled = !loaded || importing;
-      restore.disabled ||= failed;
-      clear.disabled = !loaded || importing || failed;
-    }
-    function reload(records) {
-      strokes = records.sort(order);
-      if (!loaded || importing) frame(strokes);
-      nodes = render(layer, strokes);
-      loaded = true;
-      update();
-    }
-    function save(add, remove) {
-      // Clearing a backup confirmation must not shift the paper between letters.
-      if (status.parentNode === head) {
-        heading.hidden = false;
-        status.textContent = '';
-      }
-      write(add, remove).catch(() => {
-        failed = true;
-        warning.textContent = 'Couldn’t save ink on this device. Export before closing.';
-        update();
-      });
-    }
-    function commit(add, remove) {
-      if (!add.length && !remove.length) return;
-      undo.push({ add, remove });
-      redo = [];
-      save(add, remove);
-    }
-    function historyStep(from, to, reverse) {
-      const change = from.pop();
-      if (!change) return;
-      if (change.all) return deviceHistory(change, from, to, reverse);
-      to.push(change);
-      const { add, remove } = reverse ? { add: change.remove, remove: change.add } : change;
-      // Imports rehydrate objects and can restore an erased stroke. Apply
-      // history by ID so both the view and IndexedDB keep a single copy.
-      const byId = new Map(strokes.map(s => [s.id, s]));
-      for (const s of remove) byId.delete(s.id);
-      const missing = add.filter(s => !byId.has(s.id));
-      reload([...byId.values(), ...missing]);
-      save(missing, remove);
-    }
-    function clearMenu() {
-      openPop('Clear ink');
-      element('strong', 'Clear ink', pop);
-      const here = button('Clear this diagram', () => {
-        closePop();
-        kit.visible = true;
-        commit([], strokes);
-        reload([]);
-      }, pop, 'ink-danger');
-      here.disabled = !strokes.length || failed;
-      const all = button('All diagrams on this device…', () => {
-        openPop('Confirm clear');
-        element('strong', 'Clear all annotations?', pop);
-        element('p', 'This removes ink from every diagram in this browser. Map notes stay. You can undo it until you close the editor.', pop);
-        button('Clear all diagram ink', () => deviceHistory({}, null, undo, false), pop, 'ink-danger');
-        button('Cancel', closePop, pop).focus({ preventScroll: true });
-      }, pop);
-      all.disabled = failed;
-    }
-    async function deviceHistory(change, from, to, reverse) {
-      closePop();
-      importing = true;
-      update();
-      try {
-        if (!from) {
-          // Snapshot and clear in the same transaction. Redo only removes
-          // the IDs in that snapshot, leaving later imports alone.
-          change.all = (await transaction('readwrite', store => {
-            const snapshot = store.getAll();
-            snapshot.onsuccess = () => {
-              for (const s of snapshot.result) if (s.target.kind === 'diagram') store.delete(s.id);
-            };
-            return snapshot;
-          })).filter(s => s.target.kind === 'diagram');
-          redo = [];
-        } else if (reverse) await merge({ version, strokes: change.all });
-        else await write([], change.all);
-        if (change.all.length) to.push(change);
-        kit.visible = true;
-        reload(await read(target));
-      } catch {
-        if (from && to.at(-1) !== change) from.push(change);
-        warning.textContent = 'Couldn’t update all annotations. Check device storage.';
-      } finally {
-        importing = false;
-        update();
-      }
-    }
-    async function exportAll() {
-      toggleOptions(false);
-      try {
-        const all = await read();
-        download(failed ? all.filter(s => s.target.kind !== target.kind || s.target.id !== target.id).concat(strokes) : all);
-      } catch {
-        download(strokes);
-        warning.textContent = 'Storage unavailable. Only this diagram was exported.';
-      }
-    }
-    async function importFile() {
-      const source = file.files[0];
-      if (!source) return;
-      file.value = '';
-      toggleOptions(false);
-      importing = true;
-      update();
-      try {
-        const count = await merge(JSON.parse(await source.text()));
-        reload(await read(target));
-        head.prepend(status);
-        heading.hidden = true;
-        status.textContent = count + (count === 1 ? ' stroke added.' : ' strokes added.');
-      } catch {
-        heading.hidden = false;
-        warning.before(status);
-        status.textContent = 'Couldn’t import. Check the backup file and available storage.';
-      }
-      finally { importing = false; update(); }
-    }
-
-    dialog.addEventListener('cancel', e => {
-      e.preventDefault();
-      if (!pop.hidden) closePop();
-      else if (current || importing || !options.hidden) toggleOptions(false);
-      else if (!reader.collapse()) transition(0);
-    });
-    dialog.addEventListener('close', () => {
-      penEvents.abort();
-      releaseInput();
-      viewport?.removeEventListener('resize', fitViewport);
-      viewport?.removeEventListener('scroll', fitViewport);
-      disconnect();
-      reader.disconnect();
-      resizePaper.disconnect();
-      dialog.remove();
-      refreshAll();
-      mapReload?.(); // a backup imported here may hold map notes
-    });
-    dialog.showModal();
-    kit.renderPalette();
-    const resizePaper = new ResizeObserver(() => {
-      if (loaded && !current && view._zoom.s === 1) frame(strokes);
-    });
-    resizePaper.observe(view);
-    const transition = thumbnailSpring(dialog, fig, origin, d.id, spring);
-    transition(1);
-    update();
-    status.textContent = 'Loading ink…';
-    read(target).then(records => {
-      status.textContent = firstNotice('tgeo.pencil-hint', 'localStorage') ? 'Pencil draws' : '';
-      reload(records);
-    }).catch(() => {
-      warning.textContent = 'Device storage unavailable. Drawing is disabled to protect your ink.';
-      status.textContent = '';
-    });
-    (async () => {
-      try { if (await navigator.storage?.persist?.()) return; } catch {}
-      if (dialog.open && !warning.textContent && firstNotice('tgeo.storage-warning', 'sessionStorage'))
-        warning.textContent = 'Storage isn’t persistent. Safari may clear your ink. Export a backup in •••.';
-    })();
-
-    function sample(event) {
-      const state = current;
-      const { matrix, inverse } = state;
-      const batch = event.getCoalescedEvents?.();
-      for (const e of batch?.length ? [...batch, event] : [event]) {
-        const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse);
-        if (!Number.isFinite(x + y)) continue;
-        // The visible margins use the same coordinates as the figure.
-        const point = [x, y, e.pressure || state.last?.[2] || .5];
-        if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY))
-          point.push(e.tiltX, e.tiltY);
-        if (state.last && x === state.last[0] && y === state.last[1]) continue;
-        if (state.stroke) state.stroke.points.push(point);
-        else {
-          for (const s of strokes) {
-            if (state.removed.has(s) || !hit(s, state.last || point, point, 9 / matrix.a)) continue;
-            nodes.get(s.id).style.display = 'none';
-            state.removed.add(s);
-          }
-        }
-        state.last = point;
-      }
-      if (state.stroke?.points.length) {
-        if (!state.paint) state.paint = brush(layer, state.stroke);
-        else state.paint.draw();
-      }
-    }
-    function finish(cancel) {
-      const state = current;
-      current = null;
-      if (cancel) {
-        state.paint?.g.remove();
-        for (const s of state.removed) nodes.get(s.id).style.display = '';
-      } else if (state.stroke?.points.length) {
-        strokes.push(state.stroke);
-        nodes.set(state.stroke.id, state.paint.g);
-        commit([state.stroke], []);
-      } else if (state.removed.size) {
-        strokes = strokes.filter(s => !state.removed.has(s));
-        for (const s of state.removed) { nodes.get(s.id).remove(); nodes.delete(s.id); }
-        commit([], [...state.removed]);
-      }
-      update();
-    }
-
-    // Route touches through the existing zoom controller. In finger mode it
-    // tracks the first down too, so a second finger can cancel ink and pinch.
-    const touches = new Set();
-    dialog.addEventListener('touchend', e => {
-      if (!e.touches.length && !current) releaseInput();
-    });
-    const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
-    view.addEventListener('pointerdown', e => {
-      if (!options.hidden) { toggleOptions(false); e.stopImmediatePropagation(); return; }
-      if (!reader.settle()) { e.stopImmediatePropagation(); return; }
-      const pen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
-      if (e.button !== 0 || (current?.type === 'pen' && !pen)) { e.stopImmediatePropagation(); return; }
-      // A new tip contact is definitive even if the previous lift never
-      // reached the view. Never join two letters, even with a reused ID.
-      if (pen && current) finish(current.type !== 'pen');
-      try { view.setPointerCapture(e.pointerId); } catch {}
-      if (touch) touches.add(e.pointerId);
-      if (current?.type === 'touch' && touches.size > 1) finish(true);
-      if (palm(e)) return; // contact size may also describe a thumb in a pinch
-      if (!loaded || importing || !kit.visible || current || (!pen && (!finger.checked || touches.size > 1 || !e.isPrimary))) return;
-      if (!pen && !touch && e.pointerType !== 'mouse') return;
-      const matrix = svg.getScreenCTM();
-      if (!matrix) return;
-      if (!touch) e.stopImmediatePropagation();
-      e.preventDefault();
-      current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, matrix, inverse: matrix.inverse(), removed: new Set() };
-      if (kit.tool !== 'eraser') current.stroke = {
-        version, target, id: uuid(), createdAt: Date.now(), tool: kit.tool, color: kit.color,
-        width: (kit.tool === 'pen' ? 3 : 18) / (matrix.a * Math.max(1, viewport?.scale || 1)), points: []
-      };
-      update();
-      sample(e);
-    }, true);
-    // Capture can be lost while the tip is still touching the glass. Follow
-    // pen events across the document until actual lift, cancellation or hover.
-    // Touch and mouse retain the view's existing gesture/capture lifecycle.
-    const penEvents = new AbortController();
-    function followPen(e) {
-      if (current?.type !== 'pen' || e.pointerId !== current.id || e.timeStamp < current.start) return;
-      const hover = e.type === 'pointermove' && !e.buttons && !e.pressure;
-      if (!hover && e.type !== 'pointercancel') sample(e);
-      if (hover || e.type !== 'pointermove') finish(false);
-    }
-    for (const type of ['pointermove', 'pointerup', 'pointercancel'])
-      document.addEventListener(type, followPen, { capture: true, signal: penEvents.signal });
-    for (const type of ['blur', 'pagehide'])
-      window.addEventListener(type, releaseInput, { signal: penEvents.signal });
-    view.addEventListener('pointermove', e => {
-      if (!current) return;
-      e.stopImmediatePropagation();
-      if (current.type === 'pen' || current.id !== e.pointerId) return;
-      if (palm(e)) finish(true);
-      else sample(e);
-    }, true);
-    function end(e) {
-      touches.delete(e.pointerId);
-      if (current?.type === 'pen' || e.pointerId !== current?.id) return;
-      if (e.type === 'pointerup') sample(e);
-      finish(e.type !== 'pointerup' || palm(e));
-    }
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) view.addEventListener(type, end, true);
-    view.addEventListener('contextmenu', e => e.preventDefault());
-    view.addEventListener('wheel', e => { if (current) e.stopImmediatePropagation(); }, true);
-  }
-
-  // Notes on the map. Points are kept in map units, measured from the concept the note was written beside, so
-  // a note pans and zooms with the map and follows that concept if a later build moves it.
-  let mapReload, mapNotes;
+  // One pen for the whole atlas: ink lands on whatever is under it, the map or a diagram. Map points are kept in
+  // map units, measured from the concept the note was written beside, so a note pans and zooms with the map and
+  // follows that concept if a later build moves it. Diagram points are kept in the diagram's own units.
+  let mapNotes;
   function map(helpers) {
     if (mapNotes) return mapNotes;
     const { element, button, world, canvas, launch } = helpers;
     const target = { kind: 'map', id: 'atlas' };
-    const stage = canvas.parentElement, S = world.state;
+    const stage = canvas.parentElement, workspace = stage.parentElement, S = world.state;
     const layer = element('canvas', '', stage, 'ink-map');
     stage.insertBefore(layer, stage.querySelector('.brand'));
     layer.setAttribute('aria-hidden', 'true');
@@ -995,7 +451,7 @@
       const key = [o.x, o.y, o.z, W, H, dpr].join();
       if (!force && key === drawn) return;
       drawn = key;
-      const show = strokes.length && (!kit || kit.visible);
+      const show = strokes.length && inkVisible;
       layer.hidden = !show;
       if (!show) return;
       const w = Math.round(W * dpr), h = Math.round(H * dpr);
@@ -1015,6 +471,7 @@
       if (parts) {
         kit.paint(undo, redo);
         kit.tools.inert = !loaded || !!current;
+        parts.finger.closest('body').classList.toggle('finger-ink', writing && parts.finger.checked);
         parts.done.disabled = parts.more.disabled = !!current;
         parts.backup.disabled = !loaded;
         parts.restore.disabled = parts.clear.disabled = !loaded || failed;
@@ -1024,35 +481,41 @@
     function save(add, remove) {
       write(add, remove).catch(() => {
         failed = true;
-        say('Couldn’t save notes on this device. Export before closing.');
+        say('Couldn’t save ink on this device. Export before closing.');
         update();
       });
     }
     function say(text) { if (parts) parts.status.textContent = text; }
+    // Every change, on the map or a diagram, goes through here, so one Undo covers them all.
+    function apply(add, remove) {
+      const onMap = s => s.target.kind === 'map';
+      if (add.some(onMap) || remove.some(onMap)) {
+        const byId = new Map(strokes.map(s => [s.id, s]));
+        for (const s of remove) byId.delete(s.id);
+        for (const s of add) if (onMap(s)) byId.set(s.id, s);
+        strokes = [...byId.values()].sort(order);
+      }
+      patch(add, remove);
+      save(add, remove);
+    }
     function commit(add, remove) {
       if (!add.length && !remove.length) return;
       undo.push({ add, remove });
       redo = [];
-      save(add, remove);
+      apply(add, remove);
     }
     function historyStep(from, to, reverse) {
       const change = from.pop();
       if (!change) return;
       to.push(change);
-      const { add, remove } = reverse ? { add: change.remove, remove: change.add } : change;
-      const byId = new Map(strokes.map(s => [s.id, s]));
-      for (const s of remove) byId.delete(s.id);
-      const missing = add.filter(s => !byId.has(s.id));
-      strokes = [...byId.values(), ...missing].sort(order);
+      apply(reverse ? change.remove : change.add, reverse ? change.add : change.remove);
       update();
-      save(missing, remove);
     }
     async function reload() {
       strokes = (await read(target)).sort(order);
       loaded = true;
       update();
     }
-    mapReload = () => { if (loaded) reload().catch(() => {}); };
 
     // A new stroke joins the note already under the pen, so one word never splits between two concepts.
     // Otherwise it is tied to the nearest concept.
@@ -1076,73 +539,122 @@
       return { x: (e.clientX - r.left - o.x) / o.z, y: (e.clientY - r.top - o.y) / o.z, z: o.z };
     }
     function sample(event) {
-      const state = current;
+      const state = current, sheet = state.sheet;
       const batch = event.getCoalescedEvents?.();
       for (const e of batch?.length ? [...batch, event] : [event]) {
-        const at = point(e), [ox, oy] = state.stroke ? state.origin : [0, 0];
-        const next = [at.x - ox, at.y - oy, e.pressure || state.last?.[2] || .5];
-        if (!Number.isFinite(next[0] + next[1])) continue;
+        let x, y, reach;
+        if (sheet) ({ x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(state.inverse)), reach = 9 / state.scale;
+        else {
+          const at = point(e), [ox, oy] = state.stroke ? state.origin : [0, 0];
+          x = at.x - ox; y = at.y - oy; reach = 9 / at.z;
+        }
+        const next = [x, y, e.pressure || state.last?.[2] || .5];
+        if (!Number.isFinite(x + y)) continue;
         if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY)) next.push(e.tiltX, e.tiltY);
-        if (state.last && next[0] === state.last[0] && next[1] === state.last[1]) continue;
+        if (state.last && x === state.last[0] && y === state.last[1]) continue;
+        const a = state.last || next;
         if (state.stroke) state.stroke.points.push(next);
-        else for (const s of strokes) {
+        else if (sheet) for (const s of sheet.entry.strokes) {
+          if (state.removed.has(s) || !hit(s, a, next, reach)) continue;
+          sheet.entry.nodes.get(s.id).style.display = 'none';
+          state.removed.add(s);
+        } else for (const s of strokes) {
           if (state.removed.has(s)) continue;
-          const [ax, ay] = originOf(s), tolerance = 9 / at.z, b = shape(s);
-          const a = state.last || next, x = next[0] - ax, y = next[1] - ay, px = a[0] - ax, py = a[1] - ay;
-          if (Math.max(x, px) < b.x0 - tolerance || Math.min(x, px) > b.x1 + tolerance ||
-              Math.max(y, py) < b.y0 - tolerance || Math.min(y, py) > b.y1 + tolerance) continue;
-          if (hit(s, [px, py], [x, y], tolerance)) state.removed.add(s);
+          const [ax, ay] = originOf(s), b = shape(s), qx = x - ax, qy = y - ay, px = a[0] - ax, py = a[1] - ay;
+          if (Math.max(qx, px) < b.x0 - reach || Math.min(qx, px) > b.x1 + reach ||
+              Math.max(qy, py) < b.y0 - reach || Math.min(qy, py) > b.y1 + reach) continue;
+          if (hit(s, [px, py], [qx, qy], reach)) state.removed.add(s);
         }
         state.last = next;
       }
-      paint(true);
+      if (!sheet) paint(true);
+      else if (state.stroke?.points.length) {
+        if (!state.paint) state.paint = brush(sheet.layer, state.stroke);
+        else state.paint.draw();
+      }
     }
+    let quiet; // the diagram just written on: its click is not a tap on a label
     function finish(cancel) {
       const state = current;
       if (!state) return;
       current = null;
-      if (cancel) {
-        if (state.stroke) strokes = strokes.filter(s => s !== state.stroke);
-      } else if (state.stroke) commit([state.stroke], []);
-      else if (state.removed.size) {
-        strokes = strokes.filter(s => !state.removed.has(s));
-        commit([], [...state.removed]);
+      const sheet = state.sheet;
+      if (sheet) {
+        quiet = { view: sheet.view, until: performance.now() + 500 };
+        // A finger also reached the diagram's own gestures; let go of it there.
+        if (state.type === 'touch' && !state.pinching) sheet.view._zoom?.release();
       }
+      if (cancel) {
+        state.paint?.g.remove();
+        if (sheet) for (const s of state.removed) sheet.entry.nodes.get(s.id).style.display = '';
+        else if (state.stroke) strokes = strokes.filter(s => s !== state.stroke);
+      } else if (state.stroke?.points.length) {
+        if (sheet) { sheet.entry.strokes.push(state.stroke); sheet.entry.nodes.set(state.stroke.id, state.paint.g); }
+        commit([state.stroke], []);
+      } else if (state.removed.size) commit([], [...state.removed]);
       update();
     }
     const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
     const swallow = e => { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); };
-    // Capture on the stage runs before the map's own listeners, so a stroke never pans or selects.
+    function surface(node) {
+      if (node === canvas) return { canvas: true };
+      const view = node.closest?.('figure.diagram .zoom-view');
+      if (!view || node.closest('.zoom-ctl, .pip-dock')) return null;
+      const layer = view.querySelector('.ink-overlay');
+      return { view, layer, entry: layer && targets.get(layer) };
+    }
+    // Capture on the document runs before the map's and the diagrams' own listeners, so a stroke never pans,
+    // selects, drags a card or opens a label.
     function down(e) {
-      if (e.target !== canvas) return;
+      const on = surface(e.target);
+      if (!on) return;
       const isPen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
       // A new tip contact is definitive even if the previous lift never arrived.
       if (isPen && current) finish(current.type !== 'pen');
       if (current?.type === 'pen') return swallow(e); // a resting hand
       if (current?.type === 'touch' && touch) {
         if (e.isPrimary) finish(false); // the earlier finger's lift went missing
-        else { world.adopt(current.event); finish(true); return; } // second finger: pinch instead
+        else { // second finger: pinch instead
+          current.pinching = true;
+          if (!current.sheet) world.adopt(current.event);
+          finish(true);
+          return;
+        }
       }
       if (current) return swallow(e);
-      // iPad fingers can be as wide as a palm, so a big contact still reaches the map: it pans and pinches.
+      // iPad fingers can be as wide as a palm, so a big contact still reaches the map or diagram: it pans and pinches.
       if (palm(e)) return;
       if (e.button !== 0 || (touch && (!parts.finger.checked || !e.isPrimary))) return;
-      swallow(e);
+      // A finger stays visible to an inline diagram, so that a second one can still pinch it.
+      if (touch && !on.canvas && !on.view.closest('.pip')) e.preventDefault(); else swallow(e);
       parts.options.hidden = true;
       kit.closePop();
-      if (!loaded || !kit.visible || !helpers.model()) return;
+      if (!loaded || !inkVisible) return;
+      let drawing;
+      if (on.canvas) {
+        if (!helpers.model()) return;
+        world.grab();
+        drawing = {};
+      } else {
+        const matrix = on.entry?.strokes && on.layer.ownerSVGElement.getScreenCTM();
+        if (!matrix) return;
+        drawing = { sheet: on, inverse: matrix.inverse(), scale: matrix.a };
+      }
       if (!failed) say(''); // hints make way once writing starts
-      world.grab();
-      try { canvas.setPointerCapture(e.pointerId); } catch {}
-      current = { id: e.pointerId, type: e.pointerType, start: e.timeStamp, removed: new Set(), event: e };
+      try { (on.canvas ? canvas : on.view).setPointerCapture(e.pointerId); } catch {}
+      current = { ...drawing, id: e.pointerId, type: e.pointerType, start: e.timeStamp, removed: new Set(), event: e };
       if (kit.tool !== 'eraser') {
-        const at = point(e), anchor = anchorAt(at.x, at.y, at.z);
-        current.origin = originOf({ anchor });
-        current.stroke = {
-          version, target, anchor, id: uuid(), createdAt: Date.now(), tool: kit.tool, color: kit.color,
-          width: Math.min(1000, (kit.tool === 'pen' ? 3 : 18) / at.z), points: []
-        };
-        strokes.push(current.stroke);
+        const line = { version, id: uuid(), createdAt: Date.now(), tool: kit.tool, color: kit.color, points: [] };
+        const size = kit.tool === 'pen' ? 3 : 18;
+        if (drawing.sheet) {
+          const zoomed = Math.max(1, window.visualViewport?.scale || 1);
+          current.stroke = { ...line, target: on.entry.target, width: Math.min(1000, size / (drawing.scale * zoomed)) };
+        } else {
+          const at = point(e), anchor = anchorAt(at.x, at.y, at.z);
+          current.origin = originOf({ anchor });
+          current.stroke = { ...line, target, anchor, width: Math.min(1000, size / at.z) };
+          strokes.push(current.stroke);
+        }
       }
       sample(e);
       update();
@@ -1157,20 +669,23 @@
       // A finger the system takes back was not a note; Pencil ink already on the glass is kept.
       if (lifted || e.type !== 'pointermove') finish(e.type === 'pointercancel' && current.type !== 'pen');
     }
-    // Safari's Scribble and callouts would otherwise claim the Pencil.
+    // Safari's Scribble, callouts and scrolling would otherwise claim the Pencil.
     function stylus(e) {
-      if (e.cancelable && [...e.changedTouches].some(t => t.touchType === 'stylus')) e.preventDefault();
+      if (e.cancelable && surface(e.target) && [...e.changedTouches].some(t => t.touchType === 'stylus')) e.preventDefault();
     }
     let listening;
     function listen() {
       listening = new AbortController();
       const signal = listening.signal, capture = { capture: true, signal };
-      stage.addEventListener('pointerdown', down, capture);
+      document.addEventListener('pointerdown', down, capture);
       // Runs after the map has taken a big contact, so lifting a resting palm never selects a concept.
       stage.addEventListener('pointerdown', e => { if (e.target === canvas && palm(e)) world.hush(); }, { signal });
+      document.addEventListener('click', e => {
+        if (quiet && performance.now() < quiet.until && quiet.view.contains(e.target) && e.detail) swallow(e);
+      }, capture);
       for (const type of ['pointermove', 'pointerup', 'pointercancel']) document.addEventListener(type, follow, capture);
-      for (const type of ['touchstart', 'touchmove']) canvas.addEventListener(type, stylus, { passive: false, signal });
-      canvas.addEventListener('contextmenu', e => e.preventDefault(), { signal });
+      for (const type of ['touchstart', 'touchmove']) document.addEventListener(type, stylus, { passive: false, signal });
+      document.addEventListener('contextmenu', e => { if (surface(e.target)) e.preventDefault(); }, capture);
       stage.addEventListener('wheel', e => { if (current) swallow(e); }, { capture: true, passive: false, signal });
       for (const type of ['blur', 'pagehide']) window.addEventListener(type, () => finish(false), { signal });
       document.addEventListener('visibilitychange', () => { if (document.hidden) finish(false); }, { signal });
@@ -1189,9 +704,10 @@
     }
 
     function build() {
-      bar = element('div', '', stage, 'ink-map-bar ink-ui');
+      // In the workspace, not the map, so it stays reachable over the sheet and its diagrams.
+      bar = element('div', '', workspace, 'ink-map-bar ink-ui');
       bar.setAttribute('role', 'group');
-      bar.setAttribute('aria-label', 'Map notes');
+      bar.setAttribute('aria-label', 'Annotate');
       const options = element('div', '', bar, 'ink-options glass');
       options.hidden = true;
       const label = element('label', 'Draw with finger', options);
@@ -1199,7 +715,8 @@
       finger.type = 'checkbox';
       finger.setAttribute('role', 'switch');
       label.append(finger);
-      element('small', 'Leave off for Apple Pencil: fingers pan and pinch the map. A mouse always draws.', options);
+      finger.onchange = () => update();
+      element('small', 'Leave off for Apple Pencil: fingers scroll, pan and pinch. A mouse always draws.', options);
       const file = element('input', '', options);
       file.hidden = true;
       file.type = 'file';
@@ -1216,7 +733,7 @@
       }, options, 'ink-danger');
       icon(backup, 'export', 'Export all annotations');
       icon(restore, 'import', 'Import and merge…');
-      icon(clear, 'trash', 'Clear map notes…');
+      icon(clear, 'trash', 'Clear ink…');
       file.onchange = async () => {
         const source = file.files[0];
         if (!source) return;
@@ -1236,38 +753,52 @@
       icon(more, 'Ink options');
       const done = button('Done', () => stop(), head, 'ink-done');
       kit = inkDock(bar, helpers, {
-        beforePop: () => { options.hidden = true; }, change: update, clear: clearMenu,
+        beforePop: () => { options.hidden = true; }, clear: clearMenu,
+        change: () => { if (inkVisible !== kit.visible) { inkVisible = kit.visible; layers().forEach(layer => show(layer, targets.get(layer))); } update(); },
         undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
       });
       parts = { options, finger, backup, restore, clear, status, more, done };
     }
-    function clearMenu() {
-      kit.openPop('Clear map notes');
-      element('strong', 'Clear every note on the map?', kit.pop);
-      element('p', 'Diagram ink stays. You can undo this until you reload the page.', kit.pop);
-      const all = button('Clear map notes', () => {
-        kit.closePop();
+    async function clearSome(pick) {
+      kit.closePop();
+      try {
+        const gone = (await read()).filter(pick);
         kit.visible = true;
-        commit([], strokes);
-        strokes = [];
+        commit([], gone);
         update();
-      }, kit.pop, 'ink-danger');
-      all.disabled = !strokes.length || failed;
+      } catch { say('Couldn’t read your ink. Check device storage.'); }
+    }
+    function clearMenu() {
+      kit.openPop('Clear ink');
+      element('strong', 'Clear ink', kit.pop);
+      element('p', 'You can undo this until you reload the page.', kit.pop);
+      const shown = new Set(layers().filter(layer => layer.getClientRects().length).map(layer => targets.get(layer).target.id));
+      const map = button('Map notes', () => clearSome(s => s.target.kind === 'map'), kit.pop, 'ink-danger');
+      const here = button('Diagrams on screen', () => clearSome(s => s.target.kind === 'diagram' && shown.has(s.target.id)), kit.pop, 'ink-danger');
+      const all = button('Everything on this device', () => clearSome(() => true), kit.pop, 'ink-danger');
+      map.disabled = !strokes.length || failed;
+      here.disabled = !shown.size || failed;
+      all.disabled = failed;
       button('Cancel', kit.closePop, kit.pop);
+    }
+    function setWriting(on) {
+      writing = on;
+      document.body.classList.toggle('noting', on);
+      refreshAll();
     }
     function start() {
       if (active) return;
       active = true;
       if (!bar) build();
       bar.hidden = false;
-      document.body.classList.add('noting');
-      launch.hidden = true;
-      kit.visible = true;
+      kit.visible = inkVisible = true;
+      launch.forEach(btn => { btn.hidden = true; });
+      setWriting(true);
       kit.renderPalette();
-      say(firstNotice('tgeo.note-hint', 'localStorage') ? 'Pencil writes. Fingers move the map.' : '');
+      say(firstNotice('tgeo.note-hint', 'localStorage') ? 'Pencil writes on the map and diagrams. Fingers move them.' : '');
       listen();
       update();
-      if (!loaded) reload().catch(() => say('Device storage unavailable. Writing is off to protect your notes.'));
+      if (!loaded) reload().catch(() => say('Device storage unavailable. Writing is off to protect your ink.'));
       navigator.storage?.persist?.().then(kept => {
         if (!kept && firstNotice('tgeo.storage-warning', 'sessionStorage'))
           say('Storage isn’t persistent. Safari may clear your notes. Export a backup in •••.');
@@ -1279,8 +810,8 @@
       active = false;
       listening.abort();
       bar.hidden = true;
-      document.body.classList.remove('noting');
-      launch.hidden = false;
+      launch.forEach(btn => { btn.hidden = false; });
+      setWriting(false);
       paint(true);
     }
     world.on('frame', () => paint());
@@ -1292,14 +823,11 @@
   styles.rel = 'stylesheet';
   styles.href = 'annotations.css';
   document.head.append(styles);
-  function attach(fig, d, helpers) {
+  function attach(fig, d) {
     const target = { kind: 'diagram', id: d.id };
     const layer = group(fig.querySelector('.zoom-view > svg'), 'ink-overlay');
     targets.set(layer, { target, frame: paperFrame(layer.ownerSVGElement) });
-    const host = fig.closest('.pip') ? fig.querySelector('.zoom-ctl') : fig.querySelector('figcaption');
-    const launch = helpers.button('Annotate', () => editor(d, fig.querySelector('.zoom-view'), helpers, fig.dataset.concept), host, 'ink-open');
-    launch.parentElement.prepend(launch);
-    refresh(layer).catch(() => { launch.title = 'Couldn’t read annotations on this device'; });
+    refresh(layer).catch(() => {});
   }
-  window.AtlasAnnotations = { attach, open: editor, map };
+  window.AtlasAnnotations = { attach, map };
 })();

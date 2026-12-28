@@ -58,12 +58,10 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       await shot(page, name + '-browse');
       await locate(page, A);
       await sheetMode(page, size, A);
-      const launch = page.locator('#panelContent .diagram.inline .ink-open').first();
-      await launch.scrollIntoViewIfNeeded();
-      const [fig, view, btn] = await Promise.all([page.locator('#panelContent .diagram.inline').first(),
-        page.locator('#panelContent .diagram.inline .zoom-view').first(), launch].map(l => l.boundingBox()));
-      assert(Math.abs(view.x - fig.x) < 1 && Math.abs(btn.x - fig.x) < 1, 'diagram and Annotate are left aligned');
-      assert(btn.y >= view.y + view.height && btn.y - view.y - view.height < 24, 'Annotate sits right under the diagram');
+      const inline = page.locator('#panelContent .diagram.inline').first();
+      await inline.locator('.zoom-view').scrollIntoViewIfNeeded();
+      const [fig, view] = await Promise.all([inline, inline.locator('.zoom-view')].map(l => l.boundingBox()));
+      assert(Math.abs(view.x - fig.x) < 1, 'diagram is left aligned');
       await page.locator('#inspector .panel').evaluate(el => { el.scrollTop = 0; });
       await shot(page, name + '-concept');
       // Drag to full height; the next concept comes back to half height and replaces the content.
@@ -92,7 +90,6 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     assert.equal(s.selected, A); assert(Math.abs(s.z - z) < .01, 'zoom kept');
     assert.equal(s.w, 244, 'narrow column'); assert.equal((await cw.boundingBox()).width, 300);
     assert(s.node.x > 0 && s.node.x < landscape.width && s.node.y > 0 && s.node.y < landscape.height, 'concept on screen');
-    assert(await inView(dw.locator('.ink-open').first()), 'Annotate needs no scrolling in landscape');
     await shot(page, 'landscape-diagram');
     await page.setViewportSize(portrait); await settle(page);
     await sheetMode(page, portrait, A);

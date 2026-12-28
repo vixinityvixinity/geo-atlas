@@ -113,6 +113,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .note-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
 .note-tool:active { background: var(--surface-active); scale: .97; }
 .noting .reset-position, .noting .map-tools > :not(.zoom-controls) { display: none; }
+.note-tool.in-sheet { display: none; }
+.sheet-full .note-tool.in-sheet:not([hidden]) { display: grid; position: absolute; z-index: 3; right: .8rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); }
+/* room to scroll the last diagram above the tool bar */
+.noting #panelContent { padding-bottom: 13rem; }
 
 /* ---- inspector ---- */
 .inspector {
@@ -248,7 +252,6 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   }
   /* left-aligned, so the label sits above the figure instead of over the artwork */
   .media-slot .diagram.inline { display: flex; flex-direction: column; }
-  .diagram.inline figcaption .ink-open { display: flex; width: fit-content; margin-block: .25rem .4rem; }
   .media-slot .diagram.inline > .media-tag { position: static; order: -1; align-self: flex-start; margin-bottom: .35rem; }
   .sheet-toggle { width: 100%; min-height: var(--dock); display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .55rem 1.1rem .15rem; position: relative; text-align: left; font-weight: 650; touch-action: none; }
   .grabber { position: absolute; top: .4rem; left: 50%; width: 2.4rem; height: 4px; border-radius: 4px; background: var(--border); transform: translateX(-50%); }
@@ -447,7 +450,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .diagram-window .win-close { flex: 0 0 44px; height: 44px; }
   .diagram-window .rz-n { height: 5px; }
   .pip:not(.full) .zoom-ctl { display: flex; }
-  .pip:not(.full) .zoom-ctl button:not(.ink-open) { display: none; }
+  .pip:not(.full) .zoom-ctl button { display: none; }
 }
 .diagram-slot { transition: background-color .15s ease-out, border-color .15s ease-out; }
 .diagram-slot.over { background: color-mix(in srgb, var(--accent, #2878dc) 9%, transparent); border-color: var(--accent, #2878dc); color: var(--ink); }

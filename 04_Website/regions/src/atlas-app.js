@@ -655,20 +655,7 @@ function fitParts(fig) {
   }
 }
 let annotationLoader;
-// Read the same overview as the inspector, without navigating away from the editor.
-async function showInkText(id, title, body) {
-  const n = model.nodes[model.index.get(id)];
-  if (!n) { body.textContent = 'Concept unavailable.'; return; }
-  title.textContent = en(n);
-  if (!evidenceReady(id)) {
-    body.textContent = 'Loading text…';
-    await loadEvidence(id);
-    body.replaceChildren();
-  }
-  showArticle(id, body);
-  showDefinition(n.concept || {}, body, false);
-}
-const inkHelpers = { zoomable, element, button, spring, sample, velocity, showInkText };
+const inkHelpers = { element, button };
 function loadInk() {
   // Classic script also works for the file:// preview. Share one request across figures.
   annotationLoader ||= new Promise((resolve, reject) => {
@@ -684,20 +671,23 @@ function loadInk() {
 // idle when this device already has notes, so it stays off the startup path.
 function startNotes() {
   const open = element('button', '', document.querySelector('.map-tools'), 'note-tool glass');
-  open.type = 'button'; open.title = 'Write on the map'; open.setAttribute('aria-label', 'Write on the map');
+  open.type = 'button'; open.title = 'Annotate'; open.setAttribute('aria-label', 'Annotate');
   open.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
+  // A full-height phone sheet covers the corner buttons, so it carries its own pen.
+  const inSheet = open.cloneNode(true); inSheet.classList.add('in-sheet'); $('inspector').append(inSheet);
+  const launch = [open, inSheet];
   let notes;
   const load = () => notes ||= loadInk().then(ink => ink.map({
-    ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch: open
+    ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch
   })).catch(error => { notes = null; throw error; });
-  open.onclick = () => load().then(n => n.start(), () => { open.title = 'Couldn’t load notes. Tap to retry.'; });
+  for (const btn of launch) btn.onclick = () => load().then(n => n.start(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
   let saved = false;
   try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
   if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
 }
 function attachInk(fig, d) {
   loadInk().then(ink => {
-    if (fig.isConnected) ink.attach(fig, d, inkHelpers);
+    if (fig.isConnected) ink.attach(fig, d);
   }, () => button('Retry loading ink', e => { e.currentTarget.remove(); attachInk(fig, d); }, fig));
 }
 // View state only. All representations of the same diagram use its own ID.
@@ -736,14 +726,14 @@ function zoomable(fig, opts = {}) {
     s = clamp(s, 1, 6);
     // The full editor surface, including its writable margins, pans as one sheet.
     tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
-    svg.style.transition = anim && !opts.direct && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
     if (opts.diagram) diagramViews.set(opts.diagram, { s, x: tx / w, y: ty / h });
   };
   const zoomAt = (f, cx, cy, anim) => {
-    const r = view.getBoundingClientRect(), k = opts.direct ? view.clientWidth / r.width : 1;
-    const x = (cx - r.left) * k, y = (cy - r.top) * k, ns = clamp(s * f, 1, 6);
+    const r = view.getBoundingClientRect();
+    const x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6);
     tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim);
   };
   const reset = () => { s = 1; tx = ty = 0; apply(true); };
@@ -752,39 +742,29 @@ function zoomable(fig, opts = {}) {
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
   view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
-  const localPoint = e => {
-    const k = opts.direct ? view.clientWidth / view.getBoundingClientRect().width : 1;
-    return { x: e.clientX, y: e.clientY, k };
-  };
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl')) return;
-    quiet = false; const point = localPoint(e); pts.set(e.pointerId, point); moved = false;
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
     if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
-    else if (pts.size === 1) pan = { x: e.clientX * point.k - tx, y: e.clientY * point.k - ty, sx: e.clientX, sy: e.clientY };
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
+    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
   });
   view.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
-    const point = localPoint(e); pts.set(e.pointerId, point);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && pts.size >= 2) {
       const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      if (opts.direct) { tx += (cx - pinch.cx) * point.k; ty += (cy - pinch.cy) * point.k; pinch.cx = cx; pinch.cy = cy; }
       moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
     }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
-    if (opts.direct && pts.size === 1) {
-      const [p] = pts.values();
-      pan = { x: p.x * p.k - tx, y: p.y * p.k - ty, sx: p.x, sy: p.y };
-    }
     if (moved) { quiet = true; return; }
     if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  if (opts.direct) view.addEventListener('lostpointercapture', e => { if (pts.has(e.pointerId)) up(e); });
   function restore() {
     if (!view.clientWidth || !view.clientHeight) return;
     const saved = diagramViews.get(opts.diagram);
@@ -1147,7 +1127,8 @@ function inlineDiagram(d, id, parent, before) {
   let hold = 0, at = null, from = null, lifted = false;
   const cancel = () => { clearTimeout(hold); hold = 0; at = null; view.classList.remove('pressing'); };
   view.addEventListener('pointerdown', e => {
-    if (e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
+    // A writing finger must not lift the card it is writing on.
+    if (document.body.classList.contains('finger-ink') || e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
     at = from = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
     hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; haptic(); liftDiagram(d, id, fig, e.pointerId, at); }, HOLD_MS);
   });

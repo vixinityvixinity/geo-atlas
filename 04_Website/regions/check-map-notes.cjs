@@ -63,7 +63,7 @@ const inked = page => page.evaluate(() => {
     const tool = name => page.locator('.ink-map-bar').getByRole('button', { name, exact: true });
     const flyHome = () => page.evaluate(() => { const w = __atlas.world, i = __atlas.model.index.get('G000057'), p = w.worldPosition(i); w.flyTo({ x: p.x, y: p.y, z: 1.2 }, { instant: true }); });
 
-    await page.getByRole('button', { name: 'Write on the map' }).tap();
+    await page.locator('.map-tools .note-tool').tap();
     await page.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
     await flyHome(); await settle();
 
@@ -197,37 +197,26 @@ const inked = page => page.evaluate(() => {
     assert((await inked(page)).n > 0);
 
     // Backups carry map notes; clearing every diagram's ink leaves them; clearing map notes can be undone.
-    await page.getByRole('button', { name: 'Write on the map' }).tap();
+    await page.locator('.map-tools .note-tool').tap();
     await page.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
     await tool('Ink options').tap();
     const [download] = await Promise.all([page.waitForEvent('download'), tool('Export all annotations').tap()]);
     const backup = require('node:fs').readFileSync(await download.path(), 'utf8');
     assert.equal(JSON.parse(backup).strokes.length, 6);
     await tool('Ink options').tap();
-    await tool('Clear map notes…').tap();
-    await tool('Clear map notes').tap(); await settle();
+    await tool('Clear ink…').tap();
+    await tool('Map notes').tap(); await settle();
     assert.equal((await stored(page)).length, 0);
     await page.locator('.ink-map-bar input[type=file]').setInputFiles({ name: 'notes.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
     await page.waitForFunction(() => document.querySelector('.ink-map-bar .ink-status').textContent === '6 strokes added.');
     assert.equal((await stored(page)).length, 6);
-    await tool('Done').tap();
-    await page.evaluate(() => __atlas.locate('G003546'));
-    await page.locator('#panelContent .diagram.inline figcaption .ink-open, .diagram-window .ink-open').first().tap();
-    const dialog = page.locator('.ink-editor');
-    await dialog.locator('.ink-tools:not([inert])').waitFor();
-    await dialog.getByRole('button', { name: 'Ink options' }).tap();
-    await dialog.getByRole('button', { name: 'Clear ink…' }).tap();
-    await dialog.getByRole('button', { name: 'All diagrams on this device…' }).tap();
-    await dialog.getByRole('button', { name: 'Clear all diagram ink' }).tap();
-    await page.waitForTimeout(200);
-    assert.equal((await stored(page)).length, 6, 'map notes survive clearing diagram ink');
     assert.deepEqual(errors, []);
 
     // Phone: the tools sit above the sheet and fit the screen.
     const phone = await browser.newPage({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
     await backend.navigate(phone, url);
     await phone.waitForFunction(() => window.__atlas?.model);
-    await phone.getByRole('button', { name: 'Write on the map' }).tap();
+    await phone.locator('.map-tools .note-tool').tap();
     await phone.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
     const box = await phone.locator('.ink-map-bar .ink-tools').boundingBox(), sheet = await phone.locator('#inspector').boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= sheet.y + 1, 'phone tools fit ' + JSON.stringify({ box, sheet }));
