@@ -36,15 +36,16 @@ SEARCH_FEE = 0.01  # $ per web search
 RESERVE = 0.04     # worst case for one concept, held back per call in flight
 ESTIMATE = 0.015   # expected per concept until a test run has measured it
 SEED = 20261228
+VERSION = 2       # rows from an older version are checked again
 # Never used: Wikipedia and its copies, plus sites whose terms bar automated use (EBSCO, OpenStax, Britannica).
-BLOCKED = ["wikipedia.org", "wikimedia.org", "wikiwand.com", "wikidata.org", "grokipedia.com", "ebsco.com",
+BLOCKED = ["wikipedia.org", "wikipedia.com", "wikimedia.org", "wikiwand.com", "wikidata.org", "grokipedia.com", "ebsco.com",
            "openstax.org", "britannica.com"]
 REUSABLE = ("open_licence", "us_government")  # only these may have their quote stored in the public repo
 ORDER = {"open_licence": 0, "us_government": 1, "official_check_licence": 2, "link_only": 3}
 SCHOLARLY = ("libretexts.org", "pressbooks.pub", "opentextbc.ca", "iucr.org", "mdpi.com", "frontiersin.org",
              "plos.org", "copernicus.org", "springeropen.com", "nature.com", "nih.gov", "ametsoc.org",
              "nationalgeographic.org", "nationalgeographic.com", "econlib.org", "merriam-webster.com",
-             "encyclopedia.com")
+             "encyclopedia.com", "lumenlearning.com", "caves.org", "springer.com")
 OFFICIAL = ("int", "europa.eu", "un.org", "fao.org", "unesco.org", "ipcc.ch", "iucn.org", "oecd.org",
             "worldbank.org", "gc.ca", "canada.ca")
 
@@ -84,7 +85,7 @@ def credible(url, page):
     if not host or host_in(host, BLOCKED):
         return False
     return bool(re.search(r"(\.gov|\.mil|\.edu|\.ac\.[a-z]{2}|\.(gov|govt|edu)\.[a-z]{2})$", host)
-                or host_in(host, OFFICIAL) or host_in(host, SCHOLARLY) or 'name="citation_doi"' in page)
+                or re.search(r"(^|\.)uni-[a-z-]+\.[a-z]{2}$", host) or host_in(host, OFFICIAL) or host_in(host, SCHOLARLY) or 'name="citation_doi"' in page)
 
 
 def licence_class(url, page):
@@ -103,12 +104,12 @@ def licence_class(url, page):
 
 
 def paragraphs(page):
-    out = []
-    for inner in re.findall(r"<(?:p|li|dd|td)\b[^>]*>(.*?)</(?:p|li|dd|td)>", page, re.S | re.I):
-        text = G.text_of(inner)
-        if 40 <= len(text) <= 3000:
-            out.append(text)
-    return out[:800]
+    """Text blocks of a page. Split at block tags, so text held in divs or unclosed tags is read too."""
+    page = re.sub(r"(?is)<!--.*?-->|<(script|style|noscript|nav|header|footer|svg|select)\b.*?</\1>", " ", page)
+    parts = re.split(r"(?i)</?(?:p|li|ul|ol|dl|dd|dt|td|th|tr|table|div|br|h[1-6]|section|article|blockquote|pre)\b[^>]*>",
+                     page)
+    out = [G.text_of(x) for x in parts]
+    return list(dict.fromkeys(x for x in out if 40 <= len(x) <= 3000))[:800]
 
 
 def norm(text):
@@ -158,15 +159,21 @@ def read_page(url):
         return None
 
 
-def candidates(urls, label, reader=read_page):
-    """Up to 3 credible pages that mention the concept, best reuse class first."""
+def candidates(urls, label, reader=read_page, seen=None):
+    """Up to 3 credible pages that mention the concept, best reuse class first. `seen` counts why pages dropped."""
+    seen = collections.Counter() if seen is None else seen
     keys, found = G.stems(label), []
     urls = [u for u in urls if not host_in((urllib.parse.urlsplit(u).hostname or "").lower(), BLOCKED)]
     for url in urls[:8]:
         got = reader(url)
-        if not got or not credible(url, got[0]):
+        if not got:
+            seen["unreadable"] += 1
+            continue
+        if not credible(url, got[0]):
+            seen["not_credible"] += 1
             continue
         text = G.passages(got[1], keys)
+        seen["usable" if text else "no_passage"] += 1
         if text:
             found.append({"url": url, "class": licence_class(url, got[0]), "text": text})
     return sorted(found, key=lambda x: ORDER[x["class"]])[:3]
@@ -266,8 +273,10 @@ def result(item, found, verdict):
 
 
 def process(client, budget, item, reader=read_page):
-    found = candidates(search(client, budget, item), item["label"], reader)
-    return result(item, found, judge(client, budget, item, found) if found else None)
+    urls, seen = search(client, budget, item), collections.Counter()
+    found = candidates(urls, item["label"], reader, seen)
+    row = result(item, found, judge(client, budget, item, found) if found else None)
+    return dict(row, v=VERSION, pages=dict(seen, returned=len(urls)))
 
 
 def rows(path):
@@ -275,7 +284,7 @@ def rows(path):
 
 
 def report(results, spent, total):
-    latest = {r["concept"]: r for r in results}.values()
+    latest = {r["concept"]: r for r in results if r.get("v") == VERSION or r["status"] == "error"}.values()
     done = [r for r in latest if r["status"] != "error"]
     full = [r for r in done if r["status"] == "full"]
     by = collections.Counter(r["licence"] for r in full)
@@ -298,7 +307,7 @@ def report(results, spent, total):
 def run(client, items, out, cap, workers=4, reader=read_page):
     out.mkdir(parents=True, exist_ok=True)
     rf, budget = out / "results.jsonl", Budget(out / "usage.jsonl", cap)
-    done = {r["concept"] for r in rows(rf) if r["status"] != "error"}
+    done = {r["concept"] for r in rows(rf) if r["status"] != "error" and r.get("v") == VERSION}
     todo = [x for x in items if x["concept"] not in done]
     lock, stop, streak = threading.Lock(), threading.Event(), [0]
 

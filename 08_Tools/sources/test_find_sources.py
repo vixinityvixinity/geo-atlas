@@ -48,6 +48,10 @@ class Tests(unittest.TestCase):
         self.assertFalse(F.credible("https://en.wikipedia.org/a", ""))
         self.assertFalse(F.credible("https://www.ebsco.com/a", ""))
 
+    def test_text_outside_paragraph_tags_is_read(self):
+        page = "<div>%s</div><nav><div>Menu menu menu menu menu menu menu menu menu menu</div></nav>" % SENTENCE
+        self.assertEqual(F.paragraphs(page), [SENTENCE])
+
     def test_selection(self):
         wiki = [{"url": "https://en.wikipedia.org/x"}]
         findings = [{"id": "F1", "subject": "A", "statement": "s", "scientific_sources": wiki},
