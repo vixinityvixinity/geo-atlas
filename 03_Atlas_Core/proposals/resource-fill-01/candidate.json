@@ -7,21 +7,21 @@
  "counts": {
   "gaps": 52,
   "with_article": 52,
-  "with_cited_reference_text": 37,
-  "topics_with_a_kept_claim": 50,
-  "new_concepts": 50,
+  "with_cited_reference_text": 32,
+  "topics_with_a_kept_claim": 52,
+  "new_concepts": 52,
   "thin_concepts_gaining_claims": 0,
-  "claims": 162,
-  "links": 48,
+  "claims": 175,
+  "links": 56,
   "claim_sources": {
    "official": 15,
    "doi": 29,
    "web": 8,
-   "wikipedia": 110
+   "wikipedia": 123
   },
-  "rejected_by_check": 30,
-  "rejected_by_rules": 31,
-  "held_weak_website": 22,
+  "rejected_by_check": 27,
+  "rejected_by_rules": 26,
+  "held_weak_website": 18,
   "topics_with_textbook_passage": 0,
   "textbook_claims_needing_scan_check": 0
  },
@@ -95,7 +95,7 @@
    "provisional_id": "TGN-78ac8635b6",
    "label": {
     "en": "Reservoir rock",
-    "th": "หินกักเก็บ"
+    "th": ""
    },
    "type": "material",
    "nearest_core": null,
@@ -261,6 +261,19 @@
    ]
   },
   {
+   "provisional_id": "TGN-f72005d0b0",
+   "label": {
+    "en": "Non-metallic mineral",
+    "th": "แร่อโลหะ"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-ae777f5164",
    "label": {
     "en": "Native element mineral",
@@ -331,7 +344,7 @@
     "en": "Carbonate mineral",
     "th": "แร่คาร์บอเนต"
    },
-   "type": "material",
+   "type": "classification",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -456,12 +469,25 @@
    ]
   },
   {
+   "provisional_id": "TGN-c0d34d7aa5",
+   "label": {
+    "en": "Potential resource",
+    "th": "ทรัพยากรศักยภาพ"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-f1f6d08443",
    "label": {
     "en": "Actual resource",
-    "th": ""
+    "th": "ทรัพยากรที่ใช้ได้จริง"
    },
-   "type": "concept",
+   "type": "classification",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -764,6 +790,11 @@
    "role": "primary"
   },
   {
+   "concept": "TGN-f72005d0b0",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
    "concept": "TGN-ae777f5164",
    "category_id": "cat-geo",
    "role": "primary"
@@ -826,6 +857,11 @@
   {
    "concept": "TGN-a6519b900c",
    "category_id": "cat-integrated",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c0d34d7aa5",
+   "category_id": "cat-core",
    "role": "primary"
   },
   {
@@ -1292,7 +1328,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "3.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1315,7 +1352,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "4.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1338,22 +1376,71 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "4.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
    }
   },
   {
-   "provisional_id": "TGC-0d551f00f7",
+   "provisional_id": "TGC-8e188f12db",
    "subject": "TGN-78ac8635b6",
-   "statement": "Igneous rocks such as trachyte and basalt can also serve as reservoir rock for oil exploration.",
+   "statement": "Reservoir rock is a porous or fractured rock formation that contains a subsurface accumulation of hydrocarbons.",
    "evidence": [
     {
      "source_id": "SRC-9f82ca4498",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1388218686",
      "doi": null,
-     "quote": "In recent years, igneous reservoirs have become an important new field of oil exploration, especially in trachyte and basalt formations.",
+     "quote": "A petroleum reservoir or oil and gas reservoir is a subsurface accumulation of hydrocarbons contained in porous or fractured rock formations.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f2fc77cccf",
+   "subject": "TGN-78ac8635b6",
+   "statement": "In unconventional reservoirs, high porosity and low permeability of the rock keep hydrocarbons trapped in place, so no cap rock is required.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f82ca4498",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388218686",
+     "doi": null,
+     "quote": "while in unconventional reservoirs the rocks have high porosity and low permeability, which keeps the hydrocarbons trapped in place, therefore not requiring a cap rock.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7655d57235",
+   "subject": "TGN-78ac8635b6",
+   "statement": "Stratigraphic traps form from lateral and vertical variations in the thickness, texture, porosity, or lithology of the reservoir rock.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f82ca4498",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388218686",
+     "doi": null,
+     "quote": "Stratigraphic traps are formed as a result of lateral and vertical variations in the thickness, texture, porosity, or lithology of the reservoir rock.",
      "part": "article text"
     }
    ],
@@ -1361,7 +1448,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "5.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1384,7 +1472,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1407,7 +1496,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1430,7 +1520,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1453,7 +1544,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1476,7 +1568,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1499,7 +1592,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "7.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1522,7 +1616,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "7.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1545,7 +1640,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1568,7 +1664,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2167,8 +2264,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2191,8 +2287,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2215,8 +2310,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2239,8 +2333,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2263,8 +2356,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2287,8 +2379,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2311,8 +2402,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2335,23 +2425,45 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
    }
   },
   {
-   "provisional_id": "TGC-a8d0c4ecff",
+   "provisional_id": "TGC-79d1dc6232",
    "subject": "TGN-688f3b09b6",
-   "statement": "Metals have been recognized as a distinct class of minerals since antiquity.",
+   "statement": "Metallic minerals of economic interest commonly occur as oxides, sulfides, silicates, or native metals.",
    "evidence": [
     {
-     "source_id": "SRC-4b4fe3e4c1",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1390345701",
+     "source_id": "SRC-6f3209f87d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
      "doi": null,
-     "quote": "Theophrastus classified minerals as stones, earths or metals.",
+     "quote": "Minerals of interest are generally oxides, sulfides, silicates, or native metals such as copper or gold.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c55eab0300",
+   "subject": "TGN-688f3b09b6",
+   "statement": "Metals and metallic minerals are obtained from ore by mining, followed by treatment or refining, often by smelting.",
+   "evidence": [
+    {
+     "source_id": "SRC-6f3209f87d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
+     "doi": null,
+     "quote": "Ore is extracted from the earth through mining and treated or refined, often via smelting, to extract the valuable metals or minerals.",
      "part": "article text"
     }
    ],
@@ -2359,8 +2471,122 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "17.1",
-     "ok": true,
-     "why": ""
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bda8967356",
+   "subject": "TGN-688f3b09b6",
+   "statement": "Ores containing heavy metals and other compounds can pose risks to the environment or human health.",
+   "evidence": [
+    {
+     "source_id": "SRC-6f3209f87d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
+     "doi": null,
+     "quote": "Some ores contain heavy metals, toxins, radioactive isotopes and other potentially negative compounds which may pose a risk to the environment or health.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bb975c8987",
+   "subject": "TGN-f72005d0b0",
+   "statement": "Non-metallic minerals (industrial minerals) are geological materials that are neither fuels nor sources of metals.",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "Industrial resources (minerals) are geological materials that are mined for their commercial value, which are not fuel (fuel minerals or mineral fuels) and are not sources of metals (metallic minerals) but are used in the industries based on their physical and/or chemical properties.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9a8ec4a469",
+   "subject": "TGN-f72005d0b0",
+   "statement": "Non-metallic minerals are used in their natural state or after beneficiation, as raw materials or as additives.",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "They are used in their natural state or after beneficiation either as raw materials or as additives in a wide range of applications.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-70056eb225",
+   "subject": "TGN-f72005d0b0",
+   "statement": "Non-metallic minerals are used in many applications such as construction, ceramics, paints, electronics, filtration, plastics, glass, detergents and paper.",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "Some examples of applications for industrial minerals are construction, ceramics, paints, electronics, filtration, plastics, glass, detergents and paper.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-75d4931111",
+   "subject": "TGN-f72005d0b0",
+   "statement": "Judging whether a raw material is suitable as a non-metallic mineral requires technical testing, processing trials and end-product evaluation.",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "The evaluation of raw materials to determine their suitability for use as industrial minerals requires technical test-work, mineral processing trials and end-product evaluation",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.3",
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2720,7 +2946,7 @@
     "haiku": {
      "key": "23.0",
      "ok": false,
-     "why": "Oxide anions bond to metals, not metal alloys; scientifically wrong"
+     "why": "Oxide anions bond to metals, not metal alloys; the claim is scientifically wrong."
     },
     "sonnet": {
      "key": "23.0",
@@ -2747,8 +2973,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2771,23 +2996,22 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
    }
   },
   {
-   "provisional_id": "TGC-0830784674",
+   "provisional_id": "TGC-cf0445950b",
    "subject": "TGN-d7a83f1129",
-   "statement": "The carbonate class in both the Dana and Strunz classification systems includes the nitrates.",
+   "statement": "Carbonate minerals are defined as minerals that contain the carbonate ion, CO3 2−.",
    "evidence": [
     {
      "source_id": "SRC-1b9b301193",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1205576302",
      "doi": null,
-     "quote": "The carbonate class in both the Dana and the Strunz classification systems include the nitrates.",
+     "quote": "Carbonate minerals are those minerals containing the carbonate ion, CO2−3.",
      "part": "article text"
     }
    ],
@@ -2795,32 +3019,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "24.0",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-62b6ec1c87",
-   "subject": "TGN-d7a83f1129",
-   "statement": "The carbonate mineral list follows the Nickel–Strunz classification.",
-   "evidence": [
-    {
-     "source_id": "SRC-1b9b301193",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1205576302",
-     "doi": null,
-     "quote": "This list uses the classification of Nickel–Strunz ( mindat.org, 10 ed, pending publication).",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "24.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2843,8 +3042,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2867,8 +3065,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2891,8 +3088,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2915,8 +3111,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3054,7 +3249,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3077,7 +3273,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3100,7 +3297,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3123,7 +3321,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3146,7 +3345,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3169,7 +3369,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3192,7 +3393,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "30.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3215,7 +3417,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "30.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3238,7 +3441,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "30.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3261,7 +3465,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "30.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3284,7 +3489,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "30.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3307,7 +3513,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3498,22 +3705,22 @@
    }
   },
   {
-   "provisional_id": "TGC-9add5a1c88",
-   "subject": "TGN-f1f6d08443",
-   "statement": "Natural resources are resources drawn from nature and used with few modifications.",
+   "provisional_id": "TGC-944f2645ec",
+   "subject": "TGN-c0d34d7aa5",
+   "statement": "Potential resources are resources that are known to exist but have not been utilized yet.",
    "evidence": [
     {
      "source_id": "SRC-1bb31bacd0",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
      "doi": null,
-     "quote": "Natural resources are resources that are drawn from nature and used with few modifications.",
+     "quote": "Resources that are known to exist but have not been utilized yet.",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "35.1",
+     "key": "34.0",
      "ok": true
     },
     "sonnet": null,
@@ -3521,22 +3728,91 @@
    }
   },
   {
-   "provisional_id": "TGC-d2a6f63924",
-   "subject": "TGN-f1f6d08443",
-   "statement": "Resource extraction is any activity that withdraws resources from nature.",
+   "provisional_id": "TGC-e5c0dae3d8",
+   "subject": "TGN-c0d34d7aa5",
+   "statement": "Potential resources may be used in the future.",
    "evidence": [
     {
      "source_id": "SRC-1bb31bacd0",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
      "doi": null,
-     "quote": "Resource extraction involves any activity that withdraws resources from nature.",
+     "quote": "These may be used in the future.",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "35.2",
+     "key": "34.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9221e02035",
+   "subject": "TGN-c0d34d7aa5",
+   "statement": "Petroleum in sedimentary rocks remains a potential resource until it is extracted and put to use.",
+   "evidence": [
+    {
+     "source_id": "SRC-1bb31bacd0",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
+     "doi": null,
+     "quote": "For example, petroleum in sedimentary rocks that, until extracted and put to use, remains a potential resource.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "34.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7401b4d989",
+   "subject": "TGN-f1f6d08443",
+   "statement": "Actual resources are resources that have been surveyed, quantified, and qualified and are currently used in development.",
+   "evidence": [
+    {
+     "source_id": "SRC-1bb31bacd0",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
+     "doi": null,
+     "quote": "Resources that have been surveyed, quantified, and qualified and are currently used in development.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-be5a67ee70",
+   "subject": "TGN-f1f6d08443",
+   "statement": "Actual resources typically depend on technology and on the level of their feasibility.",
+   "evidence": [
+    {
+     "source_id": "SRC-1bb31bacd0",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
+     "doi": null,
+     "quote": "These are typically dependent on technology and the level of their feasibility, wood processing for example.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.1",
      "ok": true
     },
     "sonnet": null,
@@ -3629,14 +3905,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.3",
-     "ok": false,
-     "why": "Quote says 'these patterns' without stating unsustainable resource use."
-    },
-    "sonnet": {
-     "key": "36.3",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -3657,7 +3929,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "37.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3680,7 +3953,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "37.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3703,7 +3977,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3726,7 +4001,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3749,7 +4025,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3772,7 +4049,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3795,7 +4073,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3818,7 +4097,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3841,7 +4121,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3864,7 +4145,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "40.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3887,7 +4169,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "40.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3934,10 +4217,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "40.3",
+     "ok": false,
+     "why": "Quote describes the overfishing feedback loop but never links it to open access"
+    },
+    "sonnet": {
+     "key": "40.3",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -4086,15 +4373,39 @@
    }
   },
   {
-   "provisional_id": "TGC-67cda599af",
+   "provisional_id": "TGC-e447262c8f",
    "subject": "TGN-dcd27fa17a",
-   "statement": "Natural resource management is the management of natural resources such as land, water, soil, plants and animals, with a focus on how management affects quality of life for present and future generations.",
+   "statement": "INRM is a systematic process of managing natural resources that covers biophysical, socio-political, and economic aspects of resource use.",
    "evidence": [
     {
      "source_id": "SRC-d0e2c566b7",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
      "doi": null,
-     "quote": "Natural resource management ( NRM ) is the management of natural resources such as land, water, soil, plants and animals, with a particular focus on how management affects the quality of life for both present and future generations",
+     "quote": "Integrated natural resource management (INRM) is the process of managing natural resources in a systematic way, which includes multiple aspects of natural resource use (biophysical, socio-political, and economic)",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2a4f33fde7",
+   "subject": "TGN-dcd27fa17a",
+   "statement": "INRM focuses on sustainability and involves all possible stakeholders from the planning stage, which reduces possible future conflicts.",
+   "evidence": [
+    {
+     "source_id": "SRC-d0e2c566b7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+     "doi": null,
+     "quote": "It focuses on sustainability and at the same time tries to incorporate all possible stakeholders from the planning level itself, reducing possible future conflicts.",
      "part": "article text"
     }
    ],
@@ -4102,6 +4413,54 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "43.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-eeb4af27c4",
+   "subject": "TGN-dcd27fa17a",
+   "statement": "The conceptual basis of INRM developed from the convergence of research in several fields, including adaptive management.",
+   "evidence": [
+    {
+     "source_id": "SRC-d0e2c566b7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+     "doi": null,
+     "quote": "The conceptual basis of INRM has evolved in recent years through the convergence of research in diverse areas such as sustainable land use, participatory planning, integrated watershed management, and adaptive management.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-828e2de639",
+   "subject": "TGN-dcd27fa17a",
+   "statement": "An integrated approach to resource management recognises the intertwined social, cultural, economic and political aspects of resource management.",
+   "evidence": [
+    {
+     "source_id": "SRC-d0e2c566b7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+     "doi": null,
+     "quote": "A more integrated approach was implemented recognising the intertwined social, cultural, economic and political aspects of resource management.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.3",
      "ok": true,
      "why": ""
     },
@@ -4151,7 +4510,7 @@
     "haiku": {
      "key": "44.1",
      "ok": false,
-     "why": "Quote refers only to American forests; statement generalizes beyond America."
+     "why": "Quote concerns only American forests, not a general historical claim"
     },
     "sonnet": {
      "key": "44.1",
@@ -4178,7 +4537,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "44.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4201,7 +4561,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4224,7 +4585,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4247,7 +4609,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4270,7 +4633,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4293,7 +4657,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4316,7 +4681,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4339,7 +4705,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4362,7 +4729,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4385,7 +4753,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4408,7 +4777,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4431,7 +4801,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4454,7 +4825,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4477,7 +4849,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4500,7 +4873,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4523,7 +4897,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -4853,12 +5228,49 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "3.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "3.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-6089b24551",
+   "from": "TGN-cc376fb24f",
+   "to": "G001060",
+   "type": "depends_on",
+   "reading": "Natural-gas condensate --depends_on (dependent concept to prerequisite)--> Dew point",
+   "evidence": [
+    {
+     "source_id": "SRC-48b16b9f38",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391728359",
+     "doi": null,
+     "quote": "Some gas species within the raw natural gas will condense to a liquid state if the temperature is reduced to below the hydrocarbon dew point temperature at a set pressure.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.5",
+     "ok": false,
+     "why": "Quote concerns hydrocarbon dew point, not the meteorological dew point concept linked"
+    },
+    "sonnet": {
+     "key": "3.5",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "3.5",
      "ok": true,
      "why": ""
     }
@@ -4884,7 +5296,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "3.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -4915,7 +5328,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "4.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -4946,7 +5360,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "4.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -4977,7 +5392,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5278,6 +5694,38 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-8b00cffbde",
+   "from": "G002647",
+   "to": "TGN-d8d4637f7c",
+   "type": "modulates",
+   "reading": "Energy storage --modulates (variable to affected process)--> Energy return on investment",
+   "evidence": [
+    {
+     "source_id": "SRC-8b30ba3f4a",
+     "url": "https://doi.org/10.1039/c3ee41973h",
+     "doi": "10.1039/c3ee41973h",
+     "quote": "We present a theoretical framework to calculate how storage affects the energy return on energy investment (EROI) ratios of wind and solar resources.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "14.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-e8aaa9cc66",
    "from": "TGN-969df310ab",
    "to": "G000518",
@@ -5296,13 +5744,110 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "15.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f0203bf702",
+   "from": "TGN-f72005d0b0",
+   "to": "G000732",
+   "type": "exemplified_by",
+   "reading": "Non-metallic mineral --exemplified_by (concept to example)--> Peat",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "even organic materials (peat) and industrial products or by-products (cement, slag, silica fume) are categorized under industrial minerals",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.4",
+     "ok": false,
+     "why": "Peat is organic, not a true mineral"
+    },
+    "sonnet": {
+     "key": "18.4",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "18.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e1fdffc261",
+   "from": "TGN-f72005d0b0",
+   "to": "G001048",
+   "type": "exemplified_by",
+   "reading": "Non-metallic mineral --exemplified_by (concept to example)--> Limestone",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "free to download evaluation manuals are available for the following industrial minerals: limestone, flake graphite, diatomite, kaolin, bentonite and construction materials",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.5",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-78c9ad422c",
+   "from": "TGN-f72005d0b0",
+   "to": "G003621",
+   "type": "exemplified_by",
+   "reading": "Non-metallic mineral --exemplified_by (concept to example)--> Diatomite",
+   "evidence": [
+    {
+     "source_id": "SRC-d67f5398e2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+     "doi": null,
+     "quote": "free to download evaluation manuals are available for the following industrial minerals: limestone, flake graphite, diatomite, kaolin, bentonite and construction materials",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.6",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.6",
      "ok": true,
      "why": ""
     }
@@ -5335,38 +5880,6 @@
     "ok": true,
     "strict": {
      "key": "20.4",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-e507de3e05",
-   "from": "G004207",
-   "to": "TGN-07b234f2f4",
-   "type": "composes",
-   "reading": "Anion --composes (material to entity)--> Sulfide mineral",
-   "evidence": [
-    {
-     "source_id": "SRC-71680aa428",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1294952489",
-     "doi": null,
-     "quote": "The sulfide minerals are a class of minerals containing sulfide (S ) or disulfide ( S 2− 2 ) as the major anion.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "20.5",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "20.5",
      "ok": true,
      "why": ""
     }
@@ -5470,6 +5983,38 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-7023ebae0e",
+   "from": "TGN-7c07b1c141",
+   "to": "G000481",
+   "type": "is_type_of",
+   "reading": "Borate mineral --is_type_of (subtype to broader class)--> Mineral",
+   "evidence": [
+    {
+     "source_id": "SRC-a1d75ee636",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
+     "doi": null,
+     "quote": "The Borate Minerals are minerals which contain a borate anion group.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "22.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-c8383366ad",
    "from": "TGN-95f879070b",
    "to": "G004199",
@@ -5488,11 +6033,46 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
-    "ok": true
+    "ok": true,
+    "strict": {
+     "key": "23.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f784cf7bef",
+   "from": "TGN-d7a83f1129",
+   "to": "G000481",
+   "type": "is_type_of",
+   "reading": "Carbonate mineral --is_type_of (subtype to broader class)--> Mineral",
+   "evidence": [
+    {
+     "source_id": "SRC-1b9b301193",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1205576302",
+     "doi": null,
+     "quote": "Carbonate minerals are those minerals containing the carbonate ion, CO2−3.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "24.2",
+     "ok": true,
+     "why": ""
+    }
    },
    "needs_new_concept": false
   },
@@ -5515,8 +6095,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5547,8 +6126,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5579,7 +6157,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5610,7 +6189,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5641,12 +6221,77 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "28.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-4752d5d294",
+   "from": "TGN-e0e9944fc6",
+   "to": "G000451",
+   "type": "depends_on",
+   "reading": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wavelength",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "If the wavelengths at which light is absorbed varies with the angle between the polarization direction and the optical axis of a crystal, the light passing through the crystal will have different colors at different angles.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "30.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-20992136b3",
+   "from": "TGN-e0e9944fc6",
+   "to": "G000605",
+   "type": "depends_on",
+   "reading": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wave",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "The vibration direction of the electric field of a light wave determines its polarization direction, and anisotropic crystals will respond in different ways if the angle between the polarization direction and an optical axis is changed.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "30.6",
      "ok": true,
      "why": ""
     }
@@ -5703,7 +6348,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5734,7 +6380,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5765,9 +6412,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.5",
-     "ok": true
+     "ok": false,
+     "why": "Quote says growth is only sometimes seen as a driver; hedged, not asserted"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "38.5",
+     "ok": true,
+     "why": ""
+    },
     "ok": true,
     "strict": {
      "key": "38.5",
@@ -5796,7 +6448,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5827,10 +6480,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "41.3",
+     "ok": false,
+     "why": "Source treats the commons in economics sense; quote says only 'could result'"
+    },
+    "sonnet": {
+     "key": "41.3",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true,
     "strict": {
      "key": "41.3",
@@ -5873,31 +6530,31 @@
    "needs_new_concept": false
   },
   {
-   "provisional_id": "TGR-78e3fbdb81",
-   "from": "TGN-dcd27fa17a",
-   "to": "G000885",
-   "type": "includes",
-   "reading": "Integrated natural resource management --includes (whole to member or subprocess)--> Land use",
+   "provisional_id": "TGR-d69a4c76e1",
+   "from": "G001890",
+   "to": "TGN-b9a6cbc18f",
+   "type": "exemplifies",
+   "reading": "Environmental policy --exemplifies (example to concept)--> Command-and-control regulation",
    "evidence": [
     {
-     "source_id": "SRC-d0e2c566b7",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+     "source_id": "SRC-1792bb5db1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
      "doi": null,
-     "quote": "It brings together natural heritage management, land use planning, water management, bio-diversity conservation",
+     "quote": "The relationship between CAC and environmental policy is considered in this article, an area that demonstrates the application of this type of regulation.",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "43.5",
+     "key": "42.6",
      "ok": true,
      "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
-     "key": "43.5",
+     "key": "42.6",
      "ok": true,
      "why": ""
     }
@@ -5905,33 +6562,32 @@
    "needs_new_concept": false
   },
   {
-   "provisional_id": "TGR-c22208e4f2",
+   "provisional_id": "TGR-dea515bbed",
    "from": "TGN-dcd27fa17a",
-   "to": "G000313",
-   "type": "includes",
-   "reading": "Integrated natural resource management --includes (whole to member or subprocess)--> Biodiversity",
+   "to": "G000382",
+   "type": "is_type_of",
+   "reading": "Integrated natural resource management --is_type_of (subtype to broader class)--> Natural resource management",
    "evidence": [
     {
      "source_id": "SRC-d0e2c566b7",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
      "doi": null,
-     "quote": "It brings together natural heritage management, land use planning, water management, bio-diversity conservation",
+     "quote": "Integrated natural resource management (INRM) is the process of managing natural resources in a systematic way",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "43.6",
+     "key": "43.4",
      "ok": true,
      "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
-     "key": "43.6",
-     "ok": true,
-     "why": ""
+     "key": "43.4",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -5955,14 +6611,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "46.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -5986,14 +6642,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "46.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6017,14 +6673,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "48.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6054,8 +6710,7 @@
     "ok": true,
     "strict": {
      "key": "48.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6085,8 +6740,7 @@
     "ok": true,
     "strict": {
      "key": "50.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6116,8 +6770,7 @@
     "ok": true,
     "strict": {
      "key": "50.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6147,8 +6800,7 @@
     "ok": true,
     "strict": {
      "key": "50.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6178,8 +6830,7 @@
     "ok": true,
     "strict": {
      "key": "51.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6209,8 +6860,7 @@
     "ok": true,
     "strict": {
      "key": "51.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6240,8 +6890,7 @@
     "ok": true,
     "strict": {
      "key": "51.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -6456,6 +7105,14 @@
    "part": "abstract",
    "citation": "Hall, CA; Lambert, JG; Balogh, SB (2013). \"EROI of different fuels and the implications for society\" . Energy Policy . 64 : 141– 52. doi : 10.1016/j.enpol.2013.05.049 ."
   },
+  "SRC-8b30ba3f4a": {
+   "url": "https://doi.org/10.1039/c3ee41973h",
+   "link": "https://doi.org/10.1039/c3ee41973h",
+   "doi": "10.1039/c3ee41973h",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Barnhart, Charles J.; Dale, Michael; Brandt, Adam R.; Benson, Sally M. (2013). \"The energetic implications of curtailing versus storing solar- and wind-generated electricity\" . Energy Environ. Sci . 6 (10): 2804– 10. Bibcode : 2013EnEnS...6.2804B . doi : 10.1039/c3ee41973h ."
+  },
   "SRC-89f944003b": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388542323",
    "link": "https://en.wikipedia.org/w/index.php?oldid=1388542323",
@@ -6488,12 +7145,20 @@
    "revision": 1393234382,
    "license": "CC BY-SA 4.0"
   },
-  "SRC-4b4fe3e4c1": {
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390345701",
-   "link": "https://en.wikipedia.org/w/index.php?oldid=1390345701",
+  "SRC-6f3209f87d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
    "kind": "wikipedia",
-   "title": "Mineral",
-   "revision": 1390345701,
+   "title": "Ore",
+   "revision": 1384965825,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-d67f5398e2": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+   "kind": "wikipedia",
+   "title": "Industrial mineral",
+   "revision": 1342706905,
    "license": "CC BY-SA 4.0"
   },
   "SRC-6f0b3a9af1": {
@@ -6606,6 +7271,14 @@
    "kind": "wikipedia",
    "title": "Pleochroism",
    "revision": 1390234995,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-4b4fe3e4c1": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390345701",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390345701",
+   "kind": "wikipedia",
+   "title": "Mineral",
+   "revision": 1390345701,
    "license": "CC BY-SA 4.0"
   },
   "SRC-d5bca73116": {
@@ -6923,30 +7596,6 @@
    "page_id": null
   },
   {
-   "topic": "Reservoir rock",
-   "statement": "Reservoir rock is a porous rock in which migrating oil or gas is stored.",
-   "quote": "it must migrate from the rock in which it is formed (the source rock, usually shale) into a porous rock where it can be stored (a reservoir rock, usually sandstone or limestone)",
-   "why": "weak_source",
-   "url": "https://web.archive.org/web/20060427134445/http://www.seed.slb.com/en/scictr/watch/makingoi/birth/birth.htm",
-   "page_id": null
-  },
-  {
-   "topic": "Reservoir rock",
-   "statement": "Reservoir rock must be located near the source rock in space, although the two may form millions of years apart.",
-   "quote": "The source rock and reservoir rock need to be near each other in space, but their creation may be separated by millions of years.",
-   "why": "weak_source",
-   "url": "https://web.archive.org/web/20060427134445/http://www.seed.slb.com/en/scictr/watch/makingoi/birth/birth.htm",
-   "page_id": null
-  },
-  {
-   "topic": "Reservoir rock",
-   "statement": "Reservoir rocks show a nearly endless variety of forms, from flat layers to curved, fractured and tilted bodies.",
-   "quote": "While the four requirements for creation of an oil or gas reservoir are constants, there is a nearly endless variety of reservoirs.",
-   "why": "weak_source",
-   "url": "https://web.archive.org/web/20060427134445/http://www.seed.slb.com/en/scictr/watch/makingoi/birth/birth.htm",
-   "page_id": null
-  },
-  {
    "topic": "Energy management",
    "statement": "Energy management aims to reduce primary energy consumption and CO2 emissions.",
    "quote": "Insbesondere wird durch ein erfolgreiches Energiemanagement ein sparsamer Primärenergieverbrauch und eine Reduzierung der CO 2 -Emission sowie weiterer schädlicher Umwelteinwirkungen erreicht.",
@@ -6968,14 +7617,6 @@
    "quote": "agreement was reached at a meeting in Denver on the definitions of the two major categories, Mineral Resources and Mineral Reserves",
    "why": "weak_source",
    "url": "https://percstandard.org/history/",
-   "page_id": null
-  },
-  {
-   "topic": "Metallic mineral",
-   "statement": "Many minerals are valued as the raw materials from which metals are manufactured into goods.",
-   "quote": "Most are useful as they are the raw materials of the metals we manufacture into goods.",
-   "why": "weak_source",
-   "url": "https://www.gemrock.net/learn/rocks-minerals/",
    "page_id": null
   },
   {
@@ -7080,23 +7721,23 @@
    "topic": "Sub-bituminous coal",
    "statement": "Because of its low energy content, sub-bituminous coal must be burned in greater quantities to produce the same energy output.",
    "quote": "which must be burned in greater quantities to achieve the same energy output.",
-   "why": "Quote omits sub-bituminous coal and low energy content cause.",
+   "why": "Quote lacks the subject and the low energy content cause.",
    "url": "https://www.rnz.co.nz/news/national/446845/nz-imported-more-than-a-million-tonnes-of-dirty-coal-last-year",
    "page_id": null
   },
   {
-   "topic": "Natural-gas condensate",
-   "statement": "Natural-gas condensate --depends_on (dependent concept to prerequisite)--> Dew point",
-   "quote": "Some gas species within the raw natural gas will condense to a liquid state if the temperature is reduced to below the hydrocarbon dew point temperature at a set pressure.",
-   "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391728359",
+   "topic": "Reservoir rock",
+   "statement": "Reservoir rock forms when kerogen is created in surrounding rock by high heat and pressure in the Earth's crust.",
+   "quote": "Such reservoirs form when kerogen (ancient plant matter) is created in surrounding rock by the presence of high heat and pressure in the Earth's crust.",
+   "why": "Kerogen forms in surrounding source rock, not the reservoir rock itself.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388218686",
    "page_id": null
   },
   {
    "topic": "Petroleum migration",
    "statement": "Migration occurs near the end of the duration of a petroleum system, after hydrocarbon generation.",
    "quote": "These processes (generation, migration, and accumulation) occur near the end of a duration of a petroleum system.",
-   "why": "Quote groups generation, migration, accumulation; doesn't say migration follows generation specifically.",
+   "why": "Quote groups all three processes; doesn't say migration follows generation specifically.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391002949",
    "page_id": null
   },
@@ -7104,7 +7745,7 @@
    "topic": "Unconventional oil and gas",
    "statement": "Unconventional oil and gas --is_type_of (subtype to broader class)--> Reservoir",
    "quote": "Unconventional (oil and gas) reservoirs, or unconventional resources (resource plays) are accumulations",
-   "why": "Quote says accumulations, not that it is a type of Reservoir (hydrology sense).",
+   "why": "",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360470057",
    "page_id": null
   },
@@ -7112,7 +7753,7 @@
    "topic": "Unconventional oil and gas",
    "statement": "Unconventional oil and gas --depends_on (dependent concept to prerequisite)--> Hydraulic fracturing",
    "quote": "Extraction from unconventional reservoirs requires changing the physical properties of the reservoir, or the flow characteristics of the fluid, using techniques such as fracking or steam injection.",
-   "why": "Fracking is one technique among alternatives; not a strict dependency.",
+   "why": "Quote says techniques such as fracking or steam injection, not a hard dependence.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360470057",
    "page_id": null
   },
@@ -7120,24 +7761,24 @@
    "topic": "Oil refining",
    "statement": "Oil refining comprises processes such as crude oil distillation, catalytic cracking, hydrotreating, catalytic reforming and hydrocracking.",
    "quote": "3. Oil Refining Processes 3.1. Crude Oil Distillation 3.1.1. Atmospheric Distillation",
-   "why": "Quote only shows distillation heading; not the full list of processes.",
+   "why": "Quote is only a table-of-contents heading, doesn't list the processes.",
    "url": "https://doi.org/10.1002/14356007.a18_051",
    "page_id": null
   },
   {
-   "topic": "Energy return on investment",
-   "statement": "Energy storage --modulates (variable to affected process)--> Energy return on investment",
-   "quote": "We present a theoretical framework to calculate how storage affects the energy return on energy investment (EROI) ratios of wind and solar resources.",
-   "why": "Energy storage here is the economic geography sense mismatch; quote is about storage affecting EROI of wind/solar.",
-   "url": "https://doi.org/10.1039/c3ee41973h",
+   "topic": "Non-metallic mineral",
+   "statement": "Non-metallic mineral --exemplified_by (concept to example)--> Bentonite",
+   "quote": "free to download evaluation manuals are available for the following industrial minerals: limestone, flake graphite, diatomite, kaolin, bentonite and construction materials",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
    "page_id": null
   },
   {
-   "topic": "Borate mineral",
-   "statement": "Borate mineral --is_type_of (subtype to broader class)--> Mineral",
-   "quote": "The Borate Minerals are minerals which contain a borate anion group.",
+   "topic": "Sulfide mineral",
+   "statement": "Anion --composes (material to entity)--> Sulfide mineral",
+   "quote": "The sulfide minerals are a class of minerals containing sulfide (S ) or disulfide ( S 2− 2 ) as the major anion.",
    "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1294952489",
    "page_id": null
   },
   {
@@ -7152,7 +7793,7 @@
    "topic": "Streak",
    "statement": "Streak is particularly important as a diagnostic for opaque and colored materials, but less useful for most silicate minerals.",
    "quote": "Streak is particularly important as a diagnostic for opaque and colored materials.",
-   "why": "Quote lacks the claim about silicate minerals being less useful.",
+   "why": "Quote doesn't support the claim of being less useful for silicates.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1357289488",
    "page_id": null
   },
@@ -7160,7 +7801,7 @@
    "topic": "Specific gravity",
    "statement": "The term specific gravity is no longer used in the IUPAC-NIST solubility database, which uses relative density instead.",
    "quote": "The term specific gravity is no longer used.",
-   "why": "Quote is cut off; not clearly about IUPAC-NIST database or relative density.",
+   "why": "Quote doesn't say the database uses relative density instead.",
    "url": "https://srdata.nist.gov/solubility/intro.aspx",
    "page_id": null
   },
@@ -7168,7 +7809,7 @@
    "topic": "Parting",
    "statement": "Corundum's parting is attributed to the weakness of the boehmite-corundum contact, with the boehmite considered a product of exsolution.",
    "quote": "Corundum's parting is, therefore, due to the weakness of the boehmite-corundum contact.",
-   "why": "Quote omits exsolution origin of boehmite.",
+   "why": "Quote doesn't state boehmite is an exsolution product.",
    "url": "http://www.minsocam.org/ammin/AM64/AM64_1300.pdf",
    "page_id": null
   },
@@ -7176,7 +7817,7 @@
    "topic": "Diaphaneity",
    "statement": "A transparent material is made up of components with a uniform index of refraction, while a translucent material is made up of components with different indices of refraction.",
    "quote": "while a transparent material is made up of components with a uniform index of refraction.",
-   "why": "Quote lacks the translucent material claim.",
+   "why": "Quote doesn't state translucent material has differing refractive indices.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1387194193",
    "page_id": null
   },
@@ -7184,31 +7825,15 @@
    "topic": "Diaphaneity",
    "statement": "Diaphaneity --depends_on (dependent concept to prerequisite)--> Scale",
    "quote": "On a macroscopic scale (one in which the dimensions are much larger than the wavelengths of the photons in question), the photons can be said to follow Snell's law.",
-   "why": "Quote mentions macroscopic scale but not diaphaneity depending on scale.",
+   "why": "Quote about macroscopic scale doesn't establish diaphaneity depends on scale.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1387194193",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wavelength",
-   "quote": "If the wavelengths at which light is absorbed varies with the angle between the polarization direction and the optical axis of a crystal, the light passing through the crystal will have different colors at different angles.",
-   "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wave",
-   "quote": "The vibration direction of the electric field of a light wave determines its polarization direction, and anisotropic crystals will respond in different ways if the angle between the polarization direction and an optical axis is changed.",
-   "why": "Quote concerns polarization of light; Wave concept is filed under geomorphology (water waves).",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
    "page_id": null
   },
   {
    "topic": "Green mining",
    "statement": "Mining poses serious and highly specific threats to biodiversity, but mining can also finance alternative livelihoods that may prevent biodiversity loss over the long term.",
    "quote": "Mining poses serious and highly specific threats to biodiversity.",
-   "why": "Quote lacks the claim that mining can finance alternative livelihoods.",
+   "why": "Quote omits the claim that mining can finance alternative livelihoods.",
    "url": "https://doi.org/10.1098/rspb.2018.1926",
    "page_id": null
   },
@@ -7216,15 +7841,23 @@
    "topic": "Green mining",
    "statement": "Greenhouse gas emissions from gold mining are large, exceeding 100 Mt CO2-e annually, so reducing them is a central concern of greener mining.",
    "quote": "Global greenhouse gas (GHG) emissions from gold mining exceed 100 Mt CO2-e annually",
-   "why": "Quote gives emissions figure but not the central concern of greener mining.",
+   "why": "Quote gives the emissions figure but not that reducing them is central.",
    "url": "https://doi.org/10.1016/j.jclepro.2022.130851",
+   "page_id": null
+  },
+  {
+   "topic": "Potential resource",
+   "statement": "Potential resource --occurs_in (phenomenon to location)--> Sedimentary rock",
+   "quote": "For example, petroleum in sedimentary rocks that, until extracted and put to use, remains a potential resource.",
+   "why": "Petroleum in sedimentary rock is an example, not occurrence of the concept.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
    "page_id": null
   },
   {
    "topic": "Soil resources",
    "statement": "Loss of cultivated soil resources is a major global concern because of its effect on food supply.",
    "quote": "the loss of cultivated soil resource attracts the world’s greatest attention",
-   "why": "Quote lacks the global food supply reasoning; only says attracts attention.",
+   "why": "Quote doesn't mention the effect on food supply; it's about attention.",
    "url": "https://www.cern.ac.cn/ftp/0301%20Measurement%20of%20urbanization%20process%20and%20the%20paddy%20soil%20loss%20in%20Yixing%20city,%20China%20between%201949%20and%202000).pdf",
    "page_id": null
   },
@@ -7232,7 +7865,7 @@
    "topic": "Open-access regime",
    "statement": "Externality --exemplifies (example to concept)--> Open-access regime",
    "quote": "This is a negative externality and an example of problems that arise with open access goods.",
-   "why": "Externality is a mechanism, not an example of an open-access regime; sense mismatch.",
+   "why": "Quote says the externality is an example of open-access problems; reasonably, but Externality is general concept, direction reversed.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1393660440",
    "page_id": null
   },
@@ -7240,30 +7873,14 @@
    "topic": "Command-and-control regulation",
    "statement": "In this approach, the 'command' is the government's set of quality standards or targets that must be complied with, and the 'control' is the negative sanctions that may follow non-compliance.",
    "quote": "The ‘command’ is the presentation of quality standards/targets by a government authority that must be complied with.",
-   "why": "Quote only covers 'command'; 'control' as negative sanctions is not stated.",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
-   "page_id": null
-  },
-  {
-   "topic": "Command-and-control regulation",
-   "statement": "Environmental policy --exemplifies (example to concept)--> Command-and-control regulation",
-   "quote": "The relationship between CAC and environmental policy is considered in this article, an area that demonstrates the application of this type of regulation.",
-   "why": null,
+   "why": "Quote covers only 'command', not 'control' as negative sanctions.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
    "page_id": null
   },
   {
    "topic": "Integrated natural resource management",
-   "statement": "Natural resource management issues are complex and contentious because the natural systems involved are dynamic and inter-related.",
-   "quote": "First, they involve the ecological cycles, hydrological cycles, climate, animals, plants and geography, etc. All these are dynamic and inter-related.",
-   "why": "Quote lists dynamic inter-related elements; doesn't say issues are complex and contentious because of this.",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
-   "page_id": null
-  },
-  {
-   "topic": "Integrated natural resource management",
-   "statement": "Integrated natural resource management --is_type_of (subtype to broader class)--> Resource management",
-   "quote": "Natural resource management ( NRM ) is the management of natural resources such as land, water, soil, plants and animals",
+   "statement": "Adaptive management --contributes_to (factor or process to outcome)--> Integrated natural resource management",
+   "quote": "The conceptual basis of INRM has evolved in recent years through the convergence of research in diverse areas such as sustainable land use, participatory planning, integrated watershed management, and adaptive management.",
    "why": null,
    "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
    "page_id": null
@@ -7272,7 +7889,7 @@
    "topic": "Nature preservation",
    "statement": "Ancient Indian rulers ordered wild animals and forests to be preserved and protected.",
    "quote": "Ashoka stated that wild animals and forests should be preserved and protected.",
-   "why": "Quote only mentions Ashoka, not ancient Indian rulers generally.",
+   "why": "Quote only attributes it to Ashoka, not ancient rulers generally.",
    "url": "https://web.archive.org/web/20180904091500/http://edugreen.teri.res.in/explore/forestry/history.htm",
    "page_id": null
   },
@@ -7280,7 +7897,7 @@
    "topic": "Water erosion",
    "statement": "Rainfall-driven soil erosion depends on particle size, which affects how sediment transport responds to time-varying rainfall.",
    "quote": "A detailed laboratory study was conducted to examine the effects of particle size on hysteretic sediment transport under time‐varying rainfall.",
-   "why": "Quote says a study examined effects; doesn't state the finding that erosion depends on particle size.",
+   "why": "Quote only describes the study's aim, not a finding.",
    "url": "https://doi.org/10.1002/2016WR019314",
    "page_id": null
   },
@@ -7288,7 +7905,7 @@
    "topic": "Gully erosion",
    "statement": "The most significant factors in gully formation were mainly human activities that changed land use, together with physical-geographic catchment characteristics such as soil, geology and morphology.",
    "quote": "The factors analysed were mainly human activities that resulted in changes in land use and physical-geographic catchment characteristics such as the soil, the geology, and the morphology.",
-   "why": "Quote says factors analysed, not that they were most significant.",
+   "why": "Quote lists factors analysed, not that they were most significant.",
    "url": "https://content.sciendo.com/downloadpdf/journals/sjce/27/3/article-p63.pdf",
    "page_id": null
   },
@@ -7296,7 +7913,7 @@
    "topic": "Keyline design",
    "statement": "The foundation of Keyline design is the Keyline Scale of Permanence, which orders environmental elements of farms by their degree of permanence.",
    "quote": "The foundation of Yeomans' Keyline design system is the Keyline Scale of Permanence (KSOP)",
-   "why": "Quote doesn't say KSOP orders farm elements by permanence.",
+   "why": "Quote omits that KSOP orders farm elements by permanence.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1336450266",
    "page_id": null
   },
@@ -7341,30 +7958,6 @@
    "page_id": null
   },
   {
-   "topic": "Reservoir rock",
-   "statement": null,
-   "quote": "a reservoir rock, usually sandstone or limestone",
-   "why": "bad link ends or type",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Reservoir rock",
-   "statement": null,
-   "quote": "a reservoir rock, usually sandstone or limestone",
-   "why": "bad link ends or type",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Reservoir rock",
-   "statement": null,
-   "quote": "it must migrate from the rock in which it is formed (the source rock, usually shale) into a porous rock where it can be stored (a reservoir rock, usually sandstone or limestone)",
-   "why": "bad link ends or type",
-   "url": null,
-   "page_id": null
-  },
-  {
    "topic": "Petroleum trap",
    "statement": null,
    "quote": "a trap is a geological structure affecting the reservoir rock and caprock of a petroleum system",
@@ -7405,6 +7998,14 @@
    "page_id": null
   },
   {
+   "topic": "Carbonate mineral",
+   "statement": "Within carbonate minerals, the calcite group has a trigonal crystal system.",
+   "quote": "Calcite group: trigonal",
+   "why": "quote not found in source",
+   "url": null,
+   "page_id": null
+  },
+  {
    "topic": "Sulfate mineral",
    "statement": null,
    "quote": "as gangue minerals in hydrothermal veins",
@@ -7421,14 +8022,6 @@
    "page_id": null
   },
   {
-   "topic": "Actual resource",
-   "statement": "Natural resources are defined as an actual or potential form of wealth supplied by nature, such as coal, oil, water power, timber, or arable land.",
-   "quote": "An actual or potential form of wealth supplied by nature, as coal, oil, water power, timber, arable land, etc.",
-   "why": "quote not found in source",
-   "url": null,
-   "page_id": null
-  },
-  {
    "topic": "Soil resources",
    "statement": "Urbanization can reduce soil resources, as shown by the loss of soil in Yixing city, China, between 1949 and 2000.",
    "quote": "its impact on the soil resources in Yixing city, southeast China",
@@ -7441,22 +8034,6 @@
    "statement": "Soil is a mixture of organic matter, minerals, gases, water and organisms that supports plant life.",
    "quote": "Soil is a mixture of organic matter, minerals, gases, water and organisms",
    "why": "quote not found in source",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Integrated natural resource management",
-   "statement": "Agenda 21, a major result of the 1992 UNCED Conference, set out new ways of preserving natural resources.",
-   "quote": "One of the major results of the UNCED Conference was Agenda 21 , a daring program of action calling for new strategies to invest in the future to achieve overall sustainable development in the 21st century. Its recommendations ranged from new methods of education, to new ways of preserving natural resources and new ways of participating in a sustainable economy.",
-   "why": "number not in quote",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Integrated natural resource management",
-   "statement": "After UNCED in 1992, most nations adopted new principles for the integrated management of land, water and forests.",
-   "quote": "most nations subscribed to new principles for the integrated management of land, water, and forests.",
-   "why": "number not in quote",
    "url": null,
    "page_id": null
   },
@@ -7557,5 +8134,5 @@
    "page_id": null
   }
  ],
- "cost_usd": 0.1557
+ "cost_usd": 0.2021
 }
