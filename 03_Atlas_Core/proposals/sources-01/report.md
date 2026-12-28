@@ -1,26 +1,24 @@
 # Better sources than Wikipedia (candidates, not applied)
 
-Checked 50 of 50 Wikipedia-only concepts. Spent $0.62.
+Checked 49 of 50 Wikipedia-only concepts. Spent $1.27 over all runs.
 
 | Result | Concepts |
 |---|---|
-| Supported, open licence | 2 |
-| Supported, us government | 1 |
+| Supported, open licence | 1 |
+| Supported, us government | 2 |
 | Supported, official check licence | 0 |
-| Supported, link only | 3 |
-| Partly supported | 6 |
-| Nothing found | 38 |
-| Errors (retried next run) | 0 |
+| Supported, link only | 2 |
+| Partly supported | 8 |
+| Nothing found | 36 |
+| Errors (retried next run) | 1 |
 
-Average $0.0125 per concept.
 
 Licence classes come from links shown on each page. Check them before publishing a quote.
 
 | Concept | Licence | Source |
 |---|---|---|
-| Syncretism | open_licence | https://socialsci.libretexts.org/Courses/Chabot_College/ANTH_12%3A_Magic_Religion_Witchcraft_and_Healing/07%3A_Spiritual_and_Religious_Revitalization_Movements/7.09%3A_Syncretism_Identity_and_Religious_Adaptation |
+| Syncretism | link_only | https://www.encyclopedia.com/philosophy-and-religion/bible/bible-general/syncretism |
 | Beach ridge | us_government | https://www.nps.gov/subjects/geology/coastal-landforms.htm |
-| Biotic index | link_only | https://openpub.libraries.rutgers.edu/conservationtechniques/chapter/biomonitoring/ |
 | Optical depth | link_only | https://www.cambridge.org/core/books/abs/an-introduction-to-the-atomic-and-radiation-physics-of-plasmas/opacity/F7A3EBEB22FB5E0419F3EC7FE64B6471 |
+| Embodied energy | us_government | https://www.osti.gov/etdeweb/biblio/22085183 |
 | Unconformity | open_licence | https://viva.pressbooks.pub/physicalgeologylab/chapter/unconformities/ |
-| Groundwater recharge | link_only | https://wellwater.oregonstate.edu/groundwater/understanding-groundwater/groundwater-movement |
