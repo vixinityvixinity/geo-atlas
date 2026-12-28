@@ -1,6 +1,6 @@
 """Ground the confirmed resource gaps (study flags 26-123) with sourced claims, reusing the gap-fill pipeline.
 
-  python resourcefill.py run|publish
+  python resourcefill.py run|retry|publish
 
 TOPICS is the owner-approved list; Wikipedia articles are named there, so no model picks them. Candidate only: never
 writes Core, allocates no permanent IDs (ingest_resource_fill.py does that). Cached under run/, so a rerun costs
@@ -133,6 +133,21 @@ def run():
     print("DONE $%.3f" % g.spent(), json.dumps(data["counts"]), flush=True)
 
 
+def retry():
+    """Topics left without a claim (their cited websites were held as weak): redraft them from Wikipedia alone."""
+    have = {c["subject"] for c in g.load(OUT / "candidate.json")["claims"]}
+    for t in table():
+        path = RUN / "sources" / ("%d.json" % t["i"])
+        if g.sid("TGN-", t["name"]) in have or not path.exists():
+            continue
+        data = g.load(path)
+        data["sources"] = {"W": data["sources"]["W"]}
+        g.save(path, data)
+        (RUN / "answers" / ("draft-%d.json" % t["i"])).unlink(missing_ok=True)
+        print("retry", t["name"], flush=True)
+    run()
+
+
 def publish():
     """Commit the candidate to BRANCH through the Git Data API (the PC has no git)."""
     repo = "repos/%s" % g.REPO
@@ -163,6 +178,8 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "run":
         run()
+    elif mode == "retry":
+        retry()
     elif mode == "publish":
         publish()
     else:
