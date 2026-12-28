@@ -119,6 +119,19 @@ h1, h2, h3, h4, p { margin: 0; }
 .noting .map-tools > :not(.zoom-controls, .note-tool) { display: none; }
 .noting .map-tools { z-index: 44; } /* Done stays above concept and diagram windows */
 .note-tool.in-sheet { display: none; }
+
+/* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
+.outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
+.outline-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.outline-tool:active { scale: .97; }
+canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .26s var(--ease-out), visibility 0s .26s; }
+.stage.outlined canvas.skeleton { opacity: 1; visibility: visible; transition-delay: 0s; }
+.stage.outlined > canvas:not(.skeleton, .ink-map) { opacity: 0 !important; }
+.stage.turning > canvas:not(.skeleton, .ink-map) { transition: opacity .26s var(--ease-out); }
+.study-chip { position: absolute; z-index: 2; left: .9rem; bottom: calc(.95rem + var(--surface-bottom)); display: flex; align-items: center; gap: .5rem; min-height: 44px; max-width: calc(100% - 11.5rem); padding: .3rem .9rem; border-radius: 15px; font-size: .84rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease-out), visibility 0s .2s; }
+.study-chip button { min-height: 36px; padding: 0 .7rem; border-radius: 10px; background: var(--surface); font-weight: 700; color: var(--accent); }
+.stage.outlined .study-chip { opacity: 1; visibility: visible; transition-delay: 0s; }
+.noting .study-chip { display: none; }
 .sheet-full .note-tool.in-sheet:not([hidden]) { display: grid; position: absolute; z-index: 3; right: .8rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); }
 /* room to scroll the last diagram above the tool bar */
 .noting #panelContent { padding-bottom: 13rem; }
@@ -239,6 +252,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); }
   .map-tools { flex-direction: row; align-items: center; right: .7rem; }
   .map-tools { bottom: calc(var(--inset, 74px) + .8rem + var(--surface-bottom)); }
+  .study-chip { left: .7rem; bottom: calc(var(--inset, 74px) + .8rem + var(--surface-bottom)); transform: translateY(var(--sheet-follow, 0px)); }
   /* phone: the buttons ride the sheet's own spring (JS writes --sheet-follow each frame), so no bottom transition */
   .map-tools { transform: translateY(var(--sheet-follow, 0px)); }
   .inspector { position: absolute; left: .5rem; right: .5rem; bottom: calc(.4rem + var(--surface-bottom)); margin: 0; height: min(54dvh, calc(100% - var(--surface-bottom) - 5rem)); border-radius: 24px; will-change: transform; }

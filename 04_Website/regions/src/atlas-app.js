@@ -685,6 +685,14 @@ function startNotes() {
   try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
   if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
 }
+// Outline view: the same map as region outlines and concept names only, where study progress is marked.
+function startOutline() {
+  const tools = document.querySelector('.map-tools'), toggle = element('button', '', tools, 'outline-tool glass');
+  tools.insertBefore(toggle, tools.querySelector('.note-tool'));
+  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Outline view'); toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4c4-2 6 1 9 1.500s4 3 3 6-0 5-3 7-6 2-9 0-5-4-4-7.500 1-5.500 4-7z"/><path d="M8.500 10.500h7M9.500 14h5"/></svg>';
+  api.outline = AtlasSkeleton.create({ world, canvas, button: toggle, nameOf: i => { const l = model.nodes[i].label || {}; return ((lang === 'th' && l.th) || l.en || l.th || model.nodes[i].id).trim(); } });
+}
 function attachInk(fig, d) {
   loadInk().then(ink => {
     if (fig.isConnected) ink.attach(fig, d);
@@ -1779,6 +1787,7 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
   startNotes();
+  startOutline();
   followAtlasLink();
 })();
 

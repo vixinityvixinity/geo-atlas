@@ -212,7 +212,8 @@
       const z = Math.min((S.W - S.left - pad * 2) / bw, (S.H - S.top - S.inset - pad * 2) / bh);
       return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, z };
     }
-    const zMin = () => S.fitZ * 0.7, zMax = () => 3.4;
+    // The outline view sets names into the space around each concept, so it may zoom in further to read them.
+    const zMin = () => S.fitZ * 0.7, zMax = () => S.outline ? 5 : 3.4;
     function fit(opts = {}) {
       if (!S.bounds) return;
       const v = viewFor(S.bounds);
@@ -344,10 +345,11 @@
       if (S.last && !S.bench) { S.frameMs.push(t - S.last); if (S.frameMs.length > 240) S.frameMs.shift(); }
       S.last = t;
       physics(dt);
-      const fading = draw(dt, t0);
+      const fading = S.quiet ? (locateView(), false) : draw(dt, t0);
       S.frames++;
       S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
+      S.outline?.follow();
       emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
     }
 
@@ -866,6 +868,7 @@
     // A click that layer received but did not mean as ink: open the concept under it, if there is one.
     function pick(e) {
       const p = pos(e), i = hitTest(p.x, p.y, e.pointerType === 'touch' ? 22 : 12).i;
+      if (S.outline) { S.outline.tap(p, e.pointerType); return true; }
       if (i >= 0) select(i);
       return i >= 0;
     }
@@ -890,13 +893,13 @@
       samples(S.drag.samples, p.x, p.y, e.timeStamp);
       // Pen or finger held still on empty map: ask the app for quick find at that spot (nothing is selected or deselected).
       clearTimeout(S.hold);
-      if (hit.i < 0 && !hit.label) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
+      if (S.outline || (hit.i < 0 && !hit.label)) { const d0 = S.drag; S.hold = setTimeout(() => { if (S.drag === d0 && !d0.moved && S.pointers.size === 1) { d0.held = true; emit('longpress', d0.start); } }, 480); }
       invalidate();
     });
     canvas.addEventListener('pointermove', e => {
       const p = pos(e);
       if (!S.pointers.has(e.pointerId)) { // hover (mouse)
-        if (e.pointerType === 'mouse') { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
+        if (e.pointerType === 'mouse' && !S.outline) { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
         return;
       }
       S.pointers.set(e.pointerId, Object.assign(p, { type: e.pointerType }));
@@ -928,11 +931,12 @@
       if (!cancel && !d.moved && !d.held) {
         const now = performance.now();
         if (S.lastTap && now - S.lastTap.t < 320 && Math.hypot(S.lastTap.x - d.start.x, S.lastTap.y - d.start.y) < 24) { // double tap: zoom in at point
-          S.lastTap = null; const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
+          S.lastTap = null; S.outline?.takeBack(); const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
         } else {
           S.lastTap = { t: now, x: d.start.x, y: d.start.y };
+          if (S.outline) S.outline.tap(d.start, e.pointerType);
           // Several dots under one finger in a far view: move closer instead of guessing.
-          if (d.hit >= 0 && !d.label && d.many > 1 && S.cam.z < 0.75 && e.pointerType === 'touch') { const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.4) }); }
+          else if (d.hit >= 0 && !d.label && d.many > 1 && S.cam.z < 0.75 && e.pointerType === 'touch') { const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.4) }); }
           else if (d.hit >= 0) select(d.hit);
           else if (S.sel >= 0) select(-1);
         }
