@@ -109,10 +109,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .zoom-controls .tool { border-radius: 0; }
 .zoom-controls .tool + .tool { border-top: 1px solid var(--border); }
 
-/* Write on the map. While writing, the tool bar takes the place of the corner buttons. */
+/* Write on the map. While writing, the tool bar takes the place of the corner buttons; a mouse keeps +/−. */
 .note-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
 .note-tool:active { background: var(--surface-active); scale: .97; }
-.noting .reset-position, .noting .map-tools { display: none; }
+.noting .reset-position, .noting .map-tools > :not(.zoom-controls) { display: none; }
 
 /* ---- inspector ---- */
 .inspector {

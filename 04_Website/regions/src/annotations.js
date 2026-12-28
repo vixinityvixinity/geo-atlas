@@ -1124,7 +1124,8 @@
         else { world.adopt(current.event); finish(true); return; } // second finger: pinch instead
       }
       if (current) return swallow(e);
-      if (palm(e)) return swallow(e);
+      // iPad fingers can be as wide as a palm, so a big contact still reaches the map: it pans and pinches.
+      if (palm(e)) return;
       if (e.button !== 0 || (touch && (!parts.finger.checked || !e.isPrimary))) return;
       swallow(e);
       parts.options.hidden = true;
@@ -1165,6 +1166,8 @@
       listening = new AbortController();
       const signal = listening.signal, capture = { capture: true, signal };
       stage.addEventListener('pointerdown', down, capture);
+      // Runs after the map has taken a big contact, so lifting a resting palm never selects a concept.
+      stage.addEventListener('pointerdown', e => { if (e.target === canvas && palm(e)) world.hush(); }, { signal });
       for (const type of ['pointermove', 'pointerup', 'pointercancel']) document.addEventListener(type, follow, capture);
       for (const type of ['touchstart', 'touchmove']) canvas.addEventListener(type, stylus, { passive: false, signal });
       canvas.addEventListener('contextmenu', e => e.preventDefault(), { signal });

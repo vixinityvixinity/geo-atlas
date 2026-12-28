@@ -97,6 +97,22 @@ const inked = page => page.evaluate(() => {
     assert(zoomed.z > moved.z * 1.5, 'pinch zooms');
     assert(Math.abs(wide.w / after.w - zoomed.z / moved.z) < .12, 'ink zooms with the map ' + JSON.stringify({ wide, after, zoomed, moved }));
 
+    // Wide contacts (iPad fingers) still pinch, and a lone one never selects.
+    const wideTouch = (type, pts) => cdp.send('Input.dispatchTouchEvent',
+      { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id, radiusX: 25, radiusY: 25 })) });
+    await wideTouch('touchStart', [[420, 300, 1]]);
+    await wideTouch('touchStart', [[420, 300, 1], [520, 300, 2]]);
+    for (let k = 1; k <= 6; k++) await wideTouch('touchMove', [[420 + 5 * k, 300, 1], [520 - 5 * k, 300, 2]]);
+    await wideTouch('touchEnd', []); await settle();
+    assert((await cam(page)).z < zoomed.z / 1.5, 'wide fingers pinch');
+    await flyHome(); await settle();
+    const hub = await page.evaluate(() => { const c = document.getElementById('map').getBoundingClientRect(), w = __atlas.world,
+      o = w.origin(), p = w.worldPosition(__atlas.model.index.get('G000057')); return [c.left + o.x + p.x * o.z, c.top + o.y + p.y * o.z, 1]; });
+    await wideTouch('touchStart', [hub]);
+    await wideTouch('touchEnd', []); await settle();
+    assert.equal(await page.evaluate(() => __atlas.world.selected), -1, 'a palm is not a tap');
+    assert.equal((await stored(page)).length, 2);
+
     // A resting palm neither pans during a stroke nor is taken for a tap.
     await flyHome(); await settle();
     const still = await cam(page);
