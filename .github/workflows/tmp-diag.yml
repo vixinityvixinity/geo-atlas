@@ -1,0 +1,15 @@
+name: tmp-diag
+on:
+  push:
+    branches: [claude/project-thread-su4w4u]
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -X utf8 08_Tools/sources/diag_tmp.py
