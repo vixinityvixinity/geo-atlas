@@ -30,3 +30,5 @@ IPCC, IUCr and opentextbc.ca refused automated requests, so they are not include
 
 `check_matches.py` asks Sonnet whether each matched definition supports the atlas sentence (paid job `sources-check`,
 about $0.70). It writes `checks.jsonl` and `checks.md` next to the matches and never changes Core.
+
+`apply_matches.py` adds the glossaries that support a sentence to that finding's sources in Core (no AI, idempotent).
