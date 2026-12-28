@@ -17419,8 +17419,8 @@
   },
   {
     "id": "R000824",
-    "from": "G000681",
-    "to": "G000730",
+    "from": "G000730",
+    "to": "G000681",
     "type": "occurs_in",
     "evidence": [],
     "origin": "inferred",
@@ -17442,12 +17442,13 @@
       "confidence": "medium",
       "retyped": false,
       "swapped": true
-    }
+    },
+    "record_origin_fix": "resource_fill_01"
   },
   {
     "id": "R000825",
-    "from": "G000621",
-    "to": "G000730",
+    "from": "G000730",
+    "to": "G000621",
     "type": "occurs_in",
     "evidence": [],
     "origin": "inferred",
@@ -17467,7 +17468,8 @@
       "confidence": "medium",
       "retyped": false,
       "swapped": true
-    }
+    },
+    "record_origin_fix": "resource_fill_01"
   },
   {
     "id": "R000826",
@@ -84859,25 +84861,6 @@
     }
   },
   {
-    "id": "R003790",
-    "from": "G000538",
-    "to": "G000050",
-    "type": "contributes_to",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "enrich_links_01",
-    "link_review": {
-      "set": "enrich-links-v1",
-      "model": "claude-sonnet-5-5",
-      "confidence": "M"
-    }
-  },
-  {
     "id": "R003791",
     "from": "G000050",
     "to": "G000543",
@@ -85015,25 +84998,6 @@
     "from": "G001588",
     "to": "G000050",
     "type": "includes",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "enrich_links_01",
-    "link_review": {
-      "set": "enrich-links-v1",
-      "model": "claude-sonnet-5-5",
-      "confidence": "M"
-    }
-  },
-  {
-    "id": "R003799",
-    "from": "G001607",
-    "to": "G000050",
-    "type": "contributes_to",
     "evidence": [],
     "origin": "inferred",
     "scientific_status": "pending",
@@ -85240,8 +85204,8 @@
   },
   {
     "id": "R003810",
-    "from": "G000050",
-    "to": "G003729",
+    "from": "G003729",
+    "to": "G000050",
     "type": "exemplifies",
     "evidence": [],
     "origin": "inferred",
@@ -85255,7 +85219,8 @@
       "set": "enrich-links-v1",
       "model": "claude-sonnet-5-5",
       "confidence": "M"
-    }
+    },
+    "record_origin_fix": "resource_fill_01"
   },
   {
     "id": "R003811",
@@ -99904,25 +99869,6 @@
       "set": "enrich-links-v1",
       "model": "claude-sonnet-5-5",
       "confidence": "M"
-    }
-  },
-  {
-    "id": "R004584",
-    "from": "G000833",
-    "to": "G000822",
-    "type": "composes",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.65,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "enrich_links_01",
-    "link_review": {
-      "set": "enrich-links-v1",
-      "model": "claude-sonnet-5-5",
-      "confidence": "H"
     }
   },
   {
@@ -128593,5 +128539,1447 @@
       "set": "fix-round-01",
       "model": "claude-sonnet-5-5"
     }
+  },
+  {
+    "id": "R006095",
+    "provisional_id": "TGR-2728f02540",
+    "from": "G004329",
+    "to": "G000822",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Coal --is_type_of (subtype to broader class)--> Fossil fuel",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1393259710",
+        "quote_sha256": "3b3d0568ed4da73702284d46956a16a0e65877c15ef87d89c208aa1cbb442323",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006096",
+    "provisional_id": "TGR-65c4afb43e",
+    "from": "G004329",
+    "to": "G000681",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Coal --is_type_of (subtype to broader class)--> Sedimentary rock",
+    "external_evidence": [
+      {
+        "url": "https://web.archive.org/web/20171208115825/https://www.eia.gov/energyexplained/index.cfm?page=coal_home",
+        "quote_sha256": "66652db04007fb78b5b4ccb30e6bc9c10752358dca8a5744995eff0d90eff14b",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006097",
+    "provisional_id": "TGR-0930183427",
+    "from": "G004181",
+    "to": "G004331",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Carbon --composes (material to entity)--> Sub-bituminous coal",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1367628356",
+        "quote_sha256": "2a2670dc1dfd7d7af786da757500dfce1a07171de91b8c58770d3529804348d6",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006098",
+    "provisional_id": "TGR-79bb4dc778",
+    "from": "G004332",
+    "to": "G001291",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural-gas condensate --part_of (component to whole)--> Natural gas",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391728359",
+        "quote_sha256": "2a4e51207caf776400e90cb5d2cbdd54e5e58b5ec58a77198c12055a91cf82d5",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006099",
+    "provisional_id": "TGR-6089b24551",
+    "from": "G004332",
+    "to": "G001060",
+    "type": "depends_on",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural-gas condensate --depends_on (dependent concept to prerequisite)--> Dew point",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391728359",
+        "quote_sha256": "a2a88a0a50b78fbf9eb8e0e4c93ffbb4b27bd79c93eb656c015731796792375f",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006100",
+    "provisional_id": "TGR-2bc1fd9ac5",
+    "from": "G004332",
+    "to": "G000730",
+    "type": "contrasts_with",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural-gas condensate --contrasts_with (symmetric contrast)--> Crude oil",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391728359",
+        "quote_sha256": "c3afd6d4539150c5d2b3847f081d2ec16af64c44a76c42b3f7fcdd1ae9a36757",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006101",
+    "provisional_id": "TGR-4a3ca94c09",
+    "from": "G001405",
+    "to": "G004333",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Methane --composes (material to entity)--> Compressed natural gas",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390514430",
+        "quote_sha256": "7e6d6892755cbbff91611ab987581b27ba0e520c8482b4b7a6cc2671d81dd191",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006102",
+    "provisional_id": "TGR-97384b99b1",
+    "from": "G004333",
+    "to": "G003826",
+    "type": "contrasts_with",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Compressed natural gas --contrasts_with (symmetric contrast)--> Liquefied natural gas",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390514430",
+        "quote_sha256": "130722b4a9a76da22a4ff22ee5d7d8673ce5ad2e740ed31358194c4952e998fe",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006103",
+    "provisional_id": "TGR-b3bf769d89",
+    "from": "G001439",
+    "to": "G004335",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Anticline --is_type_of (subtype to broader class)--> Petroleum trap",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+        "quote_sha256": "39e2a7ee0c089d383917487b850cadd97f2636091874322e60003cd51ce9c8f6",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006104",
+    "provisional_id": "TGR-b28d483424",
+    "from": "G004338",
+    "to": "G001291",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tight gas --is_type_of (subtype to broader class)--> Natural gas",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1323004685",
+        "quote_sha256": "4602c280916c267acbd94f6415848a7e54ac5eba7fc5fb1fddd427dfab2a92f6",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006105",
+    "provisional_id": "TGR-a87175a9f0",
+    "from": "G004338",
+    "to": "G000621",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tight gas --occurs_in (phenomenon to location)--> Sandstone",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1323004685",
+        "quote_sha256": "7801daef26b11e8c19de0515c4d32cffd8d1a4cad25d5e1c90dc897cc2563c05",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006106",
+    "provisional_id": "TGR-3a84a1bd29",
+    "from": "G004338",
+    "to": "G001048",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tight gas --occurs_in (phenomenon to location)--> Limestone",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1323004685",
+        "quote_sha256": "7801daef26b11e8c19de0515c4d32cffd8d1a4cad25d5e1c90dc897cc2563c05",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006107",
+    "provisional_id": "TGR-984b57bad2",
+    "from": "G004338",
+    "to": "G000958",
+    "type": "depends_on",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tight gas --depends_on (dependent concept to prerequisite)--> Hydraulic fracturing",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1323004685",
+        "quote_sha256": "832d025351f768717bcc22e6558c7e4aa545a2c4fdf1491972e89350bc13eaed",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006108",
+    "provisional_id": "TGR-1c60e6b100",
+    "from": "G002687",
+    "to": "G004339",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Kerogen --composes (material to entity)--> Oil shale",
+    "external_evidence": [
+      {
+        "url": "https://kirj.ee/public/oilshale_pdf/2015/issue_4/Oil_Shale-2015-4-291-292.pdf",
+        "quote_sha256": "0a5ab1a53941bb895f7d382de055972458a073b67bae0369c06c3aa80fae38b8",
+        "kind": "doi"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006109",
+    "provisional_id": "TGR-7e2cac3c14",
+    "from": "G004339",
+    "to": "G000681",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Oil shale --is_type_of (subtype to broader class)--> Sedimentary rock",
+    "external_evidence": [
+      {
+        "url": "https://kirj.ee/public/oilshale_pdf/2015/issue_4/Oil_Shale-2015-4-291-292.pdf",
+        "quote_sha256": "9d7158b330752623896b60cd0ba37852c641e5766488ef040b060b8037fb9970",
+        "kind": "doi"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006110",
+    "provisional_id": "TGR-1c4bdff7d1",
+    "from": "G004340",
+    "to": "G001291",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Coalbed methane --is_type_of (subtype to broader class)--> Natural gas",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1361404087",
+        "quote_sha256": "be8acd08778df6e8383032a0bc0e1cf0fc0af6d08ebf078a0dbf193327785f2e",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006111",
+    "provisional_id": "TGR-82fa6710f6",
+    "from": "G001405",
+    "to": "G004340",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Methane --composes (material to entity)--> Coalbed methane",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1361404087",
+        "quote_sha256": "76f2b85d156a74872c627a8f0831e5d490f0911d7dea1a6c1aa28923a6e5bef6",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006112",
+    "provisional_id": "TGR-6e0ea1405d",
+    "from": "G004341",
+    "to": "G000730",
+    "type": "depends_on",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Oil refining --depends_on (dependent concept to prerequisite)--> Crude oil",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390778752",
+        "quote_sha256": "e9e62b03e1af8121382bbd2109c765794a09764fe8906fb377caacebb4724e8d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006113",
+    "provisional_id": "TGR-8b00cffbde",
+    "from": "G002647",
+    "to": "G004343",
+    "type": "modulates",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Energy storage --modulates (variable to affected process)--> Energy return on investment",
+    "external_evidence": [
+      {
+        "url": "https://doi.org/10.1039/c3ee41973h",
+        "quote_sha256": "46d94ed22ff1a46c3dcd8ddd5b98fe8226d59c5c42983ce67ade74ce0ebe43cd",
+        "kind": "doi"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006114",
+    "provisional_id": "TGR-e8aaa9cc66",
+    "from": "G004344",
+    "to": "G000518",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Mineral resource --occurs_in (phenomenon to location)--> Earth's crust",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388542323",
+        "quote_sha256": "e24c59f58171cf084c165d9c1e25fb1549f7feadfa6150c5f10d0032f1ee19ea",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006115",
+    "provisional_id": "TGR-e1fdffc261",
+    "from": "G004347",
+    "to": "G001048",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Non-metallic mineral --exemplified_by (concept to example)--> Limestone",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+        "quote_sha256": "ca2db62baea0ed35d0628f45794591c0008aeb78de8dcaefb9b486eaa10c7e6d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006116",
+    "provisional_id": "TGR-78c9ad422c",
+    "from": "G004347",
+    "to": "G003621",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Non-metallic mineral --exemplified_by (concept to example)--> Diatomite",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1342706905",
+        "quote_sha256": "ca2db62baea0ed35d0628f45794591c0008aeb78de8dcaefb9b486eaa10c7e6d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006117",
+    "provisional_id": "TGR-666ea9b29a",
+    "from": "G004349",
+    "to": "G000481",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Sulfide mineral --is_type_of (subtype to broader class)--> Mineral",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1294952489",
+        "quote_sha256": "26c6092d7a55faee3305d97d8971b4c681e401fb766d7e5c49d7a4ecbc48ebdb",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006118",
+    "provisional_id": "TGR-42eb8fd0c7",
+    "from": "G004350",
+    "to": "G001333",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Halide mineral --occurs_in (phenomenon to location)--> Evaporite",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1354773553",
+        "quote_sha256": "ab5204acadcbe8f06462a633ab9421d9c0b41a60c8937363910d989db49c3ef5",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006119",
+    "provisional_id": "TGR-eb3afbc197",
+    "from": "G004350",
+    "to": "G000021",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Halide mineral --occurs_in (phenomenon to location)--> Desert",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1354773553",
+        "quote_sha256": "3132e92889d8d24641f07d39f611584ad23dd72a6d6540b53877e2a932d9430d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006120",
+    "provisional_id": "TGR-b94f6a76bb",
+    "from": "G004350",
+    "to": "G004253",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Halide mineral --exemplified_by (concept to example)--> Fluorite",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1354773553",
+        "quote_sha256": "a24ae36171dad1880281515dbfef02865b064dfcbe8c77323434480ddf1700e8",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006121",
+    "provisional_id": "TGR-7023ebae0e",
+    "from": "G004351",
+    "to": "G000481",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Borate mineral --is_type_of (subtype to broader class)--> Mineral",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
+        "quote_sha256": "c591623c77676585c4a0e6372d59eb254798ef00b99bc4cb9c9720d4d0e34a66",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006122",
+    "provisional_id": "TGR-f784cf7bef",
+    "from": "G004353",
+    "to": "G000481",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Carbonate mineral --is_type_of (subtype to broader class)--> Mineral",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1205576302",
+        "quote_sha256": "19b4d4b3c2a500233788f1eacb091a4e79cf2ea7636601995831195de9c2a384",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006123",
+    "provisional_id": "TGR-488cac8627",
+    "from": "G004354",
+    "to": "G000481",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Sulfate mineral --is_type_of (subtype to broader class)--> Mineral",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380210134",
+        "quote_sha256": "d4493ac00bdeb27be9ad2917f0111ecf7cffa808834d23b6228d6df8ae3ebb17",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006124",
+    "provisional_id": "TGR-7408a1677b",
+    "from": "G004354",
+    "to": "G001333",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Sulfate mineral --occurs_in (phenomenon to location)--> Evaporite",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380210134",
+        "quote_sha256": "d895f9b0b6b646f19e0c30530efcfb9a007ff7033e5d58c41a9d83542010b4d7",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006125",
+    "provisional_id": "TGR-5c2b62e7de",
+    "from": "G004357",
+    "to": "G004233",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Parting --exemplified_by (concept to example)--> Corundum",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1349716821",
+        "quote_sha256": "b4571becda6d60aedcc160a4f26ad7eac4b647bd9e396e7064422aa69ec846bf",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006126",
+    "provisional_id": "TGR-7138171915",
+    "from": "G004357",
+    "to": "G003840",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Parting --exemplified_by (concept to example)--> Magnetite",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1349716821",
+        "quote_sha256": "b4571becda6d60aedcc160a4f26ad7eac4b647bd9e396e7064422aa69ec846bf",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006127",
+    "provisional_id": "TGR-d59488002a",
+    "from": "G004357",
+    "to": "G003967",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Parting --exemplified_by (concept to example)--> Pyroxene",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1349716821",
+        "quote_sha256": "b4571becda6d60aedcc160a4f26ad7eac4b647bd9e396e7064422aa69ec846bf",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006128",
+    "provisional_id": "TGR-d542be28c8",
+    "from": "G000481",
+    "to": "G004361",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Mineral --composes (material to entity)--> Gemstone",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1393499588",
+        "quote_sha256": "9f17da9e0c18e61cad049d0c4ee0269c6a212fb38a8560a7d7b3bae9c1553def",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006129",
+    "provisional_id": "TGR-c1b66e698b",
+    "from": "G001607",
+    "to": "G004364",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Overfishing --is_type_of (subtype to broader class)--> Resource depletion",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391255735",
+        "quote_sha256": "e3eed4cb2e8a40c59642481cbaf9c7dbcc62527ce06064340a713d32687092fb",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006130",
+    "provisional_id": "TGR-4051617f1b",
+    "from": "G002139",
+    "to": "G004366",
+    "type": "drives",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Consumerism --drives (driving factor to process)--> Overconsumption",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
+        "quote_sha256": "b3a36433c7aaf1b70a44fac2670443c12e208fbfd06b18c4d48afbf445b9bed0",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006131",
+    "provisional_id": "TGR-42d4cd275b",
+    "from": "G000881",
+    "to": "G004366",
+    "type": "drives",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Economic growth --drives (driving factor to process)--> Overconsumption",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
+        "quote_sha256": "ea91fd5827a8d2c721ef649d52527ba4d580c26ff715138b52dbef1bee97f027",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006132",
+    "provisional_id": "TGR-98338f2328",
+    "from": "G004366",
+    "to": "G001042",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Overconsumption --contributes_to (factor or process to outcome)--> Carrying capacity",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
+        "quote_sha256": "e0a882676ccb4c0da9566bcaa0f34e5575fedaee87d1251e27e658ec64379238",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006133",
+    "provisional_id": "TGR-abd3df07c8",
+    "from": "G004369",
+    "to": "G000846",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tragedy of the commons --contributes_to (factor or process to outcome)--> Overgrazing",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392428735",
+        "quote_sha256": "4114e1bb4524d532a45e1d599c56216dc57bd74a099dd8a96a195b9302f6a5bf",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006134",
+    "provisional_id": "TGR-8defe843b1",
+    "from": "G004370",
+    "to": "G001955",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Command-and-control regulation --includes (whole to member or subprocess)--> Emission standard",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
+        "quote_sha256": "723bfd9682428ce3b8033c93c755e83e9559a130c28398cc6573abddb14ac470",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006135",
+    "provisional_id": "TGR-dea515bbed",
+    "from": "G004371",
+    "to": "G000382",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Integrated natural resource management --is_type_of (subtype to broader class)--> Natural resource management",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+        "quote_sha256": "c150c3a6d7f784817d42ebf78ebf50e486a565b3db98a546221b4bf0fd6d9514",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006136",
+    "provisional_id": "TGR-e5a71fb5af",
+    "from": "G004374",
+    "to": "G000852",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Splash erosion --is_type_of (subtype to broader class)--> Soil erosion",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388931033",
+        "quote_sha256": "bde5e5070923102244cd778b2a8b828325e925d8a295103ad0fc0e619602a41d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006137",
+    "provisional_id": "TGR-c8e3e268da",
+    "from": "G001285",
+    "to": "G004374",
+    "type": "drives",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Rain --drives (driving factor to process)--> Splash erosion",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388931033",
+        "quote_sha256": "f03a253946274457704c152045db238d3eec33c2295c3197087a7520fd7accf0",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006138",
+    "provisional_id": "TGR-654a7c3d1c",
+    "from": "G001385",
+    "to": "G004376",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Soil organic matter --composes (material to entity)--> Soil organic carbon",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1385829693",
+        "quote_sha256": "edfcc696d953182bc3e924e80d98a71e22f3828f4915e998a8e9c0e225fa1a2c",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006139",
+    "provisional_id": "TGR-76cccd1560",
+    "from": "G001181",
+    "to": "G004376",
+    "type": "composes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Humus --composes (material to entity)--> Soil organic carbon",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1385829693",
+        "quote_sha256": "2d3deb5d14b213c293804e3b6cd2f479154de84755434784d4cf5e7b1deff964",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006140",
+    "provisional_id": "TGR-f5377d2253",
+    "from": "G004378",
+    "to": "G002282",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Conservation tillage --part_of (component to whole)--> Conservation agriculture",
+    "external_evidence": [
+      {
+        "url": "https://doi.org/10.18520/cs/v112/i01/52-61",
+        "quote_sha256": "2e64291a0dce9429bf612709dee28dfdfbf964364464ebfb7241a6d82dc9a803",
+        "kind": "doi"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006141",
+    "provisional_id": "TGR-8d30de6c36",
+    "from": "G004379",
+    "to": "G002203",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Integrated pest management --includes (whole to member or subprocess)--> Biological pest control",
+    "external_evidence": [
+      {
+        "url": "https://doi.org/10.1021/acsomega.4c06628",
+        "quote_sha256": "8f9893e0d72bbe72790cbd4721824d6e62fed31d55e70201f89ad5fd3935a932",
+        "kind": "doi"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006142",
+    "provisional_id": "TGR-3e85615e77",
+    "from": "G004379",
+    "to": "G001142",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Integrated pest management --includes (whole to member or subprocess)--> Crop rotation",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1384619855",
+        "quote_sha256": "c998c4264f5e6190d0e2786103031e8610ca24e2d382985d7437e7a392a9599e",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006143",
+    "provisional_id": "TGR-bf1a55f178",
+    "from": "G004379",
+    "to": "G001165",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Integrated pest management --includes (whole to member or subprocess)--> Intercropping",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1384619855",
+        "quote_sha256": "c998c4264f5e6190d0e2786103031e8610ca24e2d382985d7437e7a392a9599e",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01",
+    "source_batch": "resource-fill-01"
+  },
+  {
+    "id": "R006144",
+    "from": "G001610",
+    "to": "G001854",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006145",
+    "from": "G001025",
+    "to": "G001854",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006146",
+    "from": "G000962",
+    "to": "G001854",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006147",
+    "from": "G001302",
+    "to": "G001854",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006148",
+    "from": "G001013",
+    "to": "G001854",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006149",
+    "from": "G000871",
+    "to": "G001854",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006150",
+    "from": "G000790",
+    "to": "G001854",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006151",
+    "from": "G001672",
+    "to": "G001854",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006152",
+    "from": "G001282",
+    "to": "G001854",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006153",
+    "from": "G000339",
+    "to": "G001854",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006154",
+    "from": "G000339",
+    "to": "G000563",
+    "type": "includes",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006155",
+    "from": "G001139",
+    "to": "G001151",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006156",
+    "from": "G000885",
+    "to": "G000670",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006157",
+    "from": "G002635",
+    "to": "G000933",
+    "type": "associated_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006158",
+    "from": "G001286",
+    "to": "G000050",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006159",
+    "from": "G001314",
+    "to": "G000382",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006160",
+    "from": "G003982",
+    "to": "G000382",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006161",
+    "from": "G003410",
+    "to": "G000382",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
+  },
+  {
+    "id": "R006162",
+    "from": "G001890",
+    "to": "G000382",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "resource_fill_01"
   }
 ]

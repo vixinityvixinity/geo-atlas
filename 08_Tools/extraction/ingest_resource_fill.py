@@ -26,7 +26,17 @@ lf.ORIGIN = ORIGIN = "resource_fill_01"
 lf.BATCH = "resource-fill-01"
 lf.TAX_ORIGIN = "resource_fill_ingestion"
 lf.REVIEWER = "resource-fill producer check (Haiku on every claim and link, Sonnet on disputes), not independent"
-lf.DROP, lf.MERGE, lf.RENAME = {}, {}, {}
+lf.DROP = {"Green mining": "its claims are about mining and biodiversity, not green mining; no article of its own"}
+lf.MERGE, lf.RENAME = {}, {}
+# Verified links left out on review: wrong direction, too weak or a poor example.
+SKIP_LINKS = {"Environmental policy --exemplifies", "Pleochroism --depends_on", "Oxide mineral --contrasts_with",
+              "--exemplified_by (concept to example)--> Peat"}
+# Which of a concept's claims form its description, where the plain rule finds none or a poor one.
+DESCRIBE = {"Compressed natural gas": [0], "Oil refining": [0, 1], "Energy return on investment": [0, 2],
+            "Chemical properties of minerals": [0, 1], "Soil resources": [1], "Open-access regime": [0, 1],
+            "Tragedy of the commons": [0], "Integrated natural resource management": [0, 1],
+            "Water erosion": [0, 1], "Conservation tillage": [2], "Integrated pest management": [0, 1, 3],
+            "Coalbed methane": [2, 3], "Overconsumption": [1, 2, 3]}
 HEADINGS = {
     "unconventional": ("Unconventional resources", "H:Petroleum systems"),
     "mineral_resources": ("Mineral resource types", "H:Geological resources"),
@@ -50,7 +60,7 @@ ADD += [(x, "contributes_to", "Natural resource management") for x in (
 def place(candidate):
     """Placement for the concepts that actually got claims; a heading left with one child is an error upstream."""
     spec = {t["name"]: t for t in rf.table()}
-    got = [c["label"]["en"] for c in candidate["concepts"]]
+    got = [c["label"]["en"] for c in candidate["concepts"] if c["label"]["en"] not in lf.DROP]
     lf.PLACE = {name: spec[name]["place"] for name in got}
     used = {p[2:] for p in lf.PLACE.values() if p.startswith("N:")}
     lf.NEW_HEADINGS = {k: v for k, v in HEADINGS.items() if k in used}
@@ -95,14 +105,28 @@ def fixes(core):
 
 
 def build():
-    spec = place(lf.load(lf.CAND))
-    core, mapping, stats = lf.build()
+    cand = lf.load(lf.CAND)
+    spec = place(cand)
+    load = lf.load
+    cand["relationships"] = [r for r in cand["relationships"] if not any(k in r["reading"] for k in SKIP_LINKS)]
+    lf.load = lambda path: cand if Path(path) == lf.CAND else load(path)
+    try:
+        core, mapping, stats = lf.build()
+    finally:
+        lf.load = load
     by_new = set(mapping["concepts"].values())
     for c in core["concepts"]:
         if c["id"] in by_new:
-            c["aliases"] += [a for a in spec[c["label"]["en"]]["aliases"] if a not in c["aliases"]]
+            name = c["label"]["en"]
+            c["aliases"] += [a for a in spec[name]["aliases"] if a not in c["aliases"]]
+            if name in DESCRIBE:
+                c["description_findings"] = [c["findings"][i] for i in DESCRIBE[name]]
+    bare = [c["label"]["en"] for c in core["concepts"] if c["id"] in by_new and not c.get("description_findings")]
+    mapping["no_description_pick"] = [c["id"] for c in core["concepts"]
+                                      if c["id"] in by_new and not c.get("description_findings")]
+    stats["without_description_pick"] = bare
     stats["free_fixes"] = fixes(core)
-    stats["listed_without_claims"] = sorted(set(spec) - set(lf.PLACE))
+    stats["not_added"] = sorted(set(spec) - set(lf.PLACE))
     return core, mapping, stats
 
 

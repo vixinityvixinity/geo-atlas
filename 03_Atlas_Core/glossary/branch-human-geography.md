@@ -1,6 +1,6 @@
 # Human geography
 
-1182 items. `P` = provisional (single-model checked).
+1186 items. `P` = provisional (single-model checked).
 
 ## Human geography · `G000038`
 *concept · discipline* · top level
@@ -1160,7 +1160,7 @@ Regional development is a broad category of policies aimed at reducing regional 
 
 The political resource curse is the claim that natural resource wealth tends to weaken a country's governance. Developing economies have found it hard to turn natural resource wealth into better economic performance.
 
-Links: associated_with Natural resource (G000662)
+Links: associated_with Natural resource (G000662); associated_with Dutch disease (G002635)
 
 ## Rural development · `G001911` · P
 *concept · process* · Human geography › Development
@@ -1192,6 +1192,8 @@ Structural adjustment programs consist of loans provided by the IMF and the Worl
 *concept · concept* · Human geography › Development
 
 The substitution principle in sustainability is the maxim that processes, services, and products should be replaced with alternatives that have a lower environmental impact. It is particularly relevant to hazardous chemicals, where substances may be replaced with alternatives that have fewer known hazards. The principle is used in areas such as green chemistry, environmental policy, and chemical regulation, and its use involves considering the hazards of alternatives, environmental effects, technical performance, and economic feasibility. Because an alternative may reduce one concern while creating another, potential substitutions must be compared before the best is chosen, and a substitute with an unforeseen hazard produces what is known as regrettable substitution.
+
+Links: contributes_to Natural resource management (G000382)
 
 ## Sustainable Development Goals · `G000352`
 *concept · concept* · Human geography › Development
@@ -1488,7 +1490,7 @@ Links: contributes_to Poverty (G000316); contributes_to Youth literacy rate (G00
 
 Circular economy, also called circularity, is an economic system that aims to keep products, components, and materials in use at their highest value for as long as possible. It is often contrasted with the linear "take-make-waste" economy, which puts great pressure on the environment through resource extraction, energy-intensive production, and large amounts of waste. Circularity can be increased in four ways: narrowing the loop by using fewer resources, slowing the loop through reuse and repair, closing the loop by recycling materials, and substituting inputs with renewable or less harmful materials. It has gained popularity because it can help minimize carbon emissions and raw material consumption, open up new market prospects, and increase the sustainability of consumption.
 
-Links: contributes_to Resource efficiency (G003982)
+Links: contributes_to Resource efficiency (G003982); contributes_to Natural resource management (G000382)
 
 ## Cluster theory · `G003073` · P
 *concept · theory* · Human geography › Economic geography
@@ -1527,6 +1529,8 @@ Concentrated solar power (CSP) is a set of systems that use mirrors to concentra
 *concept · phenomenon* · Human geography › Economic geography
 
 Consumerism emerged in Western Europe and the United States during the Industrial Revolution. The term 'consumerism' has had a variety of meanings over its history.
+
+Links: drives Overconsumption (G004366)
 
 ## Customs and monetary union · `G003381` · P
 *concept · classification* · Human geography › Economic geography
@@ -1575,6 +1579,8 @@ A durable good, also called a hard good or consumer durable, is a good that does
 *concept · phenomenon* · Human geography › Economic geography
 
 Dutch disease refers to the harmful consequences of large increases in a country's income. A productive, low-skill-intensive primary sector makes the currency appreciate in real terms, which hampers the secondary sector and reduces growth. Within the Corden-Neary framework, the spending effect is usually considered the main channel through which Dutch disease operates.
+
+Links: associated_with Resource curse (G000933)
 
 ## E-commerce · `G003639` · P
 *concept · process* · Human geography › Economic geography
@@ -1704,17 +1710,29 @@ Energy intensity is a measure of the energy inefficiency of an economy, calculat
 
 Links: associated_with Energy elasticity (G003653)
 
+## Energy management · `G004342` · P
+*concept · process* · Human geography › Economic geography
+
+Energy management objectives are resource conservation, climate protection and cost savings, while users keep permanent access to the energy they need. Energy management covers planning and operation of energy production, consumption, distribution and storage. Energy management is a systematic effort to optimize energy efficiency for political, economic and environmental objectives using engineering and management techniques.
+
 ## Energy policy · `G003215` · P
 *concept · concept* · Human geography › Economic geography
 
 Energy policy is one of several multifaceted challenges facing the energy system, alongside materials and fuels research. The world's energy structure underpins the global environmental crisis, and changing it will require regulatory change at a massive level. Traditional energy regulatory frameworks struggle to accommodate AI infrastructure demands that could double global data center electricity consumption between 2022 and 2026.
+
+## Energy return on investment · `G004343` · P
+*concept · index* · Human geography › Economic geography
+
+EROI measures the ratio of usable energy delivered from an energy resource to the energy used to obtain it. When EROI is less than or equal to one, the energy source becomes a net energy sink and can no longer be used as an energy source.
+
+Links: modulates Energy storage (G002647)
 
 ## Energy storage · `G002647` · P
 *concept · process* · Human geography › Economic geography
 
 Energy storage is the capture of energy produced at one time for use at a later time, which reduces imbalances between energy demand and energy production. It works by converting energy from forms that are difficult to store into forms that are more conveniently or economically storable, and a device that stores energy is generally called an accumulator or battery. Bulk energy storage is currently dominated by hydroelectric dams, both conventional and pumped, while grid energy storage is a collection of methods for storing energy on a large scale within an electrical power grid. Common examples include rechargeable batteries storing chemical energy, hydroelectric reservoirs storing gravitational potential energy, and ice storage tanks that freeze ice with cheaper night energy to meet peak daytime cooling demand. Fossil fuels and food are also stored energy in chemical form, and energy storage helps address the intermittency of wind and solar power by shifting when their electricity is used.
 
-Links: exemplifies Pumped-storage hydroelectricity (G003189)
+Links: exemplifies Pumped-storage hydroelectricity (G003189); modulates Energy return on investment (G004343)
 
 ## Energy transition · `G001473` · P
 *concept · process* · Human geography › Economic geography
@@ -1999,6 +2017,8 @@ Links: depends_on Transport (G003147)
 
 Liquefied natural gas (LNG) is natural gas, predominantly methane with some ethane, that has been cooled to liquid form for easier and safer non-pressurized storage or transport. To make it, certain components such as dust, carbon dioxide, helium, water and heavy hydrocarbons are removed because they could cause process upsets downstream, and the gas is then condensed at close to atmospheric pressure by cooling it to about −162 °C (−260 °F). This cooling shrinks the gas to roughly 1/600th of its volume at standard temperature and pressure, and the maximum transport pressure is set at around 127 kPa. Cryogenic storage and transport allowed natural gas, once largely a byproduct of oil production, to be commercialized into a global market that competes with other fuels. During liquefaction the gas stream is typically separated into the liquefied petroleum fractions (butane and propane) and the lighter ethane and methane fractions, and the lighter fractions make up the bulk of LNG.
 
+Links: contrasts_with Compressed natural gas (G004333)
+
 ## Local multiplier effect · `G002060` · P
 *concept · process* · Human geography › Economic geography
 
@@ -2177,7 +2197,7 @@ Regional economics is a sub-discipline of economics, often regarded as one of th
 
 Resource efficiency is the maximising of the supply of money, materials, staff and other assets that a person or organization can draw on to function effectively, with minimum wasted natural resource expenses. It means using the Earth's limited resources sustainably while minimising environmental impact, and improvements can occur at the production, consumption and end-of-product-life stages. It is embedded in the work of initiatives such as the United Nations Environment Programme (UNEP) and in international strategies such as the European Union's "Green Deal".
 
-Links: contributes_to Circular economy (G001314); includes Green development (G002116)
+Links: contributes_to Circular economy (G001314); includes Green development (G002116); contributes_to Natural resource management (G000382)
 
 ## Resource intensity · `G003062` · P
 *concept · index* · Human geography › Economic geography
@@ -2478,6 +2498,13 @@ Common land is collective land in which all persons have certain common rights, 
 Community-supported agriculture (CSA), or cropsharing, is a system that connects producers and consumers more closely by letting the consumer subscribe to the harvest of a certain farm or group of farms. It is an alternative socioeconomic model of agriculture and food distribution in which producer and consumer share the risks of farming, and it is a subcategory of civic agriculture aimed at strengthening community through local markets. In a key feature of the model, subscribers receive a weekly or bi-weekly box of produce or other farm goods in return for subscribing to a harvest. CSA can be seen as a practice of commoning, is recognized and supported by public policies in some countries, and has been acknowledged as an important stepping-stone in a sustainability transition in agri-food systems.
 
 Links: exemplifies Sustainability (G000053)
+
+## Conservation tillage · `G004378` · P
+*concept · technique* · Human geography › Economic geography › Agricultural geography
+
+Reduced-tillage systems can reverse soil degradation and compaction problems and halt erosion.
+
+Links: part_of Conservation agriculture (G002282)
 
 ## Crop rotation · `G001142` · P
 *concept · process* · Human geography › Economic geography › Agricultural geography
@@ -3079,7 +3106,7 @@ Links: occurs_in Farmland (G004251); contributes_to Biodiversity (G000313); cont
 
 Intercropping is a farming practice in which two or more crop species, or genotypes, grow together and coexist for a time. Intercropping can improve soil fertility and soil conservation, for example through biological nitrogen fixation by legumes and greater ground cover than sole cropping. Intercropping is one of the physical and cultural methods used for weed control.
 
-Links: contributes_to Soil conservation (G001139); contributes_to Soil fertility (G001259); drives Nitrogen fixation (G001599)
+Links: contributes_to Soil conservation (G001139); contributes_to Soil fertility (G001259); drives Nitrogen fixation (G001599); includes Integrated pest management (G004379)
 
 ## Irrigation · `G000816` · P
 *concept · process* · Human geography › Economic geography › Agricultural geography › Agricultural systems
@@ -3450,7 +3477,7 @@ Links: includes Agriculture (G001026)
 
 Biological control, or biocontrol, is a method of controlling pests, whether animals, weeds, or pathogens, by using other organisms. It relies on predation, parasitism, and herbivory but typically involves an active human management role, and it can be a component of integrated pest management programs. There are three basic strategies: classical (importation) of a natural enemy, inductive (augmentation) with large releases of natural enemies, and inoculative (conservation) through measures that maintain natural enemies. Agents include predators, parasitoids, pathogens, and competitors for insects, antagonists for plant diseases, and seed predators, herbivores and plant pathogens for weeds, though introductions made without thorough understanding can harm non-target species and biodiversity.
 
-Links: part_of Organic farming (G001178)
+Links: part_of Organic farming (G001178); includes Integrated pest management (G004379)
 
 ## Biosaline agriculture · `G003517` · P
 *concept · process* · Human geography › Economic geography › Agricultural geography › Agriculture
@@ -3474,7 +3501,7 @@ Climate-smart agriculture (CSA), or climate resilient agriculture, is a set of f
 
 Conservation agriculture is a farming system that promotes minimum soil disturbance, maintenance of a permanent soil cover, and diversification of plant species. Conservation agriculture enhances biodiversity and natural biological processes, which contribute to increased water and nutrient use efficiency and improved, sustained crop production.
 
-Links: includes Agricultural systems (G000858); contributes_to Biodiversity (G000313)
+Links: includes Agricultural systems (G000858); contributes_to Biodiversity (G000313); part_of Conservation tillage (G004378)
 
 ## Crop yield · `G001361` · P
 *concept · property* · Human geography › Economic geography › Agricultural geography › Agriculture
@@ -3499,6 +3526,13 @@ Ecological relationships within farming systems, including agroecosystems, pest 
 *concept · event* · Human geography › Economic geography › Agricultural geography › Agriculture
 
 The Green Revolution contributed to poverty reduction and averted hunger for millions of people. Its yield gains have been brief in some regions, yields have declined, and its social and environmental costs have become more apparent. Reliance on purchased seeds and expensive inputs may exclude many poor farmers from its benefits.
+
+## Integrated pest management · `G004379` · P
+*concept · technique* · Human geography › Economic geography › Agricultural geography › Agriculture
+
+IPM is an effective and environmentally sensitive approach to pest management that relies on a combination of common-sense practices. IPM is not a single pest control method but a series of pest management evaluations, decisions and controls. IPM combines strategies to reduce reliance on chemical pesticides while improving crop productivity and ecosystem health.
+
+Links: includes Biological pest control (G002203); includes Crop rotation (G001142); includes Intercropping (G001165)
 
 ## Intensive and extensive farming · `G000844` · P
 *concept · classification* · Human geography › Economic geography › Agricultural geography › Agriculture
@@ -4477,6 +4511,8 @@ Links: includes Sovereign state (G001059)
 
 Water conflict involves violence associated with freshwater, including water triggering armed conflict, water systems used as weapons, and water systems becoming casualties. Scarce freshwater acts in conflicts as a contributing factor, as a target or tool, or as a weapon. Water conflicts can occur at the intrastate and interstate levels.
 
+Links: associated_with Water resources (G001854)
+
 ## Welfare colonialism · `G004105` · P
 *concept · concept* · Human geography › Political geography
 
@@ -4687,7 +4723,7 @@ Links: measures Fertility (G001096); studied_by Population geography (G000039)
 
 Carrying capacity is the maximum population size of a species that a specific environment can sustain given the food, habitat, water and other resources available over a fixed time. It corresponds in population ecology to the population equilibrium, when deaths equal births (together with immigration and emigration), and it implies that resource extraction does not exceed the rate of regeneration. Its effect on population dynamics is modelled with a logistic function, and the concept is applied in ecology, agriculture and fisheries. The term was applied to human population limits only in the 1950s, and for humans the notion is covered by the idea of sustainable population.
 
-Links: depends_on Overgrazing (G000846); is_type_of Tourist carrying capacity (G000808)
+Links: depends_on Overgrazing (G000846); is_type_of Tourist carrying capacity (G000808); contributes_to Overconsumption (G004366)
 
 ## Census · `G001407` · P
 *concept · technique* · Human geography › Population geography

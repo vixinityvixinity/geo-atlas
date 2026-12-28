@@ -1,6 +1,6 @@
 # Core concepts
 
-29 items. `P` = provisional (single-model checked).
+30 items. `P` = provisional (single-model checked).
 
 ## Core concepts · `G000067`
 *concept · concept* · top level
@@ -79,6 +79,11 @@ Links: contrasts_with Place (G000069); measures Latitude (G001027); contrasts_wi
 Nature conservation includes science-driven plans, such as the Global Deal for Nature, that aim to save the diversity and abundance of life on Earth. Conservation of biodiversity is essential for maintaining ecological balance and resilience, because diverse ecosystems provide services that are crucial for human well-being. Human activities such as deforestation, habitat destruction, pollution, and climate change pose significant threats to biodiversity, which is why conservation is needed.
 
 Links: is_type_of Assisted migration (G003480); depends_on Biodiversity (G000313)
+
+## Nature preservation · `G004372` · P
+*concept · process* · Core concepts
+
+Nature preservation is a movement that seeks to manage and protect natural resources, including species and their habitat, for the future.
 
 ## Place · `G000069`
 *concept · concept* · Core concepts
