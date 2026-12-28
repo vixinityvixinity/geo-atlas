@@ -345,7 +345,7 @@
       if (S.last && !S.bench) { S.frameMs.push(t - S.last); if (S.frameMs.length > 240) S.frameMs.shift(); }
       S.last = t;
       physics(dt);
-      const fading = S.quiet ? (locateView(), false) : draw(dt, t0);
+      const fading = draw(dt, t0);
       S.frames++;
       S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;

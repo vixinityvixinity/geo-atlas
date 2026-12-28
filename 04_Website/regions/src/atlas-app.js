@@ -680,6 +680,7 @@ function startNotes() {
   const load = () => notes ||= loadInk().then(ink => ink.map({
     ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch
   })).catch(error => { notes = null; throw error; });
+  api.reloadNotes = () => load().then(n => n.reload());
   for (const btn of launch) btn.onclick = () => load().then(n => n.toggle(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
   let saved = false;
   try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
@@ -691,7 +692,12 @@ function startOutline() {
   tools.insertBefore(toggle, tools.querySelector('.note-tool'));
   toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Outline view'); toggle.setAttribute('aria-pressed', 'false');
   toggle.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4c4-2 6 1 9 1.500s4 3 3 6-0 5-3 7-6 2-9 0-5-4-4-7.500 1-5.500 4-7z"/><path d="M8.500 10.500h7M9.500 14h5"/></svg>';
-  api.outline = AtlasSkeleton.create({ world, canvas, button: toggle, nameOf: i => { const l = model.nodes[i].label || {}; return ((lang === 'th' && l.th) || l.en || l.th || model.nodes[i].id).trim(); } });
+  // Backups carry the pen notes too, which live in the notes file's own store.
+  const ink = {
+    read: () => loadInk().then(async notes => ({ version: notes.version, strokes: await notes.read() })),
+    merge: data => loadInk().then(async notes => { const n = await notes.merge({ version: data.version, strokes: data.strokes }); if (api.reloadNotes) await api.reloadNotes(); return n; }),
+  };
+  api.outline = AtlasSkeleton.create({ world, canvas, button: toggle, ink, nameOf: i => { const l = model.nodes[i].label || {}; return ((lang === 'th' && l.th) || l.en || l.th || model.nodes[i].id).trim(); } });
 }
 function attachInk(fig, d) {
   loadInk().then(ink => {

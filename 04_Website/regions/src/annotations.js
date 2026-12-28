@@ -845,5 +845,5 @@
     targets.set(layer, { target, frame: paperFrame(layer.ownerSVGElement) });
     refresh(layer).catch(() => {});
   }
-  window.AtlasAnnotations = { attach, map };
+  window.AtlasAnnotations = { attach, map, read, merge, version };
 })();
