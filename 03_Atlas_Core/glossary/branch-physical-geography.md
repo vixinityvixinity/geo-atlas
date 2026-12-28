@@ -17991,7 +17991,7 @@ Paleosols are ancient soils that have been incorporated into the geological reco
 ## Parent material · `G001682` · P
 *concept · material* · Physical geography › Soil geography › Soil
 
-Parent material is the underlying geological material in which soil horizons form, generally bedrock or a superficial or drift deposit. Parent material composed mainly of consolidated rock is called residual parent material. Soils typically inherit a great deal of structure and minerals from their parent material.
+Parent material is the unconsolidated mineral or organic material from which soil develops; it may derive from the rock underneath or have been carried in and deposited. Parent material left where the underlying rock weathered in place is called residuum, or residual parent material. Soils typically inherit a great deal of structure and minerals from their parent material.
 
 Links: contributes_to Soil (G000670)
 

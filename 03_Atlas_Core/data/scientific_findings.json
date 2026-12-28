@@ -98175,16 +98175,24 @@
     "provisional_id": "TGC-9ceb81ea3a",
     "subject": "G001682",
     "related": null,
-    "statement": "Parent material is the underlying geological material in which soil horizons form, generally bedrock or a superficial or drift deposit.",
+    "statement": "Parent material is the unconsolidated mineral or organic material from which soil develops; it may derive from the rock underneath or have been carried in and deposited.",
     "evidence": [],
     "scientific_sources": [
       {
-        "url": "https://en.wikipedia.org/w/index.php?oldid=1341877251",
-        "title": "https://en.wikipedia.org/w/index.php?oldid=1341877251",
-        "kind": "wikipedia",
-        "locator": "article text",
-        "quote_sha256": "339a404cc2da96a6a51195db42fb4551b7a0ce7ed2900eb122139a1f060108a9",
-        "check": "quote verbatim in source text (producer script)"
+        "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch2.pdf",
+        "title": "USDA NRCS, Soil Survey Manual, chapter 2",
+        "kind": "official",
+        "locator": "Parent material",
+        "quote_sha256": "2ffb755e22396d62245ba50db8866cca71f21b05ba922d4d04da6810f9b157a2",
+        "check": "quote as returned by a web fetch of the page, 2026-12-28"
+      },
+      {
+        "url": "https://sis.agr.gc.ca/cansis/glossary/p/index.html",
+        "title": "Canadian Soil Information Service, Glossary of terms in soil science",
+        "kind": "official",
+        "locator": "Glossary entry: parent material",
+        "quote_sha256": "4bbcf0dc7d72fcc69d7454c6b3e46be842ed46475dc6208111a325fc51c6e7f6",
+        "check": "quote as returned by a web fetch of the page, 2026-12-28"
       }
     ],
     "review_level": "single-model",
@@ -98192,11 +98200,12 @@
     "record_origin": "fill_provisional_01",
     "source_batch": "batch-02",
     "scientific_review": {
-      "reviewer": "PR 86 excerpt review (claude-sonnet-5-5), not independent; sample error 4.5% (95% CI 2.4-8.3%)",
+      "reviewer": "reworded against soil-science sources (claude-sonnet-5-6), not independent",
       "scope": "excerpt_support",
-      "verdict": "supported",
+      "verdict": "corrected",
       "independent": false
-    }
+    },
+    "original_statement": "Parent material is the underlying geological material in which soil horizons form, generally bedrock or a superficial or drift deposit."
   },
   {
     "id": "FND-TGC-d89545a9e2",
@@ -98232,16 +98241,24 @@
     "provisional_id": "TGC-c90d16b48d",
     "subject": "G001682",
     "related": null,
-    "statement": "Parent material composed mainly of consolidated rock is called residual parent material.",
+    "statement": "Parent material left where the underlying rock weathered in place is called residuum, or residual parent material.",
     "evidence": [],
     "scientific_sources": [
       {
-        "url": "https://en.wikipedia.org/w/index.php?oldid=1341877251",
-        "title": "https://en.wikipedia.org/w/index.php?oldid=1341877251",
-        "kind": "wikipedia",
-        "locator": "article text",
-        "quote_sha256": "958da065c585494a7863e51d016d1a86ccc0ff47b4ed7cdb0855f6d20571ff8c",
-        "check": "quote verbatim in source text (producer script)"
+        "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch2.pdf",
+        "title": "USDA NRCS, Soil Survey Manual, chapter 2",
+        "kind": "official",
+        "locator": "Residuum",
+        "quote_sha256": "5659476a65e1e6d484d3ed5c750e37820832e2a5508fbdaf944558c62ec1eee1",
+        "check": "quote as returned by a web fetch of the page, 2026-12-28"
+      },
+      {
+        "url": "https://sis.agr.gc.ca/cansis/glossary/r/index.html",
+        "title": "Canadian Soil Information Service, Glossary of terms in soil science",
+        "kind": "official",
+        "locator": "Glossary entry: residual material",
+        "quote_sha256": "76d260eedd4ec64ee417bbe91365915c4bbe0ad3cc2ec9d2eaf8a42f9324b60a",
+        "check": "quote as returned by a web fetch of the page, 2026-12-28"
       }
     ],
     "review_level": "single-model",
@@ -98249,11 +98266,12 @@
     "record_origin": "fill_provisional_01",
     "source_batch": "batch-02",
     "scientific_review": {
-      "reviewer": "PR 86 excerpt review (claude-sonnet-5-5), not independent; sample error 4.5% (95% CI 2.4-8.3%)",
+      "reviewer": "reworded against soil-science sources (claude-sonnet-5-6), not independent",
       "scope": "excerpt_support",
-      "verdict": "supported",
+      "verdict": "corrected",
       "independent": false
-    }
+    },
+    "original_statement": "Parent material composed mainly of consolidated rock is called residual parent material."
   },
   {
     "id": "FND-TGC-d61d85a2a8",
