@@ -105,7 +105,7 @@ def licence_class(url, page):
 
 def paragraphs(page):
     """Text blocks of a page. Split at block tags, so text held in divs or unclosed tags is read too."""
-    page = re.sub(r"(?is)<!--.*?-->|<(script|style|noscript|nav|header|footer|svg|select)\b.*?</\1>", " ", page)
+    page = re.sub(r"(?is)<!--.*?-->|<(script|style|noscript|nav)\b.*?</\1>", " ", page)
     parts = re.split(r"(?i)</?(?:p|li|ul|ol|dl|dd|dt|td|th|tr|table|div|br|h[1-6]|section|article|blockquote|pre)\b[^>]*>",
                      page)
     out = [G.text_of(x) for x in parts]
