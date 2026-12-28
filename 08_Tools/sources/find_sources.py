@@ -289,14 +289,12 @@ def report(results, spent, total):
     full = [r for r in done if r["status"] == "full"]
     by = collections.Counter(r["licence"] for r in full)
     lines = ["# Better sources than Wikipedia (candidates, not applied)", "",
-             "Checked %d of %d Wikipedia-only concepts. Spent $%.2f." % (len(done), total, spent), "",
+             "Checked %d of %d Wikipedia-only concepts. Spent $%.2f over all runs." % (len(done), total, spent), "",
              "| Result | Concepts |", "|---|---|"]
     lines += ["| Supported, %s | %d |" % (k.replace("_", " "), by[k]) for k in ORDER]
     lines += ["| Partly supported | %d |" % sum(r["status"] == "partial" for r in done),
               "| Nothing found | %d |" % sum(r["status"] in ("none", "quote_not_found") for r in done),
               "| Errors (retried next run) | %d |" % (len(latest) - len(done)), ""]
-    if done:
-        lines.append("Average $%.4f per concept." % (spent / len(done)))
     lines += ["", "Licence classes come from links shown on each page. Check them before publishing a quote.", "",
               "| Concept | Licence | Source |", "|---|---|---|"]
     lines += ["| %s | %s | %s |" % (r["label"].replace("|", "/"), r["licence"], r["url"].replace("|", "%7C"))
