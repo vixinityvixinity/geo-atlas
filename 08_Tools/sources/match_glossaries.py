@@ -14,6 +14,7 @@ import csv
 import io
 import json
 import re
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -139,13 +140,19 @@ def fetch(folder):
             if not allowed(url):
                 print("robots.txt refuses", url)
                 continue
-            (folder / name).write_bytes(get(url))
+            try:
+                (folder / name).write_bytes(get(url))
+            except OSError as e:
+                print("not downloaded:", url, e)
+                continue
             time.sleep(5 if "libretexts" in url else 1)
             print(name)
 
 
 def read(path):
     if path.suffix == ".pdf":
+        if not shutil.which("pdftotext"):
+            return ""  # that glossary is then left out
         return subprocess.run(["pdftotext", str(path), "-"], check=True, capture_output=True).stdout.decode()
     return path.read_text(encoding="utf-8-sig", errors="replace")
 

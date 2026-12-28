@@ -27,3 +27,6 @@ and provisional search synonyms are not used. Definitions are stored only for gl
     python -B 08_Tools/sources/test_match_glossaries.py
 
 IPCC, IUCr and opentextbc.ca refused automated requests, so they are not included.
+
+`check_matches.py` asks Sonnet whether each matched definition supports the atlas sentence (paid job `sources-check`,
+about $0.70). It writes `checks.jsonl` and `checks.md` next to the matches and never changes Core.
