@@ -894,7 +894,7 @@
       }
       const d = S.drag; if (!d || d.id !== e.pointerId) return;
       const dx = p.x - d.last.x, dy = p.y - d.last.y;
-      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; }
+      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > (e.pointerType === 'touch' ? 12 : e.pointerType === 'pen' ? 10 : 6)) { d.moved = true; }
       if (d.moved) clearTimeout(S.hold);
       samples(d.samples, p.x, p.y, e.timeStamp);
       if (d.moved) {

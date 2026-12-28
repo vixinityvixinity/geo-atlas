@@ -757,7 +757,7 @@ function zoomable(fig, opts = {}) {
       if (opts.direct) { tx += (cx - pinch.cx) * point.k; ty += (cy - pinch.cy) * point.k; pinch.cx = cx; pinch.cy = cy; }
       moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
     }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < dragSlop(e, 5)) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX * point.k - pan.x; ty = e.clientY * point.k - pan.y; apply(); }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
@@ -1250,7 +1250,7 @@ function buildPip() {
       return;
     }
     if (!start || (pipZoom()?.s || 1) > 1.01) return; // zoomed: one finger pans the diagram instead
-    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
+    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < dragSlop(e, 6)) return;
     if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
     moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
     const slot = dropSlot();
@@ -1291,15 +1291,21 @@ function clampInto(el) {
 }
 let topZ = 6;
 function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref(POS_KEY + el._key, el._pos);  if (el === inspector) followPanel(); }
+// A finger or Pencil never lands perfectly still, so it may wander further than a mouse before a tap becomes a drag.
+const dragSlop = (e, mouse) => e.pointerType === 'touch' ? 12 : e.pointerType === 'pen' ? 10 : mouse;
 function draggable(el, key, handle = el, onFirst, persist = true) {
   el._key = persist ? key : null; el._dragKey = key; el.classList.add('draggable');
-  const saved = persist ? loadPref(POS_KEY + key) : null;
+  // The map buttons are moved with a mouse only, so a touch screen also forgets where a stray tap once left them.
+  const stray = (key === 'tools' || key === 'reset') && matchMedia('(pointer: coarse)').matches;
+  const saved = persist && !stray ? loadPref(POS_KEY + key) : null;
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
     if (mobile.matches || start || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    quiet = false; // a new press is never swallowed because of an earlier drag
+    if (e.pointerType !== 'mouse' && e.target.closest('button:not(.drag-handle)')) return; // under a finger or Pencil a button is only a button
     if (key === 'cdiagram') {
       handle.setPointerCapture(e.pointerId);
       const before = el.getBoundingClientRect();
@@ -1313,7 +1319,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
     if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
-    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
+    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < dragSlop(e, 5)) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
   });
   const end = e => {
