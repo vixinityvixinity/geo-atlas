@@ -16,6 +16,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # the paid-run wrapper starts Python with -I
 import find_sources as F
 import match_glossaries as M
 
