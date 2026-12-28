@@ -14,3 +14,16 @@ fixed random order), then `sources-all` (resumes; caps are per run, at most $10)
 - Wikipedia and its copies, EBSCO, OpenStax and Britannica are blocked. Unknown sites are skipped.
 - Quotes are stored only for openly licensed or US government pages. Licence detection is a heuristic.
 - PDFs are skipped in the workflow (no PDF reader installed there). robots.txt is respected.
+
+## Free glossary matching
+
+`match_glossaries.py` matches the same concepts against downloaded open glossaries (no AI, no paid calls).
+Candidates and the report go to `03_Atlas_Core/proposals/sources-02/`. A name match can be the wrong sense of a term,
+and provisional search synonyms are not used. Definitions are stored only for glossaries we may quote.
+
+    python -B 08_Tools/sources/match_glossaries.py fetch DIR            # robots.txt respected
+    pdftotext Physical-Geology-2nd-Edition.pdf pg.txt                  # CC BY 4.0, not downloaded by the script
+    python -B 08_Tools/sources/match_glossaries.py match DIR pg.txt
+    python -B 08_Tools/sources/test_match_glossaries.py
+
+IPCC, IUCr and opentextbc.ca refused automated requests, so they are not included.
