@@ -1,6 +1,6 @@
 """Ground the confirmed resource gaps (study flags 26-123) with sourced claims, reusing the gap-fill pipeline.
 
-  python resourcefill.py run|retry|publish
+  python resourcefill.py run|retry|target|publish
 
 TOPICS is the owner-approved list; Wikipedia articles are named there, so no model picks them. Candidate only: never
 writes Core, allocates no permanent IDs (ingest_resource_fill.py does that). Cached under run/, so a rerun costs
@@ -8,6 +8,7 @@ nothing. API spend is capped at CAP.
 """
 import base64
 import json
+import re
 import socket
 import sys
 from pathlib import Path
@@ -148,6 +149,39 @@ def retry():
     run()
 
 
+# Topics whose first source text had no usable sentence: the article's lead plus the paragraphs that name the term.
+TARGETED = {
+    "Potential resource": ("Natural resource", "potential resource"),
+    "Actual resource": ("Natural resource", "actual resource"),
+    "Carbonate mineral": ("Carbonate mineral", "carbonate mineral"),
+    "Metallic mineral": ("Ore", "metal"),
+    "Non-metallic mineral": ("Industrial mineral", "industrial mineral|non-metallic"),
+    "Reservoir rock": ("Petroleum reservoir", "reservoir rock|petroleum reservoir"),
+    "Integrated natural resource management": ("Natural resource management", "integrated"),
+}
+
+
+def target():
+    for t in table():
+        if t["name"] not in TARGETED:
+            continue
+        title, words = TARGETED[t["name"]]
+        q = g.wiki(action="query", titles=title, redirects=1, prop="extracts|revisions", explaintext=1,
+                   rvprop="ids")["query"]["pages"][0]
+        paras = [x.strip() for x in q["extract"].split("\n") if x.strip() and not x.startswith("=")]
+        hits = [x for x in paras if re.search(words, x, re.I)]
+        text = "\n".join(dict.fromkeys(paras[:2] + hits))[:4000]
+        rev = q["revisions"][0]["revid"]
+        url = "https://en.wikipedia.org/w/index.php?oldid=%s" % rev
+        g.save(RUN / "sources" / ("%d.json" % t["i"]), {
+            "topic": t["name"], "i": t["i"], "article": q["title"], "names": [t["name"], q["title"]], "refs_cited": 0,
+            "sources": {"W": {"url": url, "link": url, "kind": "wikipedia", "title": q["title"], "revision": rev,
+                              "license": "CC BY-SA 4.0", "sections": ["Lead"], "text": text}}})
+        (RUN / "answers" / ("draft-%d.json" % t["i"])).unlink(missing_ok=True)
+        print("targeted", t["name"], "->", q["title"], flush=True)
+    run()
+
+
 def publish():
     """Commit the candidate to BRANCH through the Git Data API (the PC has no git)."""
     repo = "repos/%s" % g.REPO
@@ -180,6 +214,8 @@ if __name__ == "__main__":
         run()
     elif mode == "retry":
         retry()
+    elif mode == "target":
+        target()
     elif mode == "publish":
         publish()
     else:

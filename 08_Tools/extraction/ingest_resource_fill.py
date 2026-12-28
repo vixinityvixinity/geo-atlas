@@ -30,7 +30,7 @@ lf.DROP, lf.MERGE, lf.RENAME = {}, {}, {}
 HEADINGS = {
     "unconventional": ("Unconventional resources", "H:Petroleum systems"),
     "mineral_resources": ("Mineral resource types", "H:Geological resources"),
-    "non_silicates": ("Non-silicate mineral groups", "C:Mineral"),
+    "non_silicates": ("Non-silicate mineral groups", "H:Mineral chemistry"),
 }
 
 ALIASES = {"Rill": "Rill erosion", "Leaching (agriculture)": "Nutrient leaching", "Soil pollution": "Soil contamination"}
