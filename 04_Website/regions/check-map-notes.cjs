@@ -174,6 +174,20 @@ const inked = page => page.evaluate(() => {
     await settle();
     assert(Math.abs((await inked(page)).x - home.x - shift) < 3, 'note follows its concept ' + JSON.stringify({ home, now: await inked(page), shift }));
 
+    // Writing: a mouse click on a concept opens it without leaving a dot, a drag still writes, and nothing on the page selects.
+    {
+      await flyHome(); await settle();
+      const at = await page.evaluate(() => { const w = __atlas.world, i = __atlas.model.index.get('G000057'), p = w.worldPosition(i), o = w.origin(), r = document.querySelector('#map').getBoundingClientRect(); return { x: r.left + o.x + p.x * o.z, y: r.top + o.y + p.y * o.z }; });
+      const before = (await stored(page)).length;
+      await page.mouse.click(at.x, at.y);
+      await page.waitForFunction(() => __atlas.world.selected >= 0);
+      await page.waitForTimeout(150);
+      assert.equal((await stored(page)).length, before, 'a click on a concept left ink');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#panelContent p')).userSelect), 'none', 'Browse text selects');
+      await page.keyboard.press('Control+z'); // nothing from the click to undo
+      await page.keyboard.press('Control+Shift+z');
+    }
+
     // Done: the pen is the map's again, and holding it on empty ground still opens quick find.
     await page.locator('.map-tools .note-tool').tap();
     assert(await page.locator('.ink-map-bar').isHidden());
@@ -221,7 +235,7 @@ const inked = page => page.evaluate(() => {
     await phone.locator('.map-tools .note-tool').tap();
     await phone.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
     const done = await phone.locator('.map-tools .note-tool.writing').boundingBox(), dock = await phone.locator('.ink-map-bar .ink-tools').boundingBox();
-    assert(dock.y + dock.height <= done.y || dock.x + dock.width <= done.x, 'the tools keep clear of Done ' + JSON.stringify({ done, dock }));
+    assert(dock.x + dock.width <= done.x && Math.abs(dock.y + dock.height - done.y - done.height) <= 1, 'the tools share Done\'s bottom row ' + JSON.stringify({ done, dock }));
     const box = await phone.locator('.ink-map-bar .ink-tools').boundingBox(), sheet = await phone.locator('#inspector').boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= sheet.y + 1, 'phone tools fit ' + JSON.stringify({ box, sheet }));
     console.log('map notes: ok');

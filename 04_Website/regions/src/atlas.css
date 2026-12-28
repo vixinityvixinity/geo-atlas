@@ -50,7 +50,9 @@ body {
 button, input { font: inherit; color: inherit; }
 /* Only reading text can be selected. Controls, map chrome and the page itself never turn blue under a held finger or Pencil. */
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-:is(#panelContent, .concept-body, .peek) :is(p, li, dd, dt, blockquote, figcaption), input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+:is(#panelContent:not(:has(> .cluster-list)), .concept-body, .peek) :is(p, li, dd, dt, blockquote, figcaption), input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* While writing, a stroke that strays must not select anything on the page. */
+body.noting :not(input, textarea) { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none; }
 button, button * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button { border: 0; background: transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, #map:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -109,10 +111,9 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Write on the map. While writing, the tool bar takes the place of the corner buttons; a mouse keeps +/−. */
 .note-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
 /* While writing the pen turns into Done in place, so one spot starts and ends notes. */
-.note-tool span { display: none; }
-.note-tool.writing { background: var(--accent); color: var(--paper); font: 650 .8rem/1 var(--ui); }
-.note-tool.writing svg { display: none; }
-.note-tool.writing span { display: inline; }
+.note-tool .check, .note-tool.writing .pen { display: none; }
+.note-tool.writing { background: var(--accent); color: var(--paper); }
+.note-tool.writing .check { display: block; }
 .note-tool.writing:disabled { opacity: .36; }
 .note-tool:active { background: var(--surface-active); scale: .97; }
 .noting .map-tools > :not(.zoom-controls, .note-tool) { display: none; }

@@ -657,6 +657,8 @@
           strokes.push(current.stroke);
         }
       }
+      // A mouse or finger that goes down and up in one spot may be choosing a concept. The Pencil always writes.
+      current.tap = on.canvas && !isPen ? e : null;
       sample(e);
       update();
     }
@@ -664,10 +666,14 @@
       if (!current || e.pointerId !== current.id || e.timeStamp < current.start) return;
       e.stopImmediatePropagation();
       current.event = e; // where a finger is now, should the map need to take it over
+      const tap = current.tap;
+      if (tap && (e.timeStamp - current.start > 500 || Math.hypot(e.clientX - tap.clientX, e.clientY - tap.clientY) > (tap.pointerType === 'touch' ? 12 : 4))) current.tap = null;
       const lifted = e.type === 'pointermove' && !e.buttons && !e.pressure; // the lift itself went missing
       if (palm(e)) return finish(true);
       if (!lifted && e.type !== 'pointercancel') sample(e);
       // A finger the system takes back was not a note; Pencil ink already on the glass is kept.
+      // A tap on a concept opens it and leaves no dot behind; the eraser still takes ink that was under it.
+      if (e.type === 'pointerup' && current.tap && !current.removed.size && world.pick(current.tap)) return finish(true);
       if (lifted || e.type !== 'pointermove') finish(e.type === 'pointercancel' && current.type !== 'pen');
     }
     // Safari's Scribble, callouts and scrolling would otherwise claim the Pencil.
@@ -717,7 +723,7 @@
       finger.setAttribute('role', 'switch');
       label.append(finger);
       finger.onchange = () => update();
-      element('small', 'Leave off for Apple Pencil: fingers scroll, pan and pinch. A mouse always draws.', options);
+      element('small', 'Leave off for Apple Pencil: fingers scroll, pan and pinch. A mouse drag always draws; a click on a concept opens it.', options);
       const file = element('input', '', options);
       file.hidden = true;
       file.type = 'file';
@@ -749,14 +755,15 @@
       };
       const status = element('div', '', bar, 'ink-status glass');
       status.setAttribute('role', 'status');
-      const head = element('div', '', bar, 'ink-map-head glass');
-      const more = button('', () => { kit.closePop(); options.hidden = !options.hidden; }, head, 'ink-more');
-      icon(more, 'Ink options');
       kit = inkDock(bar, helpers, {
         beforePop: () => { options.hidden = true; }, clear: clearMenu,
         change: () => { if (inkVisible !== kit.visible) { inkVisible = kit.visible; layers().forEach(layer => show(layer, targets.get(layer))); } update(); },
         undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
       });
+      // Options close the tool row, and their menu opens from that end.
+      const more = button('', () => { kit.closePop(); options.hidden = !options.hidden; }, kit.tools, 'ink-more');
+      icon(more, 'Ink options', 'More', 'Ink options');
+      kit.dock.append(options);
       parts = { options, finger, backup, restore, clear, status, more };
     }
     async function clearSome(pick) {

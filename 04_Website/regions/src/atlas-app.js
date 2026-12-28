@@ -672,7 +672,7 @@ function loadInk() {
 function startNotes() {
   const open = element('button', '', document.querySelector('.map-tools'), 'note-tool glass');
   open.type = 'button'; open.title = 'Annotate'; open.setAttribute('aria-label', 'Annotate');
-  open.innerHTML = '<span>Done</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
+  open.innerHTML = '<svg class="check" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="pen" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
   // A full-height phone sheet covers the corner buttons, so it carries its own pen.
   const inSheet = open.cloneNode(true); inSheet.classList.add('in-sheet'); $('inspector').append(inSheet);
   const launch = [open, inSheet];

@@ -1,8 +1,4 @@
 .ink-ui button { min-width: 44px; min-height: 44px; border-radius: 12px; color: var(--accent); }
-.ink-ui .ink-more {
-  display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border);
-  font-size: .94rem; font-weight: 600;
-}
 .ink-ui button:disabled { opacity: .36; cursor: default; }
 .ink-ui button:active:not(:disabled) { scale: .95; background: var(--surface-active); }
 .ink-ui .ink-done { font-weight: 650; padding-inline: 12px; background: var(--accent); color: var(--paper); }
@@ -84,28 +80,30 @@
 @media (max-width: 659px) {
   .ink-tools { width: 340px; column-gap: 6px; }
   .ink-tools .ink-colors { order: 1; border: 0; }
+  .ink-tools > .ink-more { order: 2; }
 }
 
 /* The map's ink sits over its canvases and under its buttons; it never takes input. */
 .ink-map { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* One tool bar for the map and the diagrams. It rides above the sheet, and drops to the screen edge when the sheet is full. */
 .ink-map-bar {
-  position: absolute; z-index: 45; bottom: calc(var(--inset, 0px) + .6rem + var(--surface-bottom));
+  position: absolute; z-index: 45; bottom: calc(var(--inset, 0px) + .95rem + var(--surface-bottom));
   left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-inline: 8px;
   pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   transform: translateY(var(--sheet-follow, 0px));
 }
-.sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .5rem + var(--surface-bottom)); transform: none; }
+.sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .95rem + var(--surface-bottom)); transform: none; }
 .ink-map-bar > * { pointer-events: auto; }
-/* Done takes the pen's corner: the tools keep clear of it, or ride above it on a narrow screen. */
+/* Done takes the pen's corner, and the tools share its bottom row: the bar stops short of that corner. */
 .ink-map-bar { padding-inline: 4.2rem; }
-@media (max-width: 779px) {
-  .ink-map-bar { padding-inline: 8px; bottom: calc(var(--inset, 0px) + 4.3rem + var(--surface-bottom)); }
-  .sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + 4.3rem + var(--surface-bottom)); }
+@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) {
+  .ink-map-bar { bottom: calc(var(--inset, 0px) + .8rem + var(--surface-bottom)); }
+  .sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); }
+}
+@media (max-width: 659px) {
+  .ink-map-bar { padding-left: 8px; padding-right: calc(.7rem + 44px + 8px); }
 }
 .ink-map-bar .ink-dock { margin-top: 0; }
-.ink-map-head { display: flex; gap: 8px; padding: 4px; border-radius: 18px; }
-.ink-map-head .ink-more { width: 44px; }
-.ink-map-bar .ink-options { position: static; max-height: 44dvh; pointer-events: auto; }
+.ink-map-bar .ink-options { position: absolute; z-index: 3; right: 0; bottom: calc(100% + 8px); max-height: 44dvh; }
 .ink-map-bar .ink-status:empty { display: none; }
 .ink-map-bar .ink-status { padding: 6px 12px; border-radius: 14px; }
