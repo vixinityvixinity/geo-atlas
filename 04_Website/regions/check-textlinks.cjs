@@ -22,6 +22,14 @@ const url = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, 'di
     await page.waitForSelector('.peek.open', { timeout: 5000 });
     assert(await page.evaluate(() => document.querySelector('.peek.open .peek-head b').textContent.length > 0), 'peek card has a title');
     await page.screenshot({ path: `/tmp/textlinks-${w}.png` });
+    // Windows rise by one on every tap; after many taps the card must still be on top.
+    await page.click('.peek-head b', { trial: true });
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { const el = document.querySelector('.definition').closest('.inspector, .concept-window'); for (let i = 0; i < 200; i++) el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); });
+    await page.click('.definition .tl');
+    await page.waitForSelector('.peek.open', { timeout: 5000 });
+    await page.waitForTimeout(300);
+    assert(await page.evaluate(() => { const c = document.querySelector('.peek.open'), r = c.getBoundingClientRect(); return [.2, .5, .8].every(f => c.contains(document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2))); }), 'peek card is above the raised window');
     assert.deepStrictEqual(errors, []);
     console.log(`${w}x${h}: ${r.n} links in ${id}, peek opens`);
   }
