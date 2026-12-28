@@ -7,21 +7,21 @@
  "counts": {
   "gaps": 52,
   "with_article": 52,
-  "with_cited_reference_text": 40,
-  "topics_with_a_kept_claim": 48,
-  "new_concepts": 48,
+  "with_cited_reference_text": 37,
+  "topics_with_a_kept_claim": 50,
+  "new_concepts": 50,
   "thin_concepts_gaining_claims": 0,
-  "claims": 152,
-  "links": 46,
+  "claims": 162,
+  "links": 48,
   "claim_sources": {
-   "official": 14,
+   "official": 15,
    "doi": 29,
-   "web": 9,
-   "wikipedia": 100
+   "web": 8,
+   "wikipedia": 110
   },
-  "rejected_by_check": 31,
-  "rejected_by_rules": 33,
-  "held_weak_website": 33,
+  "rejected_by_check": 30,
+  "rejected_by_rules": 31,
+  "held_weak_website": 22,
   "topics_with_textbook_passage": 0,
   "textbook_claims_needing_scan_check": 0
  },
@@ -98,6 +98,19 @@
     "th": "หินกักเก็บ"
    },
    "type": "material",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-8676249090",
+   "label": {
+    "en": "Petroleum trap",
+    "th": ""
+   },
+   "type": "entity",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -391,6 +404,19 @@
    ]
   },
   {
+   "provisional_id": "TGN-e0e9944fc6",
+   "label": {
+    "en": "Pleochroism",
+    "th": ""
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-9c5a4acf56",
    "label": {
     "en": "Chemical properties of minerals",
@@ -674,6 +700,11 @@
   },
   {
    "concept": "TGN-78ac8635b6",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-8676249090",
    "category_id": "cat-geo",
    "role": "primary"
   },
@@ -1337,6 +1368,121 @@
    }
   },
   {
+   "provisional_id": "TGC-ae564f989b",
+   "subject": "TGN-8676249090",
+   "statement": "A petroleum trap is a geological structure that affects the reservoir rock and caprock, allowing hydrocarbons to accumulate in a reservoir.",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "In petroleum geology, a trap is a geological structure affecting the reservoir rock and caprock of a petroleum system allowing the accumulation of hydrocarbons in a reservoir.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c1d95c0ce4",
+   "subject": "TGN-8676249090",
+   "statement": "Traps are divided into two main types: stratigraphic and structural.",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "Traps can be of two types: stratigraphic or structural.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b49313bec5",
+   "subject": "TGN-8676249090",
+   "statement": "Structural traps are the most important type of trap because they hold the majority of the world's discovered petroleum resources.",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "Structural traps are the most important type of trap as they represent the majority of the world's discovered petroleum resources.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e7c51bea90",
+   "subject": "TGN-8676249090",
+   "statement": "Structural traps form from changes in subsurface structure caused by tectonic, diapiric, gravitational, and compactional processes.",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "A structural trap is a type of geological trap that forms as a result of changes in the structure of the subsurface, due to tectonic, diapiric, gravitational, and compactional processes.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-debc153918",
+   "subject": "TGN-8676249090",
+   "statement": "In a stratigraphic trap, the geometry enabling hydrocarbon accumulation is of sedimentary origin and has not undergone tectonic deformation.",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "In a stratigraphic trap, the geometry allowing the accumulation of hydrocarbons is of sedimentary origin and has not undergone any tectonic deformation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-997df37b7f",
    "subject": "TGN-545dde76e5",
    "statement": "Petroleum migration is the movement of hydrocarbons from the source rock to the reservoir.",
@@ -1445,7 +1591,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1468,7 +1615,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1491,7 +1639,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "9.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1778,7 +1927,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "12.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1801,7 +1951,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "12.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1824,7 +1975,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "12.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1847,7 +1999,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "13.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1870,7 +2023,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "13.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1893,7 +2047,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "13.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1916,7 +2071,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "14.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1939,7 +2095,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "14.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1962,7 +2119,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "14.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -1985,7 +2143,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "14.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2008,7 +2167,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2031,7 +2191,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2054,7 +2215,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2077,7 +2239,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2100,7 +2263,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2123,7 +2287,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2146,7 +2311,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2169,7 +2335,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "16.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2192,7 +2359,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "17.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2215,7 +2383,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "19.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2238,7 +2407,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "19.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2261,7 +2431,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "19.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2284,7 +2455,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2307,7 +2479,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2330,7 +2503,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2353,7 +2527,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2376,7 +2551,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2399,7 +2575,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2422,7 +2599,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2445,7 +2623,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2468,7 +2647,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2491,7 +2671,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2514,7 +2695,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2538,7 +2720,7 @@
     "haiku": {
      "key": "23.0",
      "ok": false,
-     "why": "Oxides bond to metal cations, not alloys; quote's wording is scientifically inaccurate"
+     "why": "Oxide anions bond to metals, not metal alloys; scientifically wrong"
     },
     "sonnet": {
      "key": "23.0",
@@ -2565,7 +2747,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2588,7 +2771,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2611,7 +2795,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "24.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2634,7 +2819,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "24.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2657,7 +2843,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2680,7 +2867,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2703,7 +2891,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2726,7 +2915,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2825,6 +3015,29 @@
    }
   },
   {
+   "provisional_id": "TGC-ed06c4b621",
+   "subject": "TGN-55d91fad4e",
+   "statement": "For liquids, the reference substance is often water at 4 °C and 1 bar.",
+   "evidence": [
+    {
+     "source_id": "SRC-66be3ba3ec",
+     "url": "https://srdata.nist.gov/solubility/intro.aspx",
+     "doi": null,
+     "quote": "For liquid solutions, the reference substance is often water at 4 °C, 1 bar.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-3812ec8c7a",
    "subject": "TGN-55d91fad4e",
    "statement": "Specific gravity of a liquid can be determined with a pycnometer by weighing it empty, filled with water, and filled with the liquid.",
@@ -2841,8 +3054,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2865,8 +3077,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2889,8 +3100,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2913,8 +3123,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2937,8 +3146,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2961,8 +3169,122 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.1",
-     "ok": true,
-     "why": ""
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b33b855cac",
+   "subject": "TGN-e0e9944fc6",
+   "statement": "Pleochroism is an optical phenomenon in which a substance shows different colors when viewed at different angles relative to linearly polarized light.",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "Pleochroism is an optical phenomenon in which a substance has different colors when positioned at different angles with respect to linearly polarized light.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c741360495",
+   "subject": "TGN-e0e9944fc6",
+   "statement": "Pleochroism arises when light absorption at certain wavelengths varies with the angle between the light's polarization direction and a crystal's optical axis.",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "If the wavelengths at which light is absorbed varies with the angle between the polarization direction and the optical axis of a crystal, the light passing through the crystal will have different colors at different angles.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6a7d5e5fb7",
+   "subject": "TGN-e0e9944fc6",
+   "statement": "Tetragonal, trigonal, and hexagonal minerals can show only two colors and are called dichroic, while orthorhombic, monoclinic, and triclinic minerals can show three and are trichroic.",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "Tetragonal, trigonal, and hexagonal minerals can only show two colors and are called dichroic. Orthorhombic, monoclinic, and triclinic crystals can show three and are trichroic.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2380ad6598",
+   "subject": "TGN-e0e9944fc6",
+   "statement": "Isometric minerals cannot exhibit pleochroism.",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "Isometric minerals cannot exhibit pleochroism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5199841549",
+   "subject": "TGN-e0e9944fc6",
+   "statement": "Pleochroism is used in mineralogy and gemology for mineral and gem identification.",
+   "evidence": [
+    {
+     "source_id": "SRC-26bc75d35f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+     "doi": null,
+     "quote": "Pleochroism is an extremely useful tool in mineralogy and gemology for mineral and gem identification",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.4",
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -2985,8 +3307,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3009,8 +3330,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3033,8 +3353,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3057,8 +3376,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3081,8 +3399,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "31.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3105,8 +3422,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "32.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3129,8 +3445,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "32.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3153,8 +3468,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "33.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3177,8 +3491,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "33.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3201,8 +3514,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "35.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3225,8 +3537,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "35.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3249,8 +3560,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3273,8 +3583,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3297,8 +3606,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3321,10 +3629,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.3",
+     "ok": false,
+     "why": "Quote says 'these patterns' without stating unsustainable resource use."
+    },
+    "sonnet": {
+     "key": "36.3",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -3345,8 +3657,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "37.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3369,8 +3680,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "37.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3393,8 +3703,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3417,8 +3726,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3441,8 +3749,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3465,8 +3772,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3489,8 +3795,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3513,8 +3818,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3537,8 +3841,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "39.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3561,8 +3864,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "40.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3585,8 +3887,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "40.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3850,37 +4151,13 @@
     "haiku": {
      "key": "44.1",
      "ok": false,
-     "why": "Quote is specific to America; statement generalizes to all forest reserves"
+     "why": "Quote refers only to American forests; statement generalizes beyond America."
     },
     "sonnet": {
      "key": "44.1",
      "ok": true,
      "why": ""
     },
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-c62e26615c",
-   "subject": "TGN-55c884c67c",
-   "statement": "Ancient Indian rulers ordered wild animals and forests to be preserved and protected.",
-   "evidence": [
-    {
-     "source_id": "SRC-77f81660e0",
-     "url": "https://web.archive.org/web/20180904091500/http://edugreen.teri.res.in/explore/forestry/history.htm",
-     "doi": null,
-     "quote": "Ashoka stated that wild animals and forests should be preserved and protected.",
-     "part": "full text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "44.2",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -3901,8 +4178,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "44.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3925,8 +4201,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3949,8 +4224,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3973,8 +4247,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -3997,14 +4270,9 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "45.4",
-     "ok": false,
-     "why": "Quote is limited to Iceland rivers; statement is general"
+     "ok": true
     },
-    "sonnet": {
-     "key": "45.4",
-     "ok": true,
-     "why": ""
-    },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -4025,8 +4293,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4049,8 +4316,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4073,8 +4339,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4097,8 +4362,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4121,8 +4385,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4145,8 +4408,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4169,8 +4431,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "47.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4193,8 +4454,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4217,8 +4477,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4241,14 +4500,9 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.2",
-     "ok": false,
-     "why": "Quote limited to temperate regions; statement is general"
+     "ok": true
     },
-    "sonnet": {
-     "key": "48.2",
-     "ok": true,
-     "why": ""
-    },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -4269,8 +4523,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4293,8 +4546,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "49.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4317,8 +4569,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4341,8 +4592,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4365,8 +4615,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4389,8 +4638,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -4516,7 +4764,8 @@
     "ok": true,
     "strict": {
      "key": "0.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4547,7 +4796,8 @@
     "ok": true,
     "strict": {
      "key": "0.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4578,7 +4828,8 @@
     "ok": true,
     "strict": {
      "key": "2.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4608,7 +4859,8 @@
     "ok": true,
     "strict": {
      "key": "3.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4638,7 +4890,8 @@
     "ok": true,
     "strict": {
      "key": "3.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4668,7 +4921,8 @@
     "ok": true,
     "strict": {
      "key": "4.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4698,7 +4952,39 @@
     "ok": true,
     "strict": {
      "key": "4.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-b3bf769d89",
+   "from": "G001439",
+   "to": "TGN-8676249090",
+   "type": "is_type_of",
+   "reading": "Anticline --is_type_of (subtype to broader class)--> Petroleum trap",
+   "evidence": [
+    {
+     "source_id": "SRC-65a4389d90",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+     "doi": null,
+     "quote": "Anticline traps are usually long oval domes of land that can often be seen by looking at a geological map or by flying over the land.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.5",
      "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "6.5",
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4729,7 +5015,8 @@
     "ok": true,
     "strict": {
      "key": "9.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4760,7 +5047,8 @@
     "ok": true,
     "strict": {
      "key": "9.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4791,7 +5079,8 @@
     "ok": true,
     "strict": {
      "key": "9.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4822,7 +5111,8 @@
     "ok": true,
     "strict": {
      "key": "9.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4853,7 +5143,8 @@
     "ok": true,
     "strict": {
      "key": "10.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4884,7 +5175,8 @@
     "ok": true,
     "strict": {
      "key": "10.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4915,7 +5207,8 @@
     "ok": true,
     "strict": {
      "key": "11.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4946,7 +5239,40 @@
     "ok": true,
     "strict": {
      "key": "11.5",
-     "ok": true
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-6e0ea1405d",
+   "from": "TGN-47b849556c",
+   "to": "G000730",
+   "type": "depends_on",
+   "reading": "Oil refining --depends_on (dependent concept to prerequisite)--> Crude oil",
+   "evidence": [
+    {
+     "source_id": "SRC-6b74045ef8",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390778752",
+     "doi": null,
+     "quote": "The crude oil they use has usually already been processed by an oil production plant.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "12.4",
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -4970,13 +5296,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "15.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "15.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -5000,13 +5328,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "20.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -5030,13 +5360,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "20.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "20.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -5060,13 +5392,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "21.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -5090,13 +5424,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "21.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -5120,44 +5456,43 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "21.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
   },
   {
-   "provisional_id": "TGR-7023ebae0e",
-   "from": "TGN-7c07b1c141",
-   "to": "G000481",
-   "type": "is_type_of",
-   "reading": "Borate mineral --is_type_of (subtype to broader class)--> Mineral",
+   "provisional_id": "TGR-c8383366ad",
+   "from": "TGN-95f879070b",
+   "to": "G004199",
+   "type": "contrasts_with",
+   "reading": "Oxide mineral --contrasts_with (symmetric contrast)--> Phosphate",
    "evidence": [
     {
-     "source_id": "SRC-a1d75ee636",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
+     "source_id": "SRC-af5c2f2ad8",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1379891885",
      "doi": null,
-     "quote": "The Borate Minerals are minerals which contain a borate anion group.",
+     "quote": "Minerals with complex anion groups such as the silicates, sulfates, carbonates and phosphates are classed separately.",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "22.3",
-     "ok": true
+     "key": "23.3",
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "22.3",
-     "ok": true
-    }
+    "ok": true
    },
    "needs_new_concept": false
   },
@@ -5180,7 +5515,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5211,7 +5547,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "25.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -5242,8 +5579,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5274,8 +5610,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5306,8 +5641,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5338,8 +5672,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "32.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5370,8 +5703,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "36.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5402,13 +5734,74 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "38.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "38.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-42d4cd275b",
+   "from": "G000881",
+   "to": "TGN-933893a371",
+   "type": "drives",
+   "reading": "Economic growth --drives (driving factor to process)--> Overconsumption",
+   "evidence": [
+    {
+     "source_id": "SRC-d72059b9e1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
+     "doi": null,
+     "quote": "Economic growth is sometimes seen as a driver for overconsumption due to a growing economy requiring compounding amounts of resource input to sustain the growth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.5",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "38.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-98338f2328",
+   "from": "TGN-933893a371",
+   "to": "G001042",
+   "type": "contributes_to",
+   "reading": "Overconsumption --contributes_to (factor or process to outcome)--> Carrying capacity",
+   "evidence": [
+    {
+     "source_id": "SRC-d72059b9e1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
+     "doi": null,
+     "quote": "A fundamental effect of overconsumption is a reduction in the planet's carrying capacity.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.6",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "38.6",
      "ok": true,
      "why": ""
     }
@@ -5473,70 +5866,6 @@
     "ok": true,
     "strict": {
      "key": "42.5",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-d69a4c76e1",
-   "from": "G001890",
-   "to": "TGN-b9a6cbc18f",
-   "type": "exemplifies",
-   "reading": "Environmental policy --exemplifies (example to concept)--> Command-and-control regulation",
-   "evidence": [
-    {
-     "source_id": "SRC-1792bb5db1",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
-     "doi": null,
-     "quote": "The relationship between CAC and environmental policy is considered in this article, an area that demonstrates the application of this type of regulation.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "42.6",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "42.6",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-a3057b84c4",
-   "from": "TGN-dcd27fa17a",
-   "to": "G000494",
-   "type": "is_type_of",
-   "reading": "Integrated natural resource management --is_type_of (subtype to broader class)--> Resource management",
-   "evidence": [
-    {
-     "source_id": "SRC-d0e2c566b7",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
-     "doi": null,
-     "quote": "Natural resource management ( NRM ) is the management of natural resources such as land, water, soil, plants and animals",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "43.4",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "43.4",
      "ok": true,
      "why": ""
     }
@@ -5626,8 +5955,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5658,8 +5986,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "46.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5690,8 +6017,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5722,8 +6048,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "48.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5754,8 +6079,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -5786,8 +6110,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "50.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -6019,6 +6342,14 @@
    "kind": "wikipedia",
    "title": "Petroleum reservoir",
    "revision": 1388218686,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-65a4389d90": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
+   "kind": "wikipedia",
+   "title": "Petroleum trap",
+   "revision": 1336479014,
    "license": "CC BY-SA 4.0"
   },
   "SRC-75a2e489e4": {
@@ -6269,6 +6600,14 @@
    "revision": 1387194193,
    "license": "CC BY-SA 4.0"
   },
+  "SRC-26bc75d35f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+   "kind": "wikipedia",
+   "title": "Pleochroism",
+   "revision": 1390234995,
+   "license": "CC BY-SA 4.0"
+  },
   "SRC-d5bca73116": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1393499588",
    "link": "https://en.wikipedia.org/w/index.php?oldid=1393499588",
@@ -6428,14 +6767,6 @@
    "kind": "web",
    "part": "full text",
    "citation": "America has been the context for both the origins of conservation history and its modern form, environmental history Archived 2012-03-13 at the Wayback Machine . Asiaticsociety.org.bd. Retrieved on 2011-09-01."
-  },
-  "SRC-77f81660e0": {
-   "url": "https://web.archive.org/web/20180904091500/http://edugreen.teri.res.in/explore/forestry/history.htm",
-   "link": "https://web.archive.org/web/20180904091500/http://edugreen.teri.res.in/explore/forestry/history.htm",
-   "doi": null,
-   "kind": "web",
-   "part": "full text",
-   "citation": "\"History of forests in India\" . Archived from the original on 2018-09-04 . Retrieved 2013-10-13 ."
   },
   "SRC-b90026dd40": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388931033",
@@ -6616,38 +6947,6 @@
    "page_id": null
   },
   {
-   "topic": "Petroleum trap",
-   "statement": "Structural traps are sealed geologic structures capable of retaining hydrocarbons, such as faults or folds.",
-   "quote": "A variety of sealed geologic structure capable of retaining hydrocarbons, such as a fault or a fold.",
-   "why": "weak_source",
-   "url": "https://glossary.slb.com/en/terms/s/structural_trap",
-   "page_id": null
-  },
-  {
-   "topic": "Petroleum trap",
-   "statement": "Stratigraphic traps form where changes in rock type can retain hydrocarbons.",
-   "quote": "Stratigraphic traps form where changes in rock type can retain hydrocarbons.",
-   "why": "weak_source",
-   "url": "https://glossary.slb.com/en/terms/s/structural_trap",
-   "page_id": null
-  },
-  {
-   "topic": "Petroleum trap",
-   "statement": "In an anticline trap, oil flows to the crest of an arched reservoir rock and is held there if a trap rock above the arch seals it.",
-   "quote": "Oil that finds its way into a reservoir rock that has been bent into an arch will flow to the crest of the arch, and get stuck (provided, of course, that there is a trap rock above the arch to seal the oil in place).",
-   "why": "weak_source",
-   "url": "https://web.archive.org/web/20150214064549/http://www.priweb.org/ed/pgws/systems/traps/structural/structural.html",
-   "page_id": null
-  },
-  {
-   "topic": "Petroleum trap",
-   "statement": "Fault traps are formed by movement of rock along a fault line.",
-   "quote": "Fault traps are formed by movement of rock along a fault line.",
-   "why": "weak_source",
-   "url": "https://web.archive.org/web/20150214064549/http://www.priweb.org/ed/pgws/systems/traps/structural/structural.html",
-   "page_id": null
-  },
-  {
    "topic": "Energy management",
    "statement": "Energy management aims to reduce primary energy consumption and CO2 emissions.",
    "quote": "Insbesondere wird durch ein erfolgreiches Energiemanagement ein sparsamer Primärenergieverbrauch und eine Reduzierung der CO 2 -Emission sowie weiterer schädlicher Umwelteinwirkungen erreicht.",
@@ -6677,62 +6976,6 @@
    "quote": "Most are useful as they are the raw materials of the metals we manufacture into goods.",
    "why": "weak_source",
    "url": "https://www.gemrock.net/learn/rocks-minerals/",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Pleochroism is the change in color seen when a mineral is rotated under plane-polarized light.",
-   "quote": "Pleochroism or dichroism is the change in color evident as the mineral is rotated under plane-polarized light.",
-   "why": "weak_source",
-   "url": "http://webmineral.com/help/Pleochroism.shtml",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "The primary cause of pleochroism is selective adsorption of particular wavelengths of light.",
-   "quote": "The primary cause of dichroism or pleochroism in minerals is due to adsorption of particular wavelengths of light.",
-   "why": "weak_source",
-   "url": "http://webmineral.com/help/Pleochroism.shtml",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Light may be polarized and absorbed differently along different paths, which may change the colors seen.",
-   "quote": "Light may be polarized and absorbed differently along different paths, which may affect the colors we see.",
-   "why": "weak_source",
-   "url": "http://www.gemsociety.org/article/what-is-gemstone-pleochroism/",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Isotropic (singly refractive) materials never show pleochroism.",
-   "quote": "Isotropic (singly refractive) gems never show pleochroism.",
-   "why": "weak_source",
-   "url": "http://www.gemsociety.org/article/what-is-gemstone-pleochroism/",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Pleochroic colors are generally diagnostic of the particular mineral and are used in identification.",
-   "quote": "Pleochroic colors are observed and recorded in the mineral data and are generally diagnostic of the particular mineral.",
-   "why": "weak_source",
-   "url": "http://webmineral.com/help/Pleochroism.shtml",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Adsorption --drives (driving factor to process)--> Pleochroism",
-   "quote": "The primary cause of dichroism or pleochroism in minerals is due to adsorption of particular wavelengths of light.",
-   "why": "weak_source",
-   "url": "http://webmineral.com/help/Pleochroism.shtml",
-   "page_id": null
-  },
-  {
-   "topic": "Pleochroism",
-   "statement": "Pleochroism --occurs_in (phenomenon to location)--> Mineral",
-   "quote": "The primary cause of dichroism or pleochroism in minerals is due to adsorption of particular wavelengths of light.",
-   "why": "weak_source",
-   "url": "http://webmineral.com/help/Pleochroism.shtml",
    "page_id": null
   },
   {
@@ -6837,7 +7080,7 @@
    "topic": "Sub-bituminous coal",
    "statement": "Because of its low energy content, sub-bituminous coal must be burned in greater quantities to produce the same energy output.",
    "quote": "which must be burned in greater quantities to achieve the same energy output.",
-   "why": "Quote lacks sub-bituminous subject and low energy content claim",
+   "why": "Quote omits sub-bituminous coal and low energy content cause.",
    "url": "https://www.rnz.co.nz/news/national/446845/nz-imported-more-than-a-million-tonnes-of-dirty-coal-last-year",
    "page_id": null
   },
@@ -6850,18 +7093,10 @@
    "page_id": null
   },
   {
-   "topic": "Petroleum trap",
-   "statement": "In a salt dome trap, salt masses rise through clastic rocks due to their greater buoyancy and can block migrating hydrocarbons like a fault trap.",
-   "quote": "In a salt dome trap, masses of salt are pushed up through clastic rocks due to their greater buoyancy, eventually breaking through and rising towards the surface.",
-   "why": "Quote omits blocking migrating hydrocarbons like a fault trap",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1336479014",
-   "page_id": null
-  },
-  {
    "topic": "Petroleum migration",
    "statement": "Migration occurs near the end of the duration of a petroleum system, after hydrocarbon generation.",
    "quote": "These processes (generation, migration, and accumulation) occur near the end of a duration of a petroleum system.",
-   "why": "Quote groups generation, migration, accumulation; doesn't say migration follows generation",
+   "why": "Quote groups generation, migration, accumulation; doesn't say migration follows generation specifically.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391002949",
    "page_id": null
   },
@@ -6869,7 +7104,7 @@
    "topic": "Unconventional oil and gas",
    "statement": "Unconventional oil and gas --is_type_of (subtype to broader class)--> Reservoir",
    "quote": "Unconventional (oil and gas) reservoirs, or unconventional resources (resource plays) are accumulations",
-   "why": null,
+   "why": "Quote says accumulations, not that it is a type of Reservoir (hydrology sense).",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360470057",
    "page_id": null
   },
@@ -6877,7 +7112,7 @@
    "topic": "Unconventional oil and gas",
    "statement": "Unconventional oil and gas --depends_on (dependent concept to prerequisite)--> Hydraulic fracturing",
    "quote": "Extraction from unconventional reservoirs requires changing the physical properties of the reservoir, or the flow characteristics of the fluid, using techniques such as fracking or steam injection.",
-   "why": "Says requires fracking or steam injection, not dependence on hydraulic fracturing specifically",
+   "why": "Fracking is one technique among alternatives; not a strict dependency.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360470057",
    "page_id": null
   },
@@ -6885,63 +7120,47 @@
    "topic": "Oil refining",
    "statement": "Oil refining comprises processes such as crude oil distillation, catalytic cracking, hydrotreating, catalytic reforming and hydrocracking.",
    "quote": "3. Oil Refining Processes 3.1. Crude Oil Distillation 3.1.1. Atmospheric Distillation",
-   "why": "Quote only shows headings for distillation; other processes not listed",
+   "why": "Quote only shows distillation heading; not the full list of processes.",
    "url": "https://doi.org/10.1002/14356007.a18_051",
-   "page_id": null
-  },
-  {
-   "topic": "Oil refining",
-   "statement": "Oil refining --depends_on (dependent concept to prerequisite)--> Crude oil",
-   "quote": "The crude oil they use has usually already been processed by an oil production plant.",
-   "why": "Quote says crude is pre-processed; doesn't state refining depends on crude oil",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390778752",
    "page_id": null
   },
   {
    "topic": "Energy return on investment",
    "statement": "Energy storage --modulates (variable to affected process)--> Energy return on investment",
    "quote": "We present a theoretical framework to calculate how storage affects the energy return on energy investment (EROI) ratios of wind and solar resources.",
-   "why": "Quote only says framework calculates storage effect; modulation direction not stated",
+   "why": "Energy storage here is the economic geography sense mismatch; quote is about storage affecting EROI of wind/solar.",
    "url": "https://doi.org/10.1039/c3ee41973h",
    "page_id": null
   },
   {
    "topic": "Borate mineral",
-   "statement": "Anion --part_of (component to whole)--> Borate mineral",
+   "statement": "Borate mineral --is_type_of (subtype to broader class)--> Mineral",
    "quote": "The Borate Minerals are minerals which contain a borate anion group.",
    "why": null,
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
    "page_id": null
   },
   {
-   "topic": "Oxide mineral",
-   "statement": "Oxide mineral --contrasts_with (symmetric contrast)--> Phosphate",
-   "quote": "Minerals with complex anion groups such as the silicates, sulfates, carbonates and phosphates are classed separately.",
-   "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1379891885",
+   "topic": "Borate mineral",
+   "statement": "Anion --part_of (component to whole)--> Borate mineral",
+   "quote": "The Borate Minerals are minerals which contain a borate anion group.",
+   "why": "",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391902286",
    "page_id": null
   },
   {
    "topic": "Streak",
    "statement": "Streak is particularly important as a diagnostic for opaque and colored materials, but less useful for most silicate minerals.",
    "quote": "Streak is particularly important as a diagnostic for opaque and colored materials.",
-   "why": "Quote lacks the claim about silicate minerals being less useful",
+   "why": "Quote lacks the claim about silicate minerals being less useful.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1357289488",
-   "page_id": null
-  },
-  {
-   "topic": "Specific gravity",
-   "statement": "For liquids, the reference substance is often water at 4 °C and 1 bar.",
-   "quote": "For liquid solutions, the reference substance is often water at 4 °C, 1 bar.",
-   "why": "Quote concerns liquid solutions in solubility database, not specific gravity of liquids",
-   "url": "https://srdata.nist.gov/solubility/intro.aspx",
    "page_id": null
   },
   {
    "topic": "Specific gravity",
    "statement": "The term specific gravity is no longer used in the IUPAC-NIST solubility database, which uses relative density instead.",
    "quote": "The term specific gravity is no longer used.",
-   "why": "Quote doesn't mention IUPAC-NIST database use of relative density",
+   "why": "Quote is cut off; not clearly about IUPAC-NIST database or relative density.",
    "url": "https://srdata.nist.gov/solubility/intro.aspx",
    "page_id": null
   },
@@ -6949,7 +7168,7 @@
    "topic": "Parting",
    "statement": "Corundum's parting is attributed to the weakness of the boehmite-corundum contact, with the boehmite considered a product of exsolution.",
    "quote": "Corundum's parting is, therefore, due to the weakness of the boehmite-corundum contact.",
-   "why": "Quote omits boehmite being exsolution product",
+   "why": "Quote omits exsolution origin of boehmite.",
    "url": "http://www.minsocam.org/ammin/AM64/AM64_1300.pdf",
    "page_id": null
   },
@@ -6957,7 +7176,7 @@
    "topic": "Diaphaneity",
    "statement": "A transparent material is made up of components with a uniform index of refraction, while a translucent material is made up of components with different indices of refraction.",
    "quote": "while a transparent material is made up of components with a uniform index of refraction.",
-   "why": "Quote lacks the translucent material part",
+   "why": "Quote lacks the translucent material claim.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1387194193",
    "page_id": null
   },
@@ -6965,15 +7184,31 @@
    "topic": "Diaphaneity",
    "statement": "Diaphaneity --depends_on (dependent concept to prerequisite)--> Scale",
    "quote": "On a macroscopic scale (one in which the dimensions are much larger than the wavelengths of the photons in question), the photons can be said to follow Snell's law.",
-   "why": "Quote only mentions scale in passing; dependence not stated",
+   "why": "Quote mentions macroscopic scale but not diaphaneity depending on scale.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1387194193",
+   "page_id": null
+  },
+  {
+   "topic": "Pleochroism",
+   "statement": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wavelength",
+   "quote": "If the wavelengths at which light is absorbed varies with the angle between the polarization direction and the optical axis of a crystal, the light passing through the crystal will have different colors at different angles.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
+   "page_id": null
+  },
+  {
+   "topic": "Pleochroism",
+   "statement": "Pleochroism --depends_on (dependent concept to prerequisite)--> Wave",
+   "quote": "The vibration direction of the electric field of a light wave determines its polarization direction, and anisotropic crystals will respond in different ways if the angle between the polarization direction and an optical axis is changed.",
+   "why": "Quote concerns polarization of light; Wave concept is filed under geomorphology (water waves).",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390234995",
    "page_id": null
   },
   {
    "topic": "Green mining",
    "statement": "Mining poses serious and highly specific threats to biodiversity, but mining can also finance alternative livelihoods that may prevent biodiversity loss over the long term.",
    "quote": "Mining poses serious and highly specific threats to biodiversity.",
-   "why": "Quote omits mining financing alternative livelihoods claim",
+   "why": "Quote lacks the claim that mining can finance alternative livelihoods.",
    "url": "https://doi.org/10.1098/rspb.2018.1926",
    "page_id": null
   },
@@ -6981,47 +7216,23 @@
    "topic": "Green mining",
    "statement": "Greenhouse gas emissions from gold mining are large, exceeding 100 Mt CO2-e annually, so reducing them is a central concern of greener mining.",
    "quote": "Global greenhouse gas (GHG) emissions from gold mining exceed 100 Mt CO2-e annually",
-   "why": "Quote lacks the 'central concern of greener mining' claim",
+   "why": "Quote gives emissions figure but not the central concern of greener mining.",
    "url": "https://doi.org/10.1016/j.jclepro.2022.130851",
-   "page_id": null
-  },
-  {
-   "topic": "Potential resource",
-   "statement": "Natural resources can be classified by criteria including stage of development, which is the basis on which a resource is regarded as potential or actual.",
-   "quote": "There are various criteria for classifying natural resources. These include the source of origin, stages of development, renewability, and ownership.",
-   "why": "Quote doesn't link stage of development to potential/actual resources",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1387780653",
    "page_id": null
   },
   {
    "topic": "Soil resources",
    "statement": "Loss of cultivated soil resources is a major global concern because of its effect on food supply.",
    "quote": "the loss of cultivated soil resource attracts the world’s greatest attention",
-   "why": "Quote says attention, not food supply effect or global concern explicitly",
+   "why": "Quote lacks the global food supply reasoning; only says attracts attention.",
    "url": "https://www.cern.ac.cn/ftp/0301%20Measurement%20of%20urbanization%20process%20and%20the%20paddy%20soil%20loss%20in%20Yixing%20city,%20China%20between%201949%20and%202000).pdf",
-   "page_id": null
-  },
-  {
-   "topic": "Overconsumption",
-   "statement": "Economic growth --drives (driving factor to process)--> Overconsumption",
-   "quote": "Economic growth is sometimes seen as a driver for overconsumption due to a growing economy requiring compounding amounts of resource input to sustain the growth.",
-   "why": "",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
-   "page_id": null
-  },
-  {
-   "topic": "Overconsumption",
-   "statement": "Overconsumption --contributes_to (factor or process to outcome)--> Carrying capacity",
-   "quote": "A fundamental effect of overconsumption is a reduction in the planet's carrying capacity.",
-   "why": "",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391459941",
    "page_id": null
   },
   {
    "topic": "Open-access regime",
    "statement": "Externality --exemplifies (example to concept)--> Open-access regime",
    "quote": "This is a negative externality and an example of problems that arise with open access goods.",
-   "why": "Quote says externality is an example of open access problems, not exemplifying the regime; direction/relation mismatched.",
+   "why": "Externality is a mechanism, not an example of an open-access regime; sense mismatch.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1393660440",
    "page_id": null
   },
@@ -7029,7 +7240,15 @@
    "topic": "Command-and-control regulation",
    "statement": "In this approach, the 'command' is the government's set of quality standards or targets that must be complied with, and the 'control' is the negative sanctions that may follow non-compliance.",
    "quote": "The ‘command’ is the presentation of quality standards/targets by a government authority that must be complied with.",
-   "why": "Quote covers only 'command', not the 'control' as negative sanctions.",
+   "why": "Quote only covers 'command'; 'control' as negative sanctions is not stated.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
+   "page_id": null
+  },
+  {
+   "topic": "Command-and-control regulation",
+   "statement": "Environmental policy --exemplifies (example to concept)--> Command-and-control regulation",
+   "quote": "The relationship between CAC and environmental policy is considered in this article, an area that demonstrates the application of this type of regulation.",
+   "why": null,
    "url": "https://en.wikipedia.org/w/index.php?oldid=1360372257",
    "page_id": null
   },
@@ -7037,15 +7256,31 @@
    "topic": "Integrated natural resource management",
    "statement": "Natural resource management issues are complex and contentious because the natural systems involved are dynamic and inter-related.",
    "quote": "First, they involve the ecological cycles, hydrological cycles, climate, animals, plants and geography, etc. All these are dynamic and inter-related.",
-   "why": "Quote lacks complexity/contentiousness claim; only says systems are dynamic and inter-related.",
+   "why": "Quote lists dynamic inter-related elements; doesn't say issues are complex and contentious because of this.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+   "page_id": null
+  },
+  {
+   "topic": "Integrated natural resource management",
+   "statement": "Integrated natural resource management --is_type_of (subtype to broader class)--> Resource management",
+   "quote": "Natural resource management ( NRM ) is the management of natural resources such as land, water, soil, plants and animals",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385833264",
+   "page_id": null
+  },
+  {
+   "topic": "Nature preservation",
+   "statement": "Ancient Indian rulers ordered wild animals and forests to be preserved and protected.",
+   "quote": "Ashoka stated that wild animals and forests should be preserved and protected.",
+   "why": "Quote only mentions Ashoka, not ancient Indian rulers generally.",
+   "url": "https://web.archive.org/web/20180904091500/http://edugreen.teri.res.in/explore/forestry/history.htm",
    "page_id": null
   },
   {
    "topic": "Water erosion",
    "statement": "Rainfall-driven soil erosion depends on particle size, which affects how sediment transport responds to time-varying rainfall.",
    "quote": "A detailed laboratory study was conducted to examine the effects of particle size on hysteretic sediment transport under time‐varying rainfall.",
-   "why": "Quote says study examined effects; doesn't state the finding that erosion depends on particle size.",
+   "why": "Quote says a study examined effects; doesn't state the finding that erosion depends on particle size.",
    "url": "https://doi.org/10.1002/2016WR019314",
    "page_id": null
   },
@@ -7061,7 +7296,7 @@
    "topic": "Keyline design",
    "statement": "The foundation of Keyline design is the Keyline Scale of Permanence, which orders environmental elements of farms by their degree of permanence.",
    "quote": "The foundation of Yeomans' Keyline design system is the Keyline Scale of Permanence (KSOP)",
-   "why": "Quote doesn't state that the scale orders elements by permanence on farms.",
+   "why": "Quote doesn't say KSOP orders farm elements by permanence.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1336450266",
    "page_id": null
   },
@@ -7132,15 +7367,7 @@
   {
    "topic": "Petroleum trap",
    "statement": null,
-   "quote": "a trap is a geological structure affecting the reservoir rock and caprock of a petroleum system allowing the accumulation of hydrocarbons in a reservoir.",
-   "why": "vague link type",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Petroleum trap",
-   "statement": null,
-   "quote": "a trap is a geological structure affecting the reservoir rock and caprock of a petroleum system allowing the accumulation of hydrocarbons in a reservoir.",
+   "quote": "a trap is a geological structure affecting the reservoir rock and caprock of a petroleum system",
    "why": "vague link type",
    "url": null,
    "page_id": null
@@ -7190,14 +7417,6 @@
    "statement": null,
    "quote": "Temperature and pressure must be specified for both the sample and the reference.",
    "why": "bad link ends or type",
-   "url": null,
-   "page_id": null
-  },
-  {
-   "topic": "Potential resource",
-   "statement": "A potential resource is a form of natural wealth that exists but is not yet actual, as defined by the 'actual or potential' wording of natural-resource definitions.",
-   "quote": "An actual or potential form of wealth supplied by nature, as coal, oil, water power, timber, arable land, etc.",
-   "why": "quote not found in source",
    "url": null,
    "page_id": null
   },
@@ -7338,5 +7557,5 @@
    "page_id": null
   }
  ],
- "cost_usd": 0.1156
+ "cost_usd": 0.1557
 }
