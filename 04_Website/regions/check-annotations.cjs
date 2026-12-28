@@ -145,7 +145,7 @@ const stored = page => page.evaluate(() => new Promise((resolve, reject) => {
     assert.equal(await scale(), 1);
 
     // Leaving the pen: ink stays on the diagram and survives a reload.
-    await tool('Done').click(); // headless can drop the first tap after synthetic touches
+    await page.locator('.note-tool.in-sheet.writing').click(); // headless can drop the first tap after synthetic touches
     assert(await bar.isHidden());
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.model);

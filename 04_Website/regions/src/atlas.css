@@ -86,16 +86,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .banner { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .layout-note { top: auto; bottom: 5.5rem; }
 .tip { position: absolute; z-index: 3; padding: .25rem .55rem; border-radius: 9px; font-size: .78rem; pointer-events: none; white-space: nowrap; transform: translate(-50%, -140%); }
-.reset-position {
-  position: absolute; z-index: 2; left: .9rem; bottom: calc(.95rem + var(--surface-bottom));
-  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-  min-width: 44px; min-height: 44px; padding: .5rem .9rem; border-radius: 15px;
-  font: 600 .875rem/1.25 var(--ui); white-space: nowrap;
-}
-.reset-position svg { flex: none; }
 .reset-position, .search-pill, .tool { transition: scale .14s var(--ease-out); }
-/* Reset is only offered once the view has moved off home. */
-.reset-position { transition: scale .14s var(--ease-out), opacity .2s var(--ease-out), translate .2s var(--ease-out), visibility 0s .2s, bottom .3s var(--ease-out); opacity: 0; translate: 0 8px; visibility: hidden; pointer-events: none; }
+/* Reset sits with the other map buttons and is only offered once the view has moved off home. */
+.reset-position { transition: scale .14s var(--ease-out), opacity .2s var(--ease-out), translate .2s var(--ease-out), visibility 0s .2s; opacity: 0; translate: 0 8px; visibility: hidden; pointer-events: none; }
 .reset-position.away { opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .brand b, .brand .provnote { transition: opacity .2s var(--ease-out); }
 .brand.quiet b, .brand.quiet .provnote { opacity: 0; }
@@ -115,8 +108,15 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* Write on the map. While writing, the tool bar takes the place of the corner buttons; a mouse keeps +/−. */
 .note-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
+/* While writing the pen turns into Done in place, so one spot starts and ends notes. */
+.note-tool span { display: none; }
+.note-tool.writing { background: var(--accent); color: var(--paper); font: 650 .8rem/1 var(--ui); }
+.note-tool.writing svg { display: none; }
+.note-tool.writing span { display: inline; }
+.note-tool.writing:disabled { opacity: .36; }
 .note-tool:active { background: var(--surface-active); scale: .97; }
-.noting .reset-position, .noting .map-tools > :not(.zoom-controls) { display: none; }
+.noting .map-tools > :not(.zoom-controls, .note-tool) { display: none; }
+.noting .map-tools { z-index: 44; } /* Done stays above concept and diagram windows */
 .note-tool.in-sheet { display: none; }
 .sheet-full .note-tool.in-sheet:not([hidden]) { display: grid; position: absolute; z-index: 3; right: .8rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); }
 /* room to scroll the last diagram above the tool bar */
@@ -236,13 +236,10 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .search-pill kbd { display: none; }
   .zoom-controls { flex-direction: row-reverse; }
   .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); }
-  .reset-position { left: .7rem; padding-inline: .7rem; }
   .map-tools { flex-direction: row; align-items: center; right: .7rem; }
-  .map-tools, .reset-position { bottom: calc(var(--inset, 74px) + .8rem + var(--surface-bottom)); }
+  .map-tools { bottom: calc(var(--inset, 74px) + .8rem + var(--surface-bottom)); }
   /* phone: the buttons ride the sheet's own spring (JS writes --sheet-follow each frame), so no bottom transition */
-  .map-tools, .reset-position { transform: translateY(var(--sheet-follow, 0px)); }
-  .reset-position { transition: scale .14s var(--ease-out), opacity .2s var(--ease-out), translate .2s var(--ease-out), visibility 0s .2s; }
-  .reset-position.away { transition-delay: 0s; }
+  .map-tools { transform: translateY(var(--sheet-follow, 0px)); }
   .inspector { position: absolute; left: .5rem; right: .5rem; bottom: calc(.4rem + var(--surface-bottom)); margin: 0; height: min(54dvh, calc(100% - var(--surface-bottom) - 5rem)); border-radius: 24px; will-change: transform; }
   .inspector.closed { clip-path: inset(0 0 calc(100% - var(--dock) - 2px) 0 round 24px); }
   .sheet-top { display: flex; align-items: center; }
@@ -272,8 +269,6 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .layout-note { bottom: calc(var(--dock) + 1rem); }
 }
 @media (max-width: 23em) {
-  .reset-position { padding: 0; }
-  .reset-position span { display: none; }
   .brand b { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -374,7 +369,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .thumb-svg svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .thumb-svg .hit, .thumb-svg .tap { display: none; }
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
-@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools, .sheet-full .reset-position { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
+@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
 .workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .labs-tool, .workspace.floating .labs-menu, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
@@ -394,8 +389,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
   .workspace:not(.floating) { grid-template-columns: minmax(0, 1fr); }
   .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; justify-self: start; z-index: 6; width: var(--panel-w); margin: .75rem 0 .75rem .75rem; }
   .workspace:not(.floating) .stage { grid-column: 1; grid-row: 1; }
-  .workspace:not(.floating) .brand { left: calc(var(--covered, 0px) + 1.1rem); } /* title and Reset sit beside the panel, not under it */
-  .workspace:not(.floating) .reset-position { left: calc(var(--covered, 0px) + 1rem); }
+  .workspace:not(.floating) .brand { left: calc(var(--covered, 0px) + 1.1rem); } /* the title sits beside the panel, not under it */
   .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
   /* The panel is as tall as its content (a search with two results is a short card), up to the full height; the content scrolls beyond that.
      A height the reader has dragged it to is set inline and still wins. */

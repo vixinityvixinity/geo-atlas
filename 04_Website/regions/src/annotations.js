@@ -472,7 +472,8 @@
         kit.paint(undo, redo);
         kit.tools.inert = !loaded || !!current;
         parts.finger.closest('body').classList.toggle('finger-ink', writing && parts.finger.checked);
-        parts.done.disabled = parts.more.disabled = !!current;
+        launch.forEach(btn => { btn.disabled = !!current; }); // a palm can't end writing mid-stroke
+        parts.more.disabled = !!current;
         parts.backup.disabled = !loaded;
         parts.restore.disabled = parts.clear.disabled = !loaded || failed;
       }
@@ -751,13 +752,12 @@
       const head = element('div', '', bar, 'ink-map-head glass');
       const more = button('', () => { kit.closePop(); options.hidden = !options.hidden; }, head, 'ink-more');
       icon(more, 'Ink options');
-      const done = button('Done', () => stop(), head, 'ink-done');
       kit = inkDock(bar, helpers, {
         beforePop: () => { options.hidden = true; }, clear: clearMenu,
         change: () => { if (inkVisible !== kit.visible) { inkVisible = kit.visible; layers().forEach(layer => show(layer, targets.get(layer))); } update(); },
         undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
       });
-      parts = { options, finger, backup, restore, clear, status, more, done };
+      parts = { options, finger, backup, restore, clear, status, more };
     }
     async function clearSome(pick) {
       kit.closePop();
@@ -786,13 +786,22 @@
       document.body.classList.toggle('noting', on);
       refreshAll();
     }
+    // The pen button turns into Done where it stands.
+    function mark(on) {
+      launch.forEach(btn => {
+        btn.classList.toggle('writing', on);
+        btn.title = on ? 'Done' : 'Annotate';
+        btn.setAttribute('aria-label', btn.title);
+        if (!on) btn.disabled = false;
+      });
+    }
     function start() {
       if (active) return;
       active = true;
       if (!bar) build();
       bar.hidden = false;
       kit.visible = inkVisible = true;
-      launch.forEach(btn => { btn.hidden = true; });
+      mark(true);
       setWriting(true);
       kit.renderPalette();
       say(firstNotice('tgeo.note-hint', 'localStorage') ? 'Pencil writes on the map and diagrams. Fingers move them.' : '');
@@ -810,13 +819,13 @@
       active = false;
       listening.abort();
       bar.hidden = true;
-      launch.forEach(btn => { btn.hidden = false; });
+      mark(false);
       setWriting(false);
       paint(true);
     }
     world.on('frame', () => paint());
     reload().catch(() => {});
-    return mapNotes = { start, stop, reload };
+    return mapNotes = { start, stop, reload, toggle: () => active ? stop() : start() };
   }
 
   const styles = document.createElement('link');

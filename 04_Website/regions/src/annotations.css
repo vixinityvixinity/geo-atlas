@@ -97,6 +97,12 @@
 }
 .sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .5rem + var(--surface-bottom)); transform: none; }
 .ink-map-bar > * { pointer-events: auto; }
+/* Done takes the pen's corner: the tools keep clear of it, or ride above it on a narrow screen. */
+.ink-map-bar { padding-inline: 4.2rem; }
+@media (max-width: 779px) {
+  .ink-map-bar { padding-inline: 8px; bottom: calc(var(--inset, 0px) + 4.3rem + var(--surface-bottom)); }
+  .sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + 4.3rem + var(--surface-bottom)); }
+}
 .ink-map-bar .ink-dock { margin-top: 0; }
 .ink-map-head { display: flex; gap: 8px; padding: 4px; border-radius: 18px; }
 .ink-map-head .ink-more { width: 44px; }

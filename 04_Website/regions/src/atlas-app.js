@@ -672,7 +672,7 @@ function loadInk() {
 function startNotes() {
   const open = element('button', '', document.querySelector('.map-tools'), 'note-tool glass');
   open.type = 'button'; open.title = 'Annotate'; open.setAttribute('aria-label', 'Annotate');
-  open.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
+  open.innerHTML = '<span>Done</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4"/></svg>';
   // A full-height phone sheet covers the corner buttons, so it carries its own pen.
   const inSheet = open.cloneNode(true); inSheet.classList.add('in-sheet'); $('inspector').append(inSheet);
   const launch = [open, inSheet];
@@ -680,7 +680,7 @@ function startNotes() {
   const load = () => notes ||= loadInk().then(ink => ink.map({
     ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch
   })).catch(error => { notes = null; throw error; });
-  for (const btn of launch) btn.onclick = () => load().then(n => n.start(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
+  for (const btn of launch) btn.onclick = () => load().then(n => n.toggle(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
   let saved = false;
   try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
   if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
@@ -838,7 +838,7 @@ const conceptWins = new Map(), MAX_WINS = 6;
 function freeArea() {
   const stage = $('stage').getBoundingClientRect(), m = 12;
   const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
-  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools'), box('#reset')].filter(Boolean).map(r => r.top);
+  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools')].filter(Boolean).map(r => r.top);
   return { stage, m, left: stage.left + (world.state ? world.state.left : 0) + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
 }
 function frontWin(w) {
@@ -1292,7 +1292,7 @@ const dragSlop = (e, mouse) => e.pointerType === 'touch' ? 12 : e.pointerType ==
 function draggable(el, key, handle = el, onFirst, persist = true) {
   el._key = persist ? key : null; el._dragKey = key; el.classList.add('draggable');
   // The map buttons are moved with a mouse only, so a touch screen also forgets where a stray tap once left them.
-  const stray = (key === 'tools' || key === 'reset') && matchMedia('(pointer: coarse)').matches;
+  const stray = key === 'tools' && matchMedia('(pointer: coarse)').matches;
   const saved = persist && !stray ? loadPref(POS_KEY + key) : null;
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
@@ -1350,7 +1350,6 @@ function setupDesktop() {
   makeResizable(inspector, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches && workspace.classList.contains('floating') });
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable(document.querySelector('.map-tools'), 'tools');
-  draggable($('reset'), 'reset');
 }
 setupDesktop();
 // Desktop: Search lives at the top of the Browse panel, as a field; the phone keeps it floating over the map.

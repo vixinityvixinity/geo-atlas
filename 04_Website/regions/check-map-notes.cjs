@@ -63,8 +63,10 @@ const inked = page => page.evaluate(() => {
     const tool = name => page.locator('.ink-map-bar').getByRole('button', { name, exact: true });
     const flyHome = () => page.evaluate(() => { const w = __atlas.world, i = __atlas.model.index.get('G000057'), p = w.worldPosition(i); w.flyTo({ x: p.x, y: p.y, z: 1.2 }, { instant: true }); });
 
+    const penSpot = await page.locator('.map-tools .note-tool').boundingBox();
     await page.locator('.map-tools .note-tool').tap();
     await page.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
+    assert.deepEqual(await page.locator('.map-tools .note-tool.writing').boundingBox(), penSpot, 'Done sits where the pen was');
     await flyHome(); await settle();
 
     // The pen writes and the map stays put; no concept is selected by writing over one.
@@ -173,7 +175,7 @@ const inked = page => page.evaluate(() => {
     assert(Math.abs((await inked(page)).x - home.x - shift) < 3, 'note follows its concept ' + JSON.stringify({ home, now: await inked(page), shift }));
 
     // Done: the pen is the map's again, and holding it on empty ground still opens quick find.
-    await tool('Done').tap();
+    await page.locator('.map-tools .note-tool').tap();
     assert(await page.locator('.ink-map-bar').isHidden());
     assert((await inked(page)).n > 0, 'notes stay visible outside writing');
     await flyHome(); await settle();
@@ -218,6 +220,8 @@ const inked = page => page.evaluate(() => {
     await phone.waitForFunction(() => window.__atlas?.model);
     await phone.locator('.map-tools .note-tool').tap();
     await phone.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
+    const done = await phone.locator('.map-tools .note-tool.writing').boundingBox(), dock = await phone.locator('.ink-map-bar .ink-tools').boundingBox();
+    assert(dock.y + dock.height <= done.y || dock.x + dock.width <= done.x, 'the tools keep clear of Done ' + JSON.stringify({ done, dock }));
     const box = await phone.locator('.ink-map-bar .ink-tools').boundingBox(), sheet = await phone.locator('#inspector').boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= sheet.y + 1, 'phone tools fit ' + JSON.stringify({ box, sheet }));
     console.log('map notes: ok');
