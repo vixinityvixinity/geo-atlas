@@ -41,10 +41,10 @@
     loop.append(document.createElementNS(loop.namespaceURI, 'path'));
     const bar = document.createElement('div'); bar.className = 'study-bar';
     bar.innerHTML = '<div class="study-note glass" role="status"><span></span><button type="button" data-do="undo" hidden>Undo</button></div>'
-      + '<div class="study-menu glass" hidden><button type="button" data-do="backup">Save a backup</button><button type="button" data-do="restore">Load a backup…</button><p>Marks, labels and pen notes are kept on this device only.</p><input type="file" accept=".json,application/json" hidden></div>'
+      + '<div class="study-menu glass" hidden><button type="button" data-do="backup">Save a backup</button><button type="button" data-do="restore">Load a backup…</button><button type="button" data-do="clear">Clear all marks</button><p>Marks, labels and pen notes are kept on this device only.</p><input type="file" accept=".json,application/json" hidden></div>'
       + '<div class="study-tools glass" role="toolbar" aria-label="Study marking">'
       + [1, 2, 3].map(s => `<button type="button" data-state="${s}" aria-pressed="${s === 1}"><i class="swatch s${s}" aria-hidden="true"></i>${NAMES[s].replace(' done', '')}</button>`).join('')
-      + '<span class="rule" aria-hidden="true"></span><button type="button" data-do="circle" aria-pressed="false">Circle</button><button type="button" data-do="label" aria-pressed="false">Label</button><button type="button" data-do="more" aria-label="Backup" aria-expanded="false">•••</button></div>';
+      + '<span class="rule" aria-hidden="true"></span><button type="button" data-do="circle" aria-pressed="false">Circle</button><button type="button" data-do="label" aria-pressed="false">Label</button><button type="button" data-do="more" aria-label="More" aria-expanded="false">•••</button></div>';
     stage.append(loop, bar);
     const [note, menu, tools] = bar.children, text = note.firstChild, undoButton = note.lastChild, file = menu.querySelector('input');
 
@@ -219,7 +219,7 @@
       text.textContent = message + (study.saved ? '' : ' · not saved on this device');
       undoButton.hidden = !undo;
     }
-    function flash(message, back) { undo = back; say(message); noteTimer = setTimeout(() => say(), 6000); }
+    function flash(message, back, ms = 6000) { undo = back; say(message); noteTimer = setTimeout(() => say(), ms); }
     const changed = () => { count(); redraw(); };
     // Marks the list with the chosen state, or clears it if it already has that state throughout.
     function mark(list, what) {
@@ -227,6 +227,14 @@
       const back = study.set(ids, value);
       changed();
       flash((value ? NAMES[value] + ': ' : 'Cleared: ') + what, () => { back(); changed(); });
+    }
+    // Every concept mark at once. Labels and pen notes stay.
+    function clearAll() {
+      const ids = Object.entries(study.data().marks).filter(([, m]) => m[0]).map(([id]) => id);
+      if (!ids.length) return flash('There are no marks to clear', null);
+      const back = study.set(ids, 0);
+      changed();
+      flash('Cleared all marks (' + ids.length.toLocaleString() + ')', () => { back(); changed(); }, 20000);
     }
     function subtree(v) { const out = [v]; for (let k = 0; k < out.length; k++) out.push(...kids[out[k]]); return out; }
 
@@ -349,6 +357,7 @@
       else if (act === 'undo') { undo?.(); say(); }
       else if (act === 'more') openMenu(menu.hidden);
       else if (act === 'backup') { openMenu(false); backup(); }
+      else if (act === 'clear') { openMenu(false); clearAll(); }
       else if (act === 'restore') { openMenu(false); file.click(); }
     });
 

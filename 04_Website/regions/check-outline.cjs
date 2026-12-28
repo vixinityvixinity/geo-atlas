@@ -78,6 +78,12 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.locator('.study-menu input').setInputFiles({ name: 'study.json', mimeType: 'application/json', buffer: Buffer.from(saved) }); await settle();
     assert.equal(await marked(3), planned);
     assert.equal(await page.evaluate(() => __atlas.outline.study.labels().length), 1);
+    // Clear all marks empties them, keeps the label, and can be undone.
+    await page.tap('[data-do="more"]'); await page.tap('[data-do="clear"]'); await settle();
+    assert.equal(await marked(1) + await marked(2) + await marked(3), 0);
+    assert.equal(await page.evaluate(() => __atlas.outline.study.labels().length), 1);
+    await page.tap('[data-do="undo"]'); await settle();
+    assert.equal(await marked(3), planned);
     await page.tap('.outline-tool'); await settle();
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.skeleton')).visibility), 'hidden');
     assert.deepEqual(errors, []);
