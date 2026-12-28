@@ -194,6 +194,19 @@
   ]
  },
  {
+  "id": "G004372",
+  "name": "Nature preservation",
+  "name_th": null,
+  "kind": "concept",
+  "type": "process",
+  "branch": "Core concepts",
+  "path": "Core concepts",
+  "description": "Nature preservation is a movement that seeks to manage and protect natural resources, including species and their habitat, for the future.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G000069",
   "name": "Place",
   "name_th": null,
@@ -11701,7 +11714,8 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "associated_with Natural resource (G000662)"
+   "associated_with Natural resource (G000662)",
+   "associated_with Dutch disease (G002635)"
   ]
  },
  {
@@ -11776,7 +11790,9 @@
   "description": "The substitution principle in sustainability is the maxim that processes, services, and products should be replaced with alternatives that have a lower environmental impact. It is particularly relevant to hazardous chemicals, where substances may be replaced with alternatives that have fewer known hazards. The principle is used in areas such as green chemistry, environmental policy, and chemical regulation, and its use involves considering the hazards of alternatives, environmental effects, technical performance, and economic feasibility. Because an alternative may reduce one concern while creating another, potential substitutions must be compared before the best is chosen, and a substitute with an unforeseen hazard produces what is known as regrettable substitution.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "contributes_to Natural resource management (G000382)"
+  ]
  },
  {
   "id": "G000352",
@@ -12485,7 +12501,8 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "contributes_to Resource efficiency (G003982)"
+   "contributes_to Resource efficiency (G003982)",
+   "contributes_to Natural resource management (G000382)"
   ]
  },
  {
@@ -12576,7 +12593,9 @@
   "description": "Consumerism emerged in Western Europe and the United States during the Industrial Revolution. The term 'consumerism' has had a variety of meanings over its history.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "drives Overconsumption (G004366)"
+  ]
  },
  {
   "id": "G003381",
@@ -12693,7 +12712,9 @@
   "description": "Dutch disease refers to the harmful consequences of large increases in a country's income. A productive, low-skill-intensive primary sector makes the currency appreciate in real terms, which hampers the secondary sector and reduces growth. Within the Corden-Neary framework, the spending effect is usually considered the main channel through which Dutch disease operates.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "associated_with Resource curse (G000933)"
+  ]
  },
  {
   "id": "G003639",
@@ -12995,6 +13016,19 @@
   ]
  },
  {
+  "id": "G004342",
+  "name": "Energy management",
+  "name_th": "การจัดการพลังงาน",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Human geography",
+  "path": "Human geography › Economic geography",
+  "description": "Energy management objectives are resource conservation, climate protection and cost savings, while users keep permanent access to the energy they need. Energy management covers planning and operation of energy production, consumption, distribution and storage. Energy management is a systematic effort to optimize energy efficiency for political, economic and environmental objectives using engineering and management techniques.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G003215",
   "name": "Energy policy",
   "name_th": "นโยบายพลังงาน",
@@ -13008,6 +13042,21 @@
   "key_links": []
  },
  {
+  "id": "G004343",
+  "name": "Energy return on investment",
+  "name_th": null,
+  "kind": "concept",
+  "type": "index",
+  "branch": "Human geography",
+  "path": "Human geography › Economic geography",
+  "description": "EROI measures the ratio of usable energy delivered from an energy resource to the energy used to obtain it. When EROI is less than or equal to one, the energy source becomes a net energy sink and can no longer be used as an energy source.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "modulates Energy storage (G002647)"
+  ]
+ },
+ {
   "id": "G002647",
   "name": "Energy storage",
   "name_th": "การเก็บพลังงาน",
@@ -13019,7 +13068,8 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "exemplifies Pumped-storage hydroelectricity (G003189)"
+   "exemplifies Pumped-storage hydroelectricity (G003189)",
+   "modulates Energy return on investment (G004343)"
   ]
  },
  {
@@ -13682,7 +13732,9 @@
   "description": "Liquefied natural gas (LNG) is natural gas, predominantly methane with some ethane, that has been cooled to liquid form for easier and safer non-pressurized storage or transport. To make it, certain components such as dust, carbon dioxide, helium, water and heavy hydrocarbons are removed because they could cause process upsets downstream, and the gas is then condensed at close to atmospheric pressure by cooling it to about −162 °C (−260 °F). This cooling shrinks the gas to roughly 1/600th of its volume at standard temperature and pressure, and the maximum transport pressure is set at around 127 kPa. Cryogenic storage and transport allowed natural gas, once largely a byproduct of oil production, to be commercialized into a global market that competes with other fuels. During liquefaction the gas stream is typically separated into the liquefied petroleum fractions (butane and propane) and the lighter ethane and methane fractions, and the lighter fractions make up the bulk of LNG.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "contrasts_with Compressed natural gas (G004333)"
+  ]
  },
  {
   "id": "G002060",
@@ -14111,7 +14163,8 @@
   "provisional": true,
   "key_links": [
    "contributes_to Circular economy (G001314)",
-   "includes Green development (G002116)"
+   "includes Green development (G002116)",
+   "contributes_to Natural resource management (G000382)"
   ]
  },
  {
@@ -14826,6 +14879,21 @@
   "provisional": true,
   "key_links": [
    "exemplifies Sustainability (G000053)"
+  ]
+ },
+ {
+  "id": "G004378",
+  "name": "Conservation tillage",
+  "name_th": "การไถพรวนเพื่อการอนุรักษ์",
+  "kind": "concept",
+  "type": "technique",
+  "branch": "Human geography",
+  "path": "Human geography › Economic geography › Agricultural geography",
+  "description": "Reduced-tillage systems can reverse soil degradation and compaction problems and halt erosion.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "part_of Conservation agriculture (G002282)"
   ]
  },
  {
@@ -16271,7 +16339,8 @@
   "key_links": [
    "contributes_to Soil conservation (G001139)",
    "contributes_to Soil fertility (G001259)",
-   "drives Nitrogen fixation (G001599)"
+   "drives Nitrogen fixation (G001599)",
+   "includes Integrated pest management (G004379)"
   ]
  },
  {
@@ -17154,7 +17223,8 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "part_of Organic farming (G001178)"
+   "part_of Organic farming (G001178)",
+   "includes Integrated pest management (G004379)"
   ]
  },
  {
@@ -17211,7 +17281,8 @@
   "provisional": true,
   "key_links": [
    "includes Agricultural systems (G000858)",
-   "contributes_to Biodiversity (G000313)"
+   "contributes_to Biodiversity (G000313)",
+   "part_of Conservation tillage (G004378)"
   ]
  },
  {
@@ -17269,6 +17340,23 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": []
+ },
+ {
+  "id": "G004379",
+  "name": "Integrated pest management",
+  "name_th": "การจัดการศัตรูพืชแบบผสมผสาน",
+  "kind": "concept",
+  "type": "technique",
+  "branch": "Human geography",
+  "path": "Human geography › Economic geography › Agricultural geography › Agriculture",
+  "description": "IPM is an effective and environmentally sensitive approach to pest management that relies on a combination of common-sense practices. IPM is not a single pest control method but a series of pest management evaluations, decisions and controls. IPM combines strategies to reduce reliance on chemical pesticides while improving crop productivity and ecosystem health.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "includes Biological pest control (G002203)",
+   "includes Crop rotation (G001142)",
+   "includes Intercropping (G001165)"
+  ]
  },
  {
   "id": "G000844",
@@ -19670,7 +19758,9 @@
   "description": "Water conflict involves violence associated with freshwater, including water triggering armed conflict, water systems used as weapons, and water systems becoming casualties. Scarce freshwater acts in conflicts as a contributing factor, as a target or tool, or as a weapon. Water conflicts can occur at the intrastate and interstate levels.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "associated_with Water resources (G001854)"
+  ]
  },
  {
   "id": "G004105",
@@ -20192,7 +20282,8 @@
   "provisional": true,
   "key_links": [
    "depends_on Overgrazing (G000846)",
-   "is_type_of Tourist carrying capacity (G000808)"
+   "is_type_of Tourist carrying capacity (G000808)",
+   "contributes_to Overconsumption (G004366)"
   ]
  },
  {
@@ -26736,7 +26827,9 @@
   "description": "Emission standards are the legal requirements governing air pollutants released into the atmosphere. They set quantitative limits on the permissible amount of specific air pollutants that may be released from specific sources over specific timeframes. They are generally designed to achieve air quality standards and to protect human life. Different regions and countries have different standards for vehicle emissions.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "includes Command-and-control regulation (G004370)"
+  ]
  },
  {
   "id": "G003649",
@@ -28442,7 +28535,9 @@
   "description": "Environmental policy is the pledge by governments or organizations to adopt laws, regulations, and other mechanisms concerning environmental issues. It can be deliberately taken to influence human activities, preventing undesirable effects on the biophysical environment and natural resources and ensuring that environmental changes do not have unacceptable effects on humans. Typical topics include air and water pollution, waste management, ecosystem management, biodiversity conservation, natural resource management, and the safeguarding of wildlife and endangered species. Policies on energy and on the regulation of toxic substances, including pesticides and many types of industrial waste, also belong to the topic, and a global eco-energy-oriented policy to address climate change is one example.",
   "description_source": "description",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "contributes_to Natural resource management (G000382)"
+  ]
  },
  {
   "id": "G001716",
@@ -29382,6 +29477,23 @@
   ]
  },
  {
+  "id": "G004366",
+  "name": "Overconsumption",
+  "name_th": "การบริโภคเกินควร",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources",
+  "description": "Overconsumption describes a situation where consumers overuse their available goods and services to the point that they cannot, or do not want to, replenish or reuse them. A long-term pattern of overconsumption in a region or ecological system can reduce natural resources, often resulting in environmental degradation. A fundamental effect of overconsumption is a reduction in the planet's carrying capacity.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "drives Consumerism (G002139)",
+   "drives Economic growth (G000881)",
+   "contributes_to Carrying capacity (G001042)"
+  ]
+ },
+ {
   "id": "G000497",
   "name": "Renewable energy",
   "name_th": "พลังงานทดแทน",
@@ -29416,6 +29528,19 @@
    "contrasts_with Domestication (G001567)",
    "exemplifies Acequia (G003434)"
   ]
+ },
+ {
+  "id": "G004363",
+  "name": "Actual resource",
+  "name_th": "ทรัพยากรที่ใช้ได้จริง",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Natural resource",
+  "description": "Actual resources are resources that have been surveyed, quantified, and qualified and are currently used in development. Actual resources typically depend on technology and on the level of their feasibility.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
  },
  {
   "id": "G000551",
@@ -29459,8 +29584,7 @@
   "description_source": "description",
   "provisional": false,
   "key_links": [
-   "contributes_to Natural resource degradation (G000496)",
-   "contributes_to Resources (G000050)"
+   "contributes_to Natural resource degradation (G000496)"
   ]
  },
  {
@@ -29481,6 +29605,19 @@
    "contributes_to Energy security (G000315)",
    "exemplifies Natural gas (G001291)"
   ]
+ },
+ {
+  "id": "G004362",
+  "name": "Potential resource",
+  "name_th": "ทรัพยากรศักยภาพ",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Natural resource",
+  "description": "Potential resources are resources that are known to exist but have not been utilized yet. Potential resources may be used in the future. Petroleum in sedimentary rocks remains a potential resource until it is extracted and put to use.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
  },
  {
   "id": "G000556",
@@ -29520,6 +29657,34 @@
   ]
  },
  {
+  "id": "G004364",
+  "name": "Resource depletion",
+  "name_th": "การลดลงของทรัพยากร",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Natural resource",
+  "description": "Resource depletion occurs when a natural resource is consumed faster than it can be replenished. Resource depletion takes several forms, including overfishing, aquifer depletion, and soil erosion.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Overfishing (G001607)"
+  ]
+ },
+ {
+  "id": "G004365",
+  "name": "Soil resources",
+  "name_th": "ทรัพยากรดิน",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Natural resource",
+  "description": "Soil serves as the anchor and primary nutrient base for plants in agriculture.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G000382",
   "name": "Natural resource management",
   "name_th": "การจัดการทรัพยากรธรรมชาติ",
@@ -29533,8 +29698,66 @@
   "key_links": [
    "contributes_to Sustainability (G000053)",
    "contributes_to Geodesy (G001133)",
-   "is_type_of Ecosystem management (G002295)"
+   "contributes_to Circular economy (G001314)",
+   "contributes_to Resource efficiency (G003982)",
+   "contributes_to Substitution principle (sustainability) (G003410)"
   ]
+ },
+ {
+  "id": "G004370",
+  "name": "Command-and-control regulation",
+  "name_th": "การควบคุมด้วยคำสั่ง (Command-and-control regulation)",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Resource management › Natural resource management",
+  "description": "Command-and-control regulation is the direct regulation of an industry or activity by legislation that specifies what is permitted and what is illegal.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "includes Emission standard (G001955)"
+  ]
+ },
+ {
+  "id": "G004367",
+  "name": "Common-property regime",
+  "name_th": null,
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Resource management › Natural resource management",
+  "description": "A common-property regime is a social arrangement that regulates the preservation, maintenance, and consumption of a common-pool resource.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004371",
+  "name": "Integrated natural resource management",
+  "name_th": "การจัดการทรัพยากรธรรมชาติแบบบูรณาการ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Resource management › Natural resource management",
+  "description": "INRM is a systematic process of managing natural resources that covers biophysical, socio-political, and economic aspects of resource use. INRM focuses on sustainability and involves all possible stakeholders from the planning stage, which reduces possible future conflicts.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural resource management (G000382)"
+  ]
+ },
+ {
+  "id": "G004368",
+  "name": "Open-access regime",
+  "name_th": "ระบอบการเข้าถึงแบบเปิด",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Resource management › Natural resource management",
+  "description": "Open-access resources are resources owned by no one, so they are used openly. In economics, open-access resources are mostly rivalrous and non-excludable goods.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
  },
  {
   "id": "G000577",
@@ -29564,6 +29787,21 @@
   "provisional": false,
   "key_links": [
    "contrasts_with Private property regime (G000577)"
+  ]
+ },
+ {
+  "id": "G004369",
+  "name": "Tragedy of the commons",
+  "name_th": "โศกนาฏกรรมของทรัพยากรส่วนรวม",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Resources › Resource management › Natural resource management",
+  "description": "Individuals acting in rational self-interest can overconsume a shared resource, leading to its depletion or destruction.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "contributes_to Overgrazing (G000846)"
   ]
  },
  {
@@ -36126,7 +36364,7 @@
    "includes Methane (G001405)",
    "composes Atmosphere (G000334)",
    "associated_with Radiation (G000392)",
-   "composes Fossil fuel (G000822)"
+   "measures Global warming potential (G000917)"
   ]
  },
  {
@@ -38780,6 +39018,19 @@
   ]
  },
  {
+  "id": "G004330",
+  "name": "Anthracite",
+  "name_th": "แอนทราไซต์",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "The rank of a coal deposit, including anthracite, is determined by the pressure and heat that acted on the plants over time. Anthracite has a very high carbon content and generally the highest heating value of all coal ranks. The rank of anthracite corresponds closely with the metamorphic grade of the rocks associated with it.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G001439",
   "name": "Anticline",
   "name_th": null,
@@ -38792,7 +39043,8 @@
   "provisional": true,
   "key_links": [
    "contrasts_with Syncline (G001449)",
-   "drives Tectonic process (G000560)"
+   "drives Tectonic process (G000560)",
+   "is_type_of Petroleum trap (G004335)"
   ]
  },
  {
@@ -39216,6 +39468,22 @@
   ]
  },
  {
+  "id": "G004329",
+  "name": "Coal",
+  "name_th": "ถ่านหิน",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Coal is a combustible sedimentary rock with a high carbon and hydrocarbon content. Coal forms when buried plant remains are transformed by pressure and heat over time. Heating is the primary control on coalification and rank increases in coal.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Fossil fuel (G000822)",
+   "is_type_of Sedimentary rock (G000681)"
+  ]
+ },
+ {
   "id": "G000434",
   "name": "Coal formation",
   "name_th": "การเกิดถ่านหิน",
@@ -39243,6 +39511,22 @@
    "depends_on Peat (G000732)",
    "includes Lignite (G001817)",
    "is_type_of Bituminous coal (G001845)"
+  ]
+ },
+ {
+  "id": "G004340",
+  "name": "Coalbed methane",
+  "name_th": "มีเทนจากชั้นถ่านหิน",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Methane in coalbed methane is stored within the coal by adsorption, which distinguishes it from conventional sandstone gas reservoirs. Coalbed methane is generally formed through thermal maturation of kerogen and organic matter.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural gas (G001291)",
+   "composes Methane (G001405)"
   ]
  },
  {
@@ -39292,6 +39576,22 @@
   "key_links": [
    "includes Crater (G001896)",
    "depends_on Gravity (G004256)"
+  ]
+ },
+ {
+  "id": "G004333",
+  "name": "Compressed natural gas",
+  "name_th": "ก๊าซธรรมชาติอัด",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "CNG is fuel gas composed mainly of methane, compressed to less than 1% of its volume at standard atmospheric pressure.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "composes Methane (G001405)",
+   "contrasts_with Liquefied natural gas (G003826)"
   ]
  },
  {
@@ -39475,7 +39775,8 @@
   "provisional": true,
   "key_links": [
    "composes Silica (G004304)",
-   "is_type_of Sedimentary rock (G000681)"
+   "is_type_of Sedimentary rock (G000681)",
+   "exemplified_by Non-metallic mineral (G004347)"
   ]
  },
  {
@@ -39784,7 +40085,9 @@
   "provisional": true,
   "key_links": [
    "is_type_of Sedimentary rock (G000681)",
-   "drives evaporation (G000400)"
+   "drives evaporation (G000400)",
+   "occurs_in Halide mineral (G004350)",
+   "occurs_in Sulfate mineral (G004354)"
   ]
  },
  {
@@ -40058,9 +40361,9 @@
   "key_links": [
    "contributes_to Smog (G000590)",
    "is_type_of Crude oil (G000730)",
-   "composes Greenhouse gas (G000833)",
    "includes Natural gas (G001291)",
-   "contrasts_with Biodiesel (G002604)"
+   "contrasts_with Biodiesel (G002604)",
+   "contributes_to Carbon leakage (G002806)"
   ]
  },
  {
@@ -40471,7 +40774,8 @@
   "key_links": [
    "depends_on Shale gas (G000981)",
    "occurs_in Shale (G000642)",
-   "occurs_in Sandstone (G000621)"
+   "occurs_in Sandstone (G000621)",
+   "depends_on Tight gas (G004338)"
   ]
  },
  {
@@ -40660,7 +40964,8 @@
   "key_links": [
    "composes Source rock (G004017)",
    "composes Carbon (G004181)",
-   "occurs_in Sedimentary rock (G000681)"
+   "occurs_in Sedimentary rock (G000681)",
+   "composes Oil shale (G004339)"
   ]
  },
  {
@@ -40994,6 +41299,19 @@
   ]
  },
  {
+  "id": "G004346",
+  "name": "Metallic mineral",
+  "name_th": "แร่โลหะ",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Metals and metallic minerals are obtained from ore by mining, followed by treatment or refining, often by smelting. Metallic minerals of economic interest commonly occur as oxides, sulfides, silicates, or native metals.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G001100",
   "name": "Metamorphism",
   "name_th": "การแปรสภาพ",
@@ -41042,6 +41360,34 @@
    "modulates Weathering (G000592)",
    "composes Non-foliated metamorphic rock (G000584)",
    "exemplifies Biotite (G003525)"
+  ]
+ },
+ {
+  "id": "G004345",
+  "name": "Mineral deposit",
+  "name_th": "แหล่งแร่",
+  "kind": "concept",
+  "type": "deposit",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Mineral deposits are extraordinary concentrations of metal that form through magmatic, magmatic-hydrothermal or hydrothermal processes. The temporal distribution of mineral deposit types reflects both how they formed and how they were preserved.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004344",
+  "name": "Mineral resource",
+  "name_th": "แหล่งทรัพยากรแร่",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "A mineral resource is a concentration or occurrence of material of intrinsic economic interest in or on the Earth's crust, in a form, quality and quantity with reasonable prospects for eventual economic extraction. The JORC Code sets out minimum standards and guidelines for public reporting of Mineral Resources, as well as Exploration Results and Ore Reserves, in Australasia. Mineral resources are sub-divided, in order of increasing geological confidence, into inferred, indicated and measured categories.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "occurs_in Earth's crust (G000518)"
   ]
  },
  {
@@ -41230,6 +41576,23 @@
   ]
  },
  {
+  "id": "G004332",
+  "name": "Natural-gas condensate",
+  "name_th": "คอนเดนเสทจากก๊าซธรรมชาติ",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Natural gas condensate is commonly used as the diluent to dilute bitumen so it can flow in pipelines. Natural-gas condensate is a low-density mixture of hydrocarbon liquids present as gaseous components in raw natural gas. Natural-gas condensate is generally more flammable and explosive than normal crude oil.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "part_of Natural gas (G001291)",
+   "depends_on Dew point (G001060)",
+   "contrasts_with Crude oil (G000730)"
+  ]
+ },
+ {
   "id": "G003889",
   "name": "Nephelinite",
   "name_th": null,
@@ -41263,6 +41626,22 @@
   ]
  },
  {
+  "id": "G004347",
+  "name": "Non-metallic mineral",
+  "name_th": "แร่อโลหะ",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Non-metallic minerals (industrial minerals) are geological materials that are neither fuels nor sources of metals. Non-metallic minerals are used in their natural state or after beneficiation, as raw materials or as additives. Non-metallic minerals are used in many applications such as construction, ceramics, paints, electronics, filtration, plastics, glass, detergents and paper.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "exemplified_by Limestone (G001048)",
+   "exemplified_by Diatomite (G003621)"
+  ]
+ },
+ {
   "id": "G003900",
   "name": "Non-volcanic passive margins",
   "name_th": "ขอบทวีปเฉื่อยที่ไม่มีภูเขาไฟ",
@@ -41290,6 +41669,37 @@
   "provisional": true,
   "key_links": [
    "contributes_to Continental crust (G001327)"
+  ]
+ },
+ {
+  "id": "G004341",
+  "name": "Oil refining",
+  "name_th": "การกลั่นน้ำมันปิโตรเลียม",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "An oil refinery is an industrial plant that turns petroleum (crude oil) into useful products. A refinery first removes salt from the crude oil and then separates it into fractions by boiling point using distillation columns.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "depends_on Crude oil (G000730)"
+  ]
+ },
+ {
+  "id": "G004339",
+  "name": "Oil shale",
+  "name_th": null,
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Oil shale is a sedimentary rock rich in organic matter that can be industrially processed into oil. Oil is obtained from oil shale through kerogen, by thermal treatment without oxygen. Oil shale has no definite geological definition or specific chemical formula; it is a general term for usually fine-grained sedimentary rocks.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "composes Kerogen (G002687)",
+   "is_type_of Sedimentary rock (G000681)"
   ]
  },
  {
@@ -41527,6 +41937,34 @@
   ]
  },
  {
+  "id": "G004336",
+  "name": "Petroleum migration",
+  "name_th": "การเคลื่อนที่ของปิโตรเลียม",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Petroleum migration is the movement of hydrocarbons from the source rock to the reservoir.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004335",
+  "name": "Petroleum trap",
+  "name_th": null,
+  "kind": "concept",
+  "type": "entity",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "A petroleum trap is a geological structure that affects the reservoir rock and caprock, allowing hydrocarbons to accumulate in a reservoir.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Anticline (G001439)"
+  ]
+ },
+ {
   "id": "NAV-fill-planetary-geology-and-geophysics",
   "name": "Planetary geology and geophysics",
   "name_th": null,
@@ -41691,6 +42129,19 @@
   "path": "Physical geography › Geology",
   "description": "A red giant is a luminous giant star of low or intermediate mass (roughly 0.3–8 solar masses) in a late phase of stellar evolution. Its outer atmosphere is inflated and tenuous, so the radius is large and the surface temperature is around 5,000 K or lower, giving an appearance from yellow-white to reddish-orange. Red giants differ in how they generate energy: stars on the red-giant branch fuse hydrogen into helium in a shell around an inert helium core, red-clump stars fuse helium into carbon in their cores, and asymptotic-giant-branch stars have a helium-burning shell and a hydrogen-burning shell outside a degenerate carbon–oxygen core. Many well-known bright stars, such as Arcturus and Gacrux, are red giants because they are luminous and moderately common, and a red giant will usually produce a planetary nebula and end as a white dwarf.",
   "description_source": "description",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004334",
+  "name": "Reservoir rock",
+  "name_th": null,
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Reservoir rock is a porous or fractured rock formation that contains a subsurface accumulation of hydrocarbons. Stratigraphic traps form from lateral and vertical variations in the thickness, texture, porosity, or lithology of the reservoir rock.",
+  "description_source": "findings",
   "provisional": true,
   "key_links": []
  },
@@ -42072,6 +42523,21 @@
   "key_links": []
  },
  {
+  "id": "G004331",
+  "name": "Sub-bituminous coal",
+  "name_th": "ถ่านหินซับบิทูมินัส",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Sub-bituminous coal is a low-grade, high-emissions type of coal. Sub-bituminous coal is a lower grade of coal that contains 35–45% carbon. Sub-bituminous coal is primarily used as a fuel for steam-electric power generation.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "composes Carbon (G004181)"
+  ]
+ },
+ {
   "id": "G004311",
   "name": "Sun",
   "name_th": "ดวงอาทิตย์",
@@ -42364,6 +42830,24 @@
   ]
  },
  {
+  "id": "G004338",
+  "name": "Tight gas",
+  "name_th": null,
+  "kind": "concept",
+  "type": "deposit",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Tight gas is natural gas produced from reservoir rocks of very low permeability, so it needs massive hydraulic fracturing to be produced at economic rates. Historically, tight gas reservoirs were defined by very low matrix permeability and low matrix porosity. Tight gas is most commonly contained in sandstone and sometimes in limestone, and is usually treated as separate from shale gas.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural gas (G001291)",
+   "occurs_in Sandstone (G000621)",
+   "occurs_in Limestone (G001048)",
+   "depends_on Hydraulic fracturing (G000958)"
+  ]
+ },
+ {
   "id": "G003412",
   "name": "Tilted block faulting",
   "name_th": null,
@@ -42426,6 +42910,19 @@
    "depends_on Deposition (geology) (G001003)",
    "contributes_to Erosion (G000035)"
   ]
+ },
+ {
+  "id": "G004337",
+  "name": "Unconventional oil and gas",
+  "name_th": null,
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology",
+  "description": "Unconventional oil and gas is held tightly in the rock by capillary forces, so it needs specialized evaluation and extraction methods.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
  },
  {
   "id": "G004086",
@@ -42719,6 +43216,19 @@
   "key_links": []
  },
  {
+  "id": "NAV-lbl-mineral-resources",
+  "name": "Mineral resource types",
+  "name_th": null,
+  "kind": "heading",
+  "type": "heading",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Applied geology › Geological resources",
+  "description": "",
+  "description_source": "summary",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "NAV-lbl-ores",
   "name": "Ore minerals and critical elements",
   "name_th": null,
@@ -42766,6 +43276,19 @@
   "branch": "Physical geography",
   "path": "Physical geography › Geology › Applied geology › Geological resources",
   "description": "Terms for methods and concepts of extracting natural resources, such as mining, hydraulic fracturing, and geobotanical prospecting.",
+  "description_source": "summary",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "NAV-lbl-unconventional",
+  "name": "Unconventional resources",
+  "name_th": null,
+  "kind": "heading",
+  "type": "heading",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Applied geology › Geological resources › Petroleum systems",
+  "description": "",
   "description_source": "summary",
   "provisional": true,
   "key_links": []
@@ -44467,6 +44990,21 @@
   ]
  },
  {
+  "id": "G004351",
+  "name": "Borate mineral",
+  "name_th": null,
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Borate minerals are minerals that contain a borate anion group. Many borate minerals, such as borax, colemanite and ulexite, are soft, readily soluble salts found in evaporite contexts. Some borate minerals, such as boracite, are hard and resistant to weathering, more similar to the silicates.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mineral (G000481)"
+  ]
+ },
+ {
   "id": "G003546",
   "name": "Calcite",
   "name_th": "แคลไซต์",
@@ -44524,6 +45062,21 @@
   ]
  },
  {
+  "id": "G004353",
+  "name": "Carbonate mineral",
+  "name_th": "แร่คาร์บอเนต",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Carbonate minerals are defined as minerals that contain the carbonate ion, CO3 2−.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mineral (G000481)"
+  ]
+ },
+ {
   "id": "G004223",
   "name": "Cation",
   "name_th": null,
@@ -44533,6 +45086,19 @@
   "path": "Physical geography › Geology › Mineral",
   "description": "A cation is a positively charged ion that has fewer electrons than protons, for example K+ (potassium ion). An ion has a non-zero net charge because its number of electrons is unequal to its number of protons. The net charge is written as a superscript, so a +1 charge is shown with just a + sign, as in Na+, and larger charges are shown with a number, as in He2+. Cations can be single atoms (monatomic ions) or can consist of two or more atoms (polyatomic ions). Ions in a solid ionic lattice can be released into solution when a salt dissolves in a suitable solvent liquid. An anion is the negatively charged counterpart, with more electrons than protons, as in Cl− and OH−. Electrostatic force pulls opposite charges together, so cations and anions attract each other and readily form ionic compounds.",
   "description_source": "description",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004360",
+  "name": "Chemical properties of minerals",
+  "name_th": "สมบัติทางเคมีของแร่",
+  "kind": "concept",
+  "type": "property",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "The abundance and diversity of minerals is controlled directly by their chemistry, which in turn depends on elemental abundances in the Earth. Eight elements account for most of the key components of minerals because of their abundance in the crust.",
+  "description_source": "findings",
   "provisional": true,
   "key_links": []
  },
@@ -44604,7 +45170,8 @@
    "is_type_of Mineral (G000481)",
    "occurs_in Gneiss (G000646)",
    "occurs_in Syenite (G004047)",
-   "occurs_in Beach (G000860)"
+   "occurs_in Beach (G000860)",
+   "exemplified_by Parting (G004357)"
   ]
  },
  {
@@ -44666,6 +45233,19 @@
   ]
  },
  {
+  "id": "G004358",
+  "name": "Diaphaneity",
+  "name_th": null,
+  "kind": "concept",
+  "type": "property",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Diaphaneity is a synonym for transparency in optics: transparency is the physical property of allowing light to pass through a material without appreciable scattering of light.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G003662",
   "name": "Euhedral",
   "name_th": null,
@@ -44712,7 +45292,8 @@
    "is_type_of Mineral (G000481)",
    "occurs_in Felsic (G001645)",
    "occurs_in Pegmatite (G003174)",
-   "occurs_in Limestone (G001048)"
+   "occurs_in Limestone (G001048)",
+   "exemplified_by Halide mineral (G004350)"
   ]
  },
  {
@@ -44733,6 +45314,21 @@
   ]
  },
  {
+  "id": "G004361",
+  "name": "Gemstone",
+  "name_th": "อัญมณี",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "A gemstone is a piece of mineral crystal that, when cut or polished, is used to make jewelry or other adornments. Soft minerals are generally not used as gemstones because of their brittleness and lack of durability.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "composes Mineral (G000481)"
+  ]
+ },
+ {
   "id": "G004258",
   "name": "Gypsum",
   "name_th": "ยิปซัม",
@@ -44748,6 +45344,23 @@
    "is_type_of Mineral (G000481)",
    "occurs_in Lake (G000962)",
    "occurs_in Hot spring (G001419)"
+  ]
+ },
+ {
+  "id": "G004350",
+  "name": "Halide mineral",
+  "name_th": "แร่ฮาไลด์",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Halide minerals are minerals with a dominant halide anion (F, Cl, Br and I). Many halide minerals are water-soluble and are often found in arid areas in crusts and other deposits. Some halide minerals, such as the fluorite group, are not water-soluble.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "occurs_in Evaporite (G001333)",
+   "occurs_in Desert (G000021)",
+   "exemplified_by Fluorite (G004253)"
   ]
  },
  {
@@ -44798,7 +45411,8 @@
    "is_type_of Mineral (G000481)",
    "occurs_in Sand (G000022)",
    "occurs_in Igneous rock (G000532)",
-   "occurs_in Sedimentary rock (G000681)"
+   "occurs_in Sedimentary rock (G000681)",
+   "exemplified_by Parting (G004357)"
   ]
  },
  {
@@ -44863,6 +45477,19 @@
   ]
  },
  {
+  "id": "G004348",
+  "name": "Native element mineral",
+  "name_th": "แร่ธาตุธาตุเดี่ยว",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Native element minerals are elements that occur in nature in uncombined form with a distinct mineral structure.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G001827",
   "name": "Olivine",
   "name_th": "โอลิวีน",
@@ -44892,6 +45519,19 @@
   "description": "Optical properties of minerals are physical properties used to identify minerals, and they include diaphaneity, color, luster and pleochroism.",
   "description_source": "description",
   "provisional": false,
+  "key_links": []
+ },
+ {
+  "id": "G004352",
+  "name": "Oxide mineral",
+  "name_th": "แร่ออกไซด์",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "The oxide mineral class includes minerals in which the oxide anion is bonded to one or more metal alloys. Minerals with complex anion groups such as silicates, sulfates, carbonates and phosphates are classed separately from oxide minerals.",
+  "description_source": "findings",
+  "provisional": true,
   "key_links": []
  },
  {
@@ -44927,6 +45567,23 @@
    "depends_on Banded iron formation (G003223)",
    "depends_on Fuel cell (G003706)",
    "exemplifies Oxidizing agent (G004284)"
+  ]
+ },
+ {
+  "id": "G004357",
+  "name": "Parting",
+  "name_th": "การแยกตามระนาบ (parting)",
+  "kind": "concept",
+  "type": "property",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Parting in corundum was traditionally attributed to twinning, but a study identified boehmite in seams along the parting directions. Parting results from growth defects, whereas cleavage occurs because of inherent design weakness in the crystal structure. Parting breaks look very similar to cleavage, but their causes differ.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "exemplified_by Corundum (G004233)",
+   "exemplified_by Magnetite (G003840)",
+   "exemplified_by Pyroxene (G003967)"
   ]
  },
  {
@@ -44993,6 +45650,19 @@
   ]
  },
  {
+  "id": "G004359",
+  "name": "Pleochroism",
+  "name_th": null,
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Pleochroism is an optical phenomenon in which a substance shows different colors when viewed at different angles relative to linearly polarized light. Pleochroism arises when light absorption at certain wavelengths varies with the angle between the light's polarization direction and a crystal's optical axis. Isometric minerals cannot exhibit pleochroism.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G004292",
   "name": "Potassium",
   "name_th": "โพแทสเซียม",
@@ -45039,7 +45709,8 @@
    "is_type_of Mineral (G000481)",
    "occurs_in Metamorphic rock (G000680)",
    "composes Komatiite (G004265)",
-   "composes Peridotite (G004287)"
+   "composes Peridotite (G004287)",
+   "exemplified_by Parting (G004357)"
   ]
  },
  {
@@ -45154,6 +45825,63 @@
    "composes Earth's crust (G000518)",
    "composes Rock salt (G000778)",
    "composes Albite (G003446)"
+  ]
+ },
+ {
+  "id": "G004356",
+  "name": "Specific gravity",
+  "name_th": "ความถ่วงจำเพาะ",
+  "kind": "concept",
+  "type": "property",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Specific gravity (relative density) is the ratio of the density of a sample to the density of a reference substance at specified conditions. Specific gravity of a liquid can be determined with a pycnometer by weighing it empty, filled with water, and filled with the liquid.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004355",
+  "name": "Streak",
+  "name_th": null,
+  "kind": "concept",
+  "type": "property",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "A mineral's streak is the color of the powder it leaves when dragged across an unweathered surface. Streak is more consistent than apparent color, which can vary widely, so it is an important diagnostic tool in mineral identification. Dragging a specimen breaks it into randomly oriented microscopic crystals, so small impurities do not greatly affect light absorption and the streak stays consistent.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "G004354",
+  "name": "Sulfate mineral",
+  "name_th": "แร่ซัลเฟต",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Sulfate minerals are a class of minerals defined by the sulfate ion within their structure. Sulfate minerals commonly form in primary evaporite environments, as gangue in hydrothermal veins, and as secondary minerals in the oxidizing zone of sulfide deposits.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mineral (G000481)",
+   "occurs_in Evaporite (G001333)"
+  ]
+ },
+ {
+  "id": "G004349",
+  "name": "Sulfide mineral",
+  "name_th": "แร่ซัลไฟด์",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral",
+  "description": "Sulfide minerals are a class of minerals in which sulfide or disulfide is the major anion. Some sulfide minerals are economically important as metal ores. Sulfide minerals are inorganic compounds.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mineral (G000481)"
   ]
  },
  {
@@ -45273,6 +46001,19 @@
   "branch": "Physical geography",
   "path": "Physical geography › Geology › Mineral › Mineral chemistry",
   "description": "Groups compounds and ions, such as silica, phosphate, and cations.",
+  "description_source": "summary",
+  "provisional": true,
+  "key_links": []
+ },
+ {
+  "id": "NAV-lbl-non-silicates",
+  "name": "Non-silicate mineral groups",
+  "name_th": null,
+  "kind": "heading",
+  "type": "heading",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geology › Mineral › Mineral chemistry",
+  "description": "",
   "description_source": "summary",
   "provisional": true,
   "key_links": []
@@ -52445,6 +53186,19 @@
   ]
  },
  {
+  "id": "G004375",
+  "name": "Gully erosion",
+  "name_th": "การกัดเซาะร่องน้ำ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Erosion",
+  "description": "Gully erosion is a major environmental problem that threatens sustainable development. The amount and intensity of rainfall and the surface runoff generated influence the development of gully erosion.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G002914",
   "name": "Lavaka",
   "name_th": "ลาวากา",
@@ -52496,6 +53250,22 @@
   ]
  },
  {
+  "id": "G004374",
+  "name": "Splash erosion",
+  "name_th": "การกัดเซาะแบบกระเซ็น",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Erosion",
+  "description": "Splash erosion is one of four main types of rainfall- and runoff-driven soil erosion, and it is the first and least severe stage. Splash erosion occurs when a falling raindrop strikes the soil, creating a small crater and ejecting soil particles. Ejected soil particles from splash erosion can travel up to about 0.6 m vertically and 1.5 m horizontally on level ground.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Soil erosion (G000852)",
+   "drives Rain (G001285)"
+  ]
+ },
+ {
   "id": "G000626",
   "name": "Stream erosion",
   "name_th": "การกร่อนโดยลำธาร",
@@ -52513,6 +53283,19 @@
    "contrasts_with Mass movement (G000866)",
    "contributes_to Stream load (G002023)"
   ]
+ },
+ {
+  "id": "G004373",
+  "name": "Water erosion",
+  "name_th": "การกัดเซาะโดยน้ำ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Erosion",
+  "description": "Rainfall and the surface runoff it produces cause four main types of soil erosion by water: splash, sheet, rill and gully erosion. Runoff occurs when soil is saturated or rainfall exceeds infiltration, and runoff with enough flow energy transports loosened sediment down the slope.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
  },
  {
   "id": "G000657",
@@ -58683,6 +59466,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Water resources (G001854)",
    "contributes_to Carbon cycle (G000398)",
    "part_of water cycle (G000339)",
    "occurs_in Gypsum (G004258)"
@@ -59124,6 +59908,7 @@
   "key_links": [
    "depends_on Hydroelectric power (G000823)",
    "depends_on Irrigation (G000816)",
+   "is_type_of Water resources (G001854)",
    "modulates Columbia River (G004227)"
   ]
  },
@@ -59619,7 +60404,8 @@
   "key_links": [
    "contributes_to Water scarcity (G000871)",
    "drives Population growth (G000847)",
-   "exemplifies Micro-irrigation (G002552)"
+   "exemplifies Micro-irrigation (G002552)",
+   "associated_with Soil conservation (G001139)"
   ]
  },
  {
@@ -59734,8 +60520,9 @@
   "key_links": [
    "depends_on Water insecurity (G000998)",
    "measures Hydrometry (G003213)",
-   "includes Groundwater (G000563)",
-   "contributes_to Climate change (G000052)"
+   "is_type_of Surface water (G001610)",
+   "is_type_of River (G001025)",
+   "is_type_of Lake (G000962)"
   ]
  },
  {
@@ -59766,8 +60553,8 @@
    "contributes_to Water conservation (G001151)",
    "contributes_to Reclaimed water (G002105)",
    "contributes_to Water insecurity (G000998)",
-   "contributes_to Climate change (G000052)",
-   "contributes_to Water pollution (G000790)"
+   "associated_with Water resources (G001854)",
+   "contributes_to Climate change (G000052)"
   ]
  },
  {
@@ -59849,7 +60636,7 @@
    "includes Fen (G002213)",
    "includes Mallín (G003018)",
    "includes Bayhead (G003496)",
-   "drives Hydrology (G000030)"
+   "is_type_of Water resources (G001854)"
   ]
  },
  {
@@ -59914,9 +60701,9 @@
   "key_links": [
    "drives Solar radiation (G000772)",
    "part_of Sublimation (G001416)",
-   "exemplifies System (G000071)",
-   "part_of Lake (G000962)",
-   "includes Biogeochemical cycle (G001079)"
+   "contributes_to Water resources (G001854)",
+   "includes Groundwater (G000563)",
+   "exemplifies System (G000071)"
   ]
  },
  {
@@ -61526,6 +62313,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
+   "associated_with Water resources (G001854)",
    "occurs_in Aquifer (G000720)",
    "contributes_to Water table (G000583)"
   ]
@@ -67683,7 +68471,8 @@
    "part_of water cycle (G000339)",
    "contributes_to weather front (G000335)",
    "occurs_in Windward side (G000418)",
-   "composes Water (G004194)"
+   "composes Water (G004194)",
+   "drives Splash erosion (G004374)"
   ]
  },
  {
@@ -69897,8 +70686,8 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
-   "contributes_to Resources (G000050)",
-   "contributes_to Sustainable fishery (G002483)"
+   "contributes_to Sustainable fishery (G002483)",
+   "is_type_of Resource depletion (G004364)"
   ]
  },
  {
@@ -73092,6 +73881,22 @@
   ]
  },
  {
+  "id": "G004376",
+  "name": "Soil organic carbon",
+  "name_th": "คาร์บอนอินทรีย์ในดิน",
+  "kind": "concept",
+  "type": "material",
+  "branch": "Physical geography",
+  "path": "Physical geography › Soil geography › Soil",
+  "description": "Soil organic carbon is present as soil organic matter, including relatively available fresh plant remains and relatively inert humus and charcoal. Losses of soil organic carbon from cultivated soils are large, which creates a potential to store carbon again through land-use practices. Photosynthesis, respiration, and decomposition are the main drivers that balance the total amount of carbon stored on land, including soil organic carbon.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "composes Soil organic matter (G001385)",
+   "composes Humus (G001181)"
+  ]
+ },
+ {
   "id": "G001385",
   "name": "Soil organic matter",
   "name_th": "อินทรียวัตถุในดิน",
@@ -73397,6 +74202,19 @@
   "key_links": []
  },
  {
+  "id": "G004377",
+  "name": "Keyline design",
+  "name_th": null,
+  "kind": "concept",
+  "type": "technique",
+  "branch": "Physical geography",
+  "path": "Physical geography › Soil geography › Soil degradation",
+  "description": "Keyline design is a system of principles and techniques for developing rural and urban landscapes to optimize use of their water resources.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G003060",
   "name": "Permanent vegetative cover",
   "name_th": "พืชคลุมดินถาวร",
@@ -73422,7 +74240,8 @@
   "provisional": true,
   "key_links": [
    "contributes_to Intercropping (G001165)",
-   "contrasts_with Soil erosion (G000852)"
+   "contrasts_with Soil erosion (G000852)",
+   "associated_with Water conservation (G001151)"
   ]
  },
  {

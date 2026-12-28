@@ -1,6 +1,6 @@
 # Integrated geography
 
-225 items. `P` = provisional (single-model checked).
+235 items. `P` = provisional (single-model checked).
 
 ## Integrated geography · `G000048`
 *concept · discipline* · top level
@@ -230,6 +230,8 @@ Links: contributes_to Carbon footprint (G000906); observed_using Life cycle asse
 *concept · classification* · Integrated geography
 
 Emission standards are the legal requirements governing air pollutants released into the atmosphere. They set quantitative limits on the permissible amount of specific air pollutants that may be released from specific sources over specific timeframes. They are generally designed to achieve air quality standards and to protect human life. Different regions and countries have different standards for vehicle emissions.
+
+Links: includes Command-and-control regulation (G004370)
 
 ## Emissions intensity · `G003649` · P
 *concept · index* · Integrated geography
@@ -936,6 +938,8 @@ Links: part_of Catchment management (G000942); includes Flood (G000505); include
 
 Environmental policy is the pledge by governments or organizations to adopt laws, regulations, and other mechanisms concerning environmental issues. It can be deliberately taken to influence human activities, preventing undesirable effects on the biophysical environment and natural resources and ensuring that environmental changes do not have unacceptable effects on humans. Typical topics include air and water pollution, waste management, ecosystem management, biodiversity conservation, natural resource management, and the safeguarding of wildlife and endangered species. Policies on energy and on the regulation of toxic substances, including pesticides and many types of industrial waste, also belong to the topic, and a global eco-energy-oriented policy to address climate change is one example.
 
+Links: contributes_to Natural resource management (G000382)
+
 ## Environmental standard · `G001716` · P
 *concept · concept* · Integrated geography › Environmental governance
 
@@ -1311,6 +1315,13 @@ Natural resources are materials and components found within the environment that
 
 Links: associated_with Resource curse (G000933); is_type_of Fossil fuel (G000822); contrasts_with Knowledge economy (G001864); occurs_in Camping (G002616); contributes_to Economic rent (G003642)
 
+## Overconsumption · `G004366` · P
+*concept · concept* · Integrated geography › Resources
+
+Overconsumption describes a situation where consumers overuse their available goods and services to the point that they cannot, or do not want to, replenish or reuse them. A long-term pattern of overconsumption in a region or ecological system can reduce natural resources, often resulting in environmental degradation. A fundamental effect of overconsumption is a reduction in the planet's carrying capacity.
+
+Links: drives Consumerism (G002139); drives Economic growth (G000881); contributes_to Carrying capacity (G001042)
+
 ## Renewable energy · `G000497`
 *concept · concept* · Integrated geography › Resources
 
@@ -1324,6 +1335,11 @@ Links: depends_on Renewable resource (G000544); contributes_to Energy security (
 Natural resource management is the management of natural resources such as land, water, soil, plants, and animals with a focus on stewardship for present and future generations. It integrates land use planning, biodiversity conservation, and the sustainability of industries like agriculture and forestry by managing the interaction between people and natural landscapes. This approach utilizes a scientific and technical understanding of ecology and resource life-supporting capacity to ensure the health and productivity of landscapes.
 
 Links: includes Catchment management (G000942); contrasts_with Domestication (G001567); exemplifies Acequia (G003434)
+
+## Actual resource · `G004363` · P
+*concept · classification* · Integrated geography › Resources › Natural resource
+
+Actual resources are resources that have been surveyed, quantified, and qualified and are currently used in development. Actual resources typically depend on technology and on the level of their feasibility.
 
 ## Immutable resource · `G000551`
 *concept · concept* · Integrated geography › Resources › Natural resource
@@ -1344,7 +1360,7 @@ Links: includes Resources (G000050)
 
 Natural resource crises are problems involving resources, such as degradation, scarcity or change of existing resources, mostly caused by population increase.
 
-Links: contributes_to Natural resource degradation (G000496); contributes_to Resources (G000050)
+Links: contributes_to Natural resource degradation (G000496)
 
 ## Nonrenewable resource · `G000520`
 *concept · concept* · Integrated geography › Resources › Natural resource
@@ -1352,6 +1368,11 @@ Links: contributes_to Natural resource degradation (G000496); contributes_to Res
 A nonrenewable resource, also known as a finite resource, is a natural resource that cannot be replaced by natural means at a pace quick enough to keep up with consumption. Examples include carbon-based fossil fuels like coal, petroleum, and natural gas, as well as earth minerals, metal ores, and groundwater in certain aquifers. These resources are considered nonrenewable because nature cannot recreate them to replace what is consumed.
 
 Links: contrasts_with Renewable resource (G000544); overlaps Recyclable resource (G000556); exemplifies Crude oil (G000730); contributes_to Energy security (G000315); exemplifies Natural gas (G001291)
+
+## Potential resource · `G004362` · P
+*concept · concept* · Integrated geography › Resources › Natural resource
+
+Potential resources are resources that are known to exist but have not been utilized yet. Potential resources may be used in the future. Petroleum in sedimentary rocks remains a potential resource until it is extracted and put to use.
 
 ## Recyclable resource · `G000556`
 *concept · concept* · Integrated geography › Resources › Natural resource
@@ -1367,12 +1388,48 @@ A renewable resource, also known as a flow resource, is a natural resource that 
 
 Links: contrasts_with Nonrenewable resource (G000520); contrasts_with Recyclable resource (G000556); depends_on Renewable energy (G000497); exemplifies Osmotic power (G002688); depends_on Maximum sustainable yield (G002006)
 
+## Resource depletion · `G004364` · P
+*concept · process* · Integrated geography › Resources › Natural resource
+
+Resource depletion occurs when a natural resource is consumed faster than it can be replenished. Resource depletion takes several forms, including overfishing, aquifer depletion, and soil erosion.
+
+Links: is_type_of Overfishing (G001607)
+
+## Soil resources · `G004365` · P
+*concept · concept* · Integrated geography › Resources › Natural resource
+
+Soil serves as the anchor and primary nutrient base for plants in agriculture.
+
 ## Natural resource management · `G000382`
 *concept · concept* · Integrated geography › Resources › Resource management
 
 Natural resource management is the management of natural resources such as land, water, soil, plants, and animals with a focus on how management affects the quality of life for present and future generations. It involves managing the interaction between people and natural landscapes by integrating land use planning, biodiversity conservation, and the sustainability of industries like agriculture and forestry. The practice relies on a scientific and technical understanding of resources and ecology to maintain the health and productivity of landscapes that support human livelihoods.
 
-Links: contributes_to Sustainability (G000053); contributes_to Geodesy (G001133); is_type_of Ecosystem management (G002295)
+Links: contributes_to Sustainability (G000053); contributes_to Geodesy (G001133); contributes_to Circular economy (G001314); contributes_to Resource efficiency (G003982); contributes_to Substitution principle (sustainability) (G003410)
+
+## Command-and-control regulation · `G004370` · P
+*concept · classification* · Integrated geography › Resources › Resource management › Natural resource management
+
+Command-and-control regulation is the direct regulation of an industry or activity by legislation that specifies what is permitted and what is illegal.
+
+Links: includes Emission standard (G001955)
+
+## Common-property regime · `G004367` · P
+*concept · concept* · Integrated geography › Resources › Resource management › Natural resource management
+
+A common-property regime is a social arrangement that regulates the preservation, maintenance, and consumption of a common-pool resource.
+
+## Integrated natural resource management · `G004371` · P
+*concept · process* · Integrated geography › Resources › Resource management › Natural resource management
+
+INRM is a systematic process of managing natural resources that covers biophysical, socio-political, and economic aspects of resource use. INRM focuses on sustainability and involves all possible stakeholders from the planning stage, which reduces possible future conflicts.
+
+Links: is_type_of Natural resource management (G000382)
+
+## Open-access regime · `G004368` · P
+*concept · concept* · Integrated geography › Resources › Resource management › Natural resource management
+
+Open-access resources are resources owned by no one, so they are used openly. In economics, open-access resources are mostly rivalrous and non-excludable goods.
 
 ## Private property regime · `G000577`
 *concept · concept* · Integrated geography › Resources › Resource management › Natural resource management
@@ -1387,6 +1444,13 @@ Links: contrasts_with State property regime (G000430)
 State property regime refers to property interests that are vested in the state rather than in individuals or communities. It is also known as public ownership, government ownership, or state property, and can describe property dedicated to public use or property owned collectively by the population of a state.
 
 Links: contrasts_with Private property regime (G000577)
+
+## Tragedy of the commons · `G004369` · P
+*concept · phenomenon* · Integrated geography › Resources › Resource management › Natural resource management
+
+Individuals acting in rational self-interest can overconsume a shared resource, leading to its depletion or destruction.
+
+Links: contributes_to Overgrazing (G000846)
 
 ## Bioplastic · `G000903` · P
 *concept · material* · Integrated geography › Sustainability
