@@ -1,6 +1,6 @@
 # Physical geography
 
-2826 items. `P` = provisional (single-model checked).
+2865 items. `P` = provisional (single-model checked).
 
 ## Physical geography · `G000027`
 *concept · discipline* · top level
@@ -2641,7 +2641,7 @@ Links: contributes_to Water vapor (G001175); contributes_to Chlorofluorocarbon (
 
 Greenhouse gases include carbon dioxide, water vapor, ozone and methane, while the bulk of the atmosphere (nitrogen and oxygen) does not absorb infrared radiation. Greenhouse gases absorb infrared radiation emitted by the planet, slowing its cooling and warming the surface. Human activities such as burning fossil fuels and cutting down forests have added large amounts of greenhouse gases to the atmosphere since the Industrial Revolution.
 
-Links: includes Carbon dioxide (G001403); includes Methane (G001405); composes Atmosphere (G000334); associated_with Radiation (G000392); composes Fossil fuel (G000822)
+Links: includes Carbon dioxide (G001403); includes Methane (G001405); composes Atmosphere (G000334); associated_with Radiation (G000392); measures Global warming potential (G000917)
 
 ## Guy Stewart Callendar · `G002470` · P
 *concept · entity* · Physical geography › Climatology
@@ -3743,12 +3743,17 @@ An anoxic event is a period in which large expanses of Earth's oceans were deple
 
 Links: drives Sapropel (G002704); contributes_to Dissolved oxygen (G000612); occurs_in Ocean (G001128); depends_on Oxygen (G004285); drives Temperature (G000319)
 
+## Anthracite · `G004330` · P
+*concept · material* · Physical geography › Geology
+
+The rank of a coal deposit, including anthracite, is determined by the pressure and heat that acted on the plants over time. Anthracite has a very high carbon content and generally the highest heating value of all coal ranks. The rank of anthracite corresponds closely with the metamorphic grade of the rocks associated with it.
+
 ## Anticline · `G001439` · P
 *concept · phenomenon* · Physical geography › Geology
 
 An anticline is an arch-like fold in structural geology, convex upward, with its oldest beds at its core; a syncline is its inverse. The hinge or crest is where the curvature is greatest, and the limbs are the sides of the fold that dip away from the hinge. Anticlinal ridges typically develop above thrust faults during crustal deformation, and the uplifted core is compressed and preferentially eroded to a deeper stratigraphic level than the topographically lower flanks. Anticlines are recognised on geological maps by rock layers that become progressively older toward the centre of the fold; where age relationships are unknown, the term antiform should be used instead.
 
-Links: contrasts_with Syncline (G001449); drives Tectonic process (G000560)
+Links: contrasts_with Syncline (G001449); drives Tectonic process (G000560); is_type_of Petroleum trap (G004335)
 
 ## Aphanite · `G003253` · P
 *concept · classification* · Physical geography › Geology
@@ -3926,6 +3931,13 @@ Clathrate hydrates, also called gas hydrates, are crystalline water-based solids
 
 Links: contributes_to Climate change (G000052); contributes_to Landslide (G000332); contributes_to Tsunami (G000324)
 
+## Coal · `G004329` · P
+*concept · material* · Physical geography › Geology
+
+Coal is a combustible sedimentary rock with a high carbon and hydrocarbon content. Coal forms when buried plant remains are transformed by pressure and heat over time. Heating is the primary control on coalification and rank increases in coal.
+
+Links: is_type_of Fossil fuel (G000822); is_type_of Sedimentary rock (G000681)
+
 ## Coal formation · `G000434`
 *concept · process* · Physical geography › Geology
 
@@ -3937,6 +3949,13 @@ Coal is a combustible sedimentary rock formed from the decay of plants into peat
 Coal rank classifies coal by its degree of coalification and metamorphism. This means the completeness of conversion of plant remains into coal.
 
 Links: depends_on Peat (G000732); includes Lignite (G001817); is_type_of Bituminous coal (G001845)
+
+## Coalbed methane · `G004340` · P
+*concept · material* · Physical geography › Geology
+
+Methane in coalbed methane is stored within the coal by adsorption, which distinguishes it from conventional sandstone gas reservoirs. Coalbed methane is generally formed through thermal maturation of kerogen and organic matter.
+
+Links: is_type_of Natural gas (G001291); composes Methane (G001405)
 
 ## Columnar jointing · `G003578` · P
 *concept · phenomenon* · Physical geography › Geology
@@ -3958,6 +3977,13 @@ Links: includes Lithification (G001641); contributes_to Land subsidence (G000924
 Complex craters can be categorized into two groups: central-peak craters and peak-ring craters. The collapse of the transient cavity that forms a complex crater is driven by gravity. Complex craters have a higher ratio of melt volume to transient crater volume than simple craters.
 
 Links: includes Crater (G001896); depends_on Gravity (G004256)
+
+## Compressed natural gas · `G004333` · P
+*concept · material* · Physical geography › Geology
+
+CNG is fuel gas composed mainly of methane, compressed to less than 1% of its volume at standard atmospheric pressure.
+
+Links: composes Methane (G001405); contrasts_with Liquefied natural gas (G003826)
 
 ## Concretion · `G002678` · P
 *concept · phenomenon* · Physical geography › Geology
@@ -4034,7 +4060,7 @@ Links: is_type_of Sedimentary rock (G000681); composes Silica (G004304)
 
 Diatomite, also called diatomaceous earth, celite or kieselgur, is a naturally occurring, soft, siliceous sedimentary rock that crumbles into a fine white to off-white powder. It consists of the fossilized remains of diatoms, a type of hard-shelled microalgae, that accumulated over millions of years. Oven-dried diatomite is typically 80–90% silica, with 2–4% alumina (mostly from clay minerals) and 0.5–2% iron oxide, and its high porosity gives it a low density. It is used as a filtration aid, mild abrasive, mechanical insecticide, liquid absorbent, thermal insulator and stabilizing component of dynamite, among other uses.
 
-Links: composes Silica (G004304); is_type_of Sedimentary rock (G000681)
+Links: composes Silica (G004304); is_type_of Sedimentary rock (G000681); exemplified_by Non-metallic mineral (G004347)
 
 ## Dike (geology) · `G001252` · P
 *concept · landform* · Physical geography › Geology
@@ -4161,7 +4187,7 @@ Eugeosyncline is a type of geosyncline. Eugeosyncline was characterized by produ
 
 An evaporite is a water-soluble sedimentary mineral deposit. It forms by concentration and crystallization (chemical precipitation) when enough of the water solvent evaporates from an aqueous solution. Evaporite deposits are of two types: marine (ocean) deposits, and non-marine deposits found in standing bodies of water such as lakes. Evaporites are considered sedimentary rocks and are formed by chemical sediments.
 
-Links: is_type_of Sedimentary rock (G000681); drives evaporation (G000400)
+Links: is_type_of Sedimentary rock (G000681); drives evaporation (G000400); occurs_in Halide mineral (G004350); occurs_in Sulfate mineral (G004354)
 
 ## Exhumation (geology) · `G003668` · P
 *concept · process* · Physical geography › Geology
@@ -4276,7 +4302,7 @@ Links: includes Trace fossil (G003224); depends_on Biostratigraphy (G002660); ex
 
 A fossil fuel is a flammable carbon- or hydrocarbon-containing material, such as coal, petroleum or natural gas, formed naturally in the Earth's crust from the buried remains of prehistoric organisms. Fossil fuels originate from the anaerobic decomposition of buried dead organisms, a geological process taking millions of years, so they are considered non-renewable resources. They are extracted and burnt for cooking, heating, lighting, powering heat engines and generating electricity, and in 2023 they supplied 77% of world primary energy consumption and over 60% of its electricity. Burning them caused over 70% of human-activity greenhouse gas emissions in 2022 as carbon dioxide, and natural processes such as ocean absorption remove only a small part of it, so atmospheric CO2 shows a net increase of many billion tonnes per year. Some fossil fuels are also refined into kerosene, gasoline and diesel, or converted into petrochemicals such as plastics and synthetic resins.
 
-Links: contributes_to Smog (G000590); is_type_of Crude oil (G000730); composes Greenhouse gas (G000833); includes Natural gas (G001291); contrasts_with Biodiesel (G002604)
+Links: contributes_to Smog (G000590); is_type_of Crude oil (G000730); includes Natural gas (G001291); contrasts_with Biodiesel (G002604); contributes_to Carbon leakage (G002806)
 
 ## Fracture · `G002650` · P
 *concept · phenomenon* · Physical geography › Geology
@@ -4452,7 +4478,7 @@ Links: depends_on Water (G004194)
 
 Hydraulic fracturing, or fracking, is a well stimulation technique that fractures bedrock formations with a pressurized liquid. Fracking fluid, primarily water containing sand or other proppants suspended by thickening agents, is injected at high pressure into a wellbore to create cracks through which natural gas, petroleum and brine flow more freely, and when pressure is removed the proppants hold the fractures open. Fracking by hydraulic pressure or acid is the most common method of well stimulation, helping to increase the overall production of a well. Both methods are classed as unconventional because they permanently increase the permeability of the formation, so the source rock becomes the reservoir after treatment. Hydraulic fracking is the predominant method in hydrocarbon exploitation and is more familiar to the public, although acid fracking has a much longer history.
 
-Links: depends_on Shale gas (G000981); occurs_in Shale (G000642); occurs_in Sandstone (G000621)
+Links: depends_on Shale gas (G000981); occurs_in Shale (G000642); occurs_in Sandstone (G000621); depends_on Tight gas (G004338)
 
 ## Hydraulic mining · `G003778` · P
 *concept · technique* · Physical geography › Geology
@@ -4532,7 +4558,7 @@ Links: includes Fracture (G002650); occurs_in Sandstone (G000621); occurs_in Qua
 
 Kerogen is solid, insoluble organic matter in sedimentary rocks, made up of materials such as dead plants, algae and other microorganisms that have been compressed and heated by geological processes. The type of kerogen depends on the original organic material (lacustrine such as algal, marine such as planktonic, or terrestrial such as pollen and spores), and also on the heat and pressure applied and how long the processes ran. It is insoluble in normal organic solvents and has no specific chemical formula, but on heating it converts in part to liquid and gaseous hydrocarbons, so petroleum and natural gas form from kerogen. Kerogen is estimated to hold 10^16 tons of carbon, the most abundant source of organic compounds on Earth, and the growth of hydrocarbon production from shale has revived research into its composition and structure.
 
-Links: composes Source rock (G004017); composes Carbon (G004181); occurs_in Sedimentary rock (G000681)
+Links: composes Source rock (G004017); composes Carbon (G004181); occurs_in Sedimentary rock (G000681); composes Oil shale (G004339)
 
 ## Kimberlite · `G003171` · P
 *concept · material* · Physical geography › Geology
@@ -4672,6 +4698,11 @@ Melting is the transition of crystalline solids to liquid at material-specific t
 
 Links: depends_on Igneous rock (G000532)
 
+## Metallic mineral · `G004346` · P
+*concept · material* · Physical geography › Geology
+
+Metals and metallic minerals are obtained from ore by mining, followed by treatment or refining, often by smelting. Metallic minerals of economic interest commonly occur as oxides, sulfides, silicates, or native metals.
+
 ## Metamorphism · `G001100` · P
 *concept · process* · Physical geography › Geology
 
@@ -4690,6 +4721,18 @@ A microfossil is a fossil generally between one micrometre and one millimetre in
 A mineral is a solid substance with a well-defined chemical composition and a specific crystal structure that occurs naturally in pure form. Minerals are distinct from rocks, which are bulk solid geologic materials that may consist of one type of mineral or an aggregate of different minerals. Substances without a definite crystalline structure are classified as mineraloids rather than minerals.
 
 Links: composes Igneous rock (G000532); composes Rock types (G000663); modulates Weathering (G000592); composes Non-foliated metamorphic rock (G000584); exemplifies Biotite (G003525)
+
+## Mineral deposit · `G004345` · P
+*concept · deposit* · Physical geography › Geology
+
+Mineral deposits are extraordinary concentrations of metal that form through magmatic, magmatic-hydrothermal or hydrothermal processes. The temporal distribution of mineral deposit types reflects both how they formed and how they were preserved.
+
+## Mineral resource · `G004344` · P
+*concept · concept* · Physical geography › Geology
+
+A mineral resource is a concentration or occurrence of material of intrinsic economic interest in or on the Earth's crust, in a form, quality and quantity with reasonable prospects for eventual economic extraction. The JORC Code sets out minimum standards and guidelines for public reporting of Mineral Resources, as well as Exploration Results and Ore Reserves, in Australasia. Mineral resources are sub-divided, in order of increasing geological confidence, into inferred, indicated and measured categories.
+
+Links: occurs_in Earth's crust (G000518)
 
 ## Mining · `G000929` · P
 *concept · process* · Physical geography › Geology
@@ -4768,6 +4811,13 @@ Natural resource valuation is a process of providing benefits, costs, and damage
 
 Links: measures Resources (G000050)
 
+## Natural-gas condensate · `G004332` · P
+*concept · material* · Physical geography › Geology
+
+Natural gas condensate is commonly used as the diluent to dilute bitumen so it can flow in pipelines. Natural-gas condensate is a low-density mixture of hydrocarbon liquids present as gaseous components in raw natural gas. Natural-gas condensate is generally more flammable and explosive than normal crude oil.
+
+Links: part_of Natural gas (G001291); depends_on Dew point (G001060); contrasts_with Crude oil (G000730)
+
 ## Nephelinite · `G003889` · P
 *concept · material* · Physical geography › Geology
 
@@ -4782,6 +4832,13 @@ In geology, and particularly sedimentology, a nodule is a small, irregularly rou
 
 Links: is_type_of Manganese nodule (G002369); composes Chert (G000781); composes Mineral (G000481)
 
+## Non-metallic mineral · `G004347` · P
+*concept · classification* · Physical geography › Geology
+
+Non-metallic minerals (industrial minerals) are geological materials that are neither fuels nor sources of metals. Non-metallic minerals are used in their natural state or after beneficiation, as raw materials or as additives. Non-metallic minerals are used in many applications such as construction, ceramics, paints, electronics, filtration, plastics, glass, detergents and paper.
+
+Links: exemplified_by Limestone (G001048); exemplified_by Diatomite (G003621)
+
 ## Non-volcanic passive margins · `G003900` · P
 *concept · classification* · Physical geography › Geology
 
@@ -4795,6 +4852,20 @@ Links: contrasts_with Volcanism (G000759)
 An oceanic plateau is a large, relatively flat elevation that rises above the surrounding relief and has one or more relatively steep sides. Oceanic plateaus produced by large igneous provinces are often associated with hotspots and mantle plumes. Oceanic plateaus contribute to the growth of continental crust.
 
 Links: contributes_to Continental crust (G001327)
+
+## Oil refining · `G004341` · P
+*concept · process* · Physical geography › Geology
+
+An oil refinery is an industrial plant that turns petroleum (crude oil) into useful products. A refinery first removes salt from the crude oil and then separates it into fractions by boiling point using distillation columns.
+
+Links: depends_on Crude oil (G000730)
+
+## Oil shale · `G004339` · P
+*concept · material* · Physical geography › Geology
+
+Oil shale is a sedimentary rock rich in organic matter that can be industrially processed into oil. Oil is obtained from oil shale through kerogen, by thermal treatment without oxygen. Oil shale has no definite geological definition or specific chemical formula; it is a general term for usually fine-grained sedimentary rocks.
+
+Links: composes Kerogen (G002687); is_type_of Sedimentary rock (G000681)
 
 ## Open-pit mining · `G002048` · P
 *concept · process* · Physical geography › Geology
@@ -4894,6 +4965,18 @@ Perlite is an amorphous volcanic glass with a relatively high water content. It 
 
 Links: composes Water (G004194)
 
+## Petroleum migration · `G004336` · P
+*concept · process* · Physical geography › Geology
+
+Petroleum migration is the movement of hydrocarbons from the source rock to the reservoir.
+
+## Petroleum trap · `G004335` · P
+*concept · entity* · Physical geography › Geology
+
+A petroleum trap is a geological structure that affects the reservoir rock and caprock, allowing hydrocarbons to accumulate in a reservoir.
+
+Links: is_type_of Anticline (G001439)
+
 ## Planetary geology and geophysics · `NAV-fill-planetary-geology-and-geophysics` · P
 *heading* · Physical geography › Geology
 
@@ -4962,6 +5045,11 @@ The rare-earth elements are a set of 17 nearly indistinguishable, lustrous, silv
 *concept · entity* · Physical geography › Geology
 
 A red giant is a luminous giant star of low or intermediate mass (roughly 0.3–8 solar masses) in a late phase of stellar evolution. Its outer atmosphere is inflated and tenuous, so the radius is large and the surface temperature is around 5,000 K or lower, giving an appearance from yellow-white to reddish-orange. Red giants differ in how they generate energy: stars on the red-giant branch fuse hydrogen into helium in a shell around an inert helium core, red-clump stars fuse helium into carbon in their cores, and asymptotic-giant-branch stars have a helium-burning shell and a hydrogen-burning shell outside a degenerate carbon–oxygen core. Many well-known bright stars, such as Arcturus and Gacrux, are red giants because they are luminous and moderately common, and a red giant will usually produce a planetary nebula and end as a white dwarf.
+
+## Reservoir rock · `G004334` · P
+*concept · material* · Physical geography › Geology
+
+Reservoir rock is a porous or fractured rock formation that contains a subsurface accumulation of hydrocarbons. Stratigraphic traps form from lateral and vertical variations in the thickness, texture, porosity, or lithology of the reservoir rock.
 
 ## Richter scale · `G000768`
 *concept · index* · Physical geography › Geology
@@ -5127,6 +5215,13 @@ Links: studied_by Crust (geology) (G002118)
 
 Groups structural geology and tectonics topics, including plate tectonics.
 
+## Sub-bituminous coal · `G004331` · P
+*concept · material* · Physical geography › Geology
+
+Sub-bituminous coal is a low-grade, high-emissions type of coal. Sub-bituminous coal is a lower grade of coal that contains 35–45% carbon. Sub-bituminous coal is primarily used as a fuel for steam-electric power generation.
+
+Links: composes Carbon (G004181)
+
 ## Sun · `G004311` · P
 *concept · entity* · Physical geography › Geology
 
@@ -5251,6 +5346,13 @@ Thorium is a chemical element with symbol Th and atomic number 90, a weakly radi
 
 Links: composes Monazite (G004176); occurs_in Mineral (G000481); occurs_in Earth's crust (G000518)
 
+## Tight gas · `G004338` · P
+*concept · deposit* · Physical geography › Geology
+
+Tight gas is natural gas produced from reservoir rocks of very low permeability, so it needs massive hydraulic fracturing to be produced at economic rates. Historically, tight gas reservoirs were defined by very low matrix permeability and low matrix porosity. Tight gas is most commonly contained in sandstone and sometimes in limestone, and is usually treated as separate from shale gas.
+
+Links: is_type_of Natural gas (G001291); occurs_in Sandstone (G000621); occurs_in Limestone (G001048); depends_on Hydraulic fracturing (G000958)
+
 ## Tilted block faulting · `G003412` · P
 *concept · process* · Physical geography › Geology
 
@@ -5278,6 +5380,11 @@ Links: occurs_in Accretionary wedge (G002748); is_type_of Earthquake (G000770); 
 An unconformity is a buried erosional or non-depositional surface separating two rock masses or strata of different ages, indicating that sediment deposition was not continuous. An angular unconformity forms when horizontal sedimentary strata are deposited on tilted and eroded layers, producing an angular discordance.
 
 Links: depends_on Deposition (geology) (G001003); contributes_to Erosion (G000035)
+
+## Unconventional oil and gas · `G004337` · P
+*concept · classification* · Physical geography › Geology
+
+Unconventional oil and gas is held tightly in the rock by capillary forces, so it needs specialized evaluation and extraction methods.
 
 ## Underwater mineral extraction · `G004086` · P
 *concept · process* · Physical geography › Geology
@@ -5400,6 +5507,11 @@ Methods for prospecting, extracting, and processing mineral resources, and manag
 
 Hydrocarbon resources, including crude oil, natural gas, kerogen, and associated petroleum gas.
 
+## Mineral resource types · `NAV-lbl-mineral-resources` · P
+*heading* · Physical geography › Geology › Applied geology › Geological resources
+
+_No description yet._
+
 ## Ore minerals and critical elements · `NAV-lbl-ores` · P
 *heading* · Physical geography › Geology › Applied geology › Geological resources
 
@@ -5419,6 +5531,11 @@ Terms for assessing natural resources, including depletion theory, resource valu
 *heading* · Physical geography › Geology › Applied geology › Geological resources
 
 Terms for methods and concepts of extracting natural resources, such as mining, hydraulic fracturing, and geobotanical prospecting.
+
+## Unconventional resources · `NAV-lbl-unconventional` · P
+*heading* · Physical geography › Geology › Applied geology › Geological resources › Petroleum systems
+
+_No description yet._
 
 ## Coalification · `G000639`
 *concept · process* · Physical geography › Geology › Coal formation
@@ -6121,6 +6238,13 @@ Biotite is a common group of phyllosilicate minerals within the mica group, with
 
 Links: exemplifies Mineral (G000481); contrasts_with Muscovite (G004278)
 
+## Borate mineral · `G004351` · P
+*concept · material* · Physical geography › Geology › Mineral
+
+Borate minerals are minerals that contain a borate anion group. Many borate minerals, such as borax, colemanite and ulexite, are soft, readily soluble salts found in evaporite contexts. Some borate minerals, such as boracite, are hard and resistant to weathering, more similar to the silicates.
+
+Links: is_type_of Mineral (G000481)
+
 ## Calcite · `G003546` · P
 *concept · material* · Physical geography › Geology › Mineral
 
@@ -6142,10 +6266,22 @@ Carbon is a nonmetallic chemical element in Group 14 of the periodic table. Carb
 
 Links: composes Carbon monoxide (G000713); composes Bituminous coal (G001845); composes Kerogen (G002687); composes Dissolved inorganic carbon (G003626); composes Marine snow (G002392)
 
+## Carbonate mineral · `G004353` · P
+*concept · classification* · Physical geography › Geology › Mineral
+
+Carbonate minerals are defined as minerals that contain the carbonate ion, CO3 2−.
+
+Links: is_type_of Mineral (G000481)
+
 ## Cation · `G004223` · P
 *concept · entity* · Physical geography › Geology › Mineral
 
 A cation is a positively charged ion that has fewer electrons than protons, for example K+ (potassium ion). An ion has a non-zero net charge because its number of electrons is unequal to its number of protons. The net charge is written as a superscript, so a +1 charge is shown with just a + sign, as in Na+, and larger charges are shown with a number, as in He2+. Cations can be single atoms (monatomic ions) or can consist of two or more atoms (polyatomic ions). Ions in a solid ionic lattice can be released into solution when a salt dissolves in a suitable solvent liquid. An anion is the negatively charged counterpart, with more electrons than protons, as in Cl− and OH−. Electrostatic force pulls opposite charges together, so cations and anions attract each other and readily form ionic compounds.
+
+## Chemical properties of minerals · `G004360` · P
+*concept · property* · Physical geography › Geology › Mineral
+
+The abundance and diversity of minerals is controlled directly by their chemistry, which in turn depends on elemental abundances in the Earth. Eight elements account for most of the key components of minerals because of their abundance in the crust.
 
 ## Chlorite · `G004224` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -6173,7 +6309,7 @@ Links: exemplified_by Chert (G000781); exemplified_by Quartzite (G000638)
 
 Corundum is a crystalline form of aluminium oxide (Al2O3), a rock-forming mineral that typically contains traces of iron, titanium, vanadium, and chromium. It is naturally transparent but takes on different colors depending on transition metal impurities in its crystal structure; rubies are red because of chromium, while sapphires show a range of colors. Its two primary gem varieties are ruby and sapphire, and the variety emery, a black granular mix with magnetite, hematite, or hercynite, is used as an abrasive because corundum is defined as 9.0 on the Mohs scale. Besides hardness, corundum has a density of 4.02 g/cm3, unusually high for a transparent mineral made of low-atomic-mass aluminium and oxygen.
 
-Links: is_type_of Mineral (G000481); occurs_in Gneiss (G000646); occurs_in Syenite (G004047); occurs_in Beach (G000860)
+Links: is_type_of Mineral (G000481); occurs_in Gneiss (G000646); occurs_in Syenite (G004047); occurs_in Beach (G000860); exemplified_by Parting (G004357)
 
 ## Crystal habit · `G003602` · P
 *concept · property* · Physical geography › Geology › Mineral
@@ -6199,6 +6335,11 @@ Diamond is a mineral made of pure carbon whose atoms form a crystal structure. D
 
 Links: is_type_of Mineral (G000481); occurs_in Kimberlite (G003171)
 
+## Diaphaneity · `G004358` · P
+*concept · property* · Physical geography › Geology › Mineral
+
+Diaphaneity is a synonym for transparency in optics: transparency is the physical property of allowing light to pass through a material without appreciable scattering of light.
+
 ## Euhedral · `G003662` · P
 *concept · property* · Physical geography › Geology › Mineral
 
@@ -6216,7 +6357,7 @@ Links: composes Monzonite (G003874); is_type_of Mineral (G000481); is_type_of An
 
 Fluorite (fluorspar) is used directly or indirectly to manufacture products such as aluminum, gasoline, insulating foams, refrigerants, steel, and uranium fuel. Fluorite exhibits growth zoning caused by variations in its color and grain size. Fluorite forms as a late-crystallizing mineral in felsic igneous rocks, typically through hydrothermal activity.
 
-Links: is_type_of Mineral (G000481); occurs_in Felsic (G001645); occurs_in Pegmatite (G003174); occurs_in Limestone (G001048)
+Links: is_type_of Mineral (G000481); occurs_in Felsic (G001645); occurs_in Pegmatite (G003174); occurs_in Limestone (G001048); exemplified_by Halide mineral (G004350)
 
 ## Garnet · `G003718` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -6225,12 +6366,26 @@ Garnet is a widespread mineral found in several rock types, including metamorphi
 
 Links: is_type_of Mineral (G000481); occurs_in Metamorphic rock (G000680); occurs_in Igneous rock (G000532)
 
+## Gemstone · `G004361` · P
+*concept · material* · Physical geography › Geology › Mineral
+
+A gemstone is a piece of mineral crystal that, when cut or polished, is used to make jewelry or other adornments. Soft minerals are generally not used as gemstones because of their brittleness and lack of durability.
+
+Links: composes Mineral (G000481)
+
 ## Gypsum · `G004258` · P
 *concept · material* · Physical geography › Geology › Mineral
 
 Gypsum is a soft sulfate mineral composed of calcium sulfate dihydrate, with the formula CaSO4·2H2O, and it has a Mohs hardness of 2. It forms as an evaporite mineral and precipitates from lake and sea water, hot springs, volcanic vapors and sulfate solutions in veins, and giant crystals can form at very low supersaturation. It is widely mined and used as a fertilizer and as the main constituent of many forms of plaster, drywall and blackboard or sidewalk chalk. It also crystallizes as translucent selenite, while fine-grained white or lightly tinted gypsum known as alabaster has been used for sculpture by many cultures, including Ancient Egypt and Mesopotamia.
 
 Links: composes Gypsisol (G002934); is_type_of Mineral (G000481); occurs_in Lake (G000962); occurs_in Hot spring (G001419)
+
+## Halide mineral · `G004350` · P
+*concept · material* · Physical geography › Geology › Mineral
+
+Halide minerals are minerals with a dominant halide anion (F, Cl, Br and I). Many halide minerals are water-soluble and are often found in arid areas in crusts and other deposits. Some halide minerals, such as the fluorite group, are not water-soluble.
+
+Links: occurs_in Evaporite (G001333); occurs_in Desert (G000021); exemplified_by Fluorite (G004253)
 
 ## Lustre (mineralogy) · `G001881` · P
 *concept · property* · Physical geography › Geology › Mineral
@@ -6251,7 +6406,7 @@ Links: composes Amphibole (G001832); contributes_to Liming (soil) (G002123); occ
 
 Magnetite is an iron oxide mineral with the formula Fe2+Fe3+2O4 and is one of the main iron ores. It is ferrimagnetic, so it is attracted to a magnet and can become a permanent magnet itself, and apart from extremely rare native iron it is the most magnetic naturally occurring mineral on Earth. Naturally magnetized pieces called lodestone attract small pieces of iron, which is how ancient peoples first discovered magnetism. It is black or brownish-black with a metallic luster, has a Mohs hardness of 5–6 and a black streak, and small grains are very common in igneous and metamorphic rocks.
 
-Links: is_type_of Mineral (G000481); occurs_in Sand (G000022); occurs_in Igneous rock (G000532); occurs_in Sedimentary rock (G000681)
+Links: is_type_of Mineral (G000481); occurs_in Sand (G000022); occurs_in Igneous rock (G000532); occurs_in Sedimentary rock (G000681); exemplified_by Parting (G004357)
 
 ## Mineral chemistry · `NAV-lbl-mineral-chemistry` · P
 *heading* · Physical geography › Geology › Mineral
@@ -6277,6 +6432,11 @@ Muscovite, also known as common mica, isinglass or potash mica, is a hydrated ph
 
 Links: is_type_of Mineral (G000481); contrasts_with Biotite (G003525); occurs_in Granite (G000644); occurs_in Pegmatite (G003174); occurs_in Gneiss (G000646)
 
+## Native element mineral · `G004348` · P
+*concept · material* · Physical geography › Geology › Mineral
+
+Native element minerals are elements that occur in nature in uncombined form with a distinct mineral structure.
+
 ## Olivine · `G001827` · P
 *concept · material* · Physical geography › Geology › Mineral
 
@@ -6288,6 +6448,11 @@ Links: exemplifies Bowen's reaction series (G002713); is_type_of Mineral (G00048
 *concept · property* · Physical geography › Geology › Mineral
 
 Optical properties of minerals are physical properties used to identify minerals, and they include diaphaneity, color, luster and pleochroism.
+
+## Oxide mineral · `G004352` · P
+*concept · classification* · Physical geography › Geology › Mineral
+
+The oxide mineral class includes minerals in which the oxide anion is bonded to one or more metal alloys. Minerals with complex anion groups such as silicates, sulfates, carbonates and phosphates are classed separately from oxide minerals.
 
 ## Oxidizing agent · `G004284` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -6302,6 +6467,13 @@ Links: exemplifies Oxygen (G004285); depends_on Fuel cell (G003706)
 Oxygen is a chemical element with symbol O and atomic number 8, a highly reactive nonmetal of the chalcogen group and a potent oxidizing agent that readily forms oxides with most elements. At standard temperature and pressure two oxygen atoms bind covalently to form dioxygen (O2), a colorless, odorless gas that makes up about 20.95% of Earth's atmosphere by molar fraction, a share that has changed considerably over Earth's history. Oxygen is the most abundant element in Earth's crust, mostly as oxides such as water, carbon dioxide, iron oxides and silicates, and it is the third-most abundant element in the universe after hydrogen and helium. Its rarer allotrope ozone (O3) forms a protective layer in the lower stratosphere that absorbs UVB and UVC, but ozone at the surface is a corrosive air pollutant. Cells use oxygen in aerobic respiration to extract chemical energy from organic molecules.
 
 Links: depends_on Gasification (G002695); depends_on Sapropel (G002704); depends_on Banded iron formation (G003223); depends_on Fuel cell (G003706); exemplifies Oxidizing agent (G004284)
+
+## Parting · `G004357` · P
+*concept · property* · Physical geography › Geology › Mineral
+
+Parting in corundum was traditionally attributed to twinning, but a study identified boehmite in seams along the parting directions. Parting results from growth defects, whereas cleavage occurs because of inherent design weakness in the crystal structure. Parting breaks look very similar to cleavage, but their causes differ.
+
+Links: exemplified_by Corundum (G004233); exemplified_by Magnetite (G003840); exemplified_by Pyroxene (G003967)
 
 ## Phosphate · `G004199` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -6329,6 +6501,11 @@ Plagioclase is a series of tectosilicate minerals within the feldspar group, for
 
 Links: is_type_of Albite (G003446); is_type_of Feldspar (G001581); occurs_in Earth's crust (G000518); occurs_in Igneous rock (G000532); occurs_in Metamorphic rock (G000680)
 
+## Pleochroism · `G004359` · P
+*concept · phenomenon* · Physical geography › Geology › Mineral
+
+Pleochroism is an optical phenomenon in which a substance shows different colors when viewed at different angles relative to linearly polarized light. Pleochroism arises when light absorption at certain wavelengths varies with the angle between the light's polarization direction and a crystal's optical axis. Isometric minerals cannot exhibit pleochroism.
+
 ## Potassium · `G004292` · P
 *concept · material* · Physical geography › Geology › Mineral
 
@@ -6348,7 +6525,7 @@ Links: is_type_of Feldspar (G001581); is_type_of Mineral (G000481)
 
 Pyroxenes are a group of important rock-forming inosilicate minerals found in many igneous and metamorphic rocks, sharing a common structure of single chains of silica tetrahedra. Their general formula is XY(Si,Al)2O6, where X is mainly calcium, sodium, iron(II) or magnesium and Y is a smaller ion such as chromium, aluminium, magnesium or titanium; aluminium replaces silicon only to a limited extent in most pyroxenes. Pyroxenes that crystallize in the monoclinic system are called clinopyroxenes, and those in the orthorhombic system are called orthopyroxenes. They are major minerals in basalt, andesite and gabbro, and with olivine they make up most of Earth's upper mantle. The name means 'fire stranger' because they were found as crystals in volcanic glass and were wrongly thought to be impurities, although they are early-forming minerals that crystallized before the lava erupted.
 
-Links: is_type_of Mineral (G000481); occurs_in Metamorphic rock (G000680); composes Komatiite (G004265); composes Peridotite (G004287)
+Links: is_type_of Mineral (G000481); occurs_in Metamorphic rock (G000680); composes Komatiite (G004265); composes Peridotite (G004287); exemplified_by Parting (G004357)
 
 ## Rock-forming minerals · `NAV-lbl-rockmin` · P
 *heading* · Physical geography › Geology › Mineral
@@ -6394,6 +6571,30 @@ Links: is_type_of Mineral (G000481); occurs_in Metamorphic rock (G000680); depen
 Sodium is the sixth-most abundant element in the Earth's crust and exists in numerous minerals such as feldspars, sodalite, and halite. Sodium electrochemical gradients established by Na+/K+ ATPase activity drive the transport of ions, minerals, and sugars in both excitable and non-excitable cells. Sodium ions leached from Earth's minerals by water make sodium and chlorine the most common dissolved elements by weight in the oceans.
 
 Links: composes Earth's crust (G000518); composes Rock salt (G000778); composes Albite (G003446)
+
+## Specific gravity · `G004356` · P
+*concept · property* · Physical geography › Geology › Mineral
+
+Specific gravity (relative density) is the ratio of the density of a sample to the density of a reference substance at specified conditions. Specific gravity of a liquid can be determined with a pycnometer by weighing it empty, filled with water, and filled with the liquid.
+
+## Streak · `G004355` · P
+*concept · property* · Physical geography › Geology › Mineral
+
+A mineral's streak is the color of the powder it leaves when dragged across an unweathered surface. Streak is more consistent than apparent color, which can vary widely, so it is an important diagnostic tool in mineral identification. Dragging a specimen breaks it into randomly oriented microscopic crystals, so small impurities do not greatly affect light absorption and the streak stays consistent.
+
+## Sulfate mineral · `G004354` · P
+*concept · classification* · Physical geography › Geology › Mineral
+
+Sulfate minerals are a class of minerals defined by the sulfate ion within their structure. Sulfate minerals commonly form in primary evaporite environments, as gangue in hydrothermal veins, and as secondary minerals in the oxidizing zone of sulfide deposits.
+
+Links: is_type_of Mineral (G000481); occurs_in Evaporite (G001333)
+
+## Sulfide mineral · `G004349` · P
+*concept · classification* · Physical geography › Geology › Mineral
+
+Sulfide minerals are a class of minerals in which sulfide or disulfide is the major anion. Some sulfide minerals are economically important as metal ores. Sulfide minerals are inorganic compounds.
+
+Links: is_type_of Mineral (G000481)
 
 ## Talc · `G004316` · P
 *concept · material* · Physical geography › Geology › Mineral
@@ -6442,6 +6643,11 @@ Groups chemical elements, such as oxygen, silicon, and calcium.
 *heading* · Physical geography › Geology › Mineral › Mineral chemistry
 
 Groups compounds and ions, such as silica, phosphate, and cations.
+
+## Non-silicate mineral groups · `NAV-lbl-non-silicates` · P
+*heading* · Physical geography › Geology › Mineral › Mineral chemistry
+
+_No description yet._
 
 ## Mohs scale · `G004276` · P
 *concept · classification* · Physical geography › Geology › Mineral › Physical properties of minerals
@@ -9369,6 +9575,11 @@ Groundwater sapping is a geomorphic erosion process that makes channels migrate 
 
 Links: depends_on Lavaka (G002914); drives Valley (G001045); drives Water (G004194); is_type_of Erosion (G000035)
 
+## Gully erosion · `G004375` · P
+*concept · process* · Physical geography › Geomorphology › Erosion
+
+Gully erosion is a major environmental problem that threatens sustainable development. The amount and intensity of rainfall and the surface runoff generated influence the development of gully erosion.
+
 ## Lavaka · `G002914` · P
 *concept · landform* · Physical geography › Geomorphology › Erosion
 
@@ -9390,12 +9601,24 @@ Sheet erosion, or sheet wash, is the even erosion of substrate along a wide area
 
 Links: is_type_of Erosion (G000035); occurs_in Floodplain (G000689)
 
+## Splash erosion · `G004374` · P
+*concept · process* · Physical geography › Geomorphology › Erosion
+
+Splash erosion is one of four main types of rainfall- and runoff-driven soil erosion, and it is the first and least severe stage. Splash erosion occurs when a falling raindrop strikes the soil, creating a small crater and ejecting soil particles. Ejected soil particles from splash erosion can travel up to about 0.6 m vertically and 1.5 m horizontally on level ground.
+
+Links: is_type_of Soil erosion (G000852); drives Rain (G001285)
+
 ## Stream erosion · `G000626`
 *concept · process* · Physical geography › Geomorphology › Erosion
 
 Stream erosion is the process where the current of a stream causes the collapse of its banks. Planting vegetation is a method used to prevent bank failure caused by this process.
 
 Links: modulates Discharge (G000404); contributes_to Surface runoff (G000567); contributes_to Landslide (G000332); contrasts_with Mass movement (G000866); contributes_to Stream load (G002023)
+
+## Water erosion · `G004373` · P
+*concept · process* · Physical geography › Geomorphology › Erosion
+
+Rainfall and the surface runoff it produces cause four main types of soil erosion by water: splash, sheet, rill and gully erosion. Runoff occurs when soil is saturated or rainfall exceeds infiltration, and runoff with enough flow energy transports loosened sediment down the slope.
 
 ## Headward erosion · `G000657`
 *concept · process* · Physical geography › Geomorphology › Erosion › Stream erosion
@@ -11962,7 +12185,7 @@ Links: is_type_of Water (G004194); contributes_to Volcanic eruption (G000725)
 
 A lake is a relatively large and fixed body of water on or near the Earth's surface, localized in a basin or interconnected basins surrounded by dry land. Most lakes are fed by springs, precipitation and surface runoff and are fed and drained by creeks and rivers, although some are endorheic without outflow and volcanic lakes have no inflow streams. Natural lakes are generally found in mountainous areas, dormant volcanic craters, rift zones and areas with ongoing glaciation, and also in depressed landforms or along the courses of mature rivers. Lakes are part of the water cycle and are typically larger and deeper than ponds, and distinct from lagoons, which are generally shallow tidal pools dammed by sandbars or other material at coasts.
 
-Links: contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258)
+Links: is_type_of Water resources (G001854); contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258)
 
 ## Lake stratification · `G001667` · P
 *concept · phenomenon* · Physical geography › Hydrology
@@ -12150,7 +12373,7 @@ Links: contributes_to Water scarcity (G000871); depends_on Irrigation (G000816)
 
 Reservoirs are artificial lakes held behind a dam, usually built to store fresh water and often also used for hydroelectric power generation. Hydroelectric reservoirs worldwide cover an estimated 600,000 km², according to 1996 data.
 
-Links: depends_on Hydroelectric power (G000823); depends_on Irrigation (G000816); modulates Columbia River (G004227)
+Links: depends_on Hydroelectric power (G000823); depends_on Irrigation (G000816); is_type_of Water resources (G001854); modulates Columbia River (G004227)
 
 ## Reverse osmosis · `G004299` · P
 *concept · process* · Physical geography › Hydrology
@@ -12357,7 +12580,7 @@ Links: measures Chemical oxygen demand (G000578); part_of Secondary treatment (G
 
 Water conservation makes it possible to avoid water scarcity. Rapid population growth in hot, dry inland areas can offset the per-capita water savings achieved by urban conservation campaigns. Some policies confuse supply-oriented and demand-oriented strategies, or conserve water at the expense of other scarce resources.
 
-Links: contributes_to Water scarcity (G000871); drives Population growth (G000847); exemplifies Micro-irrigation (G002552)
+Links: contributes_to Water scarcity (G000871); drives Population growth (G000847); exemplifies Micro-irrigation (G002552); associated_with Soil conservation (G001139)
 
 ## Water demand management · `G001787` · P
 *concept · concept* · Physical geography › Hydrology
@@ -12404,7 +12627,7 @@ Groups water quality topics on physical and chemical properties of water.
 
 Water resources are natural resources of water that are potentially useful for humans. Pressures on water resources are increasing mainly because of human activity, and climate change aggravates them. Surface water is replenished naturally by precipitation and lost through processes such as discharge, evaporation and evapotranspiration.
 
-Links: depends_on Water insecurity (G000998); measures Hydrometry (G003213); includes Groundwater (G000563); contributes_to Climate change (G000052)
+Links: depends_on Water insecurity (G000998); measures Hydrometry (G003213); is_type_of Surface water (G001610); is_type_of River (G001025); is_type_of Lake (G000962)
 
 ## Water resources supply · `NAV-fill-resource-planning-and-supply` · P
 *heading* · Physical geography › Hydrology
@@ -12416,7 +12639,7 @@ Terms for planning and supplying natural resources. No member concepts are curre
 
 Water scarcity is the lack of local or economically viably transportable fresh water sources to meet the standard water demand in a region, and it comes in two types, physical and economic. Physical water scarcity means there is not enough water to meet all demands, including the water that ecosystems need to function, whereas economic water scarcity results from a lack of investment in infrastructure or technology to draw usable water from rivers, aquifers and other sources, and from weak human capacity to meet demand. Scarcity arises from a mismatch between when and where people need water and when and where it is available, because enough freshwater exists on a global scale; population growth, changing diets and living conditions, irrigated agriculture, climate change, deforestation, pollution and wasteful use can all contribute. Desert-climate regions such as Central Asia, West Asia, North Africa and most of Australia often face physical scarcity, while many people in sub-Saharan Africa live with economic scarcity.
 
-Links: contributes_to Water conservation (G001151); contributes_to Reclaimed water (G002105); contributes_to Water insecurity (G000998); contributes_to Climate change (G000052); contributes_to Water pollution (G000790)
+Links: contributes_to Water conservation (G001151); contributes_to Reclaimed water (G002105); contributes_to Water insecurity (G000998); associated_with Water resources (G001854); contributes_to Climate change (G000052)
 
 ## Water security · `G000838` · P
 *concept · concept* · Physical geography › Hydrology
@@ -12449,7 +12672,7 @@ Links: associated_with Groundwater (G000563); depends_on Irrigation (G000816); d
 
 A wetland is a distinct semi-aquatic ecosystem whose groundcovers are flooded or saturated with water, either permanently or only seasonally. Flooding causes oxygen-poor (anoxic) processes, especially in the soils, and wetland vegetation differs from other ecosystems because its roots are adapted to waterlogged, oxygen-poor soils. Wetlands exist on every continent except Antarctica, and their water may be fresh, brackish or salt. They are considered among the most biologically diverse ecosystems, hosting many aquatic and semi-aquatic plants and animals, and plants often improve water quality by removing excess nutrients such as nitrates and phosphorus. Wetlands form a transitional zone between waterbodies and dry lands, and are classified by dominant plants (marshes, swamps, mangrove forests) or by water source (tidal wetlands, estuaries, floodplains, bogs and vernal ponds).
 
-Links: includes Bog (G001236); includes Fen (G002213); includes Mallín (G003018); includes Bayhead (G003496); drives Hydrology (G000030)
+Links: includes Bog (G001236); includes Fen (G002213); includes Mallín (G003018); includes Bayhead (G003496); is_type_of Water resources (G001854)
 
 ## Wetland classification · `G003110` · P
 *concept · classification* · Physical geography › Hydrology
@@ -12477,7 +12700,7 @@ Links: exemplifies Irrigation (G000816); overlaps Acequia (G003434); exemplifies
 
 The water cycle is a biogeochemical cycle involving the continuous change in form of water on, above, and below the surface of the Earth across different reservoirs. Water moves between reservoirs such as rivers, oceans, and the atmosphere through processes including evaporation, transpiration, condensation, precipitation, sublimation, infiltration, surface runoff, and subsurface flow. The cycle is driven by energy exchanges in the form of heat transfers between different phases, where water transitions between liquid, solid, and vapor.
 
-Links: drives Solar radiation (G000772); part_of Sublimation (G001416); exemplifies System (G000071); part_of Lake (G000962); includes Biogeochemical cycle (G001079)
+Links: drives Solar radiation (G000772); part_of Sublimation (G001416); contributes_to Water resources (G001854); includes Groundwater (G000563); exemplifies System (G000071)
 
 ## Armor (hydrology) · `G003473` · P
 *concept · deposit* · Physical geography › Hydrology › Catchment hydrology
@@ -13147,7 +13370,7 @@ Links: maps Groundwater flow (G002028); maps Hydrogeology (G001187); maps Ground
 
 Groundwater depletion is the withdrawal of groundwater faster than the aquifer's equilibrium yield allows. The primary cause of groundwater depletion is excessive pumping of groundwater from aquifers. Excessive withdrawal of groundwater can cause land subsidence, especially where fine-grained sediments are involved.
 
-Links: occurs_in Aquifer (G000720); contributes_to Water table (G000583)
+Links: associated_with Water resources (G001854); occurs_in Aquifer (G000720); contributes_to Water table (G000583)
 
 ## Groundwater discharge · `G003046` · P
 *concept · process* · Physical geography › Hydrology › Hydrogeology
@@ -15668,7 +15891,7 @@ Links: contrasts_with Convective rainfall (G000514); contributes_to Rain shadow 
 
 Rain is a form of atmospheric precipitation made of water droplets that have condensed from atmospheric water vapor and fall by gravity, and it is described as drizzle, shower, cloudburst or downpour depending on intensity. The major cause of rain is moisture moving along weather fronts, and precipitation falls from convective clouds such as cumulonimbus when enough moisture and upward motion are present. In mountainous areas, upslope flow on windward sides forces moist air to condense and fall as rain, while the leeward side can have desert climates because downslope flow heats and dries the air. Rain is a major component of the water cycle and deposits most of Earth's fresh water, supplying hydroelectric power plants, crop irrigation and conditions for many ecosystems.
 
-Links: part_of water cycle (G000339); contributes_to weather front (G000335); occurs_in Windward side (G000418); composes Water (G004194)
+Links: part_of water cycle (G000339); contributes_to weather front (G000335); occurs_in Windward side (G000418); composes Water (G004194); drives Splash erosion (G004374)
 
 ## Rainfall mechanisms · `NAV-fill-rainfall-mechanisms` · P
 *heading* · Physical geography › Meteorology › Weather › Precipitation
@@ -16607,7 +16830,7 @@ Links: contrasts_with Continental shelf (G001011); includes Ocean (G001128); par
 
 Overfishing is the removal of aquatic animals, primarily fish, from a body of water at a rate greater than the species can replenish its population naturally, so the species becomes increasingly underpopulated in that area. It can occur in water bodies of any size, from ponds and rivers to seas and oceans, and can result in resource depletion, reduced biological growth rates and low biomass levels. Sustained overfishing, especially industrial-scale commercial fishing, can lead to critical depensation, where the population can no longer sustain itself, resulting in extirpation or extinction, and overfishing of sharks has disrupted entire marine ecosystems. It harms biodiversity and ecosystem functioning and reduces fish production, which leads to negative social and economic consequences; recovery depends on the fishery's carrying capacity and ecological conditions, and species composition changes can cause an ecosystem shift.
 
-Links: contributes_to Resources (G000050); contributes_to Sustainable fishery (G002483)
+Links: contributes_to Sustainable fishery (G002483); is_type_of Resource depletion (G004364)
 
 ## Oxygen minimum zone · `G002489` · P
 *concept · region* · Physical geography › Oceanography
@@ -17926,6 +18149,13 @@ Soil morphology is the branch of soil science that technically describes soil, e
 
 Links: studied_by Soil horizon (G001066)
 
+## Soil organic carbon · `G004376` · P
+*concept · material* · Physical geography › Soil geography › Soil
+
+Soil organic carbon is present as soil organic matter, including relatively available fresh plant remains and relatively inert humus and charcoal. Losses of soil organic carbon from cultivated soils are large, which creates a potential to store carbon again through land-use practices. Photosynthesis, respiration, and decomposition are the main drivers that balance the total amount of carbon stored on land, including soil organic carbon.
+
+Links: composes Soil organic matter (G001385); composes Humus (G001181)
+
 ## Soil organic matter · `G001385` · P
 *concept · material* · Physical geography › Soil geography › Soil
 
@@ -18049,6 +18279,11 @@ Links: contributes_to Soil erosion (G000852); contributes_to River morphology (G
 
 Soil erosion processes, the factors that influence them, and methods of soil conservation and control.
 
+## Keyline design · `G004377` · P
+*concept · technique* · Physical geography › Soil geography › Soil degradation
+
+Keyline design is a system of principles and techniques for developing rural and urban landscapes to optimize use of their water resources.
+
 ## Permanent vegetative cover · `G003060` · P
 *concept · concept* · Physical geography › Soil geography › Soil degradation
 
@@ -18059,7 +18294,7 @@ Permanent vegetative cover consists of trees, perennial bunchgrasses and grassla
 
 Soil conservation is a set of practices and techniques that keeps soils healthy. Among soil erosion risk factors, the cover-management factor is the one that policy makers and farmers can most readily influence to reduce soil loss. According to the United Nations, the primary threats to soil conservation are climate change and traditional farming practices.
 
-Links: contributes_to Intercropping (G001165); contrasts_with Soil erosion (G000852)
+Links: contributes_to Intercropping (G001165); contrasts_with Soil erosion (G000852); associated_with Water conservation (G001151)
 
 ## Soil erosion · `G000852` · P
 *concept · process* · Physical geography › Soil geography › Soil degradation

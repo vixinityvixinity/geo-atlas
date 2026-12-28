@@ -1868,7 +1868,10 @@
       "G000597",
       "G001817",
       "G001845",
-      "G003360"
+      "G003360",
+      "G004329",
+      "G004330",
+      "G004331"
     ],
     "scope_note": "Terms on the geology of coal, including its formation, rank, and types such as lignite and bituminous coal.",
     "scope_note_status": "model_drafted_provisional"
@@ -3610,7 +3613,9 @@
       "G001473",
       "G001956",
       "G002893",
-      "G003653"
+      "G003653",
+      "G004342",
+      "G004343"
     ],
     "scope_note": "Concepts on energy markets, producer organisations, energy transitions, and measures of energy use relative to economic activity.",
     "scope_note_status": "model_drafted_provisional"
@@ -3724,7 +3729,8 @@
       "G000940",
       "G000948",
       "G000969",
-      "G001126"
+      "G001126",
+      "G004372"
     ],
     "scope_note": "Concepts on the biological capacity of the environment, ecological overshoot, conservation, and human–environment interaction.",
     "scope_note_status": "model_drafted_provisional"
@@ -3844,7 +3850,8 @@
       "G001998",
       "G002057",
       "G003060",
-      "G003411"
+      "G003411",
+      "G004377"
     ],
     "scope_note": "Soil erosion processes, the factors that influence them, and methods of soil conservation and control.",
     "scope_note_status": "model_drafted_provisional"
@@ -3984,7 +3991,8 @@
       "G001489",
       "G002117",
       "G002203",
-      "G002446"
+      "G002446",
+      "G004379"
     ],
     "scope_note": "Ecological relationships within farming systems, including agroecosystems, pest control, and agricultural biodiversity.",
     "scope_note_status": "model_drafted_provisional"
@@ -5580,7 +5588,9 @@
       "G000730",
       "G001291",
       "G002687",
-      "G003481"
+      "G003481",
+      "G004332",
+      "G004333"
     ],
     "scope_note": "Hydrocarbon resources, including crude oil, natural gas, kerogen, and associated petroleum gas.",
     "scope_note_status": "model_drafted_provisional"
@@ -6370,7 +6380,8 @@
     "members": [
       "G002050",
       "G002191",
-      "G002517"
+      "G002517",
+      "G004378"
     ],
     "scope_note": "Groups practices for managing land use, including rangeland management, tillage, and strip farming.",
     "scope_note_status": "model_drafted_provisional"
@@ -8188,7 +8199,10 @@
       "G000981",
       "G002870",
       "G003570",
-      "G004017"
+      "G004017",
+      "G004334",
+      "G004335",
+      "G004336"
     ],
     "scope_note": "Scope note: fossil fuel resources and the geological features linked to their formation, occurrence and extraction, such as source rocks and seeps.",
     "scope_note_status": "model_drafted_provisional"
@@ -8226,7 +8240,13 @@
       "G000345",
       "G000498",
       "G001881",
-      "G004058"
+      "G004058",
+      "G004355",
+      "G004356",
+      "G004357",
+      "G004358",
+      "G004359",
+      "G004360"
     ],
     "scope_note": "Scope note: physical and optical properties used to identify minerals, such as lustre and tenacity.",
     "scope_note_status": "model_drafted_provisional"
@@ -9566,7 +9586,8 @@
       "G000929",
       "G000958",
       "G003722",
-      "G003778"
+      "G003778",
+      "G004341"
     ],
     "scope_note": "Terms for methods and concepts of extracting natural resources, such as mining, hydraulic fracturing, and geobotanical prospecting.",
     "scope_note_status": "model_drafted_provisional"
@@ -10808,7 +10829,8 @@
       "G002022",
       "G002823",
       "G002882",
-      "G003313"
+      "G003313",
+      "G004376"
     ],
     "scope_note": "Forms and components of organic carbon in soil, including humus, soil organic matter, humic substances, and the C:N ratio.",
     "scope_note_status": "model_drafted_provisional"
@@ -11489,7 +11511,10 @@
       "G002036",
       "G002162",
       "G002914",
-      "G003128"
+      "G003128",
+      "G004373",
+      "G004374",
+      "G004375"
     ],
     "scope_note": "Forms and processes of erosion caused by surface water, such as sheet erosion, rills, and groundwater sapping.",
     "scope_note_status": "model_drafted_provisional"
@@ -14316,7 +14341,8 @@
       "G004237",
       "G004253",
       "G004258",
-      "G004317"
+      "G004317",
+      "G004361"
     ],
     "origin": "label_fill_ingestion",
     "status": "provisional",
@@ -14461,5 +14487,59 @@
     "label_th_status": "missing",
     "scope_note": "Groups invertebrate and plant groups, such as insects, trilobites, trees, and flowering plants.",
     "scope_note_status": "model_drafted_provisional"
+  },
+  {
+    "id": "NAV-lbl-unconventional",
+    "label": {
+      "en": "Unconventional resources",
+      "th": null
+    },
+    "parent": "NAV-fill-petroleum-systems",
+    "members": [
+      "G004337",
+      "G004338",
+      "G004339",
+      "G004340"
+    ],
+    "origin": "resource_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-mineral-resources",
+    "label": {
+      "en": "Mineral resource types",
+      "th": null
+    },
+    "parent": "NAV-N-6c08c54cad",
+    "members": [
+      "G004344",
+      "G004345",
+      "G004346",
+      "G004347"
+    ],
+    "origin": "resource_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-non-silicates",
+    "label": {
+      "en": "Non-silicate mineral groups",
+      "th": null
+    },
+    "parent": "NAV-lbl-mineral-chemistry",
+    "members": [
+      "G004348",
+      "G004349",
+      "G004350",
+      "G004351",
+      "G004352",
+      "G004353",
+      "G004354"
+    ],
+    "origin": "resource_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
   }
 ]

@@ -27,6 +27,7 @@ OUT = ATLAS / "ingestion" / "label-fill-ingest"
 LEVEL = "single-model"
 ORIGIN = "label_fill_provisional_01"
 BATCH = "label-concepts-01"
+TAX_ORIGIN = "label_fill_ingestion"
 REVIEWER = "label-fill producer check (Haiku on every claim, Sonnet on 25), not independent"
 sys.path.insert(0, str(ROOT / "08_Tools/verification"))
 from tgeo_tools.core_checks import normalize_label  # noqa: E402
@@ -326,7 +327,7 @@ def build():
             raise SystemExit(f"heading label {label} already used")
         hid = newh[key]
         headings[hid] = {"id": hid, "label": {"en": label, "th": None}, "parent": resolve(parent, newh), "members": [],
-                         "origin": "label_fill_ingestion", "status": "provisional", "label_th_status": "missing"}
+                         "origin": TAX_ORIGIN, "status": "provisional", "label_th_status": "missing"}
     def concept_home(x):
         while x in headings:
             x = headings[x]["parent"]
@@ -335,7 +336,7 @@ def build():
     for ref, c in new.items():
         target = resolve(PLACE[c["final"]], newh)
         cid = ids[ref]
-        nav.append({"parent": concept_home(target), "child": cid, "origin": "label_fill_ingestion"})
+        nav.append({"parent": concept_home(target), "child": cid, "origin": TAX_ORIGIN})
         if target in headings:
             headings[target]["members"].append(cid)
     core["headings"] = list(headings.values())
@@ -345,9 +346,8 @@ def build():
         if h["id"] in newh.values() and len(h["members"]) + sum(x["parent"] == h["id"] for x in headings.values()) < 2:
             raise SystemExit(f"{h['label']['en']} has fewer than two children")
     # Pacific plate joins the new Major plates heading (its navigation parent, Lithospheric plate, is unchanged)
-    pac = one(labels, "Pacific plate", "concept")
-    mp = headings[newh["major_plates"]]
-    mp["members"].insert(0, pac)
+    if "major_plates" in newh:
+        headings[newh["major_plates"]]["members"].insert(0, one(labels, "Pacific plate", "concept"))
 
     primary = {m["concept_id"]: m["category_id"] for m in core["memberships"] if m["role"] == "primary"}
     clusters = {x["concept_id"]: x["cluster_id"] for x in core["spatial_memberships"]}
@@ -359,7 +359,7 @@ def build():
         return table[x]
     for ref in new:
         c = ids[ref]
-        core["memberships"].append({"concept_id": c, "category_id": anchor(c, primary), "role": "primary", "origin": "label_fill_ingestion"})
+        core["memberships"].append({"concept_id": c, "category_id": anchor(c, primary), "role": "primary", "origin": TAX_ORIGIN})
         core["spatial_memberships"].append({"concept_id": c, "cluster_id": anchor(c, clusters), "placement": "provisional"})
 
     # --- the 10-children rule: members plus sub-headings of a heading, direct children plus headings of a concept

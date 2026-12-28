@@ -173,7 +173,7 @@ async function run(browser, { name, mobile }) {
     assert.ok(mid.x < b.x, name + ': inertia does not carry the map on');
     await touch(cdp, 'touchStart', [[cx, cy]]);                    // grabbing interrupts the motion
     assert.equal(await page.evaluate(() => __atlas.world.state.inertia), null, name + ': touch does not stop inertia');
-    await touch(cdp, 'touchEnd', []);
+    await touch(cdp, 'touchCancel', []);                           // not a tap: whatever stopped under the finger stays unselected
     await idle(page);
 
     const mapBox = await page.locator('#map').boundingBox(), px = mapBox.x + mapBox.width / 2;
