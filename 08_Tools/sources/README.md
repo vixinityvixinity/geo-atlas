@@ -17,10 +17,13 @@ fixed random order), then `sources-all` (resumes; caps are per run, at most $10)
 
 ## Free glossary matching
 
-`match_glossaries.py` matches the same concepts against a downloaded glossary (no AI, no network). So far it reads the
-CC BY 4.0 glossary of Physical Geology (2nd edition). Candidates go to `03_Atlas_Core/proposals/sources-02/`. A name
-match can be the wrong sense of a term, and provisional search synonyms are not used.
+`match_glossaries.py` matches the same concepts against downloaded open glossaries (no AI, no paid calls).
+Candidates and the report go to `03_Atlas_Core/proposals/sources-02/`. A name match can be the wrong sense of a term,
+and provisional search synonyms are not used. Definitions are stored only for glossaries we may quote.
 
-    pdftotext Physical-Geology-2nd-Edition.pdf pg.txt
-    python -B 08_Tools/sources/match_glossaries.py pg.txt
+    python -B 08_Tools/sources/match_glossaries.py fetch DIR            # robots.txt respected
+    pdftotext Physical-Geology-2nd-Edition.pdf pg.txt                  # CC BY 4.0, not downloaded by the script
+    python -B 08_Tools/sources/match_glossaries.py match DIR pg.txt
     python -B 08_Tools/sources/test_match_glossaries.py
+
+IPCC, IUCr and opentextbc.ca refused automated requests, so they are not included.

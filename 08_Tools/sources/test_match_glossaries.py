@@ -13,3 +13,10 @@ items = [{"concept": "G1"}, {"concept": "G2"}]
 assert [r["concept"] for r in M.match(items, concepts, entries)] == ["G1", "G2"]
 assert [r["concept"] for r in M.match(items, concepts, entries, {("G2", "aa")})] == ["G1"]
 print("ok")
+
+assert M.nws("<dt><b>Ablation</b></dt><dd>Depletion of snow and ice by melting.</dd>") == \
+    [("Ablation", "Depletion of snow and ice by melting")]
+assert [t for t, _ in M.blm("Scree – loose stones on a slope. Source: x\nBadlands – dissected ground here. Source: https://en.wikipedia.org/x\n")] == ["Scree"]
+found = [(("S", "lic", False, None, {"f": "https://example.org"}), entries)]
+assert "definitions" not in M.combine(found, items, concepts, set())[0]
+print("ok")
