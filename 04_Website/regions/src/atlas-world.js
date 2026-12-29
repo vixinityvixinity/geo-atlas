@@ -165,12 +165,14 @@
       for (let i = 0; i < S.N; i++) if (nodes[i].depth === 1) { const b = nodes[i].branch; if (!kids.has(b)) kids.set(b, []); kids.get(b).push(i); }
       S.subCol = new Map();
       for (const [b, ids] of kids) ids.forEach((v, k) => S.subCol.set(v, shade(S.colors[b] || '#888888', k, ids.length)));
-      S.nodeInk = []; const inks = new Map();
+      S.nodeInk = []; const inks = new Map(), blends = new Map();
+      // Thousands of names share a few colour mixes; blend each pair once.
+      const mixed = (a, b, t) => { const k = a + b + t; let v = blends.get(k); if (!v) blends.set(k, v = blend(a, b, t)); return v; };
       for (let i = 0; i < S.N; i++) {
         const n = S.model.nodes[i]; let col = S.subCol.get(top[i]) || S.colors[n.branch] || '#888888';
         let ik = inks.get(col); if (!ik) inks.set(col, ik = blend(col, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58)); S.nodeInk[i] = ik;
         if (n.status === 'synthetic') col = blend(col, S.dark ? '#7f9199' : '#8b979c', 0.55);
-        else if (n.mix) for (const [b, w] of n.mix) col = blend(col, S.colors[b], 0.34 * w);
+        else if (n.mix) for (const [b, w] of n.mix) col = mixed(col, S.colors[b], 0.34 * w);
         S.tint[i] = col;
         if (S.gpu) continue;
         const key = col + '|' + (n.status === 'proposed' ? 1 : 0); let m = map.get(key);
