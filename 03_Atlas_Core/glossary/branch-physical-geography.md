@@ -10445,7 +10445,7 @@ Links: occurs_in Floodplain (G000689); observed_using Remote sensing (G000057); 
 
 A reef is a ridge of material at or near the surface of the ocean, and there are natural and artificial reefs. Rocky reefs are submerged rock outcrops that provide refuges for juvenile and smaller fish and surface area for algae and invertebrates to colonize. During the end-Permian mass extinction, reef-building metazoans suffered a major extinction that caused a severe drop in reef skeletal carbonate production.
 
-Links: occurs_in Ocean (G001128); contributes_to Erosion (G000035); occurs_in Recreational diving tourism (G003974)
+Links: occurs_in Ocean (G001128); contributes_to Erosion (G000035)
 
 ## Relative sea level · `G002062` · P
 *concept · phenomenon* · Physical geography › Geomorphology › Hydrogeomorphology
@@ -12185,7 +12185,7 @@ Links: is_type_of Water (G004194); contributes_to Volcanic eruption (G000725)
 
 A lake is a relatively large and fixed body of water on or near the Earth's surface, localized in a basin or interconnected basins surrounded by dry land. Most lakes are fed by springs, precipitation and surface runoff and are fed and drained by creeks and rivers, although some are endorheic without outflow and volcanic lakes have no inflow streams. Natural lakes are generally found in mountainous areas, dormant volcanic craters, rift zones and areas with ongoing glaciation, and also in depressed landforms or along the courses of mature rivers. Lakes are part of the water cycle and are typically larger and deeper than ponds, and distinct from lagoons, which are generally shallow tidal pools dammed by sandbars or other material at coasts.
 
-Links: is_type_of Water resources (G001854); contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258)
+Links: is_type_of Water resources (G001854); contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258); occurs_in Coastal and marine tourism (G004398)
 
 ## Lake stratification · `G001667` · P
 *concept · phenomenon* · Physical geography › Hydrology

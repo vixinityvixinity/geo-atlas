@@ -22001,17 +22001,18 @@
  {
   "id": "G004398",
   "name": "Coastal and marine tourism",
-  "name_th": null,
+  "name_th": "การท่องเที่ยวชายฝั่งและทางทะเล",
   "kind": "concept",
   "type": "phenomenon",
   "branch": "Human geography",
   "path": "Human geography › Tourism geography",
-  "description": "Maritime tourism is tourism that is largely water-based rather than land-based. Coastal tourism is a major component of total tourism, and in many places the predominant one.",
+  "description": "Coastal tourism is land-based tourism such as swimming, surfing and sunbathing that takes place on the shore of a sea, lake or river. Maritime tourism is sea-based activity such as cruising, yachting and boating, including its land-based services and infrastructure.",
   "description_source": "findings",
   "provisional": true,
   "key_links": [
    "is_type_of Tourism (G004380)",
-   "occurs_in Beach (G000860)"
+   "occurs_in Lake (G000962)",
+   "occurs_in River (G001025)"
   ]
  },
  {
@@ -22142,7 +22143,7 @@
   "type": "phenomenon",
   "branch": "Human geography",
   "path": "Human geography › Tourism geography",
-  "description": "Tourism generally has a positive effect on the economy of its destination, because tourist purchases and use of hotels and transport add to economic activity. Direct economic effects arise from travelers' spending on goods and services at or near the destination.",
+  "description": "Direct economic effects arise from travelers' spending on goods and services at or near the destination. Indirect economic effects appear as higher demand for intermediate goods and services, which spreads economic activity to industries outside tourism.",
   "description_source": "findings",
   "provisional": true,
   "key_links": [
@@ -22462,7 +22463,7 @@
   "type": "model",
   "branch": "Human geography",
   "path": "Human geography › Tourism geography",
-  "description": "Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector. The traveller-generating region is the market for tourism and provides the push that motivates travel. The tourist destination pull energises the whole tourism system and creates travel demand in the generating region.",
+  "description": "Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector. Leiper outlines three geographical elements: the traveller-generating region, the tourist destination region, and the transit route region. The model allows the location of tourism industry sectors within the geographical elements of the system.",
   "description_source": "findings",
   "provisional": true,
   "key_links": [
@@ -22643,7 +22644,6 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
-   "occurs_in Reef (G001426)",
    "occurs_in Cave (G001228)"
   ]
  },
@@ -22689,7 +22689,7 @@
   "type": "concept",
   "branch": "Human geography",
   "path": "Human geography › Tourism geography",
-  "description": "Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept. The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts.",
+  "description": "The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts. Responsible tourism covers economic and social interactions as well as interactions with the physical environment.",
   "description_source": "findings",
   "provisional": true,
   "key_links": [
@@ -22993,7 +22993,7 @@
   "type": "concept",
   "branch": "Human geography",
   "path": "Human geography › Tourism geography",
-  "description": "The World Tourism Organization defines tourists as people staying outside their usual environment for not more than one consecutive year for leisure, business and other purposes.",
+  "description": "A tourist is a visitor whose trip includes an overnight stay; a visitor making a same-day trip is classified as an excursionist.",
   "description_source": "findings",
   "provisional": true,
   "key_links": [
@@ -23016,7 +23016,7 @@
    "exemplified_by Desert (G000021)",
    "includes Tourist destination (G004383)",
    "exemplified_by Beach (G000860)",
-   "exemplified_by Island (G001225)"
+   "exemplified_by National park (G001568)"
   ]
  },
  {
@@ -55610,8 +55610,7 @@
   "provisional": true,
   "key_links": [
    "occurs_in Ocean (G001128)",
-   "contributes_to Erosion (G000035)",
-   "occurs_in Recreational diving tourism (G003974)"
+   "contributes_to Erosion (G000035)"
   ]
  },
  {
@@ -59799,7 +59798,8 @@
    "is_type_of Water resources (G001854)",
    "contributes_to Carbon cycle (G000398)",
    "part_of water cycle (G000339)",
-   "occurs_in Gypsum (G004258)"
+   "occurs_in Gypsum (G004258)",
+   "occurs_in Coastal and marine tourism (G004398)"
   ]
  },
  {

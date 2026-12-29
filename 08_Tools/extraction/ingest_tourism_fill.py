@@ -32,7 +32,7 @@ HEADINGS = {"tourism_impacts": ("Tourism impacts", "H:Tourism sustainability and
 # Which of a concept's claims form its description: positions among the claims kept for it.
 DESCRIBE = {
     "Tourism": [0, 1], "Tourist": [0], "Excursionist": [0, 1], "Tourist destination": [0],
-    "Leiper's tourism system": [1, 2, 3], "Tourist flow": [0, 1], "Tourism motivation": [0, 1],
+    "Leiper's tourism system": [0, 1, 3], "Tourist flow": [0, 1], "Tourism motivation": [0, 1],
     "Economic impacts of tourism": [0, 1], "Environmental impacts of tourism": [0, 1, 3],
     "Sociocultural impacts of tourism": [1, 2, 3], "Recreation": [0, 1], "Responsible tourism": [0, 1],
     "Community-based tourism": [0, 1], "Doxey's Irridex": [1, 2], "Limits of Acceptable Change": [0, 1],
@@ -46,7 +46,7 @@ DESCRIBE = {
 SKIP_LINKS = {"Sustainable tourism --part_of", "Recreation --depends_on", "Backpacker --occurs_in",
               "Volcano tourism --includes"}
 # Claims left out on review (end of the provisional id): about another term, or wrong as worded.
-SKIP_CLAIMS = ("7b9536", "4caa97", "a34d3f", "95a898")
+SKIP_CLAIMS = ("a34d3f", "95a898")
 
 REMOVE_ALIASES = {"Domestic tourism": ["Internal tourism", "resident tourism", "residential tourism"],
                   "Sustainable tourism": ["Responsible tourism", "influential tourism"],

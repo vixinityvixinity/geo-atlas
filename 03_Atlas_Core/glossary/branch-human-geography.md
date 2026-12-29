@@ -5448,9 +5448,9 @@ Links: is_type_of Glamping (G003731); occurs_in Open space (G000424); occurs_in 
 ## Coastal and marine tourism · `G004398` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Maritime tourism is tourism that is largely water-based rather than land-based. Coastal tourism is a major component of total tourism, and in many places the predominant one.
+Coastal tourism is land-based tourism such as swimming, surfing and sunbathing that takes place on the shore of a sea, lake or river. Maritime tourism is sea-based activity such as cruising, yachting and boating, including its land-based services and infrastructure.
 
-Links: is_type_of Tourism (G004380); occurs_in Beach (G000860)
+Links: is_type_of Tourism (G004380); occurs_in Lake (G000962); occurs_in River (G001025)
 
 ## Community-based tourism · `G004392` · P
 *concept · classification* · Human geography › Tourism geography
@@ -5507,7 +5507,7 @@ Host attitudes toward tourism are classified into four stages in the Irridex mod
 ## Economic impacts of tourism · `G004387` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Tourism generally has a positive effect on the economy of its destination, because tourist purchases and use of hotels and transport add to economic activity. Direct economic effects arise from travelers' spending on goods and services at or near the destination.
+Direct economic effects arise from travelers' spending on goods and services at or near the destination. Indirect economic effects appear as higher demand for intermediate goods and services, which spreads economic activity to industries outside tourism.
 
 Links: contributes_to Tourism (G004380)
 
@@ -5640,7 +5640,7 @@ Kosher tourism is tourism geared mostly towards Orthodox Jews. Its destinations 
 ## Leiper's tourism system · `G004384` · P
 *concept · model* · Human geography › Tourism geography
 
-Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector. The traveller-generating region is the market for tourism and provides the push that motivates travel. The tourist destination pull energises the whole tourism system and creates travel demand in the generating region.
+Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector. Leiper outlines three geographical elements: the traveller-generating region, the tourist destination region, and the transit route region. The model allows the location of tourism industry sectors within the geographical elements of the system.
 
 Links: includes Tourist destination (G004383); includes Tourist flow (G004385)
 
@@ -5716,7 +5716,7 @@ A package tour, also called a package vacation or package holiday, comprises tra
 
 Scuba diving tourism is the industry serving recreational divers at destinations away from their home residence.
 
-Links: occurs_in Reef (G001426); occurs_in Cave (G001228)
+Links: occurs_in Cave (G001228)
 
 ## Religious tourism · `G001491` · P
 *concept · classification* · Human geography › Tourism geography
@@ -5735,7 +5735,7 @@ Links: is_type_of All-inclusive resort (G003448); is_type_of Ski resort (G000935
 ## Responsible tourism · `G004391` · P
 *concept · concept* · Human geography › Tourism geography
 
-Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept. The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts.
+The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts. Responsible tourism covers economic and social interactions as well as interactions with the physical environment.
 
 Links: is_type_of Tourism (G004380); contributes_to Sustainable tourism (G001120)
 
@@ -5862,7 +5862,7 @@ Groups elements of the tourism system and supply, such as attractions and types 
 ## Tourist · `G004381` · P
 *concept · concept* · Human geography › Tourism geography
 
-The World Tourism Organization defines tourists as people staying outside their usual environment for not more than one consecutive year for leisure, business and other purposes.
+A tourist is a visitor whose trip includes an overnight stay; a visitor making a same-day trip is classified as an excursionist.
 
 Links: contrasts_with Excursionist (G004382)
 
@@ -5871,7 +5871,7 @@ Links: contrasts_with Excursionist (G004382)
 
 A tourist attraction is a place of interest that tourists visit, mainly for its natural or cultural value, historical significance, beauty, and the leisure and amusement it offers.
 
-Links: is_type_of Place (G000069); exemplified_by Desert (G000021); includes Tourist destination (G004383); exemplified_by Beach (G000860); exemplified_by Island (G001225)
+Links: is_type_of Place (G000069); exemplified_by Desert (G000021); includes Tourist destination (G004383); exemplified_by Beach (G000860); exemplified_by National park (G001568)
 
 ## Tourist carrying capacity · `G000808` · P
 *concept · concept* · Human geography › Tourism geography
