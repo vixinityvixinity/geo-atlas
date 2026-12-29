@@ -746,8 +746,12 @@ function zoomable(fig, opts = {}) {
     if (!w || !h) return;
     lastWidth = w; lastHeight = h;
     s = clamp(s, 1, 6);
-    // The full editor surface, including its writable margins, pans as one sheet.
-    tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
+    // The picture, with any writable margins, pans as one sheet and never leaves its frame. Enlarged, the frame is
+    // taller or wider than the picture, so the limits are the picture's: centred while it fits, edge to edge once it does not.
+    const vb = svg.viewBox.baseVal, k = vb && vb.width ? Math.min(w / vb.width, h / vb.height) : 0;
+    const pw = k ? vb.width * k : w, ph = k ? vb.height * k : h;
+    const hold = (t, frame, art) => art * s <= frame + .5 ? frame * (1 - s) / 2 : clamp(t, frame - s * (frame + art) / 2, -s * (frame - art) / 2);
+    tx = hold(tx, w, pw); ty = hold(ty, h, ph);
     svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
@@ -807,8 +811,15 @@ function zoomable(fig, opts = {}) {
 // iPad and phone: one diagram fills the screen. The figure itself moves there, so its labels and pen notes come with it
 // and the same pen writes on it; closing puts it back where it was, at the zoom it had there.
 let big = null;
+// Opening, closing, resizing and dragging never leave text selected: iPadOS would otherwise paint the whole box blue.
+let calmTimer = 0;
+function calm(ms) {
+  getSelection()?.removeAllRanges(); document.body.classList.add('calm'); clearTimeout(calmTimer);
+  if (ms) calmTimer = setTimeout(() => document.body.classList.remove('calm'), ms);
+}
+document.addEventListener('selectstart', e => { if (document.body.matches('.calm, .enlarged')) e.preventDefault(); });
 function enlarge(fig) {
-  shrink(); closePeek();
+  shrink(); closePeek(); calm(600);
   const view = fig.querySelector('.zoom-view'), key = fig.dataset.diagram;
   const box = element('section', '', $('stage'), 'big-view'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Enlarged diagram');
   button('×', shrink, element('header', '', box), 'win-close').setAttribute('aria-label', 'Close enlarged diagram');
@@ -824,7 +835,7 @@ function enlarge(fig) {
 function shrink() {
   if (!big) return;
   const { box, fig, hold, key, saved } = big, view = fig.querySelector('.zoom-view');
-  big = null; closePeek(); view._zoom.reset();
+  big = null; closePeek(); calm(600); view._zoom.reset();
   if (saved) diagramViews.set(key, saved); else diagramViews.delete(key);
   if (hold.isConnected) hold.replaceWith(fig); // otherwise the concept was redrawn meanwhile and has its own copy
   box.remove(); document.body.classList.remove('enlarged');
@@ -1369,6 +1380,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
     if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
     if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < dragSlop(e, 5)) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
+    if (el.matches('.diagram-window, .concept-window')) { calm(600); clampInto(el); } // a window stops at the edge of the screen
   });
   const end = e => {
     if (!start || e.pointerId !== start.id) return; start = null;

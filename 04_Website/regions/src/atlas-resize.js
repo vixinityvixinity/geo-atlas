@@ -20,6 +20,7 @@ function makeResizable(el, opts = {}) {
       s = { id: e.pointerId, cx: e.clientX, cy: e.clientY, r, px: p.x, py: p.y,
         minW: minW0, minH: minH0 };
       h.setPointerCapture(e.pointerId); h._begin(); el.classList.add('resizing'); el.style.transition = 'none';
+      getSelection()?.removeAllRanges(); document.body.classList.add('sizing');
     });
     const onMove = e => {
       if (!s || e.pointerId !== s.id) return;
@@ -39,10 +40,12 @@ function makeResizable(el, opts = {}) {
       try { h.releasePointerCapture(s.id); } catch {} s = null;
       removeEventListener('pointermove', onMove, true); removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true);
       removeEventListener('blur', end); document.removeEventListener('visibilitychange', end);
-      el.classList.remove('resizing'); el.style.transition = '';
+      el.classList.remove('resizing'); el.style.transition = ''; document.body.classList.remove('sizing'); getSelection()?.removeAllRanges();
       opts.onEnd && opts.onEnd(el);
     }
     h._begin = () => { addEventListener('pointermove', onMove, true); addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true); addEventListener('blur', end); document.addEventListener('visibilitychange', end); };
     h.addEventListener('lostpointercapture', end);
+    h.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no iPadOS selection or callout from a held corner
+    h.addEventListener('selectstart', e => e.preventDefault());
   }
 }
