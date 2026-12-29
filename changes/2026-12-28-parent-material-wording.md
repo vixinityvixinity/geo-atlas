@@ -1,0 +1,2 @@
+## Reword the Parent material description
+Soil science uses "parent material" for unconsolidated material, but the description said it is generally bedrock or a deposit, and called consolidated rock "residual parent material". Both sentences (`G001682`) now follow the USDA NRCS Soil Survey Manual and the Canadian soil glossary, replacing the Wikipedia source; old text is kept in `original_statement`. Still provisional.
