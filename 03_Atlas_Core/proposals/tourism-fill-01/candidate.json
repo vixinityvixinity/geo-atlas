@@ -6,21 +6,21 @@
  "core_commit": "bc5be0d216dded53272d47e4dbb1fda698dbae14",
  "counts": {
   "gaps": 30,
-  "with_article": 29,
+  "with_article": 30,
   "with_cited_reference_text": 5,
-  "topics_with_a_kept_claim": 28,
+  "topics_with_a_kept_claim": 29,
   "new_concepts": 18,
-  "thin_concepts_gaining_claims": 10,
-  "claims": 106,
+  "thin_concepts_gaining_claims": 11,
+  "claims": 108,
   "links": 25,
   "claim_sources": {
-   "wikipedia": 82,
-   "web": 11,
-   "official": 13
+   "wikipedia": 79,
+   "web": 15,
+   "official": 14
   },
-  "rejected_by_check": 11,
-  "rejected_by_rules": 13,
-  "held_weak_website": 0,
+  "rejected_by_check": 16,
+  "rejected_by_rules": 14,
+  "held_weak_website": 5,
   "topics_with_textbook_passage": 0,
   "textbook_claims_needing_scan_check": 0
  },
@@ -42,9 +42,9 @@
    "provisional_id": "TGN-b5f19e9304",
    "label": {
     "en": "Tourist",
-    "th": "การท่องเที่ยว"
+    "th": "นักท่องเที่ยว"
    },
-   "type": "phenomenon",
+   "type": "concept",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -78,23 +78,10 @@
    ]
   },
   {
-   "provisional_id": "TGN-c95ee0baef",
-   "label": {
-    "en": "Leiper's tourism system",
-    "th": "ระบบการท่องเที่ยวของไลเปอร์"
-   },
-   "type": "model",
-   "nearest_core": null,
-   "ingestion_gates": [
-    "owner_approval",
-    "classification_unreviewed"
-   ]
-  },
-  {
    "provisional_id": "TGN-1392f97813",
    "label": {
     "en": "Tourist flow",
-    "th": "การไหลของนักท่องเที่ยว"
+    "th": "กระแสการท่องเที่ยว"
    },
    "type": "phenomenon",
    "nearest_core": null,
@@ -258,6 +245,19 @@
     "owner_approval",
     "classification_unreviewed"
    ]
+  },
+  {
+   "provisional_id": "TGN-1a271e73c0",
+   "label": {
+    "en": "Coastal and marine tourism",
+    "th": "การท่องเที่ยวชายฝั่งและทางทะเล"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
   }
  ],
  "memberships": [
@@ -278,11 +278,6 @@
   },
   {
    "concept": "TGN-cbb928bd2d",
-   "category_id": "cat-tourism",
-   "role": "primary"
-  },
-  {
-   "concept": "TGN-c95ee0baef",
    "category_id": "cat-tourism",
    "role": "primary"
   },
@@ -348,6 +343,11 @@
   },
   {
    "concept": "TGN-4dd9a955bb",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-1a271e73c0",
    "category_id": "cat-tourism",
    "role": "primary"
   }
@@ -498,15 +498,15 @@
    }
   },
   {
-   "provisional_id": "TGC-7dd081826c",
+   "provisional_id": "TGC-2ecdf9d036",
    "subject": "TGN-b5f19e9304",
-   "statement": "UN Tourism defines a tourist by time spent outside the usual environment, for leisure and business or other purposes.",
+   "statement": "The World Tourism Organization defines tourists as people staying outside their usual environment for not more than one consecutive year for leisure, business and other purposes.",
    "evidence": [
     {
      "source_id": "SRC-6e33aea7fe",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
      "doi": null,
-     "quote": "staying in places outside their usual environment for not more than one consecutive year for leisure and not less than 24 hours, business and other purposes",
+     "quote": "The World Tourism Organization defines tourists as people \"traveling to and staying in places outside their usual environment for not more than one consecutive year for leisure, business and other purposes\".",
      "part": "article text"
     }
    ],
@@ -514,30 +514,6 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "1.2",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-d9a9cd39a3",
-   "subject": "TGN-b5f19e9304",
-   "statement": "Tourism numbers declined in 2008-2009 because of the Great Recession and the 2009 H1N1 influenza outbreak.",
-   "evidence": [
-    {
-     "source_id": "SRC-6e33aea7fe",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
-     "doi": null,
-     "quote": "Between the second half of 2008 and the end of 2009, tourism numbers declined as a result of the Great Recession and the outbreak of the 2009 H1N1 influenza virus.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "1.3",
      "ok": true,
      "why": ""
     },
@@ -714,57 +690,9 @@
    }
   },
   {
-   "provisional_id": "TGC-97e050967a",
-   "subject": "TGN-c95ee0baef",
-   "statement": "Leiper (1979) proposed a framework of tourism that identifies a set of elements.",
-   "evidence": [
-    {
-     "source_id": "SRC-a64db14c5e",
-     "url": "https://uhlibraries.pressbooks.pub/ghl2365/?p=23",
-     "doi": null,
-     "quote": "Well before this definition, Leiper (1979) offered a framework of tourism that identifies the following elements:",
-     "part": "excerpt"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "4.0",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-7e14f8fe26",
-   "subject": "TGN-c95ee0baef",
-   "statement": "Leiper's elements relate to the holistic, systematic and interconnected view of tourism in Jafari's (2000) definition.",
-   "evidence": [
-    {
-     "source_id": "SRC-a64db14c5e",
-     "url": "https://uhlibraries.pressbooks.pub/ghl2365/?p=23",
-     "doi": null,
-     "quote": "Think about the above elements identified by Leiper (1979) in the the first part of Jafari’s (2000) definition of tourism, which includes the words ‘holistic’, ‘systematic’, ‘interconnected’.",
-     "part": "excerpt"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "4.1",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-166996c129",
+   "provisional_id": "TGC-d87b1d5e6c",
    "subject": "TGN-1392f97813",
-   "statement": "Tourist flows are treated as a form of population migration that connects places of origin and destination.",
+   "statement": "Tourism is considered a form of population migration through tourist flows that connect the places of origin and destination of tourists.",
    "evidence": [
     {
      "source_id": "SRC-90bf8a8125",
@@ -778,17 +706,62 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "5.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
    }
   },
   {
-   "provisional_id": "TGC-7ef8ae2d6f",
+   "provisional_id": "TGC-bdae1184fa",
    "subject": "TGN-1392f97813",
-   "statement": "The migration motive pushes tourists out of their usual environment.",
+   "statement": "A tourist flow has a dual nature and is accounted for in both the region of origin and the region of destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-20ac7c285a",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+     "doi": null,
+     "quote": "Duality of the tourist flow, its accounting in the regions of origin and destination",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e156354f27",
+   "subject": "TGN-1392f97813",
+   "statement": "A tourist flow model (after N. Leiper) allows tourist flows to be aggregated by region of origin or destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-20ac7c285a",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+     "doi": null,
+     "quote": "Tourist flow model (according to N. Leiper) and aggregation of tourist flows by region of origin or destination",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f613892396",
+   "subject": "TGN-1392f97813",
+   "statement": "The motive of migration pushes tourists out of their usual environment, consistent with escapism as a break from the routine of everyday life.",
    "evidence": [
     {
      "source_id": "SRC-90bf8a8125",
@@ -801,33 +774,8 @@
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "5.1",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-59308740a1",
-   "subject": "TGN-1392f97813",
-   "statement": "The contrast motive attracts tourists to destinations that differ from their usual environment.",
-   "evidence": [
-    {
-     "source_id": "SRC-90bf8a8125",
-     "url": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
-     "doi": null,
-     "quote": "The motive of contrast that attracts to destinations different from people’s usual environment is described by the tourist’s inversion behavior suggested by Graburn.",
-     "part": "excerpt"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "5.2",
-     "ok": true,
-     "why": ""
+     "key": "5.3",
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -850,8 +798,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -874,8 +821,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -898,8 +844,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -922,8 +867,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -946,8 +890,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "6.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -970,32 +913,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "7.1",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-c90d978338",
-   "subject": "TGN-2e3178c888",
-   "statement": "Indirect economic effects appear as higher demand for intermediate goods and services, which spreads economic activity to industries outside tourism.",
-   "evidence": [
-    {
-     "source_id": "SRC-bbbdd42bc3",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
-     "doi": null,
-     "quote": "The indirect effects of tourism are seen in the heightened demand for intermediate goods and services.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "7.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1018,8 +936,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "7.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1042,10 +959,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "7.4",
-     "ok": true,
-     "why": ""
+     "ok": false,
+     "why": "Quote shows only negative leakage; positive side unstated"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "7.4",
+     "ok": true,
+     "why": "Leakage to foreign owners is a negative impact on locals."
+    },
     "ok": true
    }
   },
@@ -1066,8 +987,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1090,8 +1010,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1114,8 +1033,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1138,8 +1056,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "8.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1162,8 +1079,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "9.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -1382,34 +1298,6 @@
      "why": ""
     },
     "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-390fde6b4d",
-   "subject": "TGN-5cdd85105a",
-   "statement": "Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept.",
-   "evidence": [
-    {
-     "source_id": "SRC-2156fd195b",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
-     "doi": null,
-     "quote": "the term \"responsible tourism\" refers to the behaviors and practices that can lead to sustainable tourism",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "11.0",
-     "ok": false,
-     "why": "Quote does not say sustainable tourism is the broader concept."
-    },
-    "sonnet": {
-     "key": "11.0",
-     "ok": true,
-     "why": ""
-    },
     "ok": true
    }
   },
@@ -1982,7 +1870,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "17.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2005,7 +1894,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "17.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2028,6 +1918,144 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "17.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-31f682c281",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Beach holidays are a major reason for holiday travel among people in the European Union.",
+   "evidence": [
+    {
+     "source_id": "SRC-e9439aeba6",
+     "url": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+     "doi": null,
+     "quote": "46 per cent of people in the European Union give a beach holiday as their reason for holiday travel",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-02b8dd3462",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Volatility of demand through years and seasons poses economic challenges for the coastal and maritime tourism sector.",
+   "evidence": [
+    {
+     "source_id": "SRC-1c30579ef5",
+     "url": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+     "doi": null,
+     "quote": "Volatility of demand through years and seasons poses economic challenges",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-58acca79c2",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Current business models in coastal and maritime tourism are creating growing environmental and social concerns.",
+   "evidence": [
+    {
+     "source_id": "SRC-1c30579ef5",
+     "url": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+     "doi": null,
+     "quote": "Current business models are posing growing environmental and social concerns",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-352eeb48ae",
+   "subject": "G000766",
+   "statement": "The model describes how a tourist resort can change over time, both because of the tourists themselves and because of outside influences.",
+   "evidence": [
+    {
+     "source_id": "SRC-f0e4184fbf",
+     "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+     "doi": null,
+     "quote": "His model attempts to demonstrate how a tourist resort can change over time both as a result of the tourists themselves and due to outside influences.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ef60f6de83",
+   "subject": "G000766",
+   "statement": "The model is commonly represented as a graph showing a sequence of stages.",
+   "evidence": [
+    {
+     "source_id": "SRC-f0e4184fbf",
+     "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+     "doi": null,
+     "quote": "His model is commonly seen as a graph with a number of different stages:",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-716f644a78",
+   "subject": "G000766",
+   "statement": "The model gives two possible end results for a resort.",
+   "evidence": [
+    {
+     "source_id": "SRC-f0e4184fbf",
+     "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+     "doi": null,
+     "quote": "There are two possible end results according to the Butler Model:",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.3",
      "ok": true
     },
     "sonnet": null,
@@ -2235,7 +2263,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "21.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2258,7 +2287,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2281,7 +2311,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2304,7 +2335,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2327,7 +2359,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2350,7 +2383,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "23.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2589,10 +2623,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.1",
-     "ok": true,
-     "why": ""
+     "ok": false,
+     "why": "Quote says volcano tourism includes these; not that it centers on them."
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "26.1",
+     "ok": true,
+     "why": "Quote lists these phenomena observed during volcanic activity."
+    },
     "ok": true
    }
   },
@@ -2637,7 +2675,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2660,7 +2699,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2683,7 +2723,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2706,7 +2747,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2729,7 +2771,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2752,7 +2795,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2775,7 +2819,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2798,7 +2843,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2821,7 +2867,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2844,7 +2891,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -2867,7 +2915,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "29.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -3022,45 +3071,12 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "3.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "3.3",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-3985c45669",
-   "from": "TGN-e85dca2344",
-   "to": "G003817",
-   "type": "is_type_of",
-   "reading": "Recreation --is_type_of (subtype to broader class)--> Leisure",
-   "evidence": [
-    {
-     "source_id": "SRC-aa1d9aacfa",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
-     "doi": null,
-     "quote": "Recreation is an activity of leisure, often done for enjoyment, amusement, or pleasure and are considered to be \"fun\".",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "10.5",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "10.5",
      "ok": true,
      "why": ""
     }
@@ -3132,6 +3148,37 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-e92233c1cb",
+   "from": "G000766",
+   "to": "G002641",
+   "type": "explains",
+   "reading": "Butler's tourist area life cycle model (TALC) --explains (theory or model to the phenomenon, process or classification it accounts for)--> Resort",
+   "evidence": [
+    {
+     "source_id": "SRC-f0e4184fbf",
+     "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+     "doi": null,
+     "quote": "His model attempts to demonstrate how a tourist resort can change over time",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "19.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-21fb006244",
    "from": "G002076",
    "to": "G001091",
@@ -3150,7 +3197,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "22.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3252,42 +3300,6 @@
     "ok": true,
     "strict": {
      "key": "25.4",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-0e4acf914f",
-   "from": "G001319",
-   "to": "G001225",
-   "type": "exemplified_by",
-   "reading": "Tourist attraction --exemplified_by (concept to example)--> Island",
-   "evidence": [
-    {
-     "source_id": "SRC-62111b0ebe",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
-     "doi": null,
-     "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "25.5",
-     "ok": false,
-     "why": "Quote names island resorts, not islands as attractions"
-    },
-    "sonnet": {
-     "key": "25.5",
-     "ok": true,
-     "why": ""
-    },
-    "ok": true,
-    "strict": {
-     "key": "25.5",
      "ok": true,
      "why": ""
     }
@@ -3473,7 +3485,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3504,7 +3517,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3535,7 +3549,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "26.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3566,7 +3581,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3597,7 +3613,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "27.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3628,7 +3645,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -3659,12 +3677,49 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "28.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "28.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f38c00eddf",
+   "from": "G000399",
+   "to": "G001032",
+   "type": "occurs_in",
+   "reading": "Mass tourism --occurs_in (phenomenon to location)--> Coast",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "By the mid-20th century, the Mediterranean Coast became the principal mass tourism destination.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.4",
+     "ok": false,
+     "why": "Quote names the Mediterranean Coast as a tourism destination, not the geomorphological Coast concept in general."
+    },
+    "sonnet": {
+     "key": "29.4",
+     "ok": true,
+     "why": "Mass tourism destination on the Mediterranean coast."
+    },
+    "ok": true,
+    "strict": {
+     "key": "29.4",
      "ok": true,
      "why": ""
     }
@@ -3705,14 +3760,6 @@
    "revision": 1380415887,
    "license": "CC BY-SA 4.0"
   },
-  "SRC-a64db14c5e": {
-   "url": "https://uhlibraries.pressbooks.pub/ghl2365/?p=23",
-   "link": "https://uhlibraries.pressbooks.pub/ghl2365/?p=23",
-   "doi": null,
-   "kind": "web",
-   "part": "excerpt",
-   "citation": "https://uhlibraries.pressbooks.pub/ghl2365/?p=23"
-  },
   "SRC-90bf8a8125": {
    "url": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
    "link": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
@@ -3720,6 +3767,14 @@
    "kind": "web",
    "part": "excerpt",
    "citation": "https://periodicals.karazin.ua/socecongeo/article/view/20924"
+  },
+  "SRC-20ac7c285a": {
+   "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+   "link": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674"
   },
   "SRC-cfd35b3075": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
@@ -3809,6 +3864,30 @@
    "revision": 1386949750,
    "license": "CC BY-SA 4.0"
   },
+  "SRC-e9439aeba6": {
+   "url": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+   "link": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf"
+  },
+  "SRC-1c30579ef5": {
+   "url": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+   "link": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf"
+  },
+  "SRC-f0e4184fbf": {
+   "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+   "link": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf"
+  },
   "SRC-64924dd1b9": {
    "url": "https://www.untourism.int/policy-destination-management",
    "link": "https://www.untourism.int/policy-destination-management",
@@ -3850,21 +3929,62 @@
    "license": "CC BY-SA 4.0"
   }
  },
- "held": [],
+ "held": [
+  {
+   "topic": "Leiper's tourism system",
+   "statement": "Leiper's model, suggested in 1979 and updated in 1990, is used as an organising framework for studying tourism.",
+   "quote": "we have adopted the model suggested by Leiper in 1979 and updated in 1990 (Figure 1.2)",
+   "why": "weak_source",
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Leiper's tourism system",
+   "statement": "Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector.",
+   "quote": "There are three basic elements of Leiper’s model: 1. tourists; 2. geographical elements; and 3. the tourism sector.",
+   "why": "weak_source",
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Leiper's tourism system",
+   "statement": "The traveller-generating region is the market for tourism and provides the push that motivates travel.",
+   "quote": "The traveller-generating region represents the generating market for tourism and, in a sense, provides the ‘push’ to stimulate and motivate travel.",
+   "why": "weak_source",
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Leiper's tourism system",
+   "statement": "The tourist destination pull energises the whole tourism system and creates travel demand in the generating region.",
+   "quote": "The ‘pull’ to visit destinations energises the whole tourism system and creates demand for travel in the generating region.",
+   "why": "weak_source",
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Leiper's tourism system",
+   "statement": "The model places tourism within external environments such as society, politics and economies.",
+   "quote": "It also places tourism in the context of a range of external environments such as society, politics and economies.",
+   "why": "weak_source",
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "page_id": null
+  }
+ ],
  "rejected": [
   {
    "topic": "Tourist",
    "statement": "International tourism --is_type_of (subtype to broader class)--> Tourist",
    "quote": "International tourism is tourism that crosses national borders.",
-   "why": "Quote defines international tourism but doesn't say it is a type of Tourist; tourism vs tourist.",
+   "why": "Direction/type wrong: international tourism is a type of tourism, not of Tourist.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
    "page_id": null
   },
   {
    "topic": "Tourist",
-   "statement": "Tourist --is_type_of (subtype to broader class)--> Leisure",
-   "quote": "Globalization has made tourism a popular global leisure activity.",
-   "why": "Quote says tourism is a leisure activity, not that Tourist is a type of Leisure.",
+   "statement": "Tourist --depends_on (dependent concept to prerequisite)--> Cultural heritage",
+   "quote": "Cultural and natural heritage is, in many cases, the basis for worldwide tourism.",
+   "why": "Heritage is basis for tourism, so tourism depends on it.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
    "page_id": null
   },
@@ -3872,15 +3992,39 @@
    "topic": "Economic impacts of tourism",
    "statement": "Tourism generally has a positive effect on the economy of its destination, because tourist purchases and use of hotels and transport add to economic activity.",
    "quote": "In general, tourism positively affects the economy of its destination.",
-   "why": "Quote omits the mechanism of purchases and hotel/transport use.",
+   "why": "Quote gives the positive effect but not the stated mechanism.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+   "page_id": null
+  },
+  {
+   "topic": "Economic impacts of tourism",
+   "statement": "Indirect economic effects appear as higher demand for intermediate goods and services, which spreads economic activity to industries outside tourism.",
+   "quote": "The indirect effects of tourism are seen in the heightened demand for intermediate goods and services.",
+   "why": "Quote lacks spread to industries outside tourism.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+   "page_id": null
+  },
+  {
+   "topic": "Recreation",
+   "statement": "Recreation --is_type_of (subtype to broader class)--> Leisure",
+   "quote": "Recreation is an activity of leisure, often done for enjoyment, amusement, or pleasure and are considered to be \"fun\".",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+   "page_id": null
+  },
+  {
+   "topic": "Responsible tourism",
+   "statement": "Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept.",
+   "quote": "the term \"responsible tourism\" refers to the behaviors and practices that can lead to sustainable tourism",
+   "why": "Quote doesn't state sustainable tourism is the broader concept.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
    "page_id": null
   },
   {
    "topic": "Dark tourism",
    "statement": "The main attraction to dark locations is their historical value rather than their associations with death and suffering.",
    "quote": "The main attraction to dark locations is their historical value rather than their associations with death and suffering.",
-   "why": "Quote matches statement, but it's likely a misquote/reversal of the real claim about death and suffering.",
+   "why": "Quote claims the opposite of dark tourism's defining attraction; wrong.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
    "page_id": null
   },
@@ -3888,7 +4032,7 @@
    "topic": "Dark tourism",
    "statement": "Dark tourism --overlaps (symmetric overlap)--> Heritage tourism",
    "quote": "Holocaust tourism contains aspects of both dark tourism and heritage tourism.",
-   "why": "",
+   "why": "One example containing both aspects doesn't establish general overlap.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
    "page_id": null
   },
@@ -3901,6 +4045,22 @@
    "page_id": null
   },
   {
+   "topic": "Coastal and marine tourism",
+   "statement": "Global tourism statistics are too broad to isolate coastal tourism, since they count all kinds of tourists.",
+   "quote": "But the available global figures are not sufficiently differentiated to allow conclusions focused precisely on coastal tourism.",
+   "why": "Quote says not differentiated enough, not that they count all tourists.",
+   "url": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Butler's tourist area life cycle model (TALC)",
+   "statement": "In the stagnation stage the resort looks tired and run down, and visitor numbers begin to fall.",
+   "quote": "In the stagnation stage the resort is starting to look tired and run down.",
+   "why": "Quote omits visitor numbers beginning to fall.",
+   "url": "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf",
+   "page_id": null
+  },
+  {
    "topic": "Destination management",
    "statement": "Destination management --includes (whole to member or subprocess)--> Governance",
    "quote": "UN Tourism.QUEST Certification evaluates the three areas of key performance in destination management at DMO level: Strategic Leadership, Effective Implementation and Efficient Governance.",
@@ -3909,10 +4069,18 @@
    "page_id": null
   },
   {
+   "topic": "Tourist attraction",
+   "statement": "Tourist attraction --exemplified_by (concept to example)--> Island",
+   "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+   "why": "Tropical island resorts are given as example attractions.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+   "page_id": null
+  },
+  {
    "topic": "Recreational diving tourism",
    "statement": "The growth of divers can harm the marine environment, and the effect depends on the specific environment.",
    "quote": "the expanding impact of divers can adversely affect the marine environment in several ways",
-   "why": "Quote doesn't say the effect depends on the specific environment.",
+   "why": "Quote lacks dependence on specific environment.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
    "page_id": null
   },
@@ -3920,7 +4088,7 @@
    "topic": "Backpacker",
    "statement": "Backpacker --includes (whole to member or subprocess)--> Public transport",
    "quote": "Traveling via public transport or hitchhiking, using inexpensive lodging such as hostels or homestays, and other methods of lowering costs.",
-   "why": null,
+   "why": "Backpacking includes traveling via public transport.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
    "page_id": null
   },
@@ -3928,23 +4096,15 @@
    "topic": "Backpacker",
    "statement": "Backpacker --includes (whole to member or subprocess)--> Homestay",
    "quote": "Traveling via public transport or hitchhiking, using inexpensive lodging such as hostels or homestays, and other methods of lowering costs.",
-   "why": null,
+   "why": "Backpacking includes lodging in homestays.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
    "page_id": null
   },
   {
-   "topic": "Mass tourism",
-   "statement": "Mass tourism --occurs_in (phenomenon to location)--> Coast",
-   "quote": "By the mid-20th century, the Mediterranean Coast became the principal mass tourism destination.",
-   "why": "",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
-   "page_id": null
-  },
-  {
-   "topic": "Tourist flow",
+   "topic": "Leiper's tourism system",
    "statement": null,
-   "quote": "which is also relevant for domestic tourism",
-   "why": "vague link type",
+   "quote": "Leiper outlines three geographical elements in his model as: 1. the traveller-generating region; 2. the tourist destination region; and 3. the transit route region.",
+   "why": "bad link ends or type",
    "url": null,
    "page_id": null
   },
@@ -4013,6 +4173,14 @@
    "page_id": null
   },
   {
+   "topic": "Coastal and marine tourism",
+   "statement": "In 2012, about 42 per cent of tourism in the 28 European Environment Agency countries took place in coastal regions.",
+   "quote": "42 per cent of all tourism in those countries was in coastal regions",
+   "why": "number not in quote",
+   "url": null,
+   "page_id": null
+  },
+  {
    "topic": "Destination management",
    "statement": null,
    "quote": "Destination management calls for a coalition of many organizations and interests working towards a common goal, ultimately being the assurance of the competitiveness and sustainability of the tourism destination.",
@@ -4045,5 +4213,5 @@
    "page_id": null
   }
  ],
- "cost_usd": 0.0465
+ "cost_usd": 0.0733
 }
