@@ -18,6 +18,12 @@ const stored = page => page.evaluate(() => new Promise((resolve, reject) => {
     get.onsuccess = () => { open.result.close(); resolve(get.result); };
   };
 }));
+// Done's box once the tap has let go of it: a pressed button is drawn at scale .97, and Windows Chromium can still
+// report :active when the tools have already opened.
+const doneBox = async page => {
+  await page.waitForFunction(() => !document.querySelector('.map-tools .note-tool.writing').matches(':active'));
+  return page.locator('.map-tools .note-tool.writing').boundingBox();
+};
 // Inked screen pixels of the notes layer: how many, and their bounding box in CSS pixels.
 const inked = page => page.evaluate(() => {
   const c = document.querySelector('.ink-map');
@@ -66,7 +72,7 @@ const inked = page => page.evaluate(() => {
     const penSpot = await page.locator('.map-tools .note-tool').boundingBox();
     await page.locator('.map-tools .note-tool').tap();
     await page.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
-    assert.deepEqual(await page.locator('.map-tools .note-tool.writing').boundingBox(), penSpot, 'Done sits where the pen was');
+    assert.deepEqual(await doneBox(page), penSpot, 'Done sits where the pen was');
     await flyHome(); await settle();
 
     // The pen writes and the map stays put; no concept is selected by writing over one.
@@ -234,7 +240,7 @@ const inked = page => page.evaluate(() => {
     await phone.waitForFunction(() => window.__atlas?.model);
     await phone.locator('.map-tools .note-tool').tap();
     await phone.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
-    const done = await phone.locator('.map-tools .note-tool.writing').boundingBox(), dock = await phone.locator('.ink-map-bar .ink-tools').boundingBox();
+    const done = await doneBox(phone), dock = await phone.locator('.ink-map-bar .ink-tools').boundingBox();
     assert(dock.x + dock.width <= done.x && Math.abs(dock.y + dock.height - done.y - done.height) <= 1, 'the tools share Done\'s bottom row ' + JSON.stringify({ done, dock }));
     const box = await phone.locator('.ink-map-bar .ink-tools').boundingBox(), sheet = await phone.locator('#inspector').boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= sheet.y + 1, 'phone tools fit ' + JSON.stringify({ box, sheet }));
