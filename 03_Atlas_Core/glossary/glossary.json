@@ -18370,6 +18370,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Biological hazard (G002672)",
    "is_type_of Hazard (G000318)"
   ]
  },
@@ -26745,6 +26746,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Hydrological hazard (G004401)",
    "is_type_of Mass movement (G000866)",
    "is_type_of Hazard (G000318)",
    "contributes_to Solar radiation (G000772)",
@@ -26805,21 +26807,6 @@
   "description_source": "description",
   "provisional": true,
   "key_links": []
- },
- {
-  "id": "G002672",
-  "name": "Biological hazard",
-  "name_th": "อันตรายทางชีวภาพ",
-  "kind": "concept",
-  "type": "entity",
-  "branch": "Integrated geography",
-  "path": "Integrated geography",
-  "description": "A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.",
-  "description_source": "description",
-  "provisional": true,
-  "key_links": [
-   "is_type_of Hazard (G000318)"
-  ]
  },
  {
   "id": "G003513",
@@ -28182,23 +28169,6 @@
   ]
  },
  {
-  "id": "G000840",
-  "name": "Wildfire",
-  "name_th": "ไฟป่า",
-  "kind": "concept",
-  "type": "phenomenon",
-  "branch": "Integrated geography",
-  "path": "Integrated geography",
-  "description": "Wildfire has long been a natural process shaping the Earth's surface and atmosphere, and human societies have always coexisted with fire. Destructive wildfire risk in a region depends on topography, local weather, and the health and density of the forests. In western US forests, large wildfire activity rose sharply in the mid-1980s, with more frequent fires, longer fire durations and longer fire seasons.",
-  "description_source": "findings",
-  "provisional": true,
-  "key_links": [
-   "occurs_in Wildland–urban interface (G002557)",
-   "is_type_of Hazard (G000318)",
-   "contributes_to Climate change (G000052)"
-  ]
- },
- {
   "id": "G000327",
   "name": "Disaster",
   "name_th": "ภัยพิบัติ",
@@ -28231,9 +28201,9 @@
   "key_links": [
    "modulates Speed of onset (G000545)",
    "modulates Duration (G000525)",
-   "part_of Early warning system (G001954)",
-   "depends_on Hazard (G000318)",
-   "part_of Earthquake preparedness (G002015)"
+   "part_of Disaster preparedness (G004424)",
+   "part_of Disaster response (G004425)",
+   "part_of Early warning system (G001954)"
   ]
  },
  {
@@ -28249,10 +28219,10 @@
   "provisional": false,
   "key_links": [
    "contrasts_with Disaster (G000327)",
-   "includes Regularity of hazard occurrence (G000516)",
-   "includes Speed of onset (G000545)",
-   "includes Seismic hazard (G001987)",
-   "measures Intensity-duration-frequency curve (G003054)"
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Technological hazard (G004404)",
+   "is_type_of Compound hazard (G004406)",
+   "is_type_of Cascading hazard (G004407)"
   ]
  },
  {
@@ -28313,6 +28283,76 @@
   ]
  },
  {
+  "id": "G004423",
+  "name": "Disaster mitigation",
+  "name_th": "การบรรเทาภัยพิบัติ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Disaster management",
+  "description": "Mitigation is defined as the set of capabilities that reduce loss of life and property by lessening the impact of disasters. Mitigation is one of the planning and management focuses for disasters, alongside preparedness, response and recovery. Emergency management is commonly structured into five phases, of which mitigation is one.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "contributes_to Disaster preparedness (G004424)",
+   "contributes_to Disaster recovery (G004426)",
+   "part_of Disaster management (G000485)"
+  ]
+ },
+ {
+  "id": "G004424",
+  "name": "Disaster preparedness",
+  "name_th": "การเตรียมความพร้อมรับภัยพิบัติ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Disaster management",
+  "description": "Disaster preparedness is one of the four categories of activity in emergency management, alongside response, mitigation, and recovery. Planning for preparedness is one of the planning focuses for disaster measures, alongside mitigation, response, and recovery. Catastrophes require different kinds of preparedness planning and management than even major disasters do.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "part_of Disaster management (G000485)",
+   "contributes_to Disaster mitigation (G004423)",
+   "contributes_to Disaster response (G004425)",
+   "includes Disaster management (G000485)"
+  ]
+ },
+ {
+  "id": "G004426",
+  "name": "Disaster recovery",
+  "name_th": "การฟื้นฟูหลังภัยพิบัติ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Disaster management",
+  "description": "Recovery consists of the core capabilities needed to help communities affected by an incident recover effectively. Recovery is one of the abilities that define resilience to hazards. Preparedness for recovery is one of the measures intended to strengthen resilience.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "contributes_to Disaster response (G004425)",
+   "contributes_to Disaster mitigation (G004423)",
+   "part_of Disaster management (G000485)"
+  ]
+ },
+ {
+  "id": "G004425",
+  "name": "Disaster response",
+  "name_th": "การตอบสนองต่อภัยพิบัติ",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Disaster management",
+  "description": "Disaster response consists of the capabilities needed to save lives, protect property and the environment, and meet basic human needs after an incident occurs. In typical disasters, the initial search and rescue is done mostly by the immediate survivors themselves. Catastrophes require different planning and management for response than major disasters do, so response needs differ in scale.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "part_of Disaster management (G000485)",
+   "contributes_to Disaster preparedness (G004424)",
+   "contributes_to Disaster recovery (G004426)",
+   "includes Disaster management (G000485)"
+  ]
+ },
+ {
   "id": "G000519",
   "name": "Areal extent",
   "name_th": "การครอบคลุมพื้นที่",
@@ -28325,6 +28365,36 @@
   "provisional": false,
   "key_links": [
    "contrasts_with Spatial dispersion (G000523)"
+  ]
+ },
+ {
+  "id": "G004407",
+  "name": "Cascading hazard",
+  "name_th": "ภัยแบบลูกโซ่",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard",
+  "description": "Cascading events occur when hazards or failures trigger chains of interrelated hazards or impacts. Cascading effects are associated more with the magnitude of vulnerability than with the magnitude of hazards, and low-level hazards can generate broad chain effects where vulnerabilities are widespread.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Hazard (G000318)"
+  ]
+ },
+ {
+  "id": "G004406",
+  "name": "Compound hazard",
+  "name_th": "ภัยอันตรายซ้อน",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard",
+  "description": "Compound weather and climate events are combinations of multiple climate drivers or hazards that contribute to societal or environmental risk. Interactions between natural hazards are examined within a multi-hazard framework that covers 21 natural hazards and their role in triggering and influencing one another.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Hazard (G000318)"
   ]
  },
  {
@@ -28346,6 +28416,19 @@
   ]
  },
  {
+  "id": "NAV-haz-characteristics",
+  "name": "Hazard characteristics",
+  "name_th": null,
+  "kind": "heading",
+  "type": "heading",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard",
+  "description": "",
+  "description_source": "summary",
+  "provisional": true,
+  "key_links": []
+ },
+ {
   "id": "G000565",
   "name": "Hazard magnitude",
   "name_th": "ขนาดของพลังงาน",
@@ -28359,6 +28442,25 @@
   "key_links": [
    "measures Discharge (G000404)",
    "measures Beaufort scale (G001583)"
+  ]
+ },
+ {
+  "id": "G004399",
+  "name": "Natural hazard",
+  "name_th": "ภัยธรรมชาติ",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard",
+  "description": "A natural hazard is a natural phenomenon that can have negative effects on humans, animals, or the environment. Human activities can trigger and influence natural hazards, and natural hazards can interact with one another. Socioeconomic conditions can make marginalized populations vulnerable to natural hazards.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Hazard (G000318)",
+   "is_type_of Meteorological hazard (G004400)",
+   "is_type_of Hydrological hazard (G004401)",
+   "is_type_of Climatological hazard (G004402)",
+   "is_type_of Extraterrestrial hazard (G004403)"
   ]
  },
  {
@@ -28421,6 +28523,278 @@
   "key_links": [
    "modulates Disaster management (G000485)",
    "includes Hazard (G000318)"
+  ]
+ },
+ {
+  "id": "G004404",
+  "name": "Technological hazard",
+  "name_th": "อันตรายจากเทคโนโลยี",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard",
+  "description": "Technological hazards originate from technological or industrial conditions, dangerous procedures, infrastructure failures or specific human activities. Typical technological hazards include industrial pollution, nuclear radiation, toxic wastes, dam failures, transport accidents, factory explosions, fires and chemical spills. Technological hazards can also arise directly from the impacts of a natural hazard event.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Hazard (G000318)",
+   "is_type_of Chemical hazard (G004405)",
+   "contributes_to Disaster (G000327)",
+   "is_type_of Oil spill (G001847)"
+  ]
+ },
+ {
+  "id": "G002672",
+  "name": "Biological hazard",
+  "name_th": "อันตรายทางชีวภาพ",
+  "kind": "concept",
+  "type": "entity",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "A biological hazard is caused by exposure to living organisms or their toxic substances, such as venom or mould.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Animal incident (G004419)",
+   "is_type_of Insect infestation (G004420)",
+   "is_type_of Epidemic (G000951)"
+  ]
+ },
+ {
+  "id": "G004402",
+  "name": "Climatological hazard",
+  "name_th": "ภัยธรรมชาติด้านภูมิอากาศ",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "A climatological hazard is a hazard caused by long-lived, meso- to macro-scale atmospheric processes that range from intra-seasonal to multi-decadal climate variability.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Glacial lake outburst flood (G001696)",
+   "includes Drought (G000880)",
+   "includes Wildfire (G000840)"
+  ]
+ },
+ {
+  "id": "G004403",
+  "name": "Extraterrestrial hazard",
+  "name_th": "อันตรายจากนอกโลก",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "Extraterrestrial hazards are caused by asteroids, meteoroids and comets that pass near Earth, enter its atmosphere, or strike it, and by changes in interplanetary conditions that affect the magnetosphere, ionosphere and thermosphere. Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions. Geomagnetic storms, a space weather subtype, can disrupt power grids, spacecraft operations and satellite communications.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Space weather (G004421)",
+   "is_type_of Impact event (G004422)"
+  ]
+ },
+ {
+  "id": "G002865",
+  "name": "Geological hazard",
+  "name_th": "ธรณีพิบัติภัย",
+  "kind": "concept",
+  "type": "event",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "A geologic hazard, or geohazard, is an adverse geologic condition capable of causing widespread damage or loss of property and life. Geohazards involve long-term or short-term geological processes. Some are triggered by careless siting of developments or by human activities such as drilling through overpressured zones, while in montane regions natural processes can set off complex chains of events, such as an avalanche hitting a lake and causing a debris flow, or volcanism creating a lahar. They can be small features or attain huge dimensions, such as submarine or surface landslides, and can strongly affect local and regional socio-economics, as tsunamis do. Marine geohazards are a fast-growing research sector because seismic, tectonic and volcanic processes there produce coastal submarine avalanches or tsunamis in densely populated areas, which calls for greater preparedness and mitigation.",
+  "description_source": "description",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Volcanic hazard (G001767)",
+   "is_type_of Seismic hazard (G001987)",
+   "exemplifies Soil liquefaction (G000987)",
+   "exemplified_by Earthquake (G000770)"
+  ]
+ },
+ {
+  "id": "G004401",
+  "name": "Hydrological hazard",
+  "name_th": "อันตรายทางอุทกวิทยา",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "A hydrological hazard is a hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater. Sudden subsidence (wet) is a hydrological hazard in which the sinking occurs under wet conditions as a result of a hydrological trigger such as rain.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Avalanche (G000901)",
+   "includes Flood (G000505)",
+   "includes Flash flood (G001454)"
+  ]
+ },
+ {
+  "id": "G004400",
+  "name": "Meteorological hazard",
+  "name_th": "อันตรายทางอุตุนิยมวิทยา",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard",
+  "description": "A meteorological hazard is a hazard caused by short-lived, micro- to meso-scale extreme weather and atmospheric conditions that last from minutes to days.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Natural hazard (G004399)",
+   "is_type_of Convective storm (G004408)",
+   "is_type_of Extreme temperature (G004409)",
+   "is_type_of Extratropical cyclone (G000443)",
+   "is_type_of Fog (G000386)"
+  ]
+ },
+ {
+  "id": "G004419",
+  "name": "Animal incident",
+  "name_th": "เหตุการณ์จากสัตว์",
+  "kind": "concept",
+  "type": "event",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Biological hazard",
+  "description": "An animal incident is a human encounter with dangerous or exotic animals, in both urban and rural environments. In the EM-DAT Disaster Classification System, animal incident is classed as a natural biological disaster type. Human–wildlife conflict, the closest related concept, is defined as negative interactions between humans and wild animals with undesirable consequences for both people and wildlife.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Biological hazard (G002672)"
+  ]
+ },
+ {
+  "id": "G004420",
+  "name": "Insect infestation",
+  "name_th": "การระบาดของแมลง",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Biological hazard",
+  "description": "Insect infestation is a form of infestation in which insects swarm or hatch in large numbers and affect humans, animals, crops, and perishable goods.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Biological hazard (G002672)"
+  ]
+ },
+ {
+  "id": "G000840",
+  "name": "Wildfire",
+  "name_th": "ไฟป่า",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Climatological hazard",
+  "description": "Wildfire has long been a natural process shaping the Earth's surface and atmosphere, and human societies have always coexisted with fire. Destructive wildfire risk in a region depends on topography, local weather, and the health and density of the forests. In western US forests, large wildfire activity rose sharply in the mid-1980s, with more frequent fires, longer fire durations and longer fire seasons.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "occurs_in Wildland–urban interface (G002557)",
+   "is_type_of Hazard (G000318)",
+   "contributes_to Climate change (G000052)",
+   "includes Climatological hazard (G004402)"
+  ]
+ },
+ {
+  "id": "G004422",
+  "name": "Impact event",
+  "name_th": "เหตุการณ์การพุ่งชน",
+  "kind": "concept",
+  "type": "event",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Extraterrestrial hazard",
+  "description": "An impact event is a type of extra-terrestrial hazard caused by the collision of a meteoroid, asteroid, or comet with the Earth. The explosive nature of an impact event depends mainly on the high velocity at which the meteoroid hits the Earth. Impact effects differ in expected loss: airburst and surface impacts differ significantly, and land impacts are far more dangerous than water impacts.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Extraterrestrial hazard (G004403)"
+  ]
+ },
+ {
+  "id": "G004421",
+  "name": "Space weather",
+  "name_th": "สภาพอวกาศ",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Extraterrestrial hazard",
+  "description": "Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions such as geomagnetic storms, radio disturbances, and solar energetic particles. The effects of space weather on spacecraft systems have grown as spacecraft have become more complex and capable. Coronal mass ejections drive space weather because they can compress the magnetosphere and trigger geomagnetic storms.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Extraterrestrial hazard (G004403)"
+  ]
+ },
+ {
+  "id": "G002680",
+  "name": "Limnic eruption",
+  "name_th": "การปะทุลิมนิก",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Geological hazard",
+  "description": "Limnic eruptions are driven by degassing of CO2 dissolved in lake water, unlike magmatic eruptions, which are driven by degassing of H2O dissolved in magma. Gas-saturated water can be lifted by an earthquake, volcanic eruption or other disturbance to a depth where pressure cannot keep gas dissolved.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Hazard (G000318)",
+   "drives Volcanic eruption (G000725)",
+   "drives Earthquake (G000770)"
+  ]
+ },
+ {
+  "id": "G004408",
+  "name": "Convective storm",
+  "name_th": "พายุพาความร้อน",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Meteorological hazard",
+  "description": "A convective storm is a meteorological hazard generated by the heating of air and the availability of moist, unstable air masses. Convective storms produce strong, concentrated downdrafts that can reach the ground and damage aircraft. Convective systems can produce derechos, which are widespread, fast-moving windstorms.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Meteorological hazard (G004400)",
+   "is_type_of Thunderstorm (G000724)",
+   "is_type_of Tornado (G000586)",
+   "is_type_of Hailstorm (G000608)"
+  ]
+ },
+ {
+  "id": "G004409",
+  "name": "Extreme temperature",
+  "name_th": "อุณหภูมิสุดขั้ว",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Natural hazard › Meteorological hazard",
+  "description": "Extreme temperature is a general term for temperature departures from normal conditions, either above normal (extreme heat) or below normal (extreme cold). The IPCC assessment treats temperature extremes as one of several types of weather and climate extremes, alongside heavy precipitation, floods, droughts and storms. Attribution of extreme temperature events to climate change is stronger than for other extreme event types, such as those related to the hydrological cycle.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Meteorological hazard (G004400)",
+   "includes Heat wave (G000552)",
+   "includes Cold wave (G002219)"
+  ]
+ },
+ {
+  "id": "G004405",
+  "name": "Chemical hazard",
+  "name_th": "อันตรายจากสารเคมี",
+  "kind": "concept",
+  "type": "concept",
+  "branch": "Integrated geography",
+  "path": "Integrated geography › Disaster risk › Hazard › Technological hazard",
+  "description": "Many chemical molecules are hazardous. Hazard pictograms on labels alert people to the presence of hazardous chemicals.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Technological hazard (G004404)"
   ]
  },
  {
@@ -36556,7 +36930,7 @@
    "measures Standardised Precipitation Evapotranspiration Index (G003430)",
    "is_type_of Flash drought (G002177)",
    "is_type_of Megadrought (G002916)",
-   "modulates Pacific decadal oscillation (G001169)"
+   "is_type_of Hydrological drought (G004417)"
   ]
  },
  {
@@ -38876,6 +39250,67 @@
   "key_links": []
  },
  {
+  "id": "G004416",
+  "name": "Agricultural drought",
+  "name_th": "ภัยแล้งทางการเกษตร",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Climatology › Drought",
+  "description": "Agricultural drought links characteristics of meteorological or hydrological drought to agricultural impacts, focusing on precipitation shortages, evapotranspiration differences, soil water deficits, and reduced groundwater or reservoir levels. Plant water demand, and therefore crop susceptibility to agricultural drought, depends on weather, plant biology, growth stage, and soil properties. Deficient topsoil moisture at planting can hinder germination, lowering plant populations per hectare and reducing final crop yield.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Drought (G000880)"
+  ]
+ },
+ {
+  "id": "G004417",
+  "name": "Hydrological drought",
+  "name_th": "ภัยแล้งทางอุทกวิทยา",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Climatology › Drought",
+  "description": "Hydrological drought is one of the physical approaches used to measure drought, alongside meteorological and agricultural drought. Hydrological drought is a deficit in water storage and flow, relating to low runoff, streamflow, and reservoir and groundwater storage. Hydrological drought is one of three major drought categories defined by where in the water cycle the moisture deficit occurs.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Drought (G000880)"
+  ]
+ },
+ {
+  "id": "G004415",
+  "name": "Meteorological drought",
+  "name_th": "ภัยแล้งอุตุนิยมวิทยา",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Climatology › Drought",
+  "description": "Meteorological drought is usually defined by the degree of dryness relative to a normal or average amount and by the duration of the dry period. Definitions of meteorological drought are region specific because the atmospheric conditions that cause precipitation deficiencies vary greatly from region to region. A meteorological drought is caused by a lack of precipitation.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Drought (G000880)",
+   "contributes_to Precipitation (G001018)"
+  ]
+ },
+ {
+  "id": "G004418",
+  "name": "Socioeconomic drought",
+  "name_th": "ภัยแล้งเชิงสังคมเศรษฐกิจ",
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Climatology › Drought",
+  "description": "Socioeconomic drought is one of four basic approaches to measuring drought, and it deals with drought in terms of supply and demand. Socioeconomic drought occurs when demand for an economic good exceeds supply because of a weather-related shortfall in water supply. The supply of many economic goods depends on weather, and this dependence makes socioeconomic drought possible.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Drought (G000880)"
+  ]
+ },
+ {
   "id": "G000688",
   "name": "Southern Oscillation",
   "name_th": "การผันแปรของอากาศซีกโลกใต้",
@@ -40772,25 +41207,6 @@
   ]
  },
  {
-  "id": "G002865",
-  "name": "Geological hazard",
-  "name_th": "ธรณีพิบัติภัย",
-  "kind": "concept",
-  "type": "event",
-  "branch": "Physical geography",
-  "path": "Physical geography › Geology",
-  "description": "A geologic hazard, or geohazard, is an adverse geologic condition capable of causing widespread damage or loss of property and life. Geohazards involve long-term or short-term geological processes. Some are triggered by careless siting of developments or by human activities such as drilling through overpressured zones, while in montane regions natural processes can set off complex chains of events, such as an avalanche hitting a lake and causing a debris flow, or volcanism creating a lahar. They can be small features or attain huge dimensions, such as submarine or surface landslides, and can strongly affect local and regional socio-economics, as tsunamis do. Marine geohazards are a fast-growing research sector because seismic, tectonic and volcanic processes there produce coastal submarine avalanches or tsunamis in densely populated areas, which calls for greater preparedness and mitigation.",
-  "description_source": "description",
-  "provisional": true,
-  "key_links": [
-   "is_type_of Hazard (G000318)",
-   "exemplified_by Earthquake (G000770)",
-   "exemplified_by Landslide (G000332)",
-   "exemplified_by Volcanic eruption (G000725)",
-   "exemplified_by Tsunami (G000324)"
-  ]
- },
- {
   "id": "G002686",
   "name": "Geomagnetic reversal",
   "name_th": "การสลับขั้วแม่เหล็กโลก",
@@ -42614,6 +43030,7 @@
   "provisional": true,
   "key_links": [
    "depends_on Earthquake (G000770)",
+   "is_type_of Geological hazard (G002865)",
    "includes Hazard (G000318)"
   ]
  },
@@ -44306,23 +44723,6 @@
   "description_source": "summary",
   "provisional": true,
   "key_links": []
- },
- {
-  "id": "G002680",
-  "name": "Limnic eruption",
-  "name_th": "การปะทุลิมนิก",
-  "kind": "concept",
-  "type": "phenomenon",
-  "branch": "Physical geography",
-  "path": "Physical geography › Geology › Geological hazard",
-  "description": "Limnic eruptions are driven by degassing of CO2 dissolved in lake water, unlike magmatic eruptions, which are driven by degassing of H2O dissolved in magma. Gas-saturated water can be lifted by an earthquake, volcanic eruption or other disturbance to a depth where pressure cannot keep gas dissolved.",
-  "description_source": "findings",
-  "provisional": true,
-  "key_links": [
-   "is_type_of Hazard (G000318)",
-   "drives Volcanic eruption (G000725)",
-   "drives Earthquake (G000770)"
-  ]
  },
  {
   "id": "G000426",
@@ -49223,7 +49623,8 @@
   "provisional": true,
   "key_links": [
    "composes Water (G004194)",
-   "is_type_of Mass movement (G000866)"
+   "is_type_of Mass movement (G000866)",
+   "is_type_of Debris flow (G004414)"
   ]
  },
  {
@@ -49473,6 +49874,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
+   "is_type_of Geological hazard (G002865)",
    "contributes_to Volcanic eruption (G000725)"
   ]
  },
@@ -51615,8 +52017,8 @@
    "is_type_of Earth flow (G000863)",
    "contributes_to Continental rise (G001652)",
    "is_type_of Gelifluction (G001993)",
-   "is_type_of Solifluction (G000894)",
-   "is_type_of Avalanche (G000901)"
+   "is_type_of Rockfall (G004410)",
+   "is_type_of Topple (G004411)"
   ]
  },
  {
@@ -57693,6 +58095,23 @@
   "key_links": []
  },
  {
+  "id": "G004414",
+  "name": "Debris flow",
+  "name_th": "การไหลของเศษหินและดิน",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Mass movement",
+  "description": "A debris flow is a rapid mass movement in which loose soil, rock, organic matter, air and water mobilize as a slurry that flows downslope. Debris flows are commonly triggered by intense surface-water flow from heavy precipitation or rapid snowmelt that erodes loose material on steep slopes. Fires that remove vegetation from slopes make those slopes more susceptible to debris flows.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mass movement (G000866)",
+   "drives Precipitation (G001018)",
+   "is_type_of Lahar (G001316)"
+  ]
+ },
+ {
   "id": "G000863",
   "name": "Earth flow",
   "name_th": "การไหลของดิน",
@@ -57710,6 +58129,36 @@
   ]
  },
  {
+  "id": "G004413",
+  "name": "Lateral spread",
+  "name_th": "การแผ่ขยายด้านข้าง",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Mass movement",
+  "description": "Lateral spreads usually occur on very gentle slopes or flat terrain. The dominant mode of movement in lateral spreading is lateral extension accompanied by shear or tensile fractures. Lateral spreading is caused by liquefaction of saturated, loose, cohesionless sediments, which changes them from a solid into a liquefied state.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Landslide (G000332)"
+  ]
+ },
+ {
+  "id": "G004410",
+  "name": "Rockfall",
+  "name_th": "หินถล่ม",
+  "kind": "concept",
+  "type": "phenomenon",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Mass movement",
+  "description": "Rockfall is an abrupt movement in which rocks and boulders detach from steep slopes or cliffs. Rockfall separation occurs along discontinuities, and the detached material moves by free-fall, bouncing, and rolling. Rockfall is strongly influenced by gravity, mechanical weathering, and interstitial water.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mass movement (G000866)"
+  ]
+ },
+ {
   "id": "G001537",
   "name": "Slump (geology)",
   "name_th": null,
@@ -57721,6 +58170,7 @@
   "description_source": "findings",
   "provisional": true,
   "key_links": [
+   "is_type_of Mass movement (G000866)",
    "drives Earthquake (G000770)",
    "modulates Sediment cohesion (G000018)"
   ]
@@ -57740,6 +58190,36 @@
    "is_type_of Earth flow (G000863)",
    "occurs_in Hillslope (G002074)",
    "depends_on Grade (slope) (G002692)"
+  ]
+ },
+ {
+  "id": "G004411",
+  "name": "Topple",
+  "name_th": "การพลิกคว่ำ (topple)",
+  "kind": "concept",
+  "type": "process",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Mass movement",
+  "description": "Toppling is a landslide movement in which a slope unit rotates forward about a pivot point low in the unit, driven by gravity and by forces from adjacent units or fluids in cracks. Toppling is one of several ways slope-forming materials can move during a landslide, alongside falling, sliding, spreading, and flowing. Toppling is classified as a movement type for both rock and soil materials in Varnes' classification of slope movements.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mass movement (G000866)"
+  ]
+ },
+ {
+  "id": "G004412",
+  "name": "Translational slide",
+  "name_th": null,
+  "kind": "concept",
+  "type": "classification",
+  "branch": "Physical geography",
+  "path": "Physical geography › Geomorphology › Mass movement",
+  "description": "A translational slide is one of the two major types of slides, the other being the rotational slide. In a translational slide, the landslide mass moves along a roughly planar surface with little rotation or backward tilting. A block slide is a translational slide in which the moving mass is a single unit or a few closely related units.",
+  "description_source": "findings",
+  "provisional": true,
+  "key_links": [
+   "is_type_of Mass movement (G000866)"
   ]
  },
  {
@@ -60020,7 +60500,9 @@
   "description": "An oil spill is the release of liquid petroleum hydrocarbon into the environment, especially marine ecosystems, caused by human activity; it is a form of pollution. The immediate economic effect of oil spills includes the death of marine organisms from surface oil layers, causing economic losses to fishermen. Oil spills can contaminate river water supplies and interrupt water treatment for large populations.",
   "description_source": "findings",
   "provisional": true,
-  "key_links": []
+  "key_links": [
+   "is_type_of Technological hazard (G004404)"
+  ]
  },
  {
   "id": "G003096",
@@ -62219,6 +62701,7 @@
   "description_source": "description",
   "provisional": true,
   "key_links": [
+   "is_type_of Climatological hazard (G004402)",
    "is_type_of Hazard (G000318)",
    "drives Earthquake (G000770)",
    "contributes_to Climate change (G000052)",
@@ -67181,7 +67664,8 @@
   "key_links": [
    "is_type_of Hazard (G000318)",
    "is_type_of Weather (G000333)",
-   "includes Extreme weather (G004250)"
+   "includes Extreme weather (G004250)",
+   "includes Extreme temperature (G004409)"
   ]
  },
  {
@@ -67295,8 +67779,8 @@
    "contrasts_with Tropical cyclone (G000454)",
    "associated_with weather front (G000335)",
    "modulates Westerlies (G000691)",
-   "associated_with Cyclonic rainfall (G000557)",
-   "contributes_to Oceanic climate (G001309)"
+   "is_type_of Meteorological hazard (G004400)",
+   "associated_with Cyclonic rainfall (G000557)"
   ]
  },
  {
@@ -67887,6 +68371,7 @@
   "description_source": "description",
   "provisional": false,
   "key_links": [
+   "is_type_of Meteorological hazard (G004400)",
    "contributes_to Precipitation (G001018)",
    "includes Freezing rain (G001247)",
    "contributes_to Visibility (G002666)",
@@ -68189,7 +68674,8 @@
   "provisional": false,
   "key_links": [
    "contributes_to Temperature (G000319)",
-   "composes Water vapor (G001175)"
+   "composes Water vapor (G001175)",
+   "is_type_of Meteorological hazard (G004400)"
   ]
  },
  {
@@ -68970,7 +69456,8 @@
    "contributes_to Thunderstorm (G000724)",
    "depends_on Precipitation (G001018)",
    "is_type_of Water (G004194)",
-   "occurs_in Cumulonimbus (Cb) (G000777)"
+   "occurs_in Cumulonimbus (Cb) (G000777)",
+   "is_type_of Convective storm (G004408)"
   ]
  },
  {
@@ -74172,6 +74659,7 @@
   "provisional": true,
   "key_links": [
    "drives Tectonic earthquake (G000581)",
+   "exemplifies Geological hazard (G002865)",
    "contributes_to Silt (G000023)",
    "drives Earthquake (G000770)"
   ]

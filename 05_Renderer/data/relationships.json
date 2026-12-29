@@ -128342,42 +128342,6 @@
     }
   },
   {
-    "id": "R006085",
-    "from": "G002672",
-    "to": "G000318",
-    "type": "is_type_of",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "fix_round_01",
-    "link_review": {
-      "set": "fix-round-01",
-      "model": "claude-sonnet-5-5"
-    }
-  },
-  {
-    "id": "R006086",
-    "from": "G002865",
-    "to": "G000318",
-    "type": "is_type_of",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "fix_round_01",
-    "link_review": {
-      "set": "fix-round-01",
-      "model": "claude-sonnet-5-5"
-    }
-  },
-  {
     "id": "R006087",
     "from": "G000894",
     "to": "G000866",
@@ -129965,6 +129929,1252 @@
   },
   {
     "id": "R006163",
+    "provisional_id": "TGR-ef125a84b4",
+    "from": "G004399",
+    "to": "G000770",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural hazard --includes (whole to member or subprocess)--> Earthquake",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+        "quote_sha256": "0c043cdfe629de090ad10759f14382ea895dedc5e30a32dfe8babff9b7961bc4",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006164",
+    "provisional_id": "TGR-7b769a7bbd",
+    "from": "G004399",
+    "to": "G000505",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural hazard --includes (whole to member or subprocess)--> Flood",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+        "quote_sha256": "0c043cdfe629de090ad10759f14382ea895dedc5e30a32dfe8babff9b7961bc4",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006165",
+    "provisional_id": "TGR-a28397bc00",
+    "from": "G004399",
+    "to": "G000454",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural hazard --includes (whole to member or subprocess)--> Tropical cyclone",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+        "quote_sha256": "0c043cdfe629de090ad10759f14382ea895dedc5e30a32dfe8babff9b7961bc4",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006166",
+    "provisional_id": "TGR-d07274afeb",
+    "from": "G004399",
+    "to": "G000327",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Natural hazard --contributes_to (factor or process to outcome)--> Disaster",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+        "quote_sha256": "7b16c6bc20ba3f482cb16b7fecbbb62a23dac36848e38e699bd7bd321c0850af",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006167",
+    "provisional_id": "TGR-a79368f482",
+    "from": "G004400",
+    "to": "G000586",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological hazard --includes (whole to member or subprocess)--> Tornado",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "94a61a531c5cc161f6114a6b7ee017bb0b4bd9f37361ad8ef9e11630a7e58fb9",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006168",
+    "provisional_id": "TGR-b76d10c908",
+    "from": "G004400",
+    "to": "G000454",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological hazard --includes (whole to member or subprocess)--> Tropical cyclone",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "ea53a99203bd3094cc54b629a187b36142b3545fa8d861773599023bd0ddd92e",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006169",
+    "provisional_id": "TGR-273ea197e5",
+    "from": "G004400",
+    "to": "G000552",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological hazard --includes (whole to member or subprocess)--> Heat wave",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "affb5b2f7dcf934b27fb22c41aa930198024858ca72b8989448c2fdfa8c88419",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006170",
+    "provisional_id": "TGR-2e4ca4c327",
+    "from": "G004400",
+    "to": "G000762",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological hazard --includes (whole to member or subprocess)--> Storm surge",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "316b5118f51a75b7d3b09ecb76a94f8bbe50262cc7f11e69f047e4bb5f36f6a2",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006171",
+    "provisional_id": "TGR-78dc0e6a61",
+    "from": "G004400",
+    "to": "G000738",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological hazard --includes (whole to member or subprocess)--> Lightning",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "161f9c0631c133bde7cb8aa643575d45b24b907e8f5c99af1d506eedf81657a5",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006172",
+    "provisional_id": "TGR-15576e0fe3",
+    "from": "G004401",
+    "to": "G000505",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Hydrological hazard --includes (whole to member or subprocess)--> Flood",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "d7277700eeac8edcd760b22b141bf7ca89672530f500242bc2b5ad5f755218a2",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006173",
+    "provisional_id": "TGR-08b7d799e5",
+    "from": "G004401",
+    "to": "G001454",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Hydrological hazard --includes (whole to member or subprocess)--> Flash flood",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "c53e99d24db9507075d67c3df330e2daafcc6a2f4b81f5778357164ae898b7cb",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006174",
+    "provisional_id": "TGR-a1ee0a2d30",
+    "from": "G004402",
+    "to": "G000880",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Climatological hazard --includes (whole to member or subprocess)--> Drought",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "495cda5c2d48f3d64a4b9ac34919f8ac4cfe279d8bc5d1ecd7c04726bd2f0955",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006175",
+    "provisional_id": "TGR-bc02638870",
+    "from": "G004402",
+    "to": "G000840",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Climatological hazard --includes (whole to member or subprocess)--> Wildfire",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "1cf85f4ea1b2ceeb8d523d4a8dc726ee9ceae36dff2665d888aad06ec29109fd",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006176",
+    "provisional_id": "TGR-752703b5fa",
+    "from": "G004404",
+    "to": "G000327",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Technological hazard --contributes_to (factor or process to outcome)--> Disaster",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+        "quote_sha256": "6b4e9390be5b2f856b55971c73ea6cae2d595a0b0aa54041d59bd02ecef656f8",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006177",
+    "provisional_id": "TGR-eb453e43b1",
+    "from": "G001847",
+    "to": "G004404",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Oil spill --is_type_of (subtype to broader class)--> Technological hazard",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "fba686b1099573138a355d9968b5fcdabeed650428b1be271fb8453cbc10bb29",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006178",
+    "provisional_id": "TGR-df1738c152",
+    "from": "G004409",
+    "to": "G000552",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Extreme temperature --includes (whole to member or subprocess)--> Heat wave",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "affb5b2f7dcf934b27fb22c41aa930198024858ca72b8989448c2fdfa8c88419",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006179",
+    "provisional_id": "TGR-9fde5919ad",
+    "from": "G004409",
+    "to": "G002219",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Extreme temperature --includes (whole to member or subprocess)--> Cold wave",
+    "external_evidence": [
+      {
+        "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+        "quote_sha256": "b9635a500ef7905fb05596425b9c85f91defd2d486d7a4d90ebf2b8497d5d314",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006180",
+    "provisional_id": "TGR-c70b620b8e",
+    "from": "G004413",
+    "to": "G000332",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Lateral spread --is_type_of (subtype to broader class)--> Landslide",
+    "external_evidence": [
+      {
+        "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+        "quote_sha256": "c886d0af8cd57b1df1478c6b2d94213c9ef98456006375d7cc713a79107faa63",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006181",
+    "provisional_id": "TGR-9a7d77b323",
+    "from": "G001018",
+    "to": "G004414",
+    "type": "drives",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Precipitation --drives (driving factor to process)--> Debris flow",
+    "external_evidence": [
+      {
+        "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+        "quote_sha256": "603562116ac3766dfb5d321ba7a16fba040f9d613f2683fd066f12e10b8cbce8",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006182",
+    "provisional_id": "TGR-e44902ff21",
+    "from": "G001316",
+    "to": "G004414",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Lahar --is_type_of (subtype to broader class)--> Debris flow",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390790382",
+        "quote_sha256": "f0d244bfec2157f51d536a37dc567c06ff5b470ce11b0ac8e06328ed7a7c1c0d",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006183",
+    "provisional_id": "TGR-32c3546a6b",
+    "from": "G004415",
+    "to": "G000880",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Meteorological drought --is_type_of (subtype to broader class)--> Drought",
+    "external_evidence": [
+      {
+        "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+        "quote_sha256": "90a38e0fa836903db813d315b41968deb45ed532cd826da322ed0e4e9e02f6ef",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006184",
+    "provisional_id": "TGR-b061ce136e",
+    "from": "G001018",
+    "to": "G004415",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Precipitation --contributes_to (factor or process to outcome)--> Meteorological drought",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+        "quote_sha256": "574b571ad96543ecb414265d5051acdbff3a1767dc489ba422fb4b5c6ab6fdad",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006185",
+    "provisional_id": "TGR-6fbeb5421f",
+    "from": "G004416",
+    "to": "G000880",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Agricultural drought --is_type_of (subtype to broader class)--> Drought",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+        "quote_sha256": "8bbc936b14454e6c544baedcea5e2069fdbc6c9a2f8d08df034c5d467160d9fc",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006186",
+    "provisional_id": "TGR-796d40e8ce",
+    "from": "G004418",
+    "to": "G000880",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Socioeconomic drought --is_type_of (subtype to broader class)--> Drought",
+    "external_evidence": [
+      {
+        "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+        "quote_sha256": "90a38e0fa836903db813d315b41968deb45ed532cd826da322ed0e4e9e02f6ef",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006187",
+    "provisional_id": "TGR-8798840dd2",
+    "from": "G004423",
+    "to": "G000485",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Disaster mitigation --part_of (component to whole)--> Disaster management",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+        "quote_sha256": "e23a5195b0a74b81b46fdeaa3b6848f8aa6aeea1aa439223c122567cbf23b325",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006188",
+    "provisional_id": "TGR-5a8276e09a",
+    "from": "G000485",
+    "to": "G004424",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Disaster management --includes (whole to member or subprocess)--> Disaster preparedness",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+        "quote_sha256": "e23a5195b0a74b81b46fdeaa3b6848f8aa6aeea1aa439223c122567cbf23b325",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006189",
+    "provisional_id": "TGR-dfdb20b415",
+    "from": "G000485",
+    "to": "G004425",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Disaster management --includes (whole to member or subprocess)--> Disaster response",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+        "quote_sha256": "e23a5195b0a74b81b46fdeaa3b6848f8aa6aeea1aa439223c122567cbf23b325",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006190",
+    "provisional_id": "TGR-c85df7ecab",
+    "from": "G004426",
+    "to": "G000485",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Disaster recovery --part_of (component to whole)--> Disaster management",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+        "quote_sha256": "21e61622ea50aa25b887dfc1fc83b8c5fe7695d6796ad1e0131b916d76fd96ae",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "source_batch": "hazard-fill-01"
+  },
+  {
+    "id": "R006191",
+    "from": "G004399",
+    "to": "G000318",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006192",
+    "from": "G004404",
+    "to": "G000318",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006193",
+    "from": "G004406",
+    "to": "G000318",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006194",
+    "from": "G004407",
+    "to": "G000318",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006195",
+    "from": "G004400",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006196",
+    "from": "G004401",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006197",
+    "from": "G004402",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006198",
+    "from": "G004403",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006199",
+    "from": "G002865",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006200",
+    "from": "G002672",
+    "to": "G004399",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006201",
+    "from": "G004408",
+    "to": "G004400",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006202",
+    "from": "G004409",
+    "to": "G004400",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006203",
+    "from": "G000443",
+    "to": "G004400",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006204",
+    "from": "G000386",
+    "to": "G004400",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006205",
+    "from": "G000405",
+    "to": "G004400",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006206",
+    "from": "G000724",
+    "to": "G004408",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006207",
+    "from": "G000586",
+    "to": "G004408",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006208",
+    "from": "G000608",
+    "to": "G004408",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006209",
+    "from": "G000901",
+    "to": "G004401",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006210",
+    "from": "G001696",
+    "to": "G004402",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006211",
+    "from": "G001767",
+    "to": "G002865",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006212",
+    "from": "G001987",
+    "to": "G002865",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006213",
+    "from": "G004419",
+    "to": "G002672",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006214",
+    "from": "G004420",
+    "to": "G002672",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006215",
+    "from": "G000951",
+    "to": "G002672",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006216",
+    "from": "G004421",
+    "to": "G004403",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006217",
+    "from": "G004422",
+    "to": "G004403",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006218",
+    "from": "G004405",
+    "to": "G004404",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006219",
+    "from": "G004410",
+    "to": "G000866",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006220",
+    "from": "G004411",
+    "to": "G000866",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006221",
+    "from": "G004412",
+    "to": "G000866",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006222",
+    "from": "G004414",
+    "to": "G000866",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006223",
+    "from": "G001537",
+    "to": "G000866",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006224",
+    "from": "G004417",
+    "to": "G000880",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006225",
+    "from": "G000987",
+    "to": "G002865",
+    "type": "exemplifies",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006226",
+    "from": "G004424",
+    "to": "G000485",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006227",
+    "from": "G004425",
+    "to": "G000485",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006228",
+    "from": "G004423",
+    "to": "G004424",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006229",
+    "from": "G004424",
+    "to": "G004425",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006230",
+    "from": "G004425",
+    "to": "G004426",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006231",
+    "from": "G004426",
+    "to": "G004423",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.6,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006232",
     "provisional_id": "TGR-cb9520bd1a",
     "from": "G002682",
     "to": "G004380",
@@ -129988,7 +131198,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006164",
+    "id": "R006233",
     "provisional_id": "TGR-f33ea25c02",
     "from": "G001090",
     "to": "G004380",
@@ -130012,7 +131222,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006165",
+    "id": "R006234",
     "provisional_id": "TGR-24d04268d3",
     "from": "G002076",
     "to": "G004380",
@@ -130036,7 +131246,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006166",
+    "id": "R006235",
     "provisional_id": "TGR-bba628f1fe",
     "from": "G002083",
     "to": "G004380",
@@ -130060,7 +131270,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006167",
+    "id": "R006236",
     "provisional_id": "TGR-9ba1b3aeaf",
     "from": "G004383",
     "to": "G001319",
@@ -130084,7 +131294,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006168",
+    "id": "R006237",
     "provisional_id": "TGR-3985c45669",
     "from": "G004390",
     "to": "G003817",
@@ -130108,7 +131318,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006169",
+    "id": "R006238",
     "provisional_id": "TGR-7dcd37263c",
     "from": "G004391",
     "to": "G001120",
@@ -130132,7 +131342,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006170",
+    "id": "R006239",
     "provisional_id": "TGR-b2b4dd5d96",
     "from": "G004398",
     "to": "G000962",
@@ -130156,7 +131366,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006171",
+    "id": "R006240",
     "provisional_id": "TGR-da3f3d847e",
     "from": "G004398",
     "to": "G001025",
@@ -130180,7 +131390,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006172",
+    "id": "R006241",
     "provisional_id": "TGR-21fb006244",
     "from": "G002076",
     "to": "G001091",
@@ -130204,7 +131414,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006173",
+    "id": "R006242",
     "provisional_id": "TGR-7c19f412e5",
     "from": "G002083",
     "to": "G001091",
@@ -130228,7 +131438,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006174",
+    "id": "R006243",
     "provisional_id": "TGR-701422ce85",
     "from": "G001319",
     "to": "G000860",
@@ -130252,7 +131462,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006175",
+    "id": "R006244",
     "provisional_id": "TGR-d6a0ac5708",
     "from": "G001319",
     "to": "G001568",
@@ -130276,7 +131486,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006176",
+    "id": "R006245",
     "provisional_id": "TGR-43f24216f3",
     "from": "G001319",
     "to": "G001044",
@@ -130300,7 +131510,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006177",
+    "id": "R006246",
     "provisional_id": "TGR-7d60750393",
     "from": "G001319",
     "to": "G001286",
@@ -130324,7 +131534,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006178",
+    "id": "R006247",
     "provisional_id": "TGR-981dd929df",
     "from": "G001319",
     "to": "G000486",
@@ -130348,7 +131558,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006179",
+    "id": "R006248",
     "provisional_id": "TGR-0cc14b58dd",
     "from": "G003146",
     "to": "G001501",
@@ -130372,7 +131582,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006180",
+    "id": "R006249",
     "provisional_id": "TGR-d1fa983b0a",
     "from": "G003974",
     "to": "G001228",
@@ -130396,7 +131606,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006181",
+    "id": "R006250",
     "provisional_id": "TGR-1ab95fff29",
     "from": "G003488",
     "to": "G000399",
@@ -130420,7 +131630,7 @@
     "source_batch": "tourism-fill-01"
   },
   {
-    "id": "R006182",
+    "id": "R006251",
     "from": "G001091",
     "to": "G004380",
     "type": "is_type_of",
@@ -130434,7 +131644,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006183",
+    "id": "R006252",
     "from": "G004395",
     "to": "G004380",
     "type": "is_type_of",
@@ -130448,7 +131658,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006184",
+    "id": "R006253",
     "from": "G004396",
     "to": "G004380",
     "type": "is_type_of",
@@ -130462,7 +131672,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006185",
+    "id": "R006254",
     "from": "G004397",
     "to": "G004380",
     "type": "is_type_of",
@@ -130476,7 +131686,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006186",
+    "id": "R006255",
     "from": "G004398",
     "to": "G004380",
     "type": "is_type_of",
@@ -130490,7 +131700,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006187",
+    "id": "R006256",
     "from": "G004391",
     "to": "G004380",
     "type": "is_type_of",
@@ -130504,7 +131714,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006188",
+    "id": "R006257",
     "from": "G004392",
     "to": "G004380",
     "type": "is_type_of",
@@ -130518,7 +131728,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006189",
+    "id": "R006258",
     "from": "G004382",
     "to": "G004381",
     "type": "contrasts_with",
@@ -130532,7 +131742,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006190",
+    "id": "R006259",
     "from": "G004384",
     "to": "G004383",
     "type": "includes",
@@ -130546,7 +131756,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006191",
+    "id": "R006260",
     "from": "G004384",
     "to": "G004385",
     "type": "includes",
@@ -130560,7 +131770,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006192",
+    "id": "R006261",
     "from": "G004380",
     "to": "G004387",
     "type": "contributes_to",
@@ -130574,7 +131784,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006193",
+    "id": "R006262",
     "from": "G004380",
     "to": "G004388",
     "type": "contributes_to",
@@ -130588,7 +131798,7 @@
     "record_origin": "tourism_fill_01"
   },
   {
-    "id": "R006194",
+    "id": "R006263",
     "from": "G004380",
     "to": "G004389",
     "type": "contributes_to",

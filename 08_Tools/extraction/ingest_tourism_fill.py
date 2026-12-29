@@ -11,6 +11,7 @@ the term are redrawn from their new findings. Refuses to run twice. Rollback: gi
 import argparse
 import contextlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ SETTINGS = {"CAND": CAND, "OUT": lf.ATLAS / "ingestion" / "tourism-fill-ingest",
             "BATCH": "tourism-fill-01", "TAX_ORIGIN": "tourism_fill_ingestion",
             "REVIEWER": "tourism-fill producer check (Haiku on every claim and link, Sonnet on disputes), not independent",
             "DROP": {}, "MERGE": {}, "RENAME": {}}
+FIRST_ID = 4380  # block agreed with the hazard ingestion, which starts at G004399 and merged first
 HEADINGS = {"tourism_impacts": ("Tourism impacts", "H:Tourism sustainability and impacts")}
 
 # Which of a concept's claims form its description: positions among the claims kept for it.
@@ -87,6 +89,17 @@ def settings(**extra):
             setattr(lf, k, v)
 
 
+def own_block(*values):
+    """Move the new concepts to the block this ingestion was given, whatever merged in front of it."""
+    swap = {old: f"G{FIRST_ID + i:06d}" for i, old in enumerate(values[1]["concepts"].values())}
+    taken = {c["id"] for c in values[0]["concepts"]} - set(swap)
+    if taken & set(swap.values()):
+        raise SystemExit(f"ids already used: {sorted(taken & set(swap.values()))}")
+    text = re.sub(r"G\d{6}", lambda m: swap.get(m.group(), m.group()), json.dumps(values, ensure_ascii=False))
+    core, mapping, stats = json.loads(text)
+    return core, mapping, stats
+
+
 def build():
     load = lf.load
     cand = load(CAND)
@@ -108,6 +121,7 @@ def build():
     with settings(PLACE=places, load=patched, NEW_HEADINGS={k: v for k, v in HEADINGS.items() if k in used}):
         core, mapping, stats = lf.build()
 
+    core, mapping, stats = own_block(core, mapping, stats)
     new_ids = set(mapping["concepts"].values())
     byid = {c["id"]: c for c in core["concepts"]}
     label_of = {c["label"]["en"]: c["id"] for c in core["concepts"]}

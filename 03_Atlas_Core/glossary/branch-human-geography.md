@@ -3937,7 +3937,7 @@ The wind lens is a modification of the wind turbine created by Professor Ohya of
 
 An epidemic is the rapid spread of disease to a large number of hosts in a given population within a short period of time, and the word comes from Greek epi ("upon or above") and demos ("people"). Infectious epidemics generally arise from a change in the ecology of the host population, a genetic change in the pathogen reservoir, or the introduction of an emerging pathogen to a host population. An epidemic occurs when host immunity is suddenly reduced below the level found in the endemic equilibrium and the transmission threshold is exceeded. Declaring an epidemic usually requires a baseline rate of incidence, so a few cases of a very rare disease may count as an epidemic while many cases of the common cold would not. An epidemic may stay in one location, but if it spreads to other countries or continents and affects a substantial number of people it may be called a pandemic, and it can cause enormous financial and economic losses as well as loss of life.
 
-Links: is_type_of Hazard (G000318)
+Links: is_type_of Biological hazard (G002672); is_type_of Hazard (G000318)
 
 ## Epidemiological transition · `G000952` · P
 *concept · theory* · Human geography › Health geography

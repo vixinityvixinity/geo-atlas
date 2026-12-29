@@ -3690,9 +3690,7 @@
     "label_th_status": "missing",
     "parent": "NAV-fill-environmental-change-and-risk",
     "members": [
-      "G000840",
       "G000901",
-      "G002672",
       "G003695"
     ],
     "scope_note": "Natural and environmental hazards such as wildfires, avalanches, biological hazards, and flood risk.",
@@ -13606,7 +13604,6 @@
     "members": [
       "G002156",
       "G002346",
-      "G002865",
       "G003531"
     ],
     "origin": "heading_review",
@@ -14553,6 +14550,26 @@
       "G004354"
     ],
     "origin": "resource_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-haz-characteristics",
+    "label": {
+      "en": "Hazard characteristics",
+      "th": null
+    },
+    "parent": "G000318",
+    "members": [
+      "G000516",
+      "G000519",
+      "G000523",
+      "G000525",
+      "G000542",
+      "G000545",
+      "G000565"
+    ],
+    "origin": "hazard_fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing"
   },
