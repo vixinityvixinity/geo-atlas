@@ -37,9 +37,10 @@ function precompute(data, prior = readLock()) {
   // Enough to paint the branch view while Core is decoding. Keep the full
   // labels, records, relationships and indexes in the original payload.
   const graph = G.fromGeometry(data, overview);
+  const anchored = new Set(regions.map(r => r.v)); // every region name can show before Core is parsed
   overview.launch = {
     count: data.concepts.length,
-    names: Object.fromEntries(graph.nodes.filter(n => n.depth <= 1).map(n => [n.id, n.label])),
+    names: Object.fromEntries(graph.nodes.filter(n => n.depth <= 1 || anchored.has(n.i)).map(n => [n.id, n.label])),
     mix: graph.nodes.map(n => n.mix ? [...n.mix] : null),
     colors: G.BRANCH_COLORS
   };

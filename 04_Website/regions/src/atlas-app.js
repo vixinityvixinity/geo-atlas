@@ -3,12 +3,20 @@ function visual(id){if(id==='delta')return `<div class="visual"><svg viewBox="0 
 /* Atlas app shell: datasets, browse, search, inspector, sheet, theme. */
 const $ = id => document.getElementById(id);
 const readCore = () => JSON.parse($('atlas-data').textContent);
-let original = firstBase ? null : readCore();
-const preview = Boolean(original?.staged);
-const knowledge = original?.staged?.knowledge || [];
 // One question decides the layout everywhere: bottom sheet, or column and windows. The same condition (and its exact complement)
 // is written in atlas.css. A touch device in portrait has no room for a side column, whatever its width.
 const mobile = matchMedia('(max-width: 779px), (orientation: portrait) and (pointer: coarse)');
+// A phone release draws its first map from the small launch part of the geometry and parses Core right after.
+// A link to one concept or a chosen dataset needs the records first; preview builds have no packed geometry.
+let phoneLaunch = null;
+if (!firstBase && preferWebGL && mobile.matches && $('atlas-geometry') && !location.hash && !/[?&]data=/.test(location.search)) {
+  launchCache = JSON.parse($('atlas-geometry').textContent);
+  phoneLaunch = launchCache.launch || null;
+}
+const launchCount = firstBase?.count ?? phoneLaunch?.count;
+let original = launchCount === undefined ? readCore() : null;
+const preview = Boolean(original?.staged);
+const knowledge = original?.staged?.knowledge || [];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const touch = matchMedia('(pointer: coarse)'); // iPad and phone; a PC with a mouse keeps its own window behaviour
 const workspace = $('workspace'), inspector = $('inspector'), sheetToggle = $('sheetToggle'), panel = $('panel'), panelContent = $('panelContent');
@@ -69,7 +77,7 @@ if (original) prepareInspector();
 const PREVIEW_NOTE = original?.preview?.note || '';
 
 const DATASETS = [
-  { key: 'core', title: 'Core concepts', note: (original?.concepts.length ?? firstBase.count) + ' concepts · production', real: true },
+  { key: 'core', title: 'Core concepts', note: (original?.concepts.length ?? launchCount) + ' concepts · production', real: true },
   ...(preview ? [
   { key: 'staged', title: 'Core + staged proposals', note: (original.concepts.length + original.staged.concepts.length) + ' concepts · real, ' + original.staged.concepts.length + ' pending editorial approval', real: true },
   { key: 'records-664', title: 'Extracted records', note: 'every approved extracted record as a node · reference, not production', real: true, fixture: true },
@@ -133,7 +141,7 @@ async function buildDataset(key) {
         Object.assign(m, G.fromGeometry(original, cache));
         activate = null;
         if (model === m) {
-          world.setColors(dark ? BRANCH_DARK : BRANCH_LIGHT);
+          world.hydrate(dark ? BRANCH_DARK : BRANCH_LIGHT);
           prepareBrowse();
         }
       };
