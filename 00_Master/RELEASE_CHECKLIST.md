@@ -2,6 +2,16 @@
 
 Supersedes the f0cee895 handoff for release planning. The live v16 files remain the rollback target. No approval transfers from the earlier handoff.
 
+## Read this first (2026-12-29)
+
+The dated baseline and hashes below are history. These rules replace them.
+
+- Take the live version and rollback target from the latest publication record on #57, currently v20.
+- Publish the `sites-handoff-<sha>` package from Actions. Check every file against its build-manifest.json and record that manifest digest in the owner approval.
+- GeoLab is archived, so there is no lab to test.
+- In the Sites source use `core.autocrlf=false` and check the committed files against the manifest.
+- On the live site, delivery injects a Cloudflare challenge script into index.html. Exclude only that script when comparing its hash.
+
 ## Owner review
 
 - Main input `7632cdfcc3b20ee45372d63ad349eb8df446392e` includes #74 and #73. Candidate `4d8eb842b7f4cb9bd388e353e578c12bb2840707` adds the panel and build changes. The evidence commit follows the build so its own hash does not enter the manifest.

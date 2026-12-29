@@ -1,6 +1,6 @@
 # Integrated geography
 
-235 items. `P` = provisional (single-model checked).
+257 items. `P` = provisional (single-model checked).
 
 ## Integrated geography · `G000048`
 *concept · discipline* · top level
@@ -61,7 +61,7 @@ Links: occurs_in Atmosphere (G000334); studied_by Meteorology (G000029)
 
 An avalanche is a rapid flow of snow down a slope such as a hill or mountain, made up mainly of flowing snow and air. It can start spontaneously through increased precipitation or snowpack weakening, or be set off externally by human activity, other animals or earthquakes. Once released, it usually accelerates rapidly and grows as it picks up more snow. Avalanches occur in two general forms or combinations of them: slab avalanches, in which a weak underlying snow layer collapses beneath tightly packed snow, and loose snow avalanches. A fast-moving avalanche may mix snow with air to form a powder snow avalanche. They can occur in any mountain range with an enduring snowpack, most often in winter or spring, and are among the most serious natural hazards to life and property in mountain areas. They are distinct from slush flows, mudslides, rock slides, serac collapses and large-scale ice movements.
 
-Links: is_type_of Mass movement (G000866); is_type_of Hazard (G000318); contributes_to Solar radiation (G000772); contributes_to Earthquake (G000770)
+Links: is_type_of Hydrological hazard (G004401); is_type_of Mass movement (G000866); is_type_of Hazard (G000318); contributes_to Solar radiation (G000772); contributes_to Earthquake (G000770)
 
 ## Behavioral geography · `G001274` · P
 *concept · discipline* · Integrated geography
@@ -84,13 +84,6 @@ Bioconcentration is, in aquatic toxicology, the accumulation of a water-borne ch
 *concept · process* · Integrated geography
 
 Biodegradation is the breakdown of organic matter by microorganisms such as bacteria and fungi. Almost all chemical compounds and materials are subject to it, with time being the limiting element: vegetables may degrade within days, whereas some plastics require much longer. A European Union standard for biodegradability requires more than 90% of the original material to be converted into CO2, water and minerals by biological processes within six months. It differs from phytodegradation, which relies on green plants, and it does not apply to elements, so heavy metal pollutants do not biodegrade.
-
-## Biological hazard · `G002672` · P
-*concept · entity* · Integrated geography
-
-A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.
-
-Links: is_type_of Hazard (G000318)
 
 ## Biological pollution · `G003513` · P
 *concept · phenomenon* · Integrated geography
@@ -656,13 +649,6 @@ The water-energy-food nexus has attracted global attention because the interdepe
 
 Links: depends_on Governance (G002623); contributes_to Resources (G000050); includes Water (G004194)
 
-## Wildfire · `G000840` · P
-*concept · phenomenon* · Integrated geography
-
-Wildfire has long been a natural process shaping the Earth's surface and atmosphere, and human societies have always coexisted with fire. Destructive wildfire risk in a region depends on topography, local weather, and the health and density of the forests. In western US forests, large wildfire activity rose sharply in the mid-1980s, with more frequent fires, longer fire durations and longer fire seasons.
-
-Links: occurs_in Wildland–urban interface (G002557); is_type_of Hazard (G000318); contributes_to Climate change (G000052)
-
 ## Disaster · `G000327`
 *concept · concept* · Integrated geography › Disaster risk
 
@@ -675,14 +661,14 @@ Links: contrasts_with Hazard (G000318); modulates Vulnerability (G000312); obser
 
 Disaster management is the systematic reduction of a community's vulnerability to natural and man-made hazards and the coordinated response to disasters after they occur. The process involves activities such as search and rescue, providing for basic needs, and issuing evacuation alerts through collaboration between various levels of government and organizations. Activities are generally categorized into mitigation, preparedness, response, and recovery to prevent disasters or reduce their harmful impacts.
 
-Links: modulates Speed of onset (G000545); modulates Duration (G000525); part_of Early warning system (G001954); depends_on Hazard (G000318); part_of Earthquake preparedness (G002015)
+Links: modulates Speed of onset (G000545); modulates Duration (G000525); part_of Disaster preparedness (G004424); part_of Disaster response (G004425); part_of Early warning system (G001954)
 
 ## Hazard · `G000318`
 *concept · concept* · Integrated geography › Disaster risk
 
 A hazard is a potential source of harm, and substances, events, or circumstances can constitute hazards when their nature would potentially allow them to cause damage to health, life, property, or any other interest of value. A hazard only exists if there is a pathway to exposure, and the probability of harm in a specific incident combined with the magnitude of potential harm make up its risk. Hazards can be classified by causing actor (natural or anthropogenic), by physical nature (for example biological or chemical), or by type of damage (for example health or environmental hazard), and these classes are not mutually exclusive. Climate hazards such as wildfires, floods, droughts and sea level rise stem from climate-related events and can combine with other hazards, as when heat combines with poor air quality, to result in compound event losses. A hazard differs from a disaster: an earthquake is the hazard, whereas the 1906 San Francisco earthquake disaster was the highly harmful impact on a society that followed it.
 
-Links: contrasts_with Disaster (G000327); includes Regularity of hazard occurrence (G000516); includes Speed of onset (G000545); includes Seismic hazard (G001987); measures Intensity-duration-frequency curve (G003054)
+Links: contrasts_with Disaster (G000327); is_type_of Natural hazard (G004399); is_type_of Technological hazard (G004404); is_type_of Compound hazard (G004406); is_type_of Cascading hazard (G004407)
 
 ## Landslide · `G000332`
 *concept · event* · Integrated geography › Disaster risk
@@ -705,12 +691,54 @@ Vulnerability refers to the quality or state of being exposed to the possibility
 
 Links: modulates Disaster (G000327); contributes_to One-commodity country (G003909); contributes_to Undernourishment (G000826); contrasts_with Adaptive capacity (G001744); depends_on Key Biodiversity Area (G001745)
 
+## Disaster mitigation · `G004423` · P
+*concept · process* · Integrated geography › Disaster risk › Disaster management
+
+Mitigation is defined as the set of capabilities that reduce loss of life and property by lessening the impact of disasters. Mitigation is one of the planning and management focuses for disasters, alongside preparedness, response and recovery. Emergency management is commonly structured into five phases, of which mitigation is one.
+
+Links: contributes_to Disaster preparedness (G004424); contributes_to Disaster recovery (G004426); part_of Disaster management (G000485)
+
+## Disaster preparedness · `G004424` · P
+*concept · process* · Integrated geography › Disaster risk › Disaster management
+
+Disaster preparedness is one of the four categories of activity in emergency management, alongside response, mitigation, and recovery. Planning for preparedness is one of the planning focuses for disaster measures, alongside mitigation, response, and recovery. Catastrophes require different kinds of preparedness planning and management than even major disasters do.
+
+Links: part_of Disaster management (G000485); contributes_to Disaster mitigation (G004423); contributes_to Disaster response (G004425); includes Disaster management (G000485)
+
+## Disaster recovery · `G004426` · P
+*concept · process* · Integrated geography › Disaster risk › Disaster management
+
+Recovery consists of the core capabilities needed to help communities affected by an incident recover effectively. Recovery is one of the abilities that define resilience to hazards. Preparedness for recovery is one of the measures intended to strengthen resilience.
+
+Links: contributes_to Disaster response (G004425); contributes_to Disaster mitigation (G004423); part_of Disaster management (G000485)
+
+## Disaster response · `G004425` · P
+*concept · process* · Integrated geography › Disaster risk › Disaster management
+
+Disaster response consists of the capabilities needed to save lives, protect property and the environment, and meet basic human needs after an incident occurs. In typical disasters, the initial search and rescue is done mostly by the immediate survivors themselves. Catastrophes require different planning and management for response than major disasters do, so response needs differ in scale.
+
+Links: part_of Disaster management (G000485); contributes_to Disaster preparedness (G004424); contributes_to Disaster recovery (G004426); includes Disaster management (G000485)
+
 ## Areal extent · `G000519`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Areal extent is the size of the area a hazard covers, from small areas such as an avalanche chute to continental scale.
 
 Links: contrasts_with Spatial dispersion (G000523)
+
+## Cascading hazard · `G004407` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard
+
+Cascading events occur when hazards or failures trigger chains of interrelated hazards or impacts. Cascading effects are associated more with the magnitude of vulnerability than with the magnitude of hazards, and low-level hazards can generate broad chain effects where vulnerabilities are widespread.
+
+Links: is_type_of Hazard (G000318)
+
+## Compound hazard · `G004406` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard
+
+Compound weather and climate events are combinations of multiple climate drivers or hazards that contribute to societal or environmental risk. Interactions between natural hazards are examined within a multi-hazard framework that covers 21 natural hazards and their role in triggering and influencing one another.
+
+Links: is_type_of Hazard (G000318)
 
 ## Duration · `G000525`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
@@ -719,12 +747,24 @@ Duration is how long a hazard lasts in the environment. It ranges from a few hou
 
 Links: associated_with Heat wave (G000552); modulates Disaster management (G000485); includes Intensity-duration-frequency curve (G003054); modulates Flash flood (G001454)
 
+## Hazard characteristics · `NAV-haz-characteristics` · P
+*heading* · Integrated geography › Disaster risk › Hazard
+
+_No description yet._
+
 ## Hazard magnitude · `G000565`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Hazard magnitude is the size of the energy or of the event, for example wind intensity on the Beaufort scale.
 
 Links: measures Discharge (G000404); measures Beaufort scale (G001583)
+
+## Natural hazard · `G004399` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard
+
+A natural hazard is a natural phenomenon that can have negative effects on humans, animals, or the environment. Human activities can trigger and influence natural hazards, and natural hazards can interact with one another. Socioeconomic conditions can make marginalized populations vulnerable to natural hazards.
+
+Links: is_type_of Hazard (G000318); is_type_of Meteorological hazard (G004400); is_type_of Hydrological hazard (G004401); is_type_of Climatological hazard (G004402); is_type_of Extraterrestrial hazard (G004403)
 
 ## Regularity of hazard occurrence · `G000516`
 *concept · property* · Integrated geography › Disaster risk › Hazard
@@ -753,6 +793,118 @@ Links: studied_by Environmental statistics (G002502); contrasts_with Areal exten
 Speed of onset is the time from the start of a hazard event until it reaches its peak intensity.
 
 Links: modulates Disaster management (G000485); includes Hazard (G000318)
+
+## Technological hazard · `G004404` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard
+
+Technological hazards originate from technological or industrial conditions, dangerous procedures, infrastructure failures or specific human activities. Typical technological hazards include industrial pollution, nuclear radiation, toxic wastes, dam failures, transport accidents, factory explosions, fires and chemical spills. Technological hazards can also arise directly from the impacts of a natural hazard event.
+
+Links: is_type_of Hazard (G000318); is_type_of Chemical hazard (G004405); contributes_to Disaster (G000327); is_type_of Oil spill (G001847)
+
+## Biological hazard · `G002672` · P
+*concept · entity* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+A biological hazard is caused by exposure to living organisms or their toxic substances, such as venom or mould.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Animal incident (G004419); is_type_of Insect infestation (G004420); is_type_of Epidemic (G000951)
+
+## Climatological hazard · `G004402` · P
+*concept · classification* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+A climatological hazard is a hazard caused by long-lived, meso- to macro-scale atmospheric processes that range from intra-seasonal to multi-decadal climate variability.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Glacial lake outburst flood (G001696); includes Drought (G000880); includes Wildfire (G000840)
+
+## Extraterrestrial hazard · `G004403` · P
+*concept · classification* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+Extraterrestrial hazards are caused by asteroids, meteoroids and comets that pass near Earth, enter its atmosphere, or strike it, and by changes in interplanetary conditions that affect the magnetosphere, ionosphere and thermosphere. Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions. Geomagnetic storms, a space weather subtype, can disrupt power grids, spacecraft operations and satellite communications.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Space weather (G004421); is_type_of Impact event (G004422)
+
+## Geological hazard · `G002865` · P
+*concept · event* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+A geologic hazard, or geohazard, is an adverse geologic condition capable of causing widespread damage or loss of property and life. Geohazards involve long-term or short-term geological processes. Some are triggered by careless siting of developments or by human activities such as drilling through overpressured zones, while in montane regions natural processes can set off complex chains of events, such as an avalanche hitting a lake and causing a debris flow, or volcanism creating a lahar. They can be small features or attain huge dimensions, such as submarine or surface landslides, and can strongly affect local and regional socio-economics, as tsunamis do. Marine geohazards are a fast-growing research sector because seismic, tectonic and volcanic processes there produce coastal submarine avalanches or tsunamis in densely populated areas, which calls for greater preparedness and mitigation.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Volcanic hazard (G001767); is_type_of Seismic hazard (G001987); exemplifies Soil liquefaction (G000987); exemplified_by Earthquake (G000770)
+
+## Hydrological hazard · `G004401` · P
+*concept · classification* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+A hydrological hazard is a hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater. Sudden subsidence (wet) is a hydrological hazard in which the sinking occurs under wet conditions as a result of a hydrological trigger such as rain.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Avalanche (G000901); includes Flood (G000505); includes Flash flood (G001454)
+
+## Meteorological hazard · `G004400` · P
+*concept · classification* · Integrated geography › Disaster risk › Hazard › Natural hazard
+
+A meteorological hazard is a hazard caused by short-lived, micro- to meso-scale extreme weather and atmospheric conditions that last from minutes to days.
+
+Links: is_type_of Natural hazard (G004399); is_type_of Convective storm (G004408); is_type_of Extreme temperature (G004409); is_type_of Extratropical cyclone (G000443); is_type_of Fog (G000386)
+
+## Animal incident · `G004419` · P
+*concept · event* · Integrated geography › Disaster risk › Hazard › Natural hazard › Biological hazard
+
+An animal incident is a human encounter with dangerous or exotic animals, in both urban and rural environments. In the EM-DAT Disaster Classification System, animal incident is classed as a natural biological disaster type. Human–wildlife conflict, the closest related concept, is defined as negative interactions between humans and wild animals with undesirable consequences for both people and wildlife.
+
+Links: is_type_of Biological hazard (G002672)
+
+## Insect infestation · `G004420` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Biological hazard
+
+Insect infestation is a form of infestation in which insects swarm or hatch in large numbers and affect humans, animals, crops, and perishable goods.
+
+Links: is_type_of Biological hazard (G002672)
+
+## Wildfire · `G000840` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Climatological hazard
+
+Wildfire has long been a natural process shaping the Earth's surface and atmosphere, and human societies have always coexisted with fire. Destructive wildfire risk in a region depends on topography, local weather, and the health and density of the forests. In western US forests, large wildfire activity rose sharply in the mid-1980s, with more frequent fires, longer fire durations and longer fire seasons.
+
+Links: occurs_in Wildland–urban interface (G002557); is_type_of Hazard (G000318); contributes_to Climate change (G000052); includes Climatological hazard (G004402)
+
+## Impact event · `G004422` · P
+*concept · event* · Integrated geography › Disaster risk › Hazard › Natural hazard › Extraterrestrial hazard
+
+An impact event is a type of extra-terrestrial hazard caused by the collision of a meteoroid, asteroid, or comet with the Earth. The explosive nature of an impact event depends mainly on the high velocity at which the meteoroid hits the Earth. Impact effects differ in expected loss: airburst and surface impacts differ significantly, and land impacts are far more dangerous than water impacts.
+
+Links: is_type_of Extraterrestrial hazard (G004403)
+
+## Space weather · `G004421` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Extraterrestrial hazard
+
+Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions such as geomagnetic storms, radio disturbances, and solar energetic particles. The effects of space weather on spacecraft systems have grown as spacecraft have become more complex and capable. Coronal mass ejections drive space weather because they can compress the magnetosphere and trigger geomagnetic storms.
+
+Links: is_type_of Extraterrestrial hazard (G004403)
+
+## Limnic eruption · `G002680` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Geological hazard
+
+Limnic eruptions are driven by degassing of CO2 dissolved in lake water, unlike magmatic eruptions, which are driven by degassing of H2O dissolved in magma. Gas-saturated water can be lifted by an earthquake, volcanic eruption or other disturbance to a depth where pressure cannot keep gas dissolved.
+
+Links: is_type_of Hazard (G000318); drives Volcanic eruption (G000725); drives Earthquake (G000770)
+
+## Convective storm · `G004408` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Meteorological hazard
+
+A convective storm is a meteorological hazard generated by the heating of air and the availability of moist, unstable air masses. Convective storms produce strong, concentrated downdrafts that can reach the ground and damage aircraft. Convective systems can produce derechos, which are widespread, fast-moving windstorms.
+
+Links: is_type_of Meteorological hazard (G004400); is_type_of Thunderstorm (G000724); is_type_of Tornado (G000586); is_type_of Hailstorm (G000608)
+
+## Extreme temperature · `G004409` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Meteorological hazard
+
+Extreme temperature is a general term for temperature departures from normal conditions, either above normal (extreme heat) or below normal (extreme cold). The IPCC assessment treats temperature extremes as one of several types of weather and climate extremes, alongside heavy precipitation, floods, droughts and storms. Attribution of extreme temperature events to climate change is stronger than for other extreme event types, such as those related to the hydrological cycle.
+
+Links: is_type_of Meteorological hazard (G004400); includes Heat wave (G000552); includes Cold wave (G002219)
+
+## Chemical hazard · `G004405` · P
+*concept · concept* · Integrated geography › Disaster risk › Hazard › Technological hazard
+
+Many chemical molecules are hazardous. Hazard pictograms on labels alert people to the presence of hazardous chemicals.
+
+Links: is_type_of Technological hazard (G004404)
 
 ## Mudflow · `G000378`
 *concept · event* · Integrated geography › Disaster risk › Landslide
@@ -995,6 +1147,8 @@ The hierarchy's steps, in order, are avoidance, minimization, restoration and of
 *concept · classification* · Integrated geography › Environmental governance
 
 A national park is a nature park designated for conservation because of unparalleled national natural, historic, or cultural significance. National parks are usually developed, owned and managed by national governments, though some federal or devolved countries assign them to subnational authorities.
+
+Links: exemplified_by Tourist attraction (G001319)
 
 ## Nationally determined contribution · `G001690` · P
 *concept · concept* · Integrated geography › Environmental governance
