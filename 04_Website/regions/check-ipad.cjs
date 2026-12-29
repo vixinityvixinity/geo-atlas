@@ -171,6 +171,36 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     assert.equal((await state(page)).selected, A);
     await page.context().close();
 
+    // A diagram can be made bigger: its window resizes under a finger, and one button gives it the whole screen.
+    for (const size of [landscape, portrait]) {
+      page = await start(size);
+      await locate(page, A);
+      const wide = size === landscape, host = page.locator(wide ? '.diagram-window:visible' : '#panelContent').first();
+      if (wide) {
+        const win = await host.boundingBox(), grip = await host.locator('.rz-se').boundingBox();
+        const cdp = await page.context().newCDPSession(page), x = grip.x + grip.width / 2, y = grip.y + grip.height / 2;
+        const send = (type, dx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx, y: y + dx / 2, id: 1 }] });
+        await send('touchStart', 0); for (let k = 1; k <= 8; k++) await send('touchMove', k * 30); await send('touchEnd'); await settle(page);
+        assert((await host.boundingBox()).width > win.width + 180, 'a finger resizes the diagram window');
+      }
+      const fig = host.locator('figure.diagram').first(), id = await fig.getAttribute('data-diagram');
+      await fig.scrollIntoViewIfNeeded();
+      const small = await fig.locator('.zoom-view').boundingBox();
+      await fig.locator('.grow').tap(); await settle(page);
+      const big = page.locator('.big-view figure[data-diagram="' + id + '"] .zoom-view'), box = await big.boundingBox();
+      assert(box.width > size.width - 40 && box.height > size.height * .7 && box.height > small.height, 'enlarged to the screen: ' + JSON.stringify(box));
+      assert(await inView(page.locator('.map-tools .note-tool')), 'the pen is at hand');
+      await shot(page, size.width + '-enlarged');
+      // Turning the iPad keeps it open, and nothing else covers it.
+      await page.setViewportSize(wide ? portrait : landscape); await settle(page);
+      assert(await inView(page.locator('.big-view .win-close')), 'still open and uncovered after a turn');
+      await page.setViewportSize(size); await settle(page);
+      await page.locator('.big-view .win-close').tap(); await settle(page);
+      assert.equal(await page.locator('.big-view').count(), 0);
+      assert.equal(await page.locator('.zoom-view.zoomed').count(), 0, 'no zoom left behind');
+      await page.context().close();
+    }
+
     // A mouse keeps the column at every width from 780 px, portrait-shaped windows included.
     page = await start({ width: 900, height: 1100 }, false);
     s = await state(page);

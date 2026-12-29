@@ -531,6 +531,31 @@ body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .
 .resizing * { pointer-events: none; }
 .resizing .rz { pointer-events: auto; }
 @media (max-width: 760px), (pointer: coarse) { .rz { display: none; } }
+/* iPad windows resize too, from any edge or corner: finger-sized hit areas, and a mark on the bottom corners. */
+@media (min-width: 780px) and (orientation: landscape) and (pointer: coarse) {
+  .diagram-window .rz, .concept-window .rz { display: block; }
+  :is(.diagram-window, .concept-window) .rz-e, :is(.diagram-window, .concept-window) .rz-w { width: 16px; top: 56px; bottom: 36px; }
+  :is(.diagram-window, .concept-window) .rz-s { left: 36px; right: 36px; height: 18px; }
+  :is(.diagram-window, .concept-window) .rz-se, :is(.diagram-window, .concept-window) .rz-sw { width: 36px; height: 36px; }
+  :is(.diagram-window, .concept-window) .rz-ne, :is(.diagram-window, .concept-window) .rz-nw { width: 14px; height: 14px; }
+  :is(.diagram-window, .concept-window) .rz-se::after, :is(.diagram-window, .concept-window) .rz-sw::after { content: ''; position: absolute; width: 11px; height: 11px; bottom: 8px; right: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; border-radius: 0 0 7px 0; opacity: .7; }
+  :is(.diagram-window, .concept-window) .rz-sw::after { right: auto; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 7px; }
+  .diagram-body { margin-bottom: 20px; padding-bottom: 0; }
+}
+
+/* iPad and phone: an enlarged diagram. It sits under the pen button and tools and over everything else. */
+.big-view { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--paper); padding: env(safe-area-inset-top) .6rem calc(env(safe-area-inset-bottom) + 4.8rem + var(--surface-bottom)); }
+.big-view header { display: flex; justify-content: flex-end; }
+.big-view header .win-close { width: 48px; height: 48px; font-size: 1.6rem; }
+.big-view .diagram { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.big-view .diagram .zoom-view { flex: 1; min-height: 0; width: 100%; touch-action: none; scale: none; }
+.big-view .diagram .zoom-view > svg { width: 100%; height: 100%; }
+.big-view .media-tag, .big-view .lift { display: none; }
+.enlarged :is(.concept-window, .diagram-window, .pip) { visibility: hidden; } /* a window raised often, or opened by turning the iPad, would cover it */
+.enlarged .map-tools { z-index: 44; bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; opacity: 1; pointer-events: auto; }
+.enlarged .map-tools > :not(.note-tool) { display: none; }
+.enlarged .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; }
+.diagram.ctl-out:has(.grow) figcaption { padding-right: 140px; }
 .inspector .rz { display: none; }
 .workspace.floating .inspector .rz { display: block; }
 

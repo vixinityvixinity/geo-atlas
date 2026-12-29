@@ -648,7 +648,7 @@ function diagramsFor(id) {
 }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
-  const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
+  const box = svg.getBoundingClientRect(), k = Math.min(box.width / svg.viewBox.baseVal.width, box.height / svg.viewBox.baseVal.height); if (!k) return; // the enlarged view letterboxes
   const set = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
   for (const g of fig.querySelectorAll('.part')) {
     const t = g.querySelector('text');
@@ -751,7 +751,7 @@ function zoomable(fig, opts = {}) {
     svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
     svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     view.classList.toggle('zoomed', s > 1.01);
-    if (opts.diagram) diagramViews.set(opts.diagram, { s, x: tx / w, y: ty / h });
+    if (opts.diagram && !view.closest('.big-view')) diagramViews.set(opts.diagram, { s, x: tx / w, y: ty / h });
   };
   const zoomAt = (f, cx, cy, anim) => {
     const r = view.getBoundingClientRect();
@@ -762,6 +762,7 @@ function zoomable(fig, opts = {}) {
   const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
+  if (touch.matches) button('⤢', e => { e.stopPropagation(); big?.fig === fig ? shrink() : enlarge(fig); }, ctl, 'grow').setAttribute('aria-label', 'Enlarge diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
   view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
   view.addEventListener('pointerdown', e => {
@@ -802,6 +803,35 @@ function zoomable(fig, opts = {}) {
   observer.observe(view);
   return () => observer.disconnect();
 }
+
+// iPad and phone: one diagram fills the screen. The figure itself moves there, so its labels and pen notes come with it
+// and the same pen writes on it; closing puts it back where it was, at the zoom it had there.
+let big = null;
+function enlarge(fig) {
+  shrink(); closePeek();
+  const view = fig.querySelector('.zoom-view'), key = fig.dataset.diagram;
+  const box = element('section', '', $('stage'), 'big-view'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Enlarged diagram');
+  button('×', shrink, element('header', '', box), 'win-close').setAttribute('aria-label', 'Close enlarged diagram');
+  const hold = document.createElement('div'); hold.style.height = fig.offsetHeight + 'px';
+  const saved = diagramViews.get(key);
+  view._zoom.reset(); diagramViews.delete(key);
+  fig.replaceWith(hold); box.append(fig);
+  big = { box, fig, hold, key, saved };
+  document.body.classList.add('enlarged');
+  fig.querySelector('.grow')?.setAttribute('aria-label', 'Close enlarged diagram');
+  requestAnimationFrame(() => fitParts(fig));
+}
+function shrink() {
+  if (!big) return;
+  const { box, fig, hold, key, saved } = big, view = fig.querySelector('.zoom-view');
+  big = null; closePeek(); view._zoom.reset();
+  if (saved) diagramViews.set(key, saved); else diagramViews.delete(key);
+  if (hold.isConnected) hold.replaceWith(fig); // otherwise the concept was redrawn meanwhile and has its own copy
+  box.remove(); document.body.classList.remove('enlarged');
+  fig.querySelector('.grow')?.setAttribute('aria-label', 'Enlarge diagram');
+  requestAnimationFrame(() => { if (fig.isConnected) { view._zoom.restore(); fitParts(fig); } });
+}
+addEventListener('hashchange', shrink);
 
 function renderDiagrams(id, parent, win) {
   if (diagramsPending(id)) {
@@ -1150,7 +1180,7 @@ function inlineDiagram(d, id, parent, before) {
   const cancel = () => { clearTimeout(hold); hold = 0; at = null; view.classList.remove('pressing'); };
   view.addEventListener('pointerdown', e => {
     // A writing finger must not lift the card it is writing on.
-    if (document.body.classList.contains('finger-ink') || e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
+    if (document.body.classList.contains('finger-ink') || e.target.closest('.zoom-ctl, .lift') || view.closest('.big-view') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
     at = from = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
     hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; haptic(); liftDiagram(d, id, fig, e.pointerId, at); }, HOLD_MS);
   });
@@ -1401,7 +1431,7 @@ function peek(part, g, here) {
   if (!peekCard) {
     peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
     peekCard.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); peekCard.click(); } });
-    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); document.querySelectorAll('.diagram-window .zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
+    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); shrink(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); document.querySelectorAll('.diagram-window .zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
     let y0 = null, dy = 0;
     peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
@@ -1429,6 +1459,7 @@ function peek(part, g, here) {
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented) return;
   if (peekCard && peekCard.classList.contains('open')) closePeek();
+  else if (big) shrink();
   else if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip();
   else if (pip && !pip.hidden) dockDiagram();
   else if (!mobile.matches && conceptWins.size) { const top = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0]; closeConceptWin(top._i); }
@@ -1739,7 +1770,7 @@ mobile.addEventListener('change', () => {
   const selected = world.selected;
   const zoom = world.camera.z;
   closePeek();
-  sheet.full = false;
+  sheet.full = false; // an enlarged diagram stays open through the turn
   inspector.getAnimations().forEach(a => a.cancel());
   world.setTop(mobile.matches ? 64 : 20);
   if (mobile.matches) {
