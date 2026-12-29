@@ -61,16 +61,16 @@ TOPICS = [
     ("Dark tourism", None, "H:Culture and heritage", "Dark tourism", "", []),
     ("Wildlife tourism", None, "H:Earth and nature travel", "Wildlife tourism", "", []),
     ("Wellness tourism", None, "H:Travel purposes", "Wellness tourism", "", []),
-    ("Coastal and marine tourism", None, "H:Tourism by setting", "Nautical tourism", "coastal|marine|maritime",
+    ("Coastal and marine tourism", None, "H:Tourism by setting", "Nautical tourism",
+     "(coastal|maritime) tourism (is|covers|includes|refers|comprises)|beach.based",
      ["https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/"
       "study-maritime-and-coastal-tourism_en.pdf",
       "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf"]),
     # existing entries whose shown text does not define the term or leaves out its main point
     ("Butler's tourist area life cycle model (TALC)", "G000766", None, None,
-     "stagnation|rejuvenation|exploration",
-     ["https://strathprints.strath.ac.uk/88392/1/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
-      "https://en.wikiversity.org/wiki/Tourism/Stages",
-      "https://www.rgs.org/media/1jvmbn0y/grandalpinetourlesson1moreaboutthebutlermodelhandout.pdf"]),
+     "exploration.{0,40}involvement|stagnation.{0,60}(decline|rejuvenation)",
+     ["https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+      "https://revistes.upc.edu/index.php/ACE/article/download/3626/92"]),
     ("Destination management", "G003618", None, "Destination marketing organization", "destination management",
      [UN, "https://www.untourism.int/policy-destination-management"]),
     ("Voluntourism", "G004094", None, "International volunteering", "voluntourism|volunteer tourism", []),
@@ -142,12 +142,12 @@ def fetch(t):
 
 
 # Topics whose first sources gave weak claims or none: fetched and drafted again (their old cache is dropped once).
-REDO = ["Tourist", "Leiper's tourism system", "Tourist flow", "Coastal and marine tourism",
+REDO = ["Coastal and marine tourism",
         "Butler's tourist area life cycle model (TALC)"]
 
 
 def redo():
-    mark = RUN / "redo-1.done"
+    mark = RUN / "redo-2.done"
     if mark.exists() or not RUN.exists():
         return
     for i, t in enumerate(TOPICS):
@@ -157,9 +157,15 @@ def redo():
     mark.write_text("")
 
 
+# Sample chapters of an academic textbook (Cooper et al., Tourism: Principles and Practice) on the publisher's own site:
+# the host rating took the domain for a vendor page and held every claim.
+RELIABLE = ["pearsonhighered.com"]
+
+
 def run():
     RUN.mkdir(exist_ok=True)
     redo()
+    g.save(RUN / "domains.json", dict(g.load(RUN / "domains.json", {}), **{h: True for h in RELIABLE}))
     failed = []
     for t in table():
         try:
