@@ -20,10 +20,10 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
         // Keep the drawing buffer readable after each frame, and count work.
         const get = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (kind, o) { return get.call(this, kind, kind === 'webgl2' ? { ...o, preserveDrawingBuffer: true } : o); };
-        window.work = { lines: 0, fills: 0, tiles: 0 };
+        window.work = { lines: 0, fills: 0, tiles: 0, restarts: 0 };
         const gl = WebGL2RenderingContext.prototype, draw = gl.drawArraysInstanced, tile = gl.texSubImage2D;
         gl.drawArraysInstanced = function (a, b, c, n) { if (n > 4000 && n !== window.__atlas?.model?.nodes.length) work.lines++; return draw.apply(this, arguments); };
-        gl.texSubImage2D = function () { if (arguments.length === 9 && arguments[8] instanceof HTMLCanvasElement) work.tiles++; return tile.apply(this, arguments); };
+        gl.texSubImage2D = function () { if (arguments.length === 9 && arguments[8] instanceof HTMLCanvasElement) { work.tiles++; if (!arguments[2] && !arguments[3]) work.restarts++; } return tile.apply(this, arguments); };
         const fill = CanvasRenderingContext2D.prototype.fill;
         CanvasRenderingContext2D.prototype.fill = function () { work.fills++; return fill.apply(this, arguments); };
       });
@@ -61,7 +61,12 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
         work.fills = 0; s.labels.clear(); s.labelKey = ''; w.invalidate(); await settle();
         const fade = work.fills;
         // A small zoom reuses the names that are already drawn.
-        work.tiles = 0; w.flyTo({ ...at, z: 1.41 }, { instant: true }); await settle();
+        // A full name atlas is emptied and every name drawn into it again. When that lands on this step (it depends on
+        // the system's fonts), measure the next 1% step instead, which starts from the atlas just refilled.
+        for (const z of [1.41, 1.42]) {
+          Object.assign(work, { tiles: 0, restarts: 0 }); w.flyTo({ ...at, z }, { instant: true }); await settle();
+          if (!work.restarts) break;
+        }
         const tiles = work.tiles, names = s.labelRects.length;
         const blur = [...document.querySelectorAll('.glass')].filter(e => (getComputedStyle(e).backdropFilter || 'none') !== 'none').length;
         await __atlas.loadEvidence();
