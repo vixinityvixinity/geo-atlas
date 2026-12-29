@@ -784,7 +784,7 @@ function zoomable(fig, opts = {}) {
       const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
       moved = true; zoomAt(pinch.s * d / Math.max(1, pinch.d) / s, cx, cy);
     }
-    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < dragSlop(e, 5)) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < dragSlop(e, 5)) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); pan.x = e.clientX - tx; pan.y = e.clientY - ty; /* pushed past an edge, it follows back at once */ }
   });
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
@@ -1073,7 +1073,7 @@ function fitDiagramHeight(dw) {
   const need = Math.ceil(bar.offsetHeight + body.offsetHeight);
   body.style.flex = f; body.style.height = h;
   const max = dw._maxH || (dw._maxH = dw.offsetHeight);
-  const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max));
+  const target = Math.max(parseFloat(dw.style.minHeight) || 0, Math.min(need, max, innerHeight - 8 - dw.getBoundingClientRect().top)); // widening it never grows it past the screen
   if (Math.abs(target - dw.offsetHeight) > 1) dw.style.height = target + 'px';
 }
 // iPad: only an explicit fold leaves the concept with just its thumbnail. PC: it opens by itself only where it fits beside the concept.
@@ -1107,7 +1107,8 @@ function sideDiagram(win, list, id, open, asked) {
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
-    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: el => { el._manual = true; clampInto(el); }, enabled: () => !mobile.matches });
+    // Sizing the height by hand ends the fit-to-picture at once, or the fit would fight the finger and the window would jump.
+    makeResizable(dw, { min: [300, 200] /* narrower, the caption wraps into a tower */, place: (el, x, y) => place(el, x, y), onStart: (el, dir) => { if (/[ns]/.test(dir)) el._manual = true; }, onEnd: el => { el._manual = true; clampInto(el); }, enabled: () => !mobile.matches });
     new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { dw.querySelectorAll('figure.diagram').forEach(fitParts); fitDiagramHeight(dw); if (dw._sized && dw._manual) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');

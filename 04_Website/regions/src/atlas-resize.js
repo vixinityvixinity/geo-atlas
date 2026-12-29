@@ -5,7 +5,7 @@
 // fit) follows by itself. Eight thin invisible hit areas; the pointer is captured so a drag survives leaving the edge.
 function makeResizable(el, opts = {}) {
   if (el._resizable) return; el._resizable = true;
-  const margin = 0, [minW0, minH0] = opts.min || [150, 110]; // generous minimum: the content scrolls rather than the window refusing to shrink
+  const [minW0, minH0] = opts.min || [150, 110]; // generous minimum: the content scrolls rather than the window refusing to shrink
   el.style.minWidth = minW0 + 'px'; el.style.minHeight = minH0 + 'px';
   const dirs = { n: 'ns', s: 'ns', e: 'ew', w: 'ew', ne: 'nesw', sw: 'nesw', nw: 'nwse', se: 'nwse' };
   el.classList.add('resizable');
@@ -19,20 +19,24 @@ function makeResizable(el, opts = {}) {
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el), p = el._pos || { x: 0, y: 0 };
       s = { id: e.pointerId, cx: e.clientX, cy: e.clientY, r, px: p.x, py: p.y,
         minW: minW0, minH: minH0 };
-      h.setPointerCapture(e.pointerId); h._begin(); el.classList.add('resizing'); el.style.transition = 'none';
+      h.setPointerCapture(e.pointerId); h._begin(); opts.onStart && opts.onStart(el, d); el.classList.add('resizing'); el.style.transition = 'none';
       getSelection()?.removeAllRanges(); document.body.classList.add('sizing');
     });
     const onMove = e => {
       if (!s || e.pointerId !== s.id) return;
       if (e.buttons === 0) return end(e); // the button was released where we could not see it (outside the page or an embedding frame)
-      // keep the pointer inside the viewport so a window can't be dragged out of reach
-      const x = Math.min(innerWidth - margin, Math.max(margin, e.clientX)), y = Math.min(innerHeight - margin, Math.max(margin, e.clientY));
-      let dx = x - s.cx, dy = y - s.cy, w = s.r.width, ht = s.r.height, mx = 0, my = 0;
-      if (d.includes('e')) w = Math.max(s.minW, s.r.width + dx);
-      if (d.includes('w')) { w = Math.max(s.minW, s.r.width - dx); mx = s.r.width - w; }
-      if (d.includes('s')) ht = Math.max(s.minH, s.r.height + dy);
-      if (d.includes('n')) { ht = Math.max(s.minH, s.r.height - dy); my = s.r.height - ht; }
+      // The dragged edge stops 8 px inside the screen and at the minimum size; the opposite edge never moves.
+      // Everything is measured from where the drag began, so coming back from past a stop picks the edge up with no jump.
+      const dx = e.clientX - s.cx, dy = e.clientY - s.cy, r = s.r, gap = 8;
+      const clampTo = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+      let w = r.width, ht = r.height;
+      if (d.includes('e')) w = clampTo(r.width + dx, s.minW, Math.max(innerWidth - gap, r.right) - r.left);
+      if (d.includes('w')) w = clampTo(r.width - dx, s.minW, r.right - Math.min(gap, r.left));
+      if (d.includes('s')) ht = clampTo(r.height + dy, s.minH, Math.max(innerHeight - gap, r.bottom) - r.top);
+      if (d.includes('n')) ht = clampTo(r.height - dy, s.minH, r.bottom - Math.min(gap, r.top));
       el.style.width = w + 'px'; el.style.height = ht + 'px';
+      // A left or top edge moves the window by what the size really became, in case a style rule held it back.
+      const mx = d.includes('w') ? r.width - el.offsetWidth : 0, my = d.includes('n') ? r.height - el.offsetHeight : 0;
       if (mx || my || el._pos) (opts.place || ((el, px, py) => { el._pos = { x: px, y: py }; el.style.translate = px + 'px ' + py + 'px'; }))(el, s.px + mx, s.py + my);
     };
     function end(e) {

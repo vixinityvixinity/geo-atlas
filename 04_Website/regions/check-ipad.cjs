@@ -238,6 +238,41 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       await page.context().close();
     }
 
+    // Resizing hard in every direction, past the screen and back: the edges not being dragged stay put, nothing leaves the screen.
+    for (const [size, finger] of [[landscape, true], [{ width: 1440, height: 900 }, false]]) {
+      page = await start(size, finger);
+      const cdp = await page.context().newCDPSession(page);
+      const send = async (type, x, y) => {
+        if (finger) return cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+        if (type === 'touchEnd') return page.mouse.up();
+        await page.mouse.move(x, y); if (type === 'touchStart') await page.mouse.down();
+      };
+      for (const name of ['.diagram-window', '.concept-window']) for (const dir of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
+        await page.reload(); await page.waitForFunction(() => window.__atlas?.model);
+        await page.evaluate(() => localStorage.clear());
+        await locate(page, A); await page.waitForTimeout(800);
+        const host = page.locator(name + ':visible').first();
+        await host.evaluate(el => { el.style.zIndex = 999; });
+        const from = await host.boundingBox(), grip = await host.locator('.rz-' + dir).boundingBox();
+        const x = grip.x + grip.width / 2, y = grip.y + grip.height / 2;
+        const dx = dir.includes('w') ? -1 : dir.includes('e') ? 1 : 0, dy = dir.includes('n') ? -1 : dir.includes('s') ? 1 : 0;
+        await send('touchStart', x, y);
+        for (const k of [1, 0, 1, -.3, 1, .2, -.6, 1, 0]) {
+          await send('touchMove', Math.max(0, Math.min(size.width - 1, x + dx * k * 900)), Math.max(0, Math.min(size.height - 1, y + dy * k * 700)));
+          const r = await host.boundingBox(), why = `${name} ${dir} at ${k}: ${JSON.stringify(from)} -> ${JSON.stringify(r)}`;
+          assert(r.x >= 0 && r.y >= 0 && r.x + r.width <= size.width && r.y + r.height <= size.height, 'off screen: ' + why);
+          const same = (a, b) => Math.abs(a - b) < 1.5;
+          if (!dir.includes('w')) assert(same(r.x, from.x), 'left edge moved: ' + why);
+          if (!dir.includes('n')) assert(same(r.y, from.y), 'top edge moved: ' + why);
+          if (!dir.includes('e')) assert(same(r.x + r.width, from.x + from.width), 'right edge moved: ' + why);
+          // A diagram window widened from a side grows or shrinks downward with its picture until a height is chosen.
+          if (!dir.includes('s') && !(name === '.diagram-window' && !dy)) assert(same(r.y + r.height, from.y + from.height), 'bottom edge moved: ' + why);
+        }
+        await send('touchEnd');
+      }
+      await page.context().close();
+    }
+
     // A mouse keeps the column at every width from 780 px, portrait-shaped windows included.
     page = await start({ width: 900, height: 1100 }, false);
     s = await state(page);
