@@ -204,6 +204,12 @@ def packaged_labs(snapshot, dist, records):
     return f'<script id="atlas-labs" type="application/json">{data}</script>'
 
 
+def pack(text):
+    raw = bytearray(gzip.compress(text.encode("utf-8"), mtime=0))
+    raw[9] = 3  # gzip OS byte: Windows writes 10, Python 3.13 writes 255; pin it so every build has the same hashes
+    return base64.b64encode(raw).decode("ascii")
+
+
 def build():
     commit = revision()
     if git("ls-files", "--", "04_Website/src/data", "04_Website/dist"):
@@ -258,9 +264,6 @@ def build():
         (dist / name).write_bytes(("window.atlasContours(" + contours + ");\n").encode())
         overview = json.dumps(cache, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
         # Keep both JSON documents embedded and lossless, including offline file: use.
-        def pack(text):
-            return base64.b64encode(gzip.compress(text.encode("utf-8"), mtime=0)).decode("ascii")
-
         # Findings, claims, descriptions and link justifications only feed the inspector. They ship as concept-grouped
         # files (sorted by concept id), fetched only for the concept being opened. The type is not application/gzip:
         # the shell inflates a file on demand.
