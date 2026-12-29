@@ -10445,7 +10445,7 @@ Links: occurs_in Floodplain (G000689); observed_using Remote sensing (G000057); 
 
 A reef is a ridge of material at or near the surface of the ocean, and there are natural and artificial reefs. Rocky reefs are submerged rock outcrops that provide refuges for juvenile and smaller fish and surface area for algae and invertebrates to colonize. During the end-Permian mass extinction, reef-building metazoans suffered a major extinction that caused a severe drop in reef skeletal carbonate production.
 
-Links: occurs_in Ocean (G001128); contributes_to Erosion (G000035)
+Links: occurs_in Ocean (G001128); contributes_to Erosion (G000035); occurs_in Recreational diving tourism (G003974)
 
 ## Relative sea level · `G002062` · P
 *concept · phenomenon* · Physical geography › Geomorphology › Hydrogeomorphology
@@ -11053,7 +11053,7 @@ Links: depends_on Sea level (G001135)
 
 Caves and caverns are natural voids under the surface of the Earth, and similar voids have also been observed on other rocky worlds such as Mars. Caves often form by the weathering of rock and can extend deep underground. Exogene caves, such as rock shelters, extend a relatively short distance underground, whereas endogene caves extend farther underground than their opening is wide. Speleology is the science of studying caves and the cave environment, while visiting them for recreation is called caving, potholing, or spelunking.
 
-Links: composes Limestone (G001048)
+Links: composes Limestone (G001048); occurs_in Recreational diving tourism (G003974)
 
 ## Caves and deposits · `NAV-fill-caves-and-deposits` · P
 *heading* · Physical geography › Geomorphology › Hydrogeomorphology › Karst

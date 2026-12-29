@@ -1,6 +1,6 @@
 # Human geography
 
-1186 items. `P` = provisional (single-model checked).
+1206 items. `P` = provisional (single-model checked).
 
 ## Human geography · `G000038`
 *concept · discipline* · top level
@@ -5410,7 +5410,9 @@ Links: contributes_to Development (G000044)
 ## Backpacker · `G003488` · P
 *concept · classification* · Human geography › Tourism geography
 
-Backpacking is a relatively little studied form of tourism that is rapidly expanding. Backpackers can be of any age but are typically aged 18 to 30.
+Backpacking is a form of low-cost, independent travel that often involves staying in inexpensive lodgings and carrying all necessary possessions in a backpack. Backpackers often seek to experience what they consider the 'real' destination rather than a packaged version associated with mass tourism.
+
+Links: contrasts_with Mass tourism (G000399)
 
 ## Bed and breakfast · `G002654` · P
 *concept · entity* · Human geography › Tourism geography
@@ -5432,7 +5434,7 @@ Business tourism, or business travel, is a more limited and focused subset of re
 ## Butler's tourist area life cycle model (TALC) · `G000766`
 *concept · model* · Human geography › Tourism geography
 
-The Butler tourist area life cycle model is Butler's model of tourist resort development, proposed in 1980, which has six stages.
+The model proposed that a tourist area's life cycle could be divided into stages: exploration, involvement, development, consolidation, stagnation, and then a range of options from rejuvenation to decline. The model suggests that a resort's development may end in decline unless planning, management and development interventions are made.
 
 Links: exemplifies Resort (G002641)
 
@@ -5442,6 +5444,20 @@ Links: exemplifies Resort (G002641)
 Camping is a form of outdoor recreation or outdoor education involving overnight stays with a basic temporary shelter. Spending the night away from home is what distinguishes camping from day trips and picnics. Camping as a recreational activity became popular among elites in the early 20th century, then grew in popularity among other socioeconomic classes.
 
 Links: is_type_of Glamping (G003731); occurs_in Open space (G000424); occurs_in Natural resource (G000662)
+
+## Coastal and marine tourism · `G004398` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Maritime tourism is tourism that is largely water-based rather than land-based. Coastal tourism is a major component of total tourism, and in many places the predominant one.
+
+Links: is_type_of Tourism (G004380); occurs_in Beach (G000860)
+
+## Community-based tourism · `G004392` · P
+*concept · classification* · Human geography › Tourism geography
+
+Community-based tourism is a form of tourism that emphasises and encourages community involvement in showcasing culture, artifacts, heritage and environments. Community-based tourism is seen as a strategy to contribute to poverty alleviation in developing countries.
+
+Links: is_type_of Tourism (G004380)
 
 ## Cruise tourism · `G000909` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5457,10 +5473,17 @@ Cultural tourism is a type of tourism in which the visitor's main motivation is 
 
 Links: is_type_of Literary tourism (G002848); is_type_of Archaeological tourism (G002874); contributes_to Cultural heritage (G000944); contributes_to Environmental problem (G000484); occurs_in Urban area (G000517)
 
+## Dark tourism · `G004395` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Dark tourism is defined as tourism involving travel to places historically associated with death and tragedy.
+
+Links: is_type_of Tourism (G004380)
+
 ## Destination management · `G003618` · P
 *concept · process* · Human geography › Tourism geography
 
-A destination management company (DMC) is a professional services company with local knowledge, expertise and resources that designs and implements events, activities, tours, transportation and program logistics. By acting as purchasing consortia, DMCs can obtain preferential rates from their preferred suppliers.
+Destination management is the coordinated management of all the elements that make up a tourism destination. Destination management takes a strategic approach that links separate elements, which can avoid overlapping functions and duplication of effort.
 
 ## Disneyfication · `G003625` · P
 *concept · process* · Human geography › Tourism geography
@@ -5474,6 +5497,20 @@ Links: occurs_in Place (G000069)
 
 Domestic tourism is tourism by residents of one country who travel only within that country, and such a trip is called a domestic vacation, or in British usage a domestic holiday or holiday at home. It matters most in large countries such as Russia, Brazil, Canada, Australia, the United States, China and India, where it plays a very large role in the total tourism sector. Domestic tourism rose significantly during the COVID-19 pandemic because countries closed their airports to limit the spread of the virus, even though jobs and businesses were lost as tourism declined overall. In British English it may also be called a staycation, a term popularized in the late 2000s when a weak pound made travel abroad more expensive during the Great Recession, and it is distinct from a vacation spent at one's own home.
 
+Links: is_type_of Tourism (G004380)
+
+## Doxey's Irridex · `G004393` · P
+*concept · model* · Human geography › Tourism geography
+
+Host attitudes toward tourism are classified into four stages in the Irridex model: euphoria, apathy, annoyance, and antagonism. In the beginning stage of the Irridex model, hosts are euphoric about the potential economic and social benefits of tourism development.
+
+## Economic impacts of tourism · `G004387` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Tourism generally has a positive effect on the economy of its destination, because tourist purchases and use of hotels and transport add to economic activity. Direct economic effects arise from travelers' spending on goods and services at or near the destination.
+
+Links: contributes_to Tourism (G004380)
+
 ## Ecotourism · `G000830` · P
 *concept · concept* · Human geography › Tourism geography
 
@@ -5483,6 +5520,20 @@ Ecotourism is a form of nature-oriented tourism intended to contribute to the co
 *concept · phenomenon* · Human geography › Tourism geography
 
 Enotourism, also called wine tourism, oenotourism or vinitourism, is tourism whose purpose is or includes the tasting, consumption or purchase of wine. It often takes place at or near the source of the wine. Unlike other forms of tourism, which are often passive, enotourism may include activities such as visiting wineries, wine tasting, vineyard tours, or actively participating in the wine harvest.
+
+## Environmental impacts of tourism · `G004388` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Tourism overall negatively impacts the environment. Tourism at wild destinations can cause pollution and deforestation when environmental concerns are neglected. Tourism transport contributes substantially to greenhouse gas emissions, with aviation a major share of tourism-related CO2.
+
+Links: contributes_to Tourism (G004380)
+
+## Excursionist · `G004382` · P
+*concept · classification* · Human geography › Tourism geography
+
+Excursionists are classified as same-day visitors to a destination. Excursionists are also called day trippers.
+
+Links: contrasts_with Tourist (G004381)
 
 ## Experiential travel · `G003670` · P
 *concept · concept* · Human geography › Tourism geography
@@ -5516,7 +5567,7 @@ Roots or genealogy tourism links histories of voluntary and forced migration wit
 
 Geotourism is tourism associated with geological attractions and destinations. Geotourism emphasizes the conservation and appreciation of a region's geological features while typically fostering sustainable tourism practices.
 
-Links: is_type_of Sustainable tourism (G001120)
+Links: part_of Volcano tourism (G003146)
 
 ## Glamping · `G003731` · P
 *concept · concept* · Human geography › Tourism geography
@@ -5570,22 +5621,40 @@ Hypermobile travellers are highly mobile individuals who take frequent trips, of
 ## Inbound tourism · `G002076` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Hunziker and Kraft in 1941 defined tourism as the travel and stay of non-residents not leading to permanent residence or earning activity. UNWTO estimated worldwide international tourist arrivals (overnight visitors) rose 6% to 1.4 billion in 2018.
+Inbound tourism involves non-residents traveling into the given country. Inbound tourism is one of the two components of international tourism, which combines it with outbound tourism.
+
+Links: is_type_of Tourism (G004380); part_of International tourism (G001091)
 
 ## International tourism · `G001091` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
 International tourism is tourism that crosses national borders, and globalization has made it a popular global leisure activity. The World Tourism Organization defines tourists as people traveling to and staying in places outside their usual environment for not more than one consecutive year for leisure, business and other purposes. International tourist arrivals rose from over 940 million in 2010 to 1,235 million in 2016, producing 1,220 billion USD in destination spending, although the COVID-19 crisis significantly slowed this increasing trend. It has significant environmental impacts, worsened by air travel and by wealthy tourists whose lifestyles stress local infrastructure, water and trash systems.
 
+Links: is_type_of Tourism (G004380); part_of Inbound tourism (G002076); part_of Outbound tourism (G002083)
+
 ## Kosher tourism · `G003055` · P
 *concept · classification* · Human geography › Tourism geography
 
 Kosher tourism is tourism geared mostly towards Orthodox Jews. Its destinations provide accommodations that include kosher foods and are within walking distance of Orthodox synagogues. Flights to these destinations often have kosher airline meals available.
 
+## Leiper's tourism system · `G004384` · P
+*concept · model* · Human geography › Tourism geography
+
+Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector. The traveller-generating region is the market for tourism and provides the push that motivates travel. The tourist destination pull energises the whole tourism system and creates travel demand in the generating region.
+
+Links: includes Tourist destination (G004383); includes Tourist flow (G004385)
+
 ## Leisure · `G003817` · P
 *concept · concept* · Human geography › Tourism geography
 
 Leisure has often been defined as a quality of experience or as free time. Free time is time spent away from business, work, job hunting, domestic chores, education, and necessary activities such as eating and sleeping, while leisure as an experience emphasizes perceived freedom and choice and is done for its own sake. Different disciplines define it differently, for example sociology focusing on social forces and contexts and psychology on mental and emotional states, and economists consider leisure time valuable to a person like wages. Recreation differs from leisure in being a purposeful activity that includes the experience of leisure, and related concepts include social leisure and family leisure.
+
+Links: is_type_of Recreation (G004390)
+
+## Limits of Acceptable Change · `G004394` · P
+*concept · model* · Human geography › Tourism geography
+
+The Limits of Acceptable Change process was developed by Forest Service research in the early 1980s and has been highly influential. The process clarifies three primary management tasks: establishing management objectives, monitoring conditions in relation to those objectives, and identifying strategies for maintaining or restoring conditions that are out of compliance.
 
 ## Literary tourism · `G002848` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5597,9 +5666,9 @@ Links: is_type_of Cultural tourism (G001461); is_type_of Heritage tourism (G0015
 ## Mass tourism · `G000399`
 *concept · classification* · Human geography › Tourism geography
 
-Mass tourism is travel by large groups to developed, popular destinations that already have facilities ready for tourism.
+Academics define mass tourism as travel by groups on pre-scheduled tours, usually organized by tourism professionals. A central feature of mass tourism is the relationship between tourism companies, transportation operators and hotels, and package tourism involves a close partnership among these three groups.
 
-Links: is_type_of Cruise tourism (G000909); contributes_to Overtourism (G001639); contrasts_with Alternative tourism (G002839); contrasts_with Slow tourism (G004010)
+Links: is_type_of Cruise tourism (G000909); contributes_to Overtourism (G001639); contrasts_with Alternative tourism (G002839); contrasts_with Slow tourism (G004010); contrasts_with Backpacker (G003488)
 
 ## Medical tourism · `G002350` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5626,7 +5695,9 @@ Nautical tourism, also called water tourism, is tourism that combines sailing an
 ## Outbound tourism · `G002083` · P
 *concept · process* · Human geography › Tourism geography
 
-Outbound tourism affects a country's balance of payments, since tourism has outgoing implications for it. China's expenditure on travel abroad reached US$102 billion in 2012, making it the world's first tourism source market by spending.
+Outbound tourism is tourism in which residents travel to another country. Tourism has outgoing implications for a country's balance of payments.
+
+Links: is_type_of Tourism (G004380); part_of International tourism (G001091)
 
 ## Overtourism · `G001639` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5643,7 +5714,9 @@ A package tour, also called a package vacation or package holiday, comprises tra
 ## Recreational diving tourism · `G003974` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Dive tourism contributes significantly to regional economies. Diving impacts on coral reefs result from intensive, long-term use of dive sites. Unplanned tourism growth without proper controls causes environmental degradation that undermines the long-term sustainability of the tourism industry.
+Scuba diving tourism is the industry serving recreational divers at destinations away from their home residence.
+
+Links: occurs_in Reef (G001426); occurs_in Cave (G001228)
 
 ## Religious tourism · `G001491` · P
 *concept · classification* · Human geography › Tourism geography
@@ -5659,6 +5732,13 @@ In North American English, a resort is a self-contained commercial establishment
 
 Links: is_type_of All-inclusive resort (G003448); is_type_of Ski resort (G000935); includes Seaside resort (G001656); exemplifies Spa town (G002683); exemplifies Butler's tourist area life cycle model (TALC) (G000766)
 
+## Responsible tourism · `G004391` · P
+*concept · concept* · Human geography › Tourism geography
+
+Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept. The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts.
+
+Links: is_type_of Tourism (G004380); contributes_to Sustainable tourism (G001120)
+
 ## River cruise · `G002852` · P
 *concept · entity* · Human geography › Tourism geography
 
@@ -5669,7 +5749,7 @@ A river cruise is a voyage along inland waterways that often stops at multiple p
 
 Rural tourism is a form of tourism that focuses on actively participating in a rural lifestyle, with activities that often promote local agricultural or fishing practices, art, culture and heritage. It contributes to rural community development by providing economic benefits, creating new jobs for local residents, supporting local businesses and providing revenue for the government. In developed nations it can play a significant role in local economies, and in the United States niche programs such as wine tours, agritourism and seasonal events are prominent in rural areas. It can be a variant of ecotourism, and models such as community-based ecotourism require community involvement in planning and management of sites, while organizations like WWOOF connect volunteers with organic farms.
 
-Links: contributes_to Development (G000044)
+Links: contributes_to Development (G000044); is_type_of Tourism (G004380)
 
 ## Seaside resort · `G001656` · P
 *concept · environment* · Human geography › Tourism geography
@@ -5704,6 +5784,13 @@ Links: occurs_in Urban area (G000517)
 
 Smart tourism is the application of information and communication technology, similar to that of smart cities, to develop innovative tools and approaches that improve tourism, and it is an important component of a smart city. It relies on core technologies such as ICT, mobile communication, cloud computing, artificial intelligence, and virtual reality, and it supports efforts at a destination to collect and use data from physical infrastructure, social connectedness, organizational sources, and users. Its principles are to enhance tourism experiences, improve the efficiency of resource management, and maximize destination competitiveness with an emphasis on sustainability. Smart tourism is observed to be effective in technologically advanced destinations such as smart cities.
 
+## Sociocultural impacts of tourism · `G004389` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+The sociocultural impacts of tourism bring both benefits and challenges to the destination. Interactions between tourists and locals foster cultural exchange. Differing societal and moral values between tourists and hosts can cause friction.
+
+Links: contributes_to Tourism (G004380)
+
 ## Spa town · `G002683` · P
 *concept · entity* · Human geography › Tourism geography
 
@@ -5731,9 +5818,9 @@ A staycation, a portmanteau of "stay" and "vacation", is a recreational break sp
 ## Sustainable tourism · `G001120` · P
 *concept · concept* · Human geography › Tourism geography
 
-Sustainable tourism is studied through its origins and dimensions, and through initiatives and management across destinations, the tourism industry, the public sector and leading agencies. Accelerating the shift toward sustainable tourism involves aligning policies, business operations and investments with the Sustainable Development Goals.
+Sustainable tourism is a concept covering the whole tourism experience, including economic, social and environmental concerns, and the needs of host communities. Tourist development organizations promote sustainable tourism practices to mitigate negative effects of the growing impact of tourism, such as environmental impacts.
 
-Links: includes Sustainability (G000053); is_type_of Geotourism (G001501)
+Links: includes Sustainability (G000053); contributes_to Responsible tourism (G004391)
 
 ## Theme park · `G004065` · P
 *concept · entity* · Human geography › Tourism geography
@@ -5745,10 +5832,22 @@ A theme park is a type of amusement park that bases its structures and attractio
 
 A timeshare, also called a vacation ownership or vacation club, is a property with a divided form of ownership or use rights. These properties are typically resort condominium units in which multiple parties hold rights to use the property, and each owner of the same accommodation is allotted a period of time. Units may be sold as partial ownership, a lease, or a "right to use", and the latter carries no claim to ownership of the property. Timeshare ownership programs are varied and have changed over the decades, and the timeshare market has been subject to criticism.
 
+## Tourism · `G004380` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Tourism is travel for pleasure and the commercial activity of providing and supporting such travel. Tourism can be domestic or international, and global tourism has incoming and outgoing effects on a country's balance of payments.
+
+Links: is_type_of International tourism (G001091); is_type_of Dark tourism (G004395); is_type_of Wildlife tourism (G004396); is_type_of Wellness tourism (G004397); is_type_of Coastal and marine tourism (G004398)
+
 ## Tourism development · `NAV-tou-development` · P
 *heading* · Human geography › Tourism geography
 
 Groups concepts related to the development and management of tourism, including smart tourism and destination management.
+
+## Tourism motivation · `G004386` · P
+*concept · concept* · Human geography › Tourism geography
+
+Tourist motivation is the set of psychological forces that lead people to travel for leisure and shape their choice of destination, activity and travel companion. The push–pull framework separates internal forces that prompt travel from destination attributes that attract travellers once travel is decided.
 
 ## Tourism sustainability and impacts · `NAV-tou-sustainability` · P
 *heading* · Human geography › Tourism geography
@@ -5760,12 +5859,19 @@ Groups concepts on the sustainability and impacts of tourism, including carrying
 
 Groups elements of the tourism system and supply, such as attractions and types of accommodation.
 
+## Tourist · `G004381` · P
+*concept · concept* · Human geography › Tourism geography
+
+The World Tourism Organization defines tourists as people staying outside their usual environment for not more than one consecutive year for leisure, business and other purposes.
+
+Links: contrasts_with Excursionist (G004382)
+
 ## Tourist attraction · `G001319` · P
 *concept · entity* · Human geography › Tourism geography
 
-Novelty is widely believed to define tourism experiences and make them enjoyable, which is a basis for the appeal of attractions.
+A tourist attraction is a place of interest that tourists visit, mainly for its natural or cultural value, historical significance, beauty, and the leisure and amusement it offers.
 
-Links: is_type_of Place (G000069); exemplified_by Desert (G000021)
+Links: is_type_of Place (G000069); exemplified_by Desert (G000021); includes Tourist destination (G004383); exemplified_by Beach (G000860); exemplified_by Island (G001225)
 
 ## Tourist carrying capacity · `G000808` · P
 *concept · concept* · Human geography › Tourism geography
@@ -5778,6 +5884,20 @@ Links: is_type_of Carrying capacity (G001042)
 *concept · concept* · Human geography › Tourism geography
 
 A tourist city is a place where a substantial share of economic activity is attributable to tourism-related consumption, and a large part of the city consists of areas dedicated to visitors. Tourist cities are characterized by economies devoted to shopping, gambling, sightseeing, spectacle, and amusement.
+
+## Tourist destination · `G004383` · P
+*concept · region* · Human geography › Tourism geography
+
+A tourist destination is a city, town, or other area that is significantly dependent on revenues from tourism.
+
+Links: includes Leiper's tourism system (G004384); includes Tourist attraction (G001319)
+
+## Tourist flow · `G004385` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Tourism is considered a form of population migration through tourist flows that connect the places of origin and destination of tourists. A tourist flow has a dual nature and is accounted for in both the region of origin and the region of destination.
+
+Links: includes Leiper's tourism system (G004384)
 
 ## Travel patterns · `NAV-fill-travel-patterns` · P
 *heading* · Human geography › Tourism geography
@@ -5804,12 +5924,28 @@ Groups classifications of travel and visitors by origin and direction, such as d
 ## Volcano tourism · `G003146` · P
 *concept · concept* · Human geography › Tourism geography
 
-Volcano tourism has boomed in the last decade, fueled in part by social media and so-called "lava chasers".
+Volcano tourism is a subset of geotourism. Volcano tourism centers on observing volcanic phenomena such as lava flows, hot springs, geysers, and lakes during volcanic activity.
+
+Links: part_of Geotourism (G001501)
 
 ## Voluntourism · `G004094` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-International volunteering is when volunteers give their time to organisations or causes outside their home countries. It has a long association with international development and the environment, aiming to benefit host communities. It covers services from healthcare to economic development to governance, and ranges from multi-year skilled placements to short-term roles. The term voluntourism has become common for certain types of volunteering organised by governments, charities and travel agents. Its roots lie in post-World War I workcamps, early missionary service and the British Red Cross Voluntary Aid Detachment scheme of 1909. Later organisations include Service Civil International, VSO, the U.S. Peace Corps (1961) and the UN Volunteers programme. Medical volunteering emerged in the late 20th century in response to a shortage of qualified healthcare personnel in developing countries. Globalisation helped growth in overseas volunteering by fostering cross-cultural exchange and networking.
+Voluntourism is a specific kind of international volunteering that combines the nonprofit sector and the tourism sector. Voluntourism is international travel to resource-poor settings whose primary purpose is volunteering and serving the host community.
+
+## Wellness tourism · `G004397` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Wellness tourism is voluntary travel to destinations for promoting health and well-being through physical, psychological, or spiritual activities.
+
+Links: is_type_of Tourism (G004380)
+
+## Wildlife tourism · `G004396` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Wildlife tourism is part of many nations' travel industries and centers on observing and interacting with local animal and plant life in natural habitats.
+
+Links: is_type_of Tourism (G004380)
 
 ## Yoga tourism · `G004128` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5882,6 +6018,18 @@ Forms of tourism and travel positioned as alternatives to mass tourism, emphasis
 *heading* · Human geography › Tourism geography › Forms of tourism › Travel styles
 
 Forms of tourism and recreation centred on outdoor activities, from hiking and diving to adventure travel.
+
+## Recreation · `G004390` · P
+*concept · concept* · Human geography › Tourism geography › Leisure
+
+Recreation is an activity of leisure done for enjoyment, amusement, or pleasure. Recreation requires leisure time that is free from prior commitments to physiological or social needs.
+
+Links: is_type_of Leisure (G003817)
+
+## Tourism impacts · `NAV-lbl-tourism-impacts` · P
+*heading* · Human geography › Tourism geography › Tourism sustainability and impacts
+
+_No description yet._
 
 ## Destinations and facilities · `NAV-fill-destinations-and-facilities` · P
 *heading* · Human geography › Tourism geography › Tourism system and supply
