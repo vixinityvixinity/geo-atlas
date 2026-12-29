@@ -6,10 +6,11 @@ Supersedes the f0cee895 handoff for release planning. The live v16 files remain 
 
 The dated baseline and hashes below are history. These rules replace them.
 
-- Take the live version and rollback target from the latest publication record on #57, currently v19.
+- Take the live version and rollback target from the latest publication record on #57, currently v20.
 - Publish the `sites-handoff-<sha>` package from Actions. Check every file against its build-manifest.json and record that manifest digest in the owner approval.
 - GeoLab is archived, so there is no lab to test.
 - In the Sites source use `core.autocrlf=false` and check the committed files against the manifest.
+- On the live site, delivery injects a Cloudflare challenge script into index.html. Exclude only that script when comparing its hash.
 
 ## Owner review
 
