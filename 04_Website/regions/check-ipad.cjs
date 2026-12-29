@@ -171,6 +171,108 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     assert.equal((await state(page)).selected, A);
     await page.context().close();
 
+    // A diagram can be made bigger: its window resizes under a finger, and one button gives it the whole screen.
+    for (const size of [landscape, portrait]) {
+      page = await start(size);
+      await locate(page, A);
+      const wide = size === landscape, host = page.locator(wide ? '.diagram-window:visible' : '#panelContent').first();
+      if (wide) {
+        const win = await host.boundingBox(), grip = await host.locator('.rz-se').boundingBox();
+        const cdp = await page.context().newCDPSession(page), x = grip.x + grip.width / 2, y = grip.y + grip.height / 2;
+        const send = (type, dx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx, y: y + dx / 2, id: 1 }] });
+        await send('touchStart', 0); for (let k = 1; k <= 8; k++) await send('touchMove', k * 30); await send('touchEnd'); await settle(page);
+        assert((await host.boundingBox()).width > win.width + 180, 'a finger resizes the diagram window');
+      }
+      const fig = host.locator('figure.diagram').first(), id = await fig.getAttribute('data-diagram');
+      await fig.scrollIntoViewIfNeeded();
+      const small = await fig.locator('.zoom-view').boundingBox();
+      await fig.locator('.grow').tap(); await settle(page);
+      const big = page.locator('.big-view figure[data-diagram="' + id + '"] .zoom-view'), box = await big.boundingBox();
+      assert(box.width > size.width - 40 && box.height > size.height * .7 && box.height > small.height, 'enlarged to the screen: ' + JSON.stringify(box));
+      assert(await inView(page.locator('.map-tools .note-tool')), 'the pen is at hand');
+      await shot(page, size.width + '-enlarged');
+      // Zoomed and dragged as far as a finger goes, the picture still fills its frame or sits in the middle of it.
+      const zoom = page.locator('.big-view button[aria-label="Zoom into diagram"]');
+      await zoom.tap(); await zoom.tap(); await settle(page);
+      const touches = await page.context().newCDPSession(page);
+      const slide = async (x, y, dx, dy) => {
+        const send = (type, k) => touches.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx * k, y: y + dy * k, id: 1 }] });
+        await send('touchStart', 0); for (let k = 1; k <= 8; k++) await send('touchMove', k / 8); await send('touchEnd'); await settle(page);
+      };
+      for (const [dx, dy] of [[1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+        await slide(box.x + box.width / 2, box.y + box.height / 2, dx * box.width * .45, dy * box.height * .45);
+        await slide(box.x + box.width / 2, box.y + box.height / 2, dx * box.width * .45, dy * box.height * .45);
+        const [frame, art] = await Promise.all([big, big.locator('image, svg > rect').first()].map(l => l.boundingBox()));
+        for (const [at, len, from, room] of [[art.x, art.width, frame.x, frame.width], [art.y, art.height, frame.y, frame.height]]) {
+          if (len <= room + 1) assert(Math.abs(at + len / 2 - from - room / 2) < 2, 'a picture that fits stays centred: ' + JSON.stringify([frame, art]));
+          else assert(at <= from + 1 && at + len >= from + room - 1, 'a larger picture stays edge to edge: ' + JSON.stringify([frame, art]));
+        }
+      }
+      // Nothing under or in the enlarged view can be selected, and reading text can again once it closes.
+      const picking = () => page.locator('.definition').first().evaluate(el => getComputedStyle(el).userSelect);
+      assert.equal(await picking(), 'none');
+      // Turning the iPad keeps it open, and nothing else covers it.
+      await page.setViewportSize(wide ? portrait : landscape); await settle(page);
+      assert(await inView(page.locator('.big-view .win-close')), 'still open and uncovered after a turn');
+      await page.setViewportSize(size); await settle(page);
+      await page.locator('.big-view .win-close').tap(); await settle(page);
+      assert.equal(await page.locator('.big-view').count(), 0);
+      assert.equal(await page.locator('.zoom-view.zoomed').count(), 0, 'no zoom left behind');
+      await settle(page);
+      assert.equal(await picking(), 'text');
+      assert.equal(await page.evaluate(() => String(getSelection())), '');
+      if (wide) { // a window dragged by its title stops at the screen edge while the finger is still down
+        const bar = await host.locator(':scope > header').boundingBox();
+        const cdp = await page.context().newCDPSession(page), x = bar.x + 40, y = bar.y + bar.height / 2;
+        const send = (type, px, py) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 1 }] });
+        for (const [tx, ty] of [[2, 2], [size.width - 2, size.height - 2]]) {
+          const from = await host.locator(':scope > header').boundingBox();
+          await send('touchStart', from.x + 40, from.y + from.height / 2);
+          for (let k = 1; k <= 8; k++) await send('touchMove', from.x + 40 + (tx - from.x - 40) * k / 8, from.y + (ty - from.y) * k / 8);
+          await page.waitForTimeout(200);
+          const w = await host.boundingBox();
+          assert(w.x >= 0 && w.y >= 0 && w.x + w.width <= size.width && w.y + w.height <= size.height, 'window stays on screen: ' + JSON.stringify(w));
+          await send('touchEnd'); await settle(page);
+        }
+      }
+      await page.context().close();
+    }
+
+    // Resizing hard in every direction, past the screen and back: the edges not being dragged stay put, nothing leaves the screen.
+    for (const [size, finger] of [[landscape, true], [{ width: 1440, height: 900 }, false]]) {
+      page = await start(size, finger);
+      const cdp = await page.context().newCDPSession(page);
+      const send = async (type, x, y) => {
+        if (finger) return cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+        if (type === 'touchEnd') return page.mouse.up();
+        await page.mouse.move(x, y); if (type === 'touchStart') await page.mouse.down();
+      };
+      for (const name of ['.diagram-window', '.concept-window']) for (const dir of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
+        await page.reload(); await page.waitForFunction(() => window.__atlas?.model);
+        await page.evaluate(() => localStorage.clear());
+        await locate(page, A); await page.waitForTimeout(800);
+        const host = page.locator(name + ':visible').first();
+        await host.evaluate(el => { el.style.zIndex = 999; });
+        const from = await host.boundingBox(), grip = await host.locator('.rz-' + dir).boundingBox();
+        const x = grip.x + grip.width / 2, y = grip.y + grip.height / 2;
+        const dx = dir.includes('w') ? -1 : dir.includes('e') ? 1 : 0, dy = dir.includes('n') ? -1 : dir.includes('s') ? 1 : 0;
+        await send('touchStart', x, y);
+        for (const k of [1, 0, 1, -.3, 1, .2, -.6, 1, 0]) {
+          await send('touchMove', Math.max(0, Math.min(size.width - 1, x + dx * k * 900)), Math.max(0, Math.min(size.height - 1, y + dy * k * 700)));
+          const r = await host.boundingBox(), why = `${name} ${dir} at ${k}: ${JSON.stringify(from)} -> ${JSON.stringify(r)}`;
+          assert(r.x >= 0 && r.y >= 0 && r.x + r.width <= size.width && r.y + r.height <= size.height, 'off screen: ' + why);
+          const same = (a, b) => Math.abs(a - b) < 1.5;
+          if (!dir.includes('w')) assert(same(r.x, from.x), 'left edge moved: ' + why);
+          if (!dir.includes('n')) assert(same(r.y, from.y), 'top edge moved: ' + why);
+          if (!dir.includes('e')) assert(same(r.x + r.width, from.x + from.width), 'right edge moved: ' + why);
+          // A diagram window widened from a side grows or shrinks downward with its picture until a height is chosen.
+          if (!dir.includes('s') && !(name === '.diagram-window' && !dy)) assert(same(r.y + r.height, from.y + from.height), 'bottom edge moved: ' + why);
+        }
+        await send('touchEnd');
+      }
+      await page.context().close();
+    }
+
     // A mouse keeps the column at every width from 780 px, portrait-shaped windows included.
     page = await start({ width: 900, height: 1100 }, false);
     s = await state(page);
