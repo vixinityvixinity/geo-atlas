@@ -1,0 +1,4388 @@
+{
+ "schema": 1,
+ "run": "hazard-fill-01",
+ "status": "candidate_not_ingested",
+ "id_authority": "provisional only; no permanent ID reserved or allocated",
+ "core_commit": "bc5be0d216dded53272d47e4dbb1fda698dbae14",
+ "counts": {
+  "gaps": 28,
+  "with_article": 28,
+  "with_cited_reference_text": 28,
+  "topics_with_a_kept_claim": 28,
+  "new_concepts": 28,
+  "thin_concepts_gaining_claims": 0,
+  "claims": 91,
+  "links": 34,
+  "claim_sources": {
+   "wikipedia": 16,
+   "doi": 9,
+   "official": 60,
+   "web": 6
+  },
+  "rejected_by_check": 18,
+  "rejected_by_rules": 9,
+  "held_weak_website": 2,
+  "topics_with_textbook_passage": 0,
+  "textbook_claims_needing_scan_check": 0
+ },
+ "concepts": [
+  {
+   "provisional_id": "TGN-e88220823f",
+   "label": {
+    "en": "Natural hazard",
+    "th": "ภัยธรรมชาติ"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-2d11cc7e6e",
+   "label": {
+    "en": "Meteorological hazard",
+    "th": "อันตรายทางอุตุนิยมวิทยา"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-6566e3c38c",
+   "label": {
+    "en": "Hydrological hazard",
+    "th": "อันตรายทางอุทกวิทยา"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-9bb585b032",
+   "label": {
+    "en": "Climatological hazard",
+    "th": "ภัยธรรมชาติด้านภูมิอากาศ"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-f2908524a0",
+   "label": {
+    "en": "Extraterrestrial hazard",
+    "th": "อันตรายจากนอกโลก"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-87cce6f281",
+   "label": {
+    "en": "Technological hazard",
+    "th": "อันตรายจากเทคโนโลยี"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-e564214166",
+   "label": {
+    "en": "Chemical hazard",
+    "th": "อันตรายจากสารเคมี"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5b3d0fe6a2",
+   "label": {
+    "en": "Compound hazard",
+    "th": "ภัยอันตรายซ้อน"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-479170ad5c",
+   "label": {
+    "en": "Cascading hazard",
+    "th": "ภัยแบบลูกโซ่"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-9964cf94c5",
+   "label": {
+    "en": "Convective storm",
+    "th": "พายุพาความร้อน"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d8c9b14f16",
+   "label": {
+    "en": "Extreme temperature",
+    "th": "อุณหภูมิสุดขั้ว"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-a613b2c9a7",
+   "label": {
+    "en": "Rockfall",
+    "th": "หินถล่ม"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-3eae47786c",
+   "label": {
+    "en": "Topple",
+    "th": "การพลิกคว่ำ (topple)"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-12a5470ee4",
+   "label": {
+    "en": "Translational slide",
+    "th": ""
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-c14ddcdf2d",
+   "label": {
+    "en": "Lateral spread",
+    "th": "การแผ่ขยายด้านข้าง"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-29d76d341e",
+   "label": {
+    "en": "Debris flow",
+    "th": "การไหลของเศษหินและดิน"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-2f00f6bf48",
+   "label": {
+    "en": "Meteorological drought",
+    "th": "ภัยแล้งอุตุนิยมวิทยา"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-cc21217fed",
+   "label": {
+    "en": "Agricultural drought",
+    "th": "ภัยแล้งทางการเกษตร"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-07cbfed4e5",
+   "label": {
+    "en": "Hydrological drought",
+    "th": "ภัยแล้งทางอุทกวิทยา"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-63ac10a0a9",
+   "label": {
+    "en": "Socioeconomic drought",
+    "th": "ภัยแล้งเชิงสังคมเศรษฐกิจ"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-dd9b878068",
+   "label": {
+    "en": "Animal incident",
+    "th": "เหตุการณ์จากสัตว์"
+   },
+   "type": "event",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-f66e03f3a3",
+   "label": {
+    "en": "Insect infestation",
+    "th": "การระบาดของแมลง"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-76d05be6d1",
+   "label": {
+    "en": "Space weather",
+    "th": "สภาพอวกาศ"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-3a145232ab",
+   "label": {
+    "en": "Impact event",
+    "th": "เหตุการณ์การพุ่งชน"
+   },
+   "type": "event",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-bc832af1dd",
+   "label": {
+    "en": "Disaster mitigation",
+    "th": "การบรรเทาภัยพิบัติ"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-a4c07db642",
+   "label": {
+    "en": "Disaster preparedness",
+    "th": "การเตรียมความพร้อมรับภัยพิบัติ"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-577476d16d",
+   "label": {
+    "en": "Disaster response",
+    "th": "การตอบสนองต่อภัยพิบัติ"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5222186af8",
+   "label": {
+    "en": "Disaster recovery",
+    "th": "การฟื้นฟูหลังภัยพิบัติ"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  }
+ ],
+ "memberships": [
+  {
+   "concept": "TGN-e88220823f",
+   "category_id": "cat-physical",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-2d11cc7e6e",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-6566e3c38c",
+   "category_id": "cat-hydro",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-9bb585b032",
+   "category_id": "cat-climate",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-f2908524a0",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-87cce6f281",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-e564214166",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5b3d0fe6a2",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-479170ad5c",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-9964cf94c5",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d8c9b14f16",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-a613b2c9a7",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-3eae47786c",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-12a5470ee4",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c14ddcdf2d",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-29d76d341e",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-2f00f6bf48",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-cc21217fed",
+   "category_id": "cat-agriculture",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-07cbfed4e5",
+   "category_id": "cat-hydro",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-63ac10a0a9",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-dd9b878068",
+   "category_id": "cat-bio",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-f66e03f3a3",
+   "category_id": "cat-bio",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-76d05be6d1",
+   "category_id": "cat-physical",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-3a145232ab",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-bc832af1dd",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-a4c07db642",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-577476d16d",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5222186af8",
+   "category_id": "cat-integrated",
+   "role": "primary"
+  }
+ ],
+ "claims": [
+  {
+   "provisional_id": "TGC-ced9ab1b2f",
+   "subject": "TGN-e88220823f",
+   "statement": "A natural hazard is a natural phenomenon that can have negative effects on humans, animals, or the environment.",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "A natural hazard is a natural phenomenon that might have a negative effect on humans and other animals, or the environment.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-214472e759",
+   "subject": "TGN-e88220823f",
+   "statement": "Natural hazard events are commonly grouped into geophysical and biological categories.",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "Natural hazard events can be classified into two broad categories: geophysical and biological.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-89df0b942d",
+   "subject": "TGN-e88220823f",
+   "statement": "Human activities can trigger and influence natural hazards, and natural hazards can interact with one another.",
+   "evidence": [
+    {
+     "source_id": "SRC-25fc2cc6c7",
+     "url": "https://doi.org/10.1016/j.earscirev.2017.01.002",
+     "doi": "10.1016/j.earscirev.2017.01.002",
+     "quote": "the role of 18 anthropogenic process types in triggering and influencing 21 natural hazards, and natural hazard interactions",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-794b0f9cb7",
+   "subject": "TGN-e88220823f",
+   "statement": "Socioeconomic conditions can make marginalized populations vulnerable to natural hazards.",
+   "evidence": [
+    {
+     "source_id": "SRC-39faa7c074",
+     "url": "https://doi.org/10.2458/v23i1.20181",
+     "doi": "10.2458/v23i1.20181",
+     "quote": "socioeconomic conditions that render marginalized populations vulnerable to natural hazards",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e4b6db1362",
+   "subject": "TGN-2d11cc7e6e",
+   "statement": "A meteorological hazard is a hazard caused by short-lived, micro- to meso-scale extreme weather and atmospheric conditions that last from minutes to days.",
+   "evidence": [
+    {
+     "source_id": "SRC-379663ec48",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/meteorological-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by short-lived, micro- to meso-scale extreme weather and atmospheric conditions that last from minutes to days.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d20d8001be",
+   "subject": "TGN-2d11cc7e6e",
+   "statement": "EM-DAT classifies meteorological hazards as one of six main groups of natural hazards.",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "which divides them into six main groups: Geophysical, Hydrological, Meteorological, Climatological, Biological, and Extra-terrestrial.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ea708caf06",
+   "subject": "TGN-6566e3c38c",
+   "statement": "A hydrological hazard is a hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater.",
+   "evidence": [
+    {
+     "source_id": "SRC-68ce1bdc3d",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/hydrological-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2e60c8455e",
+   "subject": "TGN-6566e3c38c",
+   "statement": "EM-DAT classifies natural hazards into six main groups, one of which is Hydrological.",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "which divides them into six main groups: Geophysical, Hydrological, Meteorological, Climatological, Biological, and Extra-terrestrial.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a8881ac7a1",
+   "subject": "TGN-6566e3c38c",
+   "statement": "Sudden subsidence (wet) is a hydrological hazard in which the sinking occurs under wet conditions as a result of a hydrological trigger such as rain.",
+   "evidence": [
+    {
+     "source_id": "SRC-68ce1bdc3d",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/hydrological-hazards/",
+     "doi": null,
+     "quote": "In this case, the sinking occurs under wet conditions as a result of a hydrological trigger (e.g., rain).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-05884a59ef",
+   "subject": "TGN-9bb585b032",
+   "statement": "A climatological hazard is a hazard caused by long-lived, meso- to macro-scale atmospheric processes that range from intra-seasonal to multi-decadal climate variability.",
+   "evidence": [
+    {
+     "source_id": "SRC-6279510038",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/climatological-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by long-lived, meso- to macro-scale atmospheric processes ranging from intra-seasonal to multi-decadal climate variability.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-56657e88a6",
+   "subject": "TGN-9bb585b032",
+   "statement": "In EM-DAT, climatological hazards are one of six main groups of natural hazards.",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "which divides them into six main groups: Geophysical, Hydrological, Meteorological, Climatological, Biological, and Extra-terrestrial",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fb8a03cdd1",
+   "subject": "TGN-9bb585b032",
+   "statement": "Climate change affects how often disasters caused by extreme weather hazards happen.",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "Climate change also affects how often disasters due to extreme weather hazards happen.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.2",
+     "ok": false,
+     "why": "Quote concerns extreme weather, which is meteorological, not climatological hazard"
+    },
+    "sonnet": {
+     "key": "3.2",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c53ed1cead",
+   "subject": "TGN-f2908524a0",
+   "statement": "Extraterrestrial hazards are caused by asteroids, meteoroids and comets that pass near Earth, enter its atmosphere, or strike it, and by changes in interplanetary conditions that affect the magnetosphere, ionosphere and thermosphere.",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by asteroids, meteoroids, and comets as they pass near to the Earth, enter the Earth’s atmosphere, and/or strike the Earth, and by changes in interplanetary conditions that affect the Earth’s magnetosphere, ionosphere, and thermosphere.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-10c788dd52",
+   "subject": "TGN-f2908524a0",
+   "statement": "EM-DAT's Peril Classification divides natural hazards into six main groups, one of which is Extra-terrestrial.",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "which divides them into six main groups: Geophysical, Hydrological, Meteorological, Climatological, Biological, and Extra-terrestrial",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4c40b1830d",
+   "subject": "TGN-f2908524a0",
+   "statement": "Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions.",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "A general term for extra-terrestrial weather conditions driven by solar eruptions such as geomagnetic storms, radio disturbances, and solar energetic particles.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9e8e022fcc",
+   "subject": "TGN-f2908524a0",
+   "statement": "Geomagnetic storms, a space weather subtype, can disrupt power grids, spacecraft operations and satellite communications.",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "Geomagnetic storms can disrupt power grids, spacecraft operations, and satellite communications.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.3",
+     "ok": false,
+     "why": "Quote gives effects but not that geomagnetic storms are a space weather subtype"
+    },
+    "sonnet": {
+     "key": "4.3",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bba9b022be",
+   "subject": "TGN-87cce6f281",
+   "statement": "Technological hazards originate from technological or industrial conditions, dangerous procedures, infrastructure failures or specific human activities.",
+   "evidence": [
+    {
+     "source_id": "SRC-c29ac32134",
+     "url": "https://www.preventionweb.net/terminology/hazard",
+     "doi": null,
+     "quote": "Technological hazards originate from technological or industrial conditions, dangerous procedures, infrastructure failures or specific human activities.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e00ec7e04f",
+   "subject": "TGN-87cce6f281",
+   "statement": "Typical technological hazards include industrial pollution, nuclear radiation, toxic wastes, dam failures, transport accidents, factory explosions, fires and chemical spills.",
+   "evidence": [
+    {
+     "source_id": "SRC-c29ac32134",
+     "url": "https://www.preventionweb.net/terminology/hazard",
+     "doi": null,
+     "quote": "Examples include industrial pollution, nuclear radiation, toxic wastes, dam failures, transport accidents, factory explosions, fires and chemical spills.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a4e7635711",
+   "subject": "TGN-87cce6f281",
+   "statement": "Technological hazards can also arise directly from the impacts of a natural hazard event.",
+   "evidence": [
+    {
+     "source_id": "SRC-c29ac32134",
+     "url": "https://www.preventionweb.net/terminology/hazard",
+     "doi": null,
+     "quote": "Technological hazards also may arise directly as a result of the impacts of a natural hazard event.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-89fcfc30bc",
+   "subject": "TGN-87cce6f281",
+   "statement": "Technological hazards can cause disasters together with natural and other human-induced hazards.",
+   "evidence": [
+    {
+     "source_id": "SRC-1af14fbc6f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+     "doi": null,
+     "quote": "Disasters can be caused by natural, man-made and technological hazards, as well as various factors that influence the exposure and vulnerability of a community.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4918eb9710",
+   "subject": "TGN-e564214166",
+   "statement": "Many chemical molecules are hazardous.",
+   "evidence": [
+    {
+     "source_id": "SRC-0be53000c5",
+     "url": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+     "doi": null,
+     "quote": "many chemical molecules are hazardous",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-851f7d46df",
+   "subject": "TGN-e564214166",
+   "statement": "Chemical hazards are grouped under the Department of Transportation (DOT) hazard class system.",
+   "evidence": [
+    {
+     "source_id": "SRC-6113339a48",
+     "url": "https://web.archive.org/web/20190422153718/https://sp.ehs.cornell.edu/lab-research-safety/laboratory-safety-manual/Pages/ch8.aspx",
+     "doi": null,
+     "quote": "The chemical hazards listed are based on the Department of Transportation (DOT) hazard class system",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f96cba936c",
+   "subject": "TGN-e564214166",
+   "statement": "Hazard pictograms on labels alert people to the presence of hazardous chemicals.",
+   "evidence": [
+    {
+     "source_id": "SRC-89b5fd0fb3",
+     "url": "https://www.hse.gov.uk/chemical-classification/labelling-packaging/hazard-symbols-hazard-pictograms.htm",
+     "doi": null,
+     "quote": "Hazard pictograms alert us to the presence of a hazardous chemical.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-99ea013e0d",
+   "subject": "TGN-e564214166",
+   "statement": "Elimination of the hazard at the source is the preferred control because no exposure can occur.",
+   "evidence": [
+    {
+     "source_id": "SRC-fad8f55c51",
+     "url": "https://ehs.utexas.edu/working-safely/safety-programs/hierarchy-of-controls",
+     "doi": null,
+     "quote": "It is the preferred solution to protect workers because no exposure can occur.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a0cf1960f1",
+   "subject": "TGN-5b3d0fe6a2",
+   "statement": "Interactions between natural hazards are examined within a multi-hazard framework that covers 21 natural hazards and their role in triggering and influencing one another.",
+   "evidence": [
+    {
+     "source_id": "SRC-25fc2cc6c7",
+     "url": "https://doi.org/10.1016/j.earscirev.2017.01.002",
+     "doi": "10.1016/j.earscirev.2017.01.002",
+     "quote": "This paper presents a broad overview, characterisation and visualisation of the role of 18 anthropogenic process types in triggering and influencing 21 natural hazards, and natural hazard interactions.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ef298ab4e5",
+   "subject": "TGN-479170ad5c",
+   "statement": "Cascading effects are associated more with the magnitude of vulnerability than with the magnitude of hazards, and low-level hazards can generate broad chain effects where vulnerabilities are widespread.",
+   "evidence": [
+    {
+     "source_id": "SRC-175059ebc9",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378696069",
+     "doi": null,
+     "quote": "They are associated more with the magnitude of vulnerability than with that of hazards. Low-level hazards can generate broad chain effects if vulnerabilities are widespread in the system or not addressed properly in sub-systems.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4ff56d30ae",
+   "subject": "TGN-9964cf94c5",
+   "statement": "Convective storms produce strong, concentrated downdrafts that can reach the ground and damage aircraft.",
+   "evidence": [
+    {
+     "source_id": "SRC-d028d905ca",
+     "url": "https://web.archive.org/web/20051124121208/http://www.cimms.ou.edu/~doswell/microbursts/Handbook.html",
+     "doi": null,
+     "quote": "Strong, concentrated downdrafts from convective showers and thunderstorms (downbursts; Fujita 1985) have caused a number of commercial passenger jets to crash on attempted takeoffs and landings",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e810f31015",
+   "subject": "TGN-9964cf94c5",
+   "statement": "Convective systems can produce derechos, which are widespread, fast-moving windstorms.",
+   "evidence": [
+    {
+     "source_id": "SRC-379663ec48",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/meteorological-hazards/",
+     "doi": null,
+     "quote": "Widespread and usually fast-moving windstorms associated with a convection/convective storm.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-18d2c0dba4",
+   "subject": "TGN-9964cf94c5",
+   "statement": "Straight-line winds from thunderstorms cause most of the thunderstorm damage.",
+   "evidence": [
+    {
+     "source_id": "SRC-08fc42014a",
+     "url": "https://www.nssl.noaa.gov/education/svrwx101/",
+     "doi": null,
+     "quote": "Straight-line winds are responsible for most thunderstorm damage.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6b694c5863",
+   "subject": "TGN-9964cf94c5",
+   "statement": "Downbursts form within thunderstorms when rain-cooled air sinks and spreads outward at ground level.",
+   "evidence": [
+    {
+     "source_id": "SRC-713c8492f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390427973",
+     "doi": null,
+     "quote": "Downbursts are created within thunderstorms by significantly rain-cooled air, which, upon reaching ground level, spreads out in all directions and produce strong winds.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-407f4d9e4c",
+   "subject": "TGN-d8c9b14f16",
+   "statement": "Extreme temperature is a general term for temperature departures from normal conditions, either above normal (extreme heat) or below normal (extreme cold).",
+   "evidence": [
+    {
+     "source_id": "SRC-379663ec48",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/meteorological-hazards/",
+     "doi": null,
+     "quote": "A general term for temperature variations above (extreme heat) or below (extreme cold) normal conditions.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f9aa32e8ec",
+   "subject": "TGN-d8c9b14f16",
+   "statement": "The IPCC assessment treats temperature extremes as one of several types of weather and climate extremes, alongside heavy precipitation, floods, droughts and storms.",
+   "evidence": [
+    {
+     "source_id": "SRC-c0aa670cdf",
+     "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5BCB24C5699F1D42B2DE379BDD4E2119/9781009157889c11_1513-1766.pdf/weather-and-climate-extreme-events-in-a-changing-climate.pdf",
+     "doi": "10.1017/9781009157896.013",
+     "quote": "The extremes considered include temperature extremes, heavy precipitation and pluvial oods, river oods, droughts, storms (including tropical cyclones)",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5f59735298",
+   "subject": "TGN-d8c9b14f16",
+   "statement": "Attribution of extreme temperature events to climate change is stronger than for other extreme event types, such as those related to the hydrological cycle.",
+   "evidence": [
+    {
+     "source_id": "SRC-2e2d33e43d",
+     "url": "https://doi.org/10.1098/rstb.2016.0135",
+     "doi": "10.1098/rstb.2016.0135",
+     "quote": "Attribution for extreme temperature events is stronger compared with other event types, notably those related to the hydrological cycle.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b3fb21364d",
+   "subject": "TGN-d8c9b14f16",
+   "statement": "Climate change might make heat waves and cold waves more frequent and more intense.",
+   "evidence": [
+    {
+     "source_id": "SRC-e1870e5087",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
+     "doi": null,
+     "quote": "Climate change might make some extreme weather events more frequent and more intense. This applies in particular to heat waves and cold waves.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c1c080c5c7",
+   "subject": "TGN-a613b2c9a7",
+   "statement": "Rockfall is an abrupt movement in which rocks and boulders detach from steep slopes or cliffs.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Falls are abrupt movements of masses of geologic materials, such as rocks and boulders, that become detached from steep slopes or cliffs (fig. 3D).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-962cb03d2c",
+   "subject": "TGN-a613b2c9a7",
+   "statement": "Rockfall separation occurs along discontinuities, and the detached material moves by free-fall, bouncing, and rolling.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Separation occurs along discontinuities such as fractures, joints, and bedding planes, and movement occurs by free-fall, bouncing, and rolling.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c755a1c901",
+   "subject": "TGN-a613b2c9a7",
+   "statement": "Rockfall is strongly influenced by gravity, mechanical weathering, and interstitial water.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Falls are strongly influenced by gravity, mechanical weathering, and the presence of interstitial water.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d996210f73",
+   "subject": "TGN-a613b2c9a7",
+   "statement": "In the United States, rockfalls are a primary cause of landslide casualties.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Casualties in the United States are primarily caused by rockfalls, rock slides, and debris flows.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3ccfff3b68",
+   "subject": "TGN-a613b2c9a7",
+   "statement": "In higher altitude mountains, rockfalls may be caused by thawing of permafrost in rock masses.",
+   "evidence": [
+    {
+     "source_id": "SRC-5732693ea2",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1373919347",
+     "doi": null,
+     "quote": "In higher altitude mountains, rockfalls may be caused by thawing of rock masses with permafrost.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bff88b08a1",
+   "subject": "TGN-3eae47786c",
+   "statement": "Toppling is a landslide movement in which a slope unit rotates forward about a pivot point low in the unit, driven by gravity and by forces from adjacent units or fluids in cracks.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Toppling failures are distinguished by the forward rotation of a unit or units about some pivotal point, below or low in the unit, under the actions of gravity and forces exerted by adjacent units or by fluids in cracks (fig. 3E).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b4b78d2aab",
+   "subject": "TGN-3eae47786c",
+   "statement": "Toppling is one of several ways slope-forming materials can move during a landslide, alongside falling, sliding, spreading, and flowing.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "The materials may move by falling, toppling, sliding, spreading, or flowing.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-272c126deb",
+   "subject": "TGN-3eae47786c",
+   "statement": "Toppling is classified as a movement type for both rock and soil materials in Varnes' classification of slope movements.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Rock fall Rock topple Rock slide Rock spread Rock flow (deep creep) Debris fall Debris topple",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.2",
+     "ok": false,
+     "why": "Bare list fragment; does not state Varnes framework or rock and soil classification"
+    },
+    "sonnet": {
+     "key": "12.2",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2d5dbba973",
+   "subject": "TGN-12a5470ee4",
+   "statement": "A translational slide is one of the two major types of slides, the other being the rotational slide.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "The two major types of slides are rotational slides and translational slides.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-61abadd633",
+   "subject": "TGN-12a5470ee4",
+   "statement": "In a translational slide, the landslide mass moves along a roughly planar surface with little rotation or backward tilting.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "the landslide mass moves along a roughly planar surface with little rotation or backward tilting",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6739de3fe9",
+   "subject": "TGN-12a5470ee4",
+   "statement": "A block slide is a translational slide in which the moving mass is a single unit or a few closely related units.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "A block slide is a translational slide in which the moving mass consists of a single unit or a few closely related units",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2dcf53db1e",
+   "subject": "TGN-c14ddcdf2d",
+   "statement": "Lateral spreads usually occur on very gentle slopes or flat terrain.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Lateral spreads are distinctive because they usually occur on very gentle slopes or flat terrain (fig. 3J).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3c36e2ac38",
+   "subject": "TGN-c14ddcdf2d",
+   "statement": "The dominant mode of movement in lateral spreading is lateral extension accompanied by shear or tensile fractures.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "The dominant mode of movement is lateral extension accompanied by shear or tensile fractures.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-da455f8c82",
+   "subject": "TGN-c14ddcdf2d",
+   "statement": "Lateral spreading is caused by liquefaction of saturated, loose, cohesionless sediments, which changes them from a solid into a liquefied state.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "The failure is caused by liquefaction, the process whereby saturated, loose, cohesionless sediments (usually sands and silts) are transformed from a solid into a liquefied state.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-899306909f",
+   "subject": "TGN-c14ddcdf2d",
+   "statement": "Lateral spreading is usually triggered by rapid ground motion, such as that during an earthquake, but can also be artificially induced.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Failure is usually triggered by rapid ground motion, such as that experienced during an earthquake, but can also be artificially induced.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4b952effb0",
+   "subject": "TGN-29d76d341e",
+   "statement": "A debris flow is a rapid mass movement in which loose soil, rock, organic matter, air and water mobilize as a slurry that flows downslope.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "A debris flow is a form of rapid mass movement in which a combination of loose soil, rock, organic matter, air, and water mobilize as a slurry that flows downslope (fig. 3F).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2d40a86096",
+   "subject": "TGN-29d76d341e",
+   "statement": "Debris flows are commonly triggered by intense surface-water flow from heavy precipitation or rapid snowmelt that erodes loose material on steep slopes.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Debris flows are commonly caused by intense surface-water flow, due to heavy precipitation or rapid snowmelt, that erodes and mobilizes loose soil or rock on steep slopes.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-934e64d4a9",
+   "subject": "TGN-29d76d341e",
+   "statement": "Fires that remove vegetation from slopes make those slopes more susceptible to debris flows.",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Fires that denude slopes of vegetation intensify the susceptibility of slopes to debris flows.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f6586d398c",
+   "subject": "TGN-29d76d341e",
+   "statement": "Debris flows are geophysical mass flows that often contain a mixture of soil and rock with a significant quantity of interstitial fluid.",
+   "evidence": [
+    {
+     "source_id": "SRC-5d1058ffeb",
+     "url": "https://doi.org/10.1098/rsta.2005.1596",
+     "doi": "10.1098/rsta.2005.1596",
+     "quote": "often a mixture of soil and rocks with a significant quantity of interstitial fluid.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.3",
+     "ok": false,
+     "why": "Quote omits the subject 'geophysical mass flows'; only partial"
+    },
+    "sonnet": {
+     "key": "15.3",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-54cbecfa3d",
+   "subject": "TGN-2f00f6bf48",
+   "statement": "Meteorological drought is usually defined by the degree of dryness relative to a normal or average amount and by the duration of the dry period.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Meteorological drought is defined usually on the basis of the degree of dryness (in comparison to some “normal” or average amount) and the duration of the dry period.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5eb6d7cf8a",
+   "subject": "TGN-2f00f6bf48",
+   "statement": "Definitions of meteorological drought are region specific because the atmospheric conditions that cause precipitation deficiencies vary greatly from region to region.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Definitions of meteorological drought must be considered as region specific since the atmospheric conditions that result in deficiencies of precipitation are highly variable from region to region.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-78aafd8a75",
+   "subject": "TGN-2f00f6bf48",
+   "statement": "A meteorological drought is caused by a lack of precipitation.",
+   "evidence": [
+    {
+     "source_id": "SRC-de1b45148d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+     "doi": null,
+     "quote": "A meteorological drought occurs due to lack of precipitation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-694a05db3e",
+   "subject": "TGN-cc21217fed",
+   "statement": "Agricultural drought links characteristics of meteorological or hydrological drought to agricultural impacts, focusing on precipitation shortages, evapotranspiration differences, soil water deficits, and reduced groundwater or reservoir levels.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Agricultural drought links various characteristics of meteorological (or hydrological) drought to agricultural impacts, focusing on precipitation shortages, differences between actual and potential evapotranspiration, soil water deficits, reduced groundwater or reservoir levels, and so forth.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fa21cf18cb",
+   "subject": "TGN-cc21217fed",
+   "statement": "Plant water demand, and therefore crop susceptibility to agricultural drought, depends on weather, plant biology, growth stage, and soil properties.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Plant water demand depends on prevailing weather conditions, biological characteristics of the specific plant, its stage of growth, and the physical and biological properties of the soil.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.1",
+     "ok": false,
+     "why": "Quote lacks the crop susceptibility conclusion"
+    },
+    "sonnet": {
+     "key": "17.1",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-01aa490d00",
+   "subject": "TGN-cc21217fed",
+   "statement": "Deficient topsoil moisture at planting can hinder germination, lowering plant populations per hectare and reducing final crop yield.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Deficient topsoil moisture at planting may hinder germination, leading to low plant populations per hectare and a reduction of final yield.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a06823bca3",
+   "subject": "TGN-07cbfed4e5",
+   "statement": "Hydrological drought is one of the physical approaches used to measure drought, alongside meteorological and agricultural drought.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "The first three approaches deal with ways to measure drought as a physical phenomenon.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.0",
+     "ok": false,
+     "why": "Quote does not name hydrological drought among the first three"
+    },
+    "sonnet": {
+     "key": "18.0",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4379ed012c",
+   "subject": "TGN-07cbfed4e5",
+   "statement": "Hydrological drought is a deficit in water storage and flow, relating to low runoff, streamflow, and reservoir and groundwater storage.",
+   "evidence": [
+    {
+     "source_id": "SRC-de1b45148d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+     "doi": null,
+     "quote": "A hydrological drought is related to low runoff, streamflow, and reservoir and groundwater storage.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bcb387c30a",
+   "subject": "TGN-07cbfed4e5",
+   "statement": "Hydrological drought is one of three major drought categories defined by where in the water cycle the moisture deficit occurs.",
+   "evidence": [
+    {
+     "source_id": "SRC-de1b45148d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+     "doi": null,
+     "quote": "There are three major categories of drought based on where in the water cycle the moisture deficit occurs: meteorological drought, hydrological drought, and agricultural or ecological drought.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d0da0bb5ed",
+   "subject": "TGN-63ac10a0a9",
+   "statement": "Socioeconomic drought is one of four basic approaches to measuring drought, and it deals with drought in terms of supply and demand.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "The last deals with drought in terms of supply and demand, tracking the effects of water shortfall as it ripples through socioeconomic systems.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.0",
+     "ok": false,
+     "why": "Quote lacks the 'four basic approaches' framing."
+    },
+    "sonnet": {
+     "key": "19.0",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-11caa77f84",
+   "subject": "TGN-63ac10a0a9",
+   "statement": "Socioeconomic drought occurs when demand for an economic good exceeds supply because of a weather-related shortfall in water supply.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Socioeconomic drought occurs when the demand for an economic good exceeds supply as a result of a weather-related shortfall in water supply.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ae1a3f3707",
+   "subject": "TGN-63ac10a0a9",
+   "statement": "The supply of many economic goods depends on weather, and this dependence makes socioeconomic drought possible.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "The supply of many economic goods, such as water, forage, food grains, fish, and hydroelectric power, depends on weather.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7f306a643b",
+   "subject": "TGN-63ac10a0a9",
+   "statement": "Because of the natural variability of climate, water supply is ample in some years but can fail to meet human and environmental needs in other years.",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Because of the natural variability of climate, water supply is ample in some years but unable to meet human and environmental needs in other years.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8b14dc9991",
+   "subject": "TGN-dd9b878068",
+   "statement": "An animal incident is a human encounter with dangerous or exotic animals, in both urban and rural environments.",
+   "evidence": [
+    {
+     "source_id": "SRC-4ec4343207",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/biological-hazards/",
+     "doi": null,
+     "quote": "Human encounters with dangerous or exotic animals in both urban and rural environments.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f90e222942",
+   "subject": "TGN-dd9b878068",
+   "statement": "In the EM-DAT Disaster Classification System, animal incident is classed as a natural biological disaster type.",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "Natural: Biological: Animal incident",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-82449e586c",
+   "subject": "TGN-dd9b878068",
+   "statement": "Human–wildlife conflict, the closest related concept, is defined as negative interactions between humans and wild animals with undesirable consequences for both people and wildlife.",
+   "evidence": [
+    {
+     "source_id": "SRC-c677da14e5",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1379773391",
+     "doi": null,
+     "quote": "Human–wildlife conflict ( HWC ) refers to the negative interactions between humans and wild animals, with undesirable consequences both for people and their resources on the one hand, and wildlife and their habitats on the other.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ba81597daf",
+   "subject": "TGN-f66e03f3a3",
+   "statement": "Insect infestation is a form of infestation in which insects swarm or hatch in large numbers and affect humans, animals, crops, and perishable goods.",
+   "evidence": [
+    {
+     "source_id": "SRC-4ec4343207",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/biological-hazards/",
+     "doi": null,
+     "quote": "The pervasive influx, swarming and/or hatching of insects, worms, or other animals affecting humans, animals, crops, and perishable goods.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-db8ede1456",
+   "subject": "TGN-76d05be6d1",
+   "statement": "Space weather is a general term for extra-terrestrial weather conditions driven by solar eruptions such as geomagnetic storms, radio disturbances, and solar energetic particles.",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "A general term for extra-terrestrial weather conditions driven by solar eruptions such as geomagnetic storms, radio disturbances, and solar energetic particles.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-621a535899",
+   "subject": "TGN-76d05be6d1",
+   "statement": "The term was first used in 1957 and came into modern usage in 1959.",
+   "evidence": [
+    {
+     "source_id": "SRC-2eba355080",
+     "url": "https://doi.org/10.1002/2014SW001141",
+     "doi": "10.1002/2014SW001141",
+     "quote": "The actual first appearance of space weather can be attributed to the publication Science News Letter in 1957 (with the first modern usage in 1959)",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e0c2d325ae",
+   "subject": "TGN-76d05be6d1",
+   "statement": "The effects of space weather on spacecraft systems have grown as spacecraft have become more complex and capable.",
+   "evidence": [
+    {
+     "source_id": "SRC-509c53bef5",
+     "url": "https://doi.org/10.1029/2010SW000597",
+     "doi": "10.1029/2010SW000597",
+     "quote": "space weather effects on modern spacecraft systems have been emphasized more and more with the increase of their complexity and capability",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-341c68ddba",
+   "subject": "TGN-76d05be6d1",
+   "statement": "Coronal mass ejections drive space weather because they can compress the magnetosphere and trigger geomagnetic storms.",
+   "evidence": [
+    {
+     "source_id": "SRC-7b370c88bf",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392846543",
+     "doi": null,
+     "quote": "Coronal mass ejections are also important drivers of space weather, as they can compress the magnetosphere and trigger geomagnetic storms.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fb18320a54",
+   "subject": "TGN-3a145232ab",
+   "statement": "An impact event is a type of extra-terrestrial hazard caused by the collision of a meteoroid, asteroid, or comet with the Earth.",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "A type of extra-terrestrial hazard caused by the collision of a meteoroid, asteroid, or comet with the Earth.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-51a14741cf",
+   "subject": "TGN-3a145232ab",
+   "statement": "The explosive nature of an impact event depends mainly on the high velocity at which the meteoroid hits the Earth.",
+   "evidence": [
+    {
+     "source_id": "SRC-d83cbba33b",
+     "url": "https://www.lpi.usra.edu/publications/slidesets/craters/",
+     "doi": null,
+     "quote": "The key to understanding the explosive nature of an impact event is the high velocity with which a meteoroid hits the Earth.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9c30dc2350",
+   "subject": "TGN-3a145232ab",
+   "statement": "Impact effects differ in expected loss: airburst and surface impacts differ significantly, and land impacts are far more dangerous than water impacts.",
+   "evidence": [
+    {
+     "source_id": "SRC-3ee4ac8873",
+     "url": "https://doi.org/10.1002/2017gl073191",
+     "doi": "10.1002/2017gl073191",
+     "quote": "there is a significant difference in expected loss for airburst and surface impacts and that the average impact over land is an order of magnitude more dangerous than one over water.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-85aff56a5d",
+   "subject": "TGN-bc832af1dd",
+   "statement": "Mitigation is defined as the set of capabilities that reduce loss of life and property by lessening the impact of disasters.",
+   "evidence": [
+    {
+     "source_id": "SRC-b43cdc21f5",
+     "url": "https://web.archive.org/web/20200103230309/http://fema.gov/mission-areas",
+     "doi": null,
+     "quote": "Mitigation is composed of “the capabilities necessary to reduce the loss of life and property by lessening the impact of disasters.”",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e972cae1cb",
+   "subject": "TGN-bc832af1dd",
+   "statement": "Mitigation is one of the planning and management focuses for disasters, alongside preparedness, response and recovery.",
+   "evidence": [
+    {
+     "source_id": "SRC-8eaa7aa6d3",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+     "doi": null,
+     "quote": "This si true whether the focus is on the planning for mitigation, preparedness, response and/or recovery measures.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d949977f55",
+   "subject": "TGN-bc832af1dd",
+   "statement": "Emergency management is commonly structured into five phases, of which mitigation is one.",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "Emergency management consists of five phases: prevention, mitigation, preparedness, response and recovery.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-42010a4318",
+   "subject": "TGN-a4c07db642",
+   "statement": "Disaster preparedness is one of the four categories of activity in emergency management, alongside response, mitigation, and recovery.",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "the activities of emergency management can be generally categorized into preparedness, response, mitigation, and recovery",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-08b48fc8a7",
+   "subject": "TGN-a4c07db642",
+   "statement": "Planning for preparedness is one of the planning focuses for disaster measures, alongside mitigation, response, and recovery.",
+   "evidence": [
+    {
+     "source_id": "SRC-8eaa7aa6d3",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+     "doi": null,
+     "quote": "whether the focus is on the planning for mitigation, preparedness, response and/or recovery measures",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2c6317c6e7",
+   "subject": "TGN-a4c07db642",
+   "statement": "Catastrophes require different kinds of preparedness planning and management than even major disasters do.",
+   "evidence": [
+    {
+     "source_id": "SRC-8eaa7aa6d3",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+     "doi": null,
+     "quote": "catastrophes require some different kinds of planning and managing than do even major disasters",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.2",
+     "ok": false,
+     "why": "Quote says planning and managing generally, not preparedness specifically"
+    },
+    "sonnet": {
+     "key": "25.2",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fe02743f26",
+   "subject": "TGN-577476d16d",
+   "statement": "Disaster response consists of the capabilities needed to save lives, protect property and the environment, and meet basic human needs after an incident occurs.",
+   "evidence": [
+    {
+     "source_id": "SRC-b43cdc21f5",
+     "url": "https://web.archive.org/web/20200103230309/http://fema.gov/mission-areas",
+     "doi": null,
+     "quote": "the capabilities necessary to save lives, protect property and the environment, and meet basic human needs after an incident has occurred.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-749cd652ef",
+   "subject": "TGN-577476d16d",
+   "statement": "In typical disasters, the initial search and rescue is done mostly by the immediate survivors themselves.",
+   "evidence": [
+    {
+     "source_id": "SRC-8eaa7aa6d3",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+     "doi": null,
+     "quote": "as is typically true in disasters, the great bulk of search and rewue was done by the immediate survivors",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-38094cee54",
+   "subject": "TGN-577476d16d",
+   "statement": "Catastrophes require different planning and management for response than major disasters do, so response needs differ in scale.",
+   "evidence": [
+    {
+     "source_id": "SRC-8eaa7aa6d3",
+     "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+     "doi": null,
+     "quote": "catastrophes require some different kinds of planning and managing than do even major disasters.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.2",
+     "ok": false,
+     "why": "Quote does not mention response or response scale differences"
+    },
+    "sonnet": {
+     "key": "26.2",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e539d48e5d",
+   "subject": "TGN-577476d16d",
+   "statement": "Professional emergency management response activities include search and rescue, meeting the basic needs of affected people, and issuing evacuation alerts.",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "Professional emergency management activities include search and rescue, providing for the basic needs of affected individuals, and issuing evacuation alerts.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-11955b5f53",
+   "subject": "TGN-5222186af8",
+   "statement": "Recovery consists of the core capabilities needed to help communities affected by an incident recover effectively.",
+   "evidence": [
+    {
+     "source_id": "SRC-b43cdc21f5",
+     "url": "https://web.archive.org/web/20200103230309/http://fema.gov/mission-areas",
+     "doi": null,
+     "quote": "Recovery is composed of the core capabilities necessary to assist communities affected by an incident to recover effectively.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b150e6b9ae",
+   "subject": "TGN-5222186af8",
+   "statement": "Post-disaster recovery is addressed by the International Recovery Platform, which identifies gaps and constraints in recovery and supports the development of tools and capacity for resilient recovery.",
+   "evidence": [
+    {
+     "source_id": "SRC-2c7537e2e3",
+     "url": "https://web.archive.org/web/20190827152011/https://www.preventionweb.net/organizations/2780",
+     "doi": null,
+     "quote": "The key role of IRP is to identify gaps and constraints experienced in post disaster recovery and to serve as a catalyst for the development of tools, resources, and capacity for resilient recovery.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7fa6ec9a63",
+   "subject": "TGN-5222186af8",
+   "statement": "Recovery is one of the abilities that define resilience to hazards.",
+   "evidence": [
+    {
+     "source_id": "SRC-dbe10b992f",
+     "url": "https://www.unisdr.org/files/43291_sendaiframeworkfordrren.pdf",
+     "doi": null,
+     "quote": "The ability of a system, community or society exposed to hazards to resist, absorb, accommodate to and recover from the effects of a hazard in a timely and efficient manner",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-160024d269",
+   "subject": "TGN-5222186af8",
+   "statement": "Preparedness for recovery is one of the measures intended to strengthen resilience.",
+   "evidence": [
+    {
+     "source_id": "SRC-dbe10b992f",
+     "url": "https://www.unisdr.org/files/43291_sendaiframeworkfordrren.pdf",
+     "doi": null,
+     "quote": "increase preparedness for response and recovery, and thus strengthen resilience.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "provisional_id": "TGR-ef125a84b4",
+   "from": "TGN-e88220823f",
+   "to": "G000770",
+   "type": "includes",
+   "reading": "Natural hazard --includes (whole to member or subprocess)--> Earthquake",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "Some examples of natural hazards include avalanches, droughts, earthquakes, floods, heat waves, landslides - including submarine landslides, tropical cyclones, volcanic activity and wildfires.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7b769a7bbd",
+   "from": "TGN-e88220823f",
+   "to": "G000505",
+   "type": "includes",
+   "reading": "Natural hazard --includes (whole to member or subprocess)--> Flood",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "Some examples of natural hazards include avalanches, droughts, earthquakes, floods, heat waves, landslides - including submarine landslides, tropical cyclones, volcanic activity and wildfires.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a28397bc00",
+   "from": "TGN-e88220823f",
+   "to": "G000454",
+   "type": "includes",
+   "reading": "Natural hazard --includes (whole to member or subprocess)--> Tropical cyclone",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "Some examples of natural hazards include avalanches, droughts, earthquakes, floods, heat waves, landslides - including submarine landslides, tropical cyclones, volcanic activity and wildfires.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d07274afeb",
+   "from": "TGN-e88220823f",
+   "to": "G000327",
+   "type": "contributes_to",
+   "reading": "Natural hazard --contributes_to (factor or process to outcome)--> Disaster",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "A natural disaster is the negative impact following an actual occurrence of natural hazard in the event that it significantly harms a community.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a79368f482",
+   "from": "TGN-2d11cc7e6e",
+   "to": "G000586",
+   "type": "includes",
+   "reading": "Meteorological hazard --includes (whole to member or subprocess)--> Tornado",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-sto-tor: Natural: Meteorological: Storm: Tornado: 303",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.2",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-b76d10c908",
+   "from": "TGN-2d11cc7e6e",
+   "to": "G000454",
+   "type": "includes",
+   "reading": "Meteorological hazard --includes (whole to member or subprocess)--> Tropical cyclone",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-sto-tro: Natural: Meteorological: Storm: Tropical cyclone: 2639",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-273ea197e5",
+   "from": "TGN-2d11cc7e6e",
+   "to": "G000552",
+   "type": "includes",
+   "reading": "Meteorological hazard --includes (whole to member or subprocess)--> Heat wave",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-ext-hea: Natural: Meteorological: Extreme temperature: Heat wave: 344",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-2e4ca4c327",
+   "from": "TGN-2d11cc7e6e",
+   "to": "G000762",
+   "type": "includes",
+   "reading": "Meteorological hazard --includes (whole to member or subprocess)--> Storm surge",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-sto-sur: Natural: Meteorological: Storm: Storm surge: 10",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-78dc0e6a61",
+   "from": "TGN-2d11cc7e6e",
+   "to": "G000738",
+   "type": "includes",
+   "reading": "Meteorological hazard --includes (whole to member or subprocess)--> Lightning",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-sto-lig: Natural: Meteorological: Storm: Lightning/Thunderstorms: 189",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f2c4cb1410",
+   "from": "TGN-6566e3c38c",
+   "to": "G000318",
+   "type": "is_type_of",
+   "reading": "Hydrological hazard --is_type_of (subtype to broader class)--> Hazard",
+   "evidence": [
+    {
+     "source_id": "SRC-68ce1bdc3d",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/hydrological-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "2.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-15576e0fe3",
+   "from": "TGN-6566e3c38c",
+   "to": "G000505",
+   "type": "includes",
+   "reading": "Hydrological hazard --includes (whole to member or subprocess)--> Flood",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-hyd-flo-riv: Natural: Hydrological: Flood: Riverine flood: 2678",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "2.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-08b7d799e5",
+   "from": "TGN-6566e3c38c",
+   "to": "G001454",
+   "type": "includes",
+   "reading": "Hydrological hazard --includes (whole to member or subprocess)--> Flash flood",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-hyd-flo-fla: Natural: Hydrological: Flood: Flash flood: 919",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "2.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a1ee0a2d30",
+   "from": "TGN-9bb585b032",
+   "to": "G000880",
+   "type": "includes",
+   "reading": "Climatological hazard --includes (whole to member or subprocess)--> Drought",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-cli-dro-dro: Natural: Climatological: Drought: Drought: 796",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "3.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-bc02638870",
+   "from": "TGN-9bb585b032",
+   "to": "G000840",
+   "type": "includes",
+   "reading": "Climatological hazard --includes (whole to member or subprocess)--> Wildfire",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-cli-wil-wil: Natural: Climatological: Wildfire: Wildfire (General): 81",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "3.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f7fb75480d",
+   "from": "TGN-9bb585b032",
+   "to": "G000552",
+   "type": "includes",
+   "reading": "Climatological hazard --includes (whole to member or subprocess)--> Heat wave",
+   "evidence": [
+    {
+     "source_id": "SRC-e1e642377d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+     "doi": null,
+     "quote": "12% were climatological (heat waves, cold waves, droughts, wildfires)",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "3.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-2bae57247b",
+   "from": "TGN-9bb585b032",
+   "to": "G000318",
+   "type": "is_type_of",
+   "reading": "Climatological hazard --is_type_of (subtype to broader class)--> Hazard",
+   "evidence": [
+    {
+     "source_id": "SRC-6279510038",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/climatological-hazards/",
+     "doi": null,
+     "quote": "A hazard caused by long-lived, meso- to macro-scale atmospheric processes ranging from intra-seasonal to multi-decadal climate variability.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "3.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-2480f3935d",
+   "from": "TGN-87cce6f281",
+   "to": "G000318",
+   "type": "is_type_of",
+   "reading": "Technological hazard --is_type_of (subtype to broader class)--> Hazard",
+   "evidence": [
+    {
+     "source_id": "SRC-c29ac32134",
+     "url": "https://www.preventionweb.net/terminology/hazard",
+     "doi": null,
+     "quote": "Hazards include (as mentioned in the Sendai Framework for Disaster Risk Reduction 2015-2030, and listed in alphabetical order) biological, environmental, geological, hydrometeorological and technological processes and phenomena.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "5.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-752703b5fa",
+   "from": "TGN-87cce6f281",
+   "to": "G000327",
+   "type": "contributes_to",
+   "reading": "Technological hazard --contributes_to (factor or process to outcome)--> Disaster",
+   "evidence": [
+    {
+     "source_id": "SRC-1af14fbc6f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+     "doi": null,
+     "quote": "Disasters can be caused by natural, man-made and technological hazards, as well as various factors that influence the exposure and vulnerability of a community.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "5.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-eb453e43b1",
+   "from": "G001847",
+   "to": "TGN-87cce6f281",
+   "type": "is_type_of",
+   "reading": "Oil spill --is_type_of (subtype to broader class)--> Technological hazard",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "tec-ind-oil-oil: Technological: Industrial accident: Oil spill: Oil spill: 8",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "5.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-ca6a8ee0da",
+   "from": "TGN-e564214166",
+   "to": "G001462",
+   "type": "includes",
+   "reading": "Chemical hazard --includes (whole to member or subprocess)--> Persistent organic pollutant",
+   "evidence": [
+    {
+     "source_id": "SRC-0be53000c5",
+     "url": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+     "doi": null,
+     "quote": "Examples of these chapeau HIPs include Flooding in the Hydrological and Meteorological hazards, Gravitational Mass Movements in the Geological hazards, and Toxic Gases and Persistent Organic Pollutants in the Chemical hazards",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "6.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-df1738c152",
+   "from": "TGN-d8c9b14f16",
+   "to": "G000552",
+   "type": "includes",
+   "reading": "Extreme temperature --includes (whole to member or subprocess)--> Heat wave",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-ext-hea: Natural: Meteorological: Extreme temperature: Heat wave: 344",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "10.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-9fde5919ad",
+   "from": "TGN-d8c9b14f16",
+   "to": "G002219",
+   "type": "includes",
+   "reading": "Extreme temperature --includes (whole to member or subprocess)--> Cold wave",
+   "evidence": [
+    {
+     "source_id": "SRC-979d89ee11",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+     "doi": null,
+     "quote": "nat-met-ext-col: Natural: Meteorological: Extreme temperature: Cold wave: 305",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.5",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "10.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c70b620b8e",
+   "from": "TGN-c14ddcdf2d",
+   "to": "G000332",
+   "type": "is_type_of",
+   "reading": "Lateral spread --is_type_of (subtype to broader class)--> Landslide",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "lateral spreading landslides",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "14.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-9a7d77b323",
+   "from": "G001018",
+   "to": "TGN-29d76d341e",
+   "type": "drives",
+   "reading": "Precipitation --drives (driving factor to process)--> Debris flow",
+   "evidence": [
+    {
+     "source_id": "SRC-fd90e76576",
+     "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+     "doi": null,
+     "quote": "Debris flows are commonly caused by intense surface-water flow, due to heavy precipitation or rapid snowmelt, that erodes and mobilizes loose soil or rock on steep slopes.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "15.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e44902ff21",
+   "from": "G001316",
+   "to": "TGN-29d76d341e",
+   "type": "is_type_of",
+   "reading": "Lahar --is_type_of (subtype to broader class)--> Debris flow",
+   "evidence": [
+    {
+     "source_id": "SRC-9ba77ef467",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390790382",
+     "doi": null,
+     "quote": "A lahar is a debris flow related in some way to volcanic activity",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "15.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-32c3546a6b",
+   "from": "TGN-2f00f6bf48",
+   "to": "G000880",
+   "type": "is_type_of",
+   "reading": "Meteorological drought --is_type_of (subtype to broader class)--> Drought",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Wilhite and Glantz categorized the definitions in terms of four basic approaches to measuring drought: meteorological , hydrological , agricultural , and socioeconomic .",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.3",
+     "ok": false,
+     "why": "Quote describes measurement approaches, not meteorological drought as a subtype"
+    },
+    "sonnet": {
+     "key": "16.3",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "16.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-b061ce136e",
+   "from": "G001018",
+   "to": "TGN-2f00f6bf48",
+   "type": "contributes_to",
+   "reading": "Precipitation --contributes_to (factor or process to outcome)--> Meteorological drought",
+   "evidence": [
+    {
+     "source_id": "SRC-de1b45148d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+     "doi": null,
+     "quote": "A meteorological drought occurs due to lack of precipitation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "16.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-6fbeb5421f",
+   "from": "TGN-cc21217fed",
+   "to": "G000880",
+   "type": "is_type_of",
+   "reading": "Agricultural drought --is_type_of (subtype to broader class)--> Drought",
+   "evidence": [
+    {
+     "source_id": "SRC-de1b45148d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+     "doi": null,
+     "quote": "There are three major categories of drought based on where in the water cycle the moisture deficit occurs: meteorological drought, hydrological drought, and agricultural or ecological drought.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "17.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-796d40e8ce",
+   "from": "TGN-63ac10a0a9",
+   "to": "G000880",
+   "type": "is_type_of",
+   "reading": "Socioeconomic drought --is_type_of (subtype to broader class)--> Drought",
+   "evidence": [
+    {
+     "source_id": "SRC-ae8534fb38",
+     "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+     "doi": null,
+     "quote": "Wilhite and Glantz categorized the definitions in terms of four basic approaches to measuring drought: meteorological , hydrological , agricultural , and socioeconomic .",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "19.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e02e86c01a",
+   "from": "TGN-3a145232ab",
+   "to": "G000318",
+   "type": "is_type_of",
+   "reading": "Impact event --is_type_of (subtype to broader class)--> Hazard",
+   "evidence": [
+    {
+     "source_id": "SRC-5f5c000162",
+     "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+     "doi": null,
+     "quote": "A type of extra-terrestrial hazard caused by the collision of a meteoroid, asteroid, or comet with the Earth.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "23.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-8798840dd2",
+   "from": "TGN-bc832af1dd",
+   "to": "G000485",
+   "type": "part_of",
+   "reading": "Disaster mitigation --part_of (component to whole)--> Disaster management",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "the activities of emergency management can be generally categorized into preparedness, response, mitigation, and recovery",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "24.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-5a8276e09a",
+   "from": "G000485",
+   "to": "TGN-a4c07db642",
+   "type": "includes",
+   "reading": "Disaster management --includes (whole to member or subprocess)--> Disaster preparedness",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "the activities of emergency management can be generally categorized into preparedness, response, mitigation, and recovery",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-dfdb20b415",
+   "from": "G000485",
+   "to": "TGN-577476d16d",
+   "type": "includes",
+   "reading": "Disaster management --includes (whole to member or subprocess)--> Disaster response",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "the activities of emergency management can be generally categorized into preparedness, response, mitigation, and recovery",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "26.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c85df7ecab",
+   "from": "TGN-5222186af8",
+   "to": "G000485",
+   "type": "part_of",
+   "reading": "Disaster recovery --part_of (component to whole)--> Disaster management",
+   "evidence": [
+    {
+     "source_id": "SRC-81806bde7b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+     "doi": null,
+     "quote": "Emergency management consists of five phases: prevention, mitigation, preparedness, response and recovery.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.4",
+     "ok": false,
+     "why": "Quote concerns emergency management, not disaster management."
+    },
+    "sonnet": {
+     "key": "27.4",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "27.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  }
+ ],
+ "sources": {
+  "SRC-e1e642377d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+   "kind": "wikipedia",
+   "title": "Natural disaster",
+   "revision": 1390657092,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-25fc2cc6c7": {
+   "url": "https://doi.org/10.1016/j.earscirev.2017.01.002",
+   "link": "https://doi.org/10.1016/j.earscirev.2017.01.002",
+   "doi": "10.1016/j.earscirev.2017.01.002",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Gill, Joel C.; Malamud, Bruce D. (2017-03-01). \"Anthropogenic processes, natural hazards, and interactions in a multi-hazard framework\" . Earth-Science Reviews . 166 : 246– 269. Bibcode : 2017ESRv..166..246G . doi : 10.1016/j.earscirev.2017.01.002 ."
+  },
+  "SRC-39faa7c074": {
+   "url": "https://doi.org/10.2458/v23i1.20181",
+   "link": "https://doi.org/10.2458/v23i1.20181",
+   "doi": "10.2458/v23i1.20181",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Gould, Kevin A.; Garcia, M. Magdalena; Remes, Jacob A.C. (1 December 2016). \"Beyond 'natural-disasters-are-not-natural': the work of state and nature after the 2010 earthquake in Chile\" . Journal of Political Ecology . 23 (1): 93. doi : 10.2458/v23i1.20181 ."
+  },
+  "SRC-379663ec48": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/meteorological-hazards/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/glossary/meteorological-hazards/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT glossary: Meteorological hazards"
+  },
+  "SRC-979d89ee11": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT, Disaster Classification System"
+  },
+  "SRC-68ce1bdc3d": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/hydrological-hazards/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/glossary/hydrological-hazards/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT glossary: Hydrological hazards"
+  },
+  "SRC-6279510038": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/climatological-hazards/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/glossary/climatological-hazards/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT glossary: Climatological hazards"
+  },
+  "SRC-5f5c000162": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/glossary/extra-terrestrial-hazards/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT glossary: Extra-terrestrial hazards"
+  },
+  "SRC-c29ac32134": {
+   "url": "https://www.preventionweb.net/terminology/hazard",
+   "link": "https://www.preventionweb.net/terminology/hazard",
+   "doi": null,
+   "kind": "web",
+   "part": "full text",
+   "citation": "\"Hazard | PreventionWeb\" . www.preventionweb.net . 2007-08-30 . Retrieved 2024-03-15 ."
+  },
+  "SRC-1af14fbc6f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "kind": "wikipedia",
+   "title": "Hazard",
+   "revision": 1388799365,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-0be53000c5": {
+   "url": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+   "link": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "UNDRR/ISC Hazard Information Profiles 2025"
+  },
+  "SRC-6113339a48": {
+   "url": "https://web.archive.org/web/20190422153718/https://sp.ehs.cornell.edu/lab-research-safety/laboratory-safety-manual/Pages/ch8.aspx",
+   "link": "https://web.archive.org/web/20190422153718/https://sp.ehs.cornell.edu/lab-research-safety/laboratory-safety-manual/Pages/ch8.aspx",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Chapter 8 - Chemical Hazards\" . sp.ehs.cornell.edu . Archived from the original on 2019-04-22 . Retrieved 2016-02-02 ."
+  },
+  "SRC-89b5fd0fb3": {
+   "url": "https://www.hse.gov.uk/chemical-classification/labelling-packaging/hazard-symbols-hazard-pictograms.htm",
+   "link": "https://www.hse.gov.uk/chemical-classification/labelling-packaging/hazard-symbols-hazard-pictograms.htm",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Hazard symbols and hazard pictograms - Chemical classification\" . hse.gov.uk . Health and Safety Executive . Retrieved 2016-02-11 ."
+  },
+  "SRC-fad8f55c51": {
+   "url": "https://ehs.utexas.edu/working-safely/safety-programs/hierarchy-of-controls",
+   "link": "https://ehs.utexas.edu/working-safely/safety-programs/hierarchy-of-controls",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Hierarchy of Controls | Environmental Health & Safety (EHS)\" . ehs.utexas.edu . Retrieved 2024-04-07 ."
+  },
+  "SRC-175059ebc9": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1378696069",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1378696069",
+   "kind": "wikipedia",
+   "title": "Cascade effect",
+   "revision": 1378696069,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-d028d905ca": {
+   "url": "https://web.archive.org/web/20051124121208/http://www.cimms.ou.edu/~doswell/microbursts/Handbook.html",
+   "link": "https://web.archive.org/web/20051124121208/http://www.cimms.ou.edu/~doswell/microbursts/Handbook.html",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "Fernando Caracena; Ronald L. Holle & Charles A. Doswell III (26 June 2002). \"Microbursts: A Handbook for Visual Identification\" . Archived from the original on 24 November 2005 . Retrieved 9 July 2008 ."
+  },
+  "SRC-08fc42014a": {
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/",
+   "link": "https://www.nssl.noaa.gov/education/svrwx101/",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Severe Weather 101 – NOAA National Severe Storms Laboratory\" . nssl.noaa.gov . Archived from the original on 21 September 2023 . Retrieved 23 October 2019 ."
+  },
+  "SRC-713c8492f6": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390427973",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390427973",
+   "kind": "wikipedia",
+   "title": "Severe weather",
+   "revision": 1390427973,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-c0aa670cdf": {
+   "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5BCB24C5699F1D42B2DE379BDD4E2119/9781009157889c11_1513-1766.pdf/weather-and-climate-extreme-events-in-a-changing-climate.pdf",
+   "link": "https://doi.org/10.1017/9781009157896.013",
+   "doi": "10.1017/9781009157896.013",
+   "kind": "doi",
+   "part": "full text",
+   "citation": "Intergovernmental Panel on Climate Change (IPCC) (2023-07-06). Climate Change 2021 – The Physical Science Basis: Working Group I Contribution to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (1 ed.). Cambridge University Press. doi : 10.1017/9781009157896.013 . ISBN 97"
+  },
+  "SRC-2e2d33e43d": {
+   "url": "https://doi.org/10.1098/rstb.2016.0135",
+   "link": "https://doi.org/10.1098/rstb.2016.0135",
+   "doi": "10.1098/rstb.2016.0135",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Ummenhofer, Caroline C.; Meehl, Gerald A. (2017-06-19). \"Extreme weather and climate events with ecological relevance: a review\" . Philosophical Transactions of the Royal Society B: Biological Sciences . 372 (1723) 20160135. Bibcode : 2017PTRSB.37260135U . doi : 10.1098/rstb.2016.0135 . ISSN 0962-84"
+  },
+  "SRC-e1870e5087": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
+   "kind": "wikipedia",
+   "title": "Extreme weather",
+   "revision": 1391201205,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-fd90e76576": {
+   "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+   "link": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "USGS Fact Sheet 2004-3072, Landslide Types and Processes"
+  },
+  "SRC-5732693ea2": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1373919347",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1373919347",
+   "kind": "wikipedia",
+   "title": "Rockfall",
+   "revision": 1373919347,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-5d1058ffeb": {
+   "url": "https://doi.org/10.1098/rsta.2005.1596",
+   "link": "https://doi.org/10.1098/rsta.2005.1596",
+   "doi": "10.1098/rsta.2005.1596",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "E. B., Pitman; L. Le (2005). \"A two-fluid model for avalanche and debris flows\". Philosophical Transactions of the Royal Society A . 363 (1832): 1573– 1602. Bibcode : 2005RSPTA.363.1573P . doi : 10.1098/rsta.2005.1596 . PMID 16011934 . S2CID 17779815 ."
+  },
+  "SRC-9ba77ef467": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390790382",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390790382",
+   "kind": "wikipedia",
+   "title": "Debris flow",
+   "revision": 1390790382,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-ae8534fb38": {
+   "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+   "link": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Types of Drought\" . drought.unl.edu . National Drought Mitigation Center . Retrieved 2022-09-16 ."
+  },
+  "SRC-de1b45148d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393410854",
+   "kind": "wikipedia",
+   "title": "Drought",
+   "revision": 1393410854,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-4ec4343207": {
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/biological-hazards/",
+   "link": "https://doc.emdat.be/docs/data-structure-and-content/glossary/biological-hazards/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "EM-DAT glossary: Biological hazards"
+  },
+  "SRC-c677da14e5": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1379773391",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1379773391",
+   "kind": "wikipedia",
+   "title": "Human–wildlife conflict",
+   "revision": 1379773391,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-2eba355080": {
+   "url": "https://doi.org/10.1002/2014SW001141",
+   "link": "https://doi.org/10.1002/2014SW001141",
+   "doi": "10.1002/2014SW001141",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Cade III, William B.; Christina Chan-Park (2015). \"The Origin of \"Space Weather\" \" . Space Weather . 13 (2): 99. Bibcode : 2015SpWea..13...99C . doi : 10.1002/2014SW001141 ."
+  },
+  "SRC-509c53bef5": {
+   "url": "https://doi.org/10.1029/2010SW000597",
+   "link": "https://doi.org/10.1029/2010SW000597",
+   "doi": "10.1029/2010SW000597",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Choi, Ho-Sung; J. Lee; K.-S. Cho; Y.-S. Kwak; I.-H. Cho; Y.-D. Park; Y.-H. Kim; D. N. Baker ; G. D. Reeves; D.-K. Lee (2011). \"Analysis of GEO spacecraft anomalies: Space weather relationships\" . Space Weather . 9 (S06001): 12. Bibcode : 2011SpWea...9.6001C . doi : 10.1029/2010SW000597 . S2CID 12019"
+  },
+  "SRC-7b370c88bf": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392846543",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1392846543",
+   "kind": "wikipedia",
+   "title": "Space weather",
+   "revision": 1392846543,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-d83cbba33b": {
+   "url": "https://www.lpi.usra.edu/publications/slidesets/craters/",
+   "link": "https://www.lpi.usra.edu/publications/slidesets/craters/",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "Koeberl, Christian; Sharpton, Virgil L. \"Terrestrial Impact Craters, Second Edition\" . Lunar and Planetary Institute . Retrieved 27 January 2024 ."
+  },
+  "SRC-3ee4ac8873": {
+   "url": "https://doi.org/10.1002/2017gl073191",
+   "link": "https://doi.org/10.1002/2017gl073191",
+   "doi": "10.1002/2017gl073191",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Rumpf, Clemens M.; Lewis, Hugh G.; Atkinson, Peter M. (19 April 2017). \"Asteroid impact effects and their immediate hazards for human populations\". Geophysical Research Letters . 44 (8): 3433– 3440. arXiv : 1703.07592 . Bibcode : 2017GeoRL..44.3433R . doi : 10.1002/2017gl073191 . ISSN 0094-8276 . S2"
+  },
+  "SRC-b43cdc21f5": {
+   "url": "https://web.archive.org/web/20200103230309/http://fema.gov/mission-areas",
+   "link": "https://web.archive.org/web/20200103230309/http://fema.gov/mission-areas",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Mission Areas\" . Federal Emergency Management Agency . United States Department of Homeland Security. Archived from the original on January 3, 2020 . Retrieved July 5, 2022 ."
+  },
+  "SRC-8eaa7aa6d3": {
+   "url": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+   "link": "https://udspace.udel.edu/server/api/core/bitstreams/7f8df691-a569-4374-bf43-a0c6b36c392c/content",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "Quarantelli, Enrico (2000). \"Emergencies, disasters and catastrophes are different phenomena\" ."
+  },
+  "SRC-81806bde7b": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+   "kind": "wikipedia",
+   "title": "Emergency management",
+   "revision": 1391929207,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-2c7537e2e3": {
+   "url": "https://web.archive.org/web/20190827152011/https://www.preventionweb.net/organizations/2780",
+   "link": "https://web.archive.org/web/20190827152011/https://www.preventionweb.net/organizations/2780",
+   "doi": null,
+   "kind": "web",
+   "part": "full text",
+   "citation": "\"International Recovery Platform (IRP)\" . PreventionWeb . Archived from the original on August 27, 2019 . Retrieved December 10, 2019 ."
+  },
+  "SRC-dbe10b992f": {
+   "url": "https://www.unisdr.org/files/43291_sendaiframeworkfordrren.pdf",
+   "link": "https://www.unisdr.org/files/43291_sendaiframeworkfordrren.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "full text",
+   "citation": "\"Sendai Framework for Disaster Risk Reduction 2015 – 2030\" (PDF) . UNDRR . Retrieved December 10, 2019 ."
+  }
+ },
+ "held": [
+  {
+   "topic": "Insect infestation",
+   "statement": "In severe or long-term bedbug infestations, bedbugs have been linked to iron-deficiency anemia and psychological distress.",
+   "quote": "In cases of severe or long-term infestations, bedbugs have been linked to iron-deficiency anemia and psychological distress, Escarcia adds.",
+   "why": "weak_source",
+   "url": "https://www.webmd.com/skin-problems-and-treatments/guide/bedbugs-infestation",
+   "page_id": null
+  },
+  {
+   "topic": "Insect infestation",
+   "statement": "Bedbug infestations usually spread from other places that are already infested.",
+   "quote": "Bedbugs usually get into your home from other places that are already infested with them.",
+   "why": "weak_source",
+   "url": "https://www.webmd.com/skin-problems-and-treatments/guide/bedbugs-infestation",
+   "page_id": null
+  }
+ ],
+ "rejected": [
+  {
+   "topic": "Hydrological hazard",
+   "statement": "In EM-DAT, hydrological hazards are subdivided into types such as flood, wet mass movement and wave action.",
+   "quote": "nat-hyd-wav-rog: Natural: Hydrological: Wave action: Rogue wave: 0",
+   "why": "Quote only shows a rogue wave entry; no subdivision into flood, wet mass movement.",
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "page_id": null
+  },
+  {
+   "topic": "Hydrological hazard",
+   "statement": "Hydrological hazard --includes (whole to member or subprocess)--> Landslide",
+   "quote": "nat-hyd-mmw-lan: Natural: Hydrological: Mass movement (wet): Landslide (wet): 642",
+   "why": null,
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "page_id": null
+  },
+  {
+   "topic": "Hydrological hazard",
+   "statement": "Hydrological hazard --includes (whole to member or subprocess)--> Avalanche",
+   "quote": "nat-hyd-mmw-ava: Natural: Hydrological: Mass movement (wet): Avalanche (wet): 122",
+   "why": null,
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "page_id": null
+  },
+  {
+   "topic": "Climatological hazard",
+   "statement": "Climatological hazard --includes (whole to member or subprocess)--> Glacial lake outburst flood",
+   "quote": "nat-cli-glo-glo: Natural: Climatological: Glacial lake outburst flood: Glacial lake outburst flood: 5",
+   "why": null,
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/disaster-classification-system/",
+   "page_id": null
+  },
+  {
+   "topic": "Technological hazard",
+   "statement": "Technological hazard --exemplified_by (concept to example)--> Radiation",
+   "quote": "Examples include industrial pollution, nuclear radiation, toxic wastes, dam failures, transport accidents, factory explosions, fires and chemical spills.",
+   "why": "",
+   "url": "https://www.preventionweb.net/terminology/hazard",
+   "page_id": null
+  },
+  {
+   "topic": "Chemical hazard",
+   "statement": "Workplace exposure to chemical substances is correlated with heart disease, stroke and high blood pressure.",
+   "quote": "exploring how exposure to chemical substances in the workplace correlates with heart disease, pulmonary heart disease, stroke and high blood pressure.",
+   "why": "Quote says exploring correlation, not that exposure is correlated; omits pulmonary heart disease.",
+   "url": "https://web.archive.org/web/20170606093333/http://www.sbu.se/en/publications/sbu-assesses/occupational-health-and-safety--chemical-exposure/",
+   "page_id": null
+  },
+  {
+   "topic": "Compound hazard",
+   "statement": "Human activities can provoke or alter natural hazards, which can increase the chance that one hazard combines with or follows another.",
+   "quote": "Natural hazards can be provoked or affected by anthropogenic processes, e.g. land-use change, drainage and construction.",
+   "why": "Quote lacks the claim about increased chance of hazards combining or following.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390657092",
+   "page_id": null
+  },
+  {
+   "topic": "Cascading hazard",
+   "statement": "Cascading hazards are hazardous events that occur in sequence or interact with one another, so that one event can set off others.",
+   "quote": "the specific contexts where hazardous events may occur simultaneously, cascadingly or cumulatively over time, and taking into account the potential interrelated effects",
+   "why": "Quote about contexts of hazards occurring cascadingly; doesn't define cascading hazards as one setting off others.",
+   "url": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Cascading hazard",
+   "statement": "Cascades and complex interactions between hazards can amplify the effects of an event, so preparedness must account for them.",
+   "quote": "potential for cascades and complex interactions amplifying effects",
+   "why": "Quote doesn't state preparedness must account for them.",
+   "url": "https://council.science/wp-content/uploads/2025/06/HIPs-4-June.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Cascading hazard",
+   "statement": "An initial impact can trigger other phenomena that lead to consequences of significant magnitude, through a sequence of events in human subsystems.",
+   "quote": "Thus, an initial impact can trigger other phenomena that lead to consequences with significant magnitudes.",
+   "why": "Quote lacks 'sequence of events in human subsystems' detail.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1378696069",
+   "page_id": null
+  },
+  {
+   "topic": "Lateral spread",
+   "statement": "Earthquake --drives (driving factor to process)--> Lateral spread",
+   "quote": "Failure is usually triggered by rapid ground motion, such as that experienced during an earthquake",
+   "why": null,
+   "url": "https://pubs.usgs.gov/fs/2004/3072/pdf/fs2004-3072.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Hydrological drought",
+   "statement": "Hydrological drought --is_type_of (subtype to broader class)--> Drought",
+   "quote": "The first three approaches deal with ways to measure drought as a physical phenomenon.",
+   "why": "",
+   "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+   "page_id": null
+  },
+  {
+   "topic": "Socioeconomic drought",
+   "statement": "The occurrence of socioeconomic drought depends on the time and space processes of supply and demand, unlike other drought types.",
+   "quote": "its occurrence depends on the time and space processes of supply and demand to identify or classify droughts.",
+   "why": "Quote lacks the 'unlike other drought types' contrast.",
+   "url": "https://drought.unl.edu/Education/DroughtIn-depth/TypesofDrought.aspx",
+   "page_id": null
+  },
+  {
+   "topic": "Insect infestation",
+   "statement": "Grasshopper and locust infestations are subtypes of infestation involving insects.",
+   "quote": "Locust infestation: Subtype: Infestation of locusts (insects).",
+   "why": "Quote covers locust only, not grasshopper.",
+   "url": "https://doc.emdat.be/docs/data-structure-and-content/glossary/biological-hazards/",
+   "page_id": null
+  },
+  {
+   "topic": "Impact event",
+   "statement": "Impact event --includes (whole to member or subprocess)--> Tsunami",
+   "quote": "cratering, seismic shaking, ejecta deposition, and tsunami for the loss of human life during an impact event",
+   "why": "Quote lists tsunami as an effect, not as a component/subprocess generally.",
+   "url": "https://doi.org/10.1002/2017gl073191",
+   "page_id": null
+  },
+  {
+   "topic": "Impact event",
+   "statement": "Impact event --contributes_to (factor or process to outcome)--> Extinction",
+   "quote": "a large impact event caused the extinction of about 50% of all living species",
+   "why": null,
+   "url": "https://www.lpi.usra.edu/publications/slidesets/craters/",
+   "page_id": null
+  },
+  {
+   "topic": "Disaster preparedness",
+   "statement": "The outcome of emergency management, which includes preparedness, is to prevent disasters and, where this is not possible, to reduce their harmful impacts.",
+   "quote": "The outcome of emergency management is to prevent disasters and where this is not possible, to reduce their harmful impacts.",
+   "why": "Quote doesn't mention preparedness; the added clause goes beyond the quote.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391929207",
+   "page_id": null
+  },
+  {
+   "topic": "Disaster recovery",
+   "statement": "Disaster recovery --part_of (component to whole)--> Disaster risk reduction",
+   "quote": "Priority 4: Enhancing disaster preparedness for effective response and to “Build Back Better” in recovery, rehabilitation and reconstruction",
+   "why": null,
+   "url": "https://www.unisdr.org/files/43291_sendaiframeworkfordrren.pdf",
+   "page_id": null
+  },
+  {
+   "topic": "Cascading hazard",
+   "statement": null,
+   "quote": "They are associated more with the magnitude of vulnerability than with that of hazards.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Cascading hazard",
+   "statement": null,
+   "quote": "Cascading effects are the dynamics present in disasters, in which the impact of a physical event or the development of an initial technological or human failure generates a sequence of events in human subsystems",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Convective storm",
+   "statement": null,
+   "quote": "one constant is this: a tornado must be in contact with the ground and a convective cloud at the same time.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rockfall",
+   "statement": null,
+   "quote": "A rockfall or rock-fall is a quantity of rock that has fallen from a cliff face or from the roof or walls of mine or quarry workings.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rockfall",
+   "statement": null,
+   "quote": "Falls are strongly influenced by gravity, mechanical weathering, and the presence of interstitial water.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rockfall",
+   "statement": null,
+   "quote": "The pieces of rock collect at the bottom creating a talus or scree.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rockfall",
+   "statement": null,
+   "quote": "Rocks falling from the cliff may dislodge other rocks and serve to create another mass wasting process, for example an avalanche.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Space weather",
+   "statement": null,
+   "quote": "A variety of physical phenomena is associated with space weather, including geomagnetic storms and substorms, energization of the Van Allen radiation belts, ionospheric disturbances and scintillation of satellite-to-ground radio signals",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Impact event",
+   "statement": "A large impact event has been suggested to have caused the extinction of about 50% of all living species about 65 million years ago.",
+   "quote": "a large impact event caused the extinction of about 50% of all living species, including the dinosaurs",
+   "why": "number not in quote",
+   "url": null,
+   "page_id": null
+  }
+ ],
+ "cost_usd": 0.073
+}
