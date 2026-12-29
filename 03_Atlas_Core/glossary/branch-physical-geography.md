@@ -1,6 +1,6 @@
 # Physical geography
 
-2865 items. `P` = provisional (single-model checked).
+2872 items. `P` = provisional (single-model checked).
 
 ## Physical geography · `G000027`
 *concept · discipline* · top level
@@ -2585,7 +2585,7 @@ Links: contributes_to Thermal inertia (G003431); modulates Urban heat island (G0
 
 A drought is a period of drier-than-normal conditions that can last for days, months or years, and it is generally seen as a deficiency of precipitation over an extended period that results in a water shortage. Annual dry seasons in the tropics significantly increase the chances of a drought developing, and heat waves can worsen drought by increasing evapotranspiration, which dries out vegetation and increases the fuel for wildfires. Drought is a recurring feature of the climate in most parts of the world, becoming more extreme and less predictable due to climate change. Its effects are environmental, economic and social, including the drying of wetlands, disruption of agriculture, hydropower, river navigation and public water supplies, high food costs, water scarcity, and in prolonged cases mass migrations and humanitarian crisis. Regions with increased drought risk include the Amazon basin, Australia, the Sahel region and India, and in 2005 parts of the Amazon basin experienced the worst drought in 100 years.
 
-Links: measures Aridity index (G000819); measures Standardised Precipitation Evapotranspiration Index (G003430); is_type_of Flash drought (G002177); is_type_of Megadrought (G002916); modulates Pacific decadal oscillation (G001169)
+Links: measures Aridity index (G000819); measures Standardised Precipitation Evapotranspiration Index (G003430); is_type_of Flash drought (G002177); is_type_of Megadrought (G002916); is_type_of Hydrological drought (G004417)
 
 ## Earth's orbit · `G001196` · P
 *concept · phenomenon* · Physical geography › Climatology
@@ -3550,6 +3550,34 @@ Recurring climate patterns in the Pacific Ocean, such as the Pacific decadal and
 
 Groups headings on regional ocean-atmosphere oscillations and dipoles, such as the Subtropical Indian Ocean Dipole and the Western Mediterranean oscillation.
 
+## Agricultural drought · `G004416` · P
+*concept · phenomenon* · Physical geography › Climatology › Drought
+
+Agricultural drought links characteristics of meteorological or hydrological drought to agricultural impacts, focusing on precipitation shortages, evapotranspiration differences, soil water deficits, and reduced groundwater or reservoir levels. Plant water demand, and therefore crop susceptibility to agricultural drought, depends on weather, plant biology, growth stage, and soil properties. Deficient topsoil moisture at planting can hinder germination, lowering plant populations per hectare and reducing final crop yield.
+
+Links: is_type_of Drought (G000880)
+
+## Hydrological drought · `G004417` · P
+*concept · phenomenon* · Physical geography › Climatology › Drought
+
+Hydrological drought is one of the physical approaches used to measure drought, alongside meteorological and agricultural drought. Hydrological drought is a deficit in water storage and flow, relating to low runoff, streamflow, and reservoir and groundwater storage. Hydrological drought is one of three major drought categories defined by where in the water cycle the moisture deficit occurs.
+
+Links: is_type_of Drought (G000880)
+
+## Meteorological drought · `G004415` · P
+*concept · phenomenon* · Physical geography › Climatology › Drought
+
+Meteorological drought is usually defined by the degree of dryness relative to a normal or average amount and by the duration of the dry period. Definitions of meteorological drought are region specific because the atmospheric conditions that cause precipitation deficiencies vary greatly from region to region. A meteorological drought is caused by a lack of precipitation.
+
+Links: is_type_of Drought (G000880); contributes_to Precipitation (G001018)
+
+## Socioeconomic drought · `G004418` · P
+*concept · classification* · Physical geography › Climatology › Drought
+
+Socioeconomic drought is one of four basic approaches to measuring drought, and it deals with drought in terms of supply and demand. Socioeconomic drought occurs when demand for an economic good exceeds supply because of a weather-related shortfall in water supply. The supply of many economic goods depends on weather, and this dependence makes socioeconomic drought possible.
+
+Links: is_type_of Drought (G000880)
+
 ## Southern Oscillation · `G000688`
 *concept · phenomenon* · Physical geography › Climatology › El Niño-Southern Oscillation (ENSO)
 
@@ -4337,13 +4365,6 @@ Geochronology is the science of determining the age of rocks, fossils and sedime
 
 Links: depends_on Radiometric dating (G001866); studied_by Geologic time scale (G001058)
 
-## Geological hazard · `G002865` · P
-*concept · event* · Physical geography › Geology
-
-A geologic hazard, or geohazard, is an adverse geologic condition capable of causing widespread damage or loss of property and life. Geohazards involve long-term or short-term geological processes. Some are triggered by careless siting of developments or by human activities such as drilling through overpressured zones, while in montane regions natural processes can set off complex chains of events, such as an avalanche hitting a lake and causing a debris flow, or volcanism creating a lahar. They can be small features or attain huge dimensions, such as submarine or surface landslides, and can strongly affect local and regional socio-economics, as tsunamis do. Marine geohazards are a fast-growing research sector because seismic, tectonic and volcanic processes there produce coastal submarine avalanches or tsunamis in densely populated areas, which calls for greater preparedness and mitigation.
-
-Links: is_type_of Hazard (G000318); exemplified_by Earthquake (G000770); exemplified_by Landslide (G000332); exemplified_by Volcanic eruption (G000725); exemplified_by Tsunami (G000324)
-
 ## Geomagnetic reversal · `G002686` · P
 *concept · phenomenon* · Physical geography › Geology
 
@@ -5110,7 +5131,7 @@ Links: exemplifies Groundwater (G000563)
 
 A seismic hazard is defined as the probability that an earthquake occurs in a given area, within a given time window, with ground motion exceeding a given threshold. Estimated seismic hazard is used to assess seismic risk for building codes, large structures and infrastructure, land use planning, and insurance rates.
 
-Links: depends_on Earthquake (G000770); includes Hazard (G000318)
+Links: depends_on Earthquake (G000770); is_type_of Geological hazard (G002865); includes Hazard (G000318)
 
 ## Seismic reflection · `G003996` · P
 *concept · technique* · Physical geography › Geology
@@ -5819,13 +5840,6 @@ Groups Mesozoic and Cenozoic geological units, such as Cretaceous, Jurassic, Pal
 *heading* · Physical geography › Geology › Geochronology › Geological periods
 
 Groups the Palaeozoic geological periods, from Cambrian to Permian.
-
-## Limnic eruption · `G002680` · P
-*concept · phenomenon* · Physical geography › Geology › Geological hazard
-
-Limnic eruptions are driven by degassing of CO2 dissolved in lake water, unlike magmatic eruptions, which are driven by degassing of H2O dissolved in magma. Gas-saturated water can be lifted by an earthquake, volcanic eruption or other disturbance to a depth where pressure cannot keep gas dissolved.
-
-Links: is_type_of Hazard (G000318); drives Volcanic eruption (G000725); drives Earthquake (G000770)
 
 ## Fumarole · `G000426`
 *concept · landform* · Physical geography › Geology › Geothermal activity
@@ -7813,7 +7827,7 @@ Links: associated_with Volcanic gas (G000709)
 
 A lahar is a violent mudflow or debris flow made of a slurry of pyroclastic material, rocky debris and water, which flows down from a volcano, typically along a river valley. They can flow tens of metres per second and reach up to 140 metres in depth, and large flows tend to destroy any structures in their path. Notable lahars include those at Mount Pinatubo in the Philippines and Nevado del Ruiz in Colombia, the latter killing more than 20,000 people in the Armero tragedy.
 
-Links: composes Water (G004194); is_type_of Mass movement (G000866)
+Links: composes Water (G004194); is_type_of Mass movement (G000866); is_type_of Debris flow (G004414)
 
 ## Maar · `G002338` · P
 *concept · landform* · Physical geography › Geology › Volcano
@@ -7919,7 +7933,7 @@ Links: measures Volcanic eruption (G000725)
 
 Volcanic hazard is the probability that a volcanic eruption or related geophysical event will occur in a given area within a specified time window. Volcanic eruptions often force people living near volcanoes to abandon their land and homes, sometimes forever. Pyroclastic materials mixing with water from a nearby stream or river can turn the watercourse into fast-moving mudflows.
 
-Links: contributes_to Volcanic eruption (G000725)
+Links: is_type_of Geological hazard (G002865); contributes_to Volcanic eruption (G000725)
 
 ## Volcanic plug · `G002354` · P
 *concept · landform* · Physical geography › Geology › Volcano
@@ -8806,7 +8820,7 @@ Links: includes Biogenous ooze (G003116); composes Sand (G000022); composes Silt
 
 Mass movement is the downslope movement of rock or soil under the force of gravity. Mass movement differs from other erosion processes because the transported debris is not carried by a moving medium such as water, wind, or ice. Mass wasting is the downslope movement of rock or soil driven by gravity.
 
-Links: is_type_of Earth flow (G000863); contributes_to Continental rise (G001652); is_type_of Gelifluction (G001993); is_type_of Solifluction (G000894); is_type_of Avalanche (G000901)
+Links: is_type_of Earth flow (G000863); contributes_to Continental rise (G001652); is_type_of Gelifluction (G001993); is_type_of Rockfall (G004410); is_type_of Topple (G004411)
 
 ## Massif · `G002334` · P
 *concept · landform* · Physical geography › Geomorphology
@@ -11313,6 +11327,13 @@ Groups landforms formed by glacial and frost processes, including kettles, pingo
 
 Groups terms for landforms found in wetland settings, including dambo, carr, and Carolina bays.
 
+## Debris flow · `G004414` · P
+*concept · process* · Physical geography › Geomorphology › Mass movement
+
+A debris flow is a rapid mass movement in which loose soil, rock, organic matter, air and water mobilize as a slurry that flows downslope. Debris flows are commonly triggered by intense surface-water flow from heavy precipitation or rapid snowmelt that erodes loose material on steep slopes. Fires that remove vegetation from slopes make those slopes more susceptible to debris flows.
+
+Links: is_type_of Mass movement (G000866); drives Precipitation (G001018); is_type_of Lahar (G001316)
+
 ## Earth flow · `G000863` · P
 *concept · process* · Physical geography › Geomorphology › Mass movement
 
@@ -11320,12 +11341,26 @@ An earthflow is a downslope viscous flow of fine-grained materials saturated wit
 
 Links: associated_with Mudflow (G000378); is_type_of Mass movement (G000866); is_type_of Soil creep (G000985)
 
+## Lateral spread · `G004413` · P
+*concept · process* · Physical geography › Geomorphology › Mass movement
+
+Lateral spreads usually occur on very gentle slopes or flat terrain. The dominant mode of movement in lateral spreading is lateral extension accompanied by shear or tensile fractures. Lateral spreading is caused by liquefaction of saturated, loose, cohesionless sediments, which changes them from a solid into a liquefied state.
+
+Links: is_type_of Landslide (G000332)
+
+## Rockfall · `G004410` · P
+*concept · phenomenon* · Physical geography › Geomorphology › Mass movement
+
+Rockfall is an abrupt movement in which rocks and boulders detach from steep slopes or cliffs. Rockfall separation occurs along discontinuities, and the detached material moves by free-fall, bouncing, and rolling. Rockfall is strongly influenced by gravity, mechanical weathering, and interstitial water.
+
+Links: is_type_of Mass movement (G000866)
+
 ## Slump (geology) · `G001537` · P
 *concept · process* · Physical geography › Geomorphology › Mass movement
 
 A slump forms when a coherent mass of regolith or bedrock breaks free and slides down slope along a planar or curved surface. A slump is called rotational when the coherent mass moves down a curved slip surface. A slump is called translational when the detached landmass slides along a relatively planar surface.
 
-Links: drives Earthquake (G000770); modulates Sediment cohesion (G000018)
+Links: is_type_of Mass movement (G000866); drives Earthquake (G000770); modulates Sediment cohesion (G000018)
 
 ## Soil creep · `G000985` · P
 *concept · process* · Physical geography › Geomorphology › Mass movement
@@ -11333,6 +11368,20 @@ Links: drives Earthquake (G000770); modulates Sediment cohesion (G000018)
 Soil creep, also called downhill creep or simply creep, is the slow downward progression of rock and soil down a low grade slope, and the term can also refer to slow deformation of such materials under prolonged pressure and stress. It may look continuous to an observer, but it is actually the sum of numerous minute, discrete movements of slope material caused by gravity. Friction is the main force resisting gravity, and as a slope steepens the gravitational force perpendicular to it decreases, so there is less friction to hold the material in place.
 
 Links: is_type_of Earth flow (G000863); occurs_in Hillslope (G002074); depends_on Grade (slope) (G002692)
+
+## Topple · `G004411` · P
+*concept · process* · Physical geography › Geomorphology › Mass movement
+
+Toppling is a landslide movement in which a slope unit rotates forward about a pivot point low in the unit, driven by gravity and by forces from adjacent units or fluids in cracks. Toppling is one of several ways slope-forming materials can move during a landslide, alongside falling, sliding, spreading, and flowing. Toppling is classified as a movement type for both rock and soil materials in Varnes' classification of slope movements.
+
+Links: is_type_of Mass movement (G000866)
+
+## Translational slide · `G004412` · P
+*concept · classification* · Physical geography › Geomorphology › Mass movement
+
+A translational slide is one of the two major types of slides, the other being the rotational slide. In a translational slide, the landslide mass moves along a roughly planar surface with little rotation or backward tilting. A block slide is a translational slide in which the moving mass is a single unit or a few closely related units.
+
+Links: is_type_of Mass movement (G000866)
 
 ## Rocky Mountains · `G004200` · P
 *concept · landform* · Physical geography › Geomorphology › Mountain range
@@ -12279,6 +12328,8 @@ Links: contributes_to Convection (G000395); depends_on Sea level (G001135)
 
 An oil spill is the release of liquid petroleum hydrocarbon into the environment, especially marine ecosystems, caused by human activity; it is a form of pollution. The immediate economic effect of oil spills includes the death of marine organisms from surface oil layers, causing economic losses to fishermen. Oil spills can contaminate river water supplies and interrupt water treatment for large populations.
 
+Links: is_type_of Technological hazard (G004404)
+
 ## Oligosaprobe · `G003096` · P
 *concept · classification* · Physical geography › Hydrology
 
@@ -13198,7 +13249,7 @@ Links: associated_with Flood (G000505); includes Climate change adaptation (G000
 
 A glacial lake outburst flood (GLOF) is a type of outburst flood caused by the failure of a dam that contains a glacial lake. The dam can be made of glacier ice or a terminal moraine, and it can fail through erosion, a buildup of water pressure, a rock or heavy-snow avalanche, an earthquake or cryoseism, volcanic eruptions under the ice, or a large displacement of lake water when part of an adjacent glacier collapses into it. Increasing glacial melting and other effects of climate change, such as permafrost melting, mean glaciated regions are likely to face higher GLOF flood risks, especially in the geologically active Himalayas. A 2023 study found 15 million people at risk, mostly in China, India, Nepal, Pakistan, and Peru. A similar event, in which water held by a glacier melts or overflows the glacier, is called a jökulhlaup.
 
-Links: is_type_of Hazard (G000318); drives Earthquake (G000770); contributes_to Climate change (G000052); occurs_in Floodplain (G000689)
+Links: is_type_of Climatological hazard (G004402); is_type_of Hazard (G000318); drives Earthquake (G000770); contributes_to Climate change (G000052); occurs_in Floodplain (G000689)
 
 ## Outburst flood · `G002884` · P
 *concept · event* · Physical geography › Hydrology › Catchment hydrology › Flood
@@ -15229,7 +15280,7 @@ Groups concepts on clouds and precipitation, including cloud classification by a
 
 A cold spell is defined as an event below a temperature threshold lasting a minimum duration of 2 days. Extremely cold periods may be classified as cold air outbreaks depending on their magnitude and duration. Cold air outbreaks occur in many regions and can be detrimental to agriculture and human health, especially in less prepared regions.
 
-Links: is_type_of Hazard (G000318); is_type_of Weather (G000333); includes Extreme weather (G004250)
+Links: is_type_of Hazard (G000318); is_type_of Weather (G000333); includes Extreme weather (G004250); includes Extreme temperature (G004409)
 
 ## Condensation trail · `G000908` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -15278,7 +15329,7 @@ Links: occurs_in Westerlies (G000691)
 
 Extratropical cyclones are large-scale low-pressure weather systems occurring in the middle latitudes of the Earth. These systems drive weather conditions ranging from mild showers to severe blizzards and tornadoes. Unlike tropical cyclones, they produce rapid changes in temperature and dew point along weather fronts located near the center.
 
-Links: contrasts_with Tropical cyclone (G000454); associated_with weather front (G000335); modulates Westerlies (G000691); associated_with Cyclonic rainfall (G000557); contributes_to Oceanic climate (G001309)
+Links: contrasts_with Tropical cyclone (G000454); associated_with weather front (G000335); modulates Westerlies (G000691); is_type_of Meteorological hazard (G004400); associated_with Cyclonic rainfall (G000557)
 
 ## Eye (cyclone) · `G001887` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -15526,7 +15577,7 @@ Links: contrasts_with Leeward side (G000585); depends_on Upslope fog (G000791); 
 
 A winter storm is an event where wind coincides with types of precipitation that only occur at freezing temperatures, such as snow, mixed snow and rain, or freezing rain. In temperate continental and subarctic climates, these storms may occur in the late autumn and early spring rather than being restricted to the winter season. A snowstorm characterized by strong winds and low visibility is specifically called a blizzard.
 
-Links: contributes_to Precipitation (G001018); includes Freezing rain (G001247); contributes_to Visibility (G002666); occurs_in Graupel (G002200)
+Links: is_type_of Meteorological hazard (G004400); contributes_to Precipitation (G001018); includes Freezing rain (G001247); contributes_to Visibility (G002666); occurs_in Graupel (G002200)
 
 ## Air masses and fronts · `NAV-fill-air-masses-and-fronts` · P
 *heading* · Physical geography › Meteorology › Weather dynamics
@@ -15643,7 +15694,7 @@ Links: contributes_to Convection (G000395); exemplifies Cloud classification by 
 
 Fog is a visible aerosol consisting of tiny water droplets or ice crystals held in the air near the Earth's surface. It appears when water vapor condenses into tiny droplets and is heavily influenced by nearby bodies of water, topography, and wind conditions. Fog affects human activities such as shipping and travel by reducing visibility, and it can also function as an active aquatic ecosystem.
 
-Links: contributes_to Temperature (G000319); composes Water vapor (G001175)
+Links: contributes_to Temperature (G000319); composes Water vapor (G001175); is_type_of Meteorological hazard (G004400)
 
 ## Föhn cloud · `G003712` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Cloud
@@ -15960,7 +16011,7 @@ Links: occurs_in Thunderstorm (G000724); contrasts_with Tornado (G000586)
 
 A hailstorm occurs when strong air updrafts, which can reach about 45,000 feet, freeze water droplets into ice that falls as hail. Hail is solid precipitation made of balls or irregular lumps of ice (hailstones), usually 5 mm to 15 cm across, and it is produced by cumulonimbus in thunderstorms with strong upward air motion.
 
-Links: contributes_to Thunderstorm (G000724); depends_on Precipitation (G001018); is_type_of Water (G004194); occurs_in Cumulonimbus (Cb) (G000777)
+Links: contributes_to Thunderstorm (G000724); depends_on Precipitation (G001018); is_type_of Water (G004194); occurs_in Cumulonimbus (Cb) (G000777); is_type_of Convective storm (G004408)
 
 ## Heat burst · `G002505` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Storm
@@ -18133,7 +18184,7 @@ Links: studied_by Soil morphology (G002482)
 
 Liquefaction can occur when pore water pressure in loose, saturated sediment rises to exceed the total stress, so the unconsolidated material loses strength and behaves like a liquid. Liquefaction in soil causes collapse of piled foundations, which has been observed in most recent strong earthquakes.
 
-Links: drives Tectonic earthquake (G000581); contributes_to Silt (G000023); drives Earthquake (G000770)
+Links: drives Tectonic earthquake (G000581); exemplifies Geological hazard (G002865); contributes_to Silt (G000023); drives Earthquake (G000770)
 
 ## Soil moisture · `G001392` · P
 *concept · property* · Physical geography › Soil geography › Soil

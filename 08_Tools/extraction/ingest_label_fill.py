@@ -25,6 +25,7 @@ DATA = ATLAS / "data"
 CAND = ATLAS / "proposals/label-concepts-01/batch-01/candidate.json"
 OUT = ATLAS / "ingestion" / "label-fill-ingest"
 LEVEL = "single-model"
+ID_FLOOR = 0  # highest concept number another open change has already claimed
 ORIGIN = "label_fill_provisional_01"
 BATCH = "label-concepts-01"
 TAX_ORIGIN = "label_fill_ingestion"
@@ -199,6 +200,7 @@ def build():
 
     # --- ids
     max_g = max(int(c["id"][1:]) for c in core["concepts"] if re.fullmatch(r"G\d{6}", c["id"]))
+    max_g = max(max_g, ID_FLOOR)
     for path in (ATLAS / "ingestion").glob("*/id-reservations.json"):
         max_g = max([max_g] + [int(v[1:]) for v in load(path).get("concepts", {}).values()])
     max_r = max(int(r["id"][1:]) for r in core["relationships"] if re.fullmatch(r"R\d{6}", r["id"]))

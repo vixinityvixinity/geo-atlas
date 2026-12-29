@@ -7242,7 +7242,6 @@
       "Landslide",
       "landslips",
       "mudslides",
-      "rockfalls",
       "rockslips",
       "landslip",
       "rock avalanche",
@@ -15338,7 +15337,8 @@
       "mid-latitude cyclone",
       "mid-latitude cyclones",
       "wave cyclone",
-      "wave cyclones"
+      "wave cyclones",
+      "extratropical storm"
     ],
     "origin": "source",
     "label_status": "editorial_normalization",
@@ -18654,8 +18654,7 @@
       "Disaster management",
       "disaster planning",
       "disaster prevention",
-      "emergency management",
-      "emergency preparedness"
+      "emergency management"
     ],
     "origin": "source",
     "label_status": "editorial_normalization",
@@ -37302,7 +37301,8 @@
       "Thunderstorm",
       "electrical storm",
       "lightning storm",
-      "thundershowers"
+      "thundershowers",
+      "local storm"
     ],
     "origin": "source",
     "label_status": "editorial_normalization",
@@ -45366,8 +45366,7 @@
     "type": "process",
     "aliases": [
       "Disaster risk reduction",
-      "disaster risk management",
-      "hazard mitigation"
+      "disaster risk management"
     ],
     "origin": "supplemental",
     "label_status": "model_proposed",
@@ -45827,7 +45826,8 @@
       "peat fire",
       "vegetation fire",
       "wild fire",
-      "wildland fire"
+      "wildland fire",
+      "forest fire"
     ],
     "origin": "supplemental",
     "label_status": "model_proposed",
@@ -155769,7 +155769,8 @@
       "FND-TGC-033e07b319",
       "FND-TGC-dc6812337c",
       "FND-TGC-b5bf72090a",
-      "FND-TGC-0fb6f33cd0"
+      "FND-TGC-0fb6f33cd0",
+      "FND-TGC-added-biological-hazard"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -155783,49 +155784,8 @@
     "source_batch": "batch-04",
     "label_th_status": "unverified",
     "description_findings": [
-      "FND-TGC-b5bf72090a",
-      "FND-TGC-0fb6f33cd0"
-    ],
-    "description": {
-      "en": "A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.",
-      "sentences": [
-        {
-          "text": "A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.",
-          "sources": [
-            "WEN"
-          ]
-        }
-      ],
-      "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Biological hazard",
-          "revision": 1383472954,
-          "license": "CC BY-SA 4.0",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1383472954"
-        }
-      },
-      "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
-    }
+      "FND-TGC-added-biological-hazard"
+    ]
   },
   {
     "id": "G002673",
@@ -167502,7 +167462,8 @@
       "Geological hazard",
       "Geohazard",
       "Geologic hazard",
-      "Geologic hazards"
+      "Geologic hazards",
+      "geophysical hazard"
     ],
     "origin": "supplemental",
     "label_status": "model_proposed",
@@ -254117,6 +254078,962 @@
       "FND-TGC-e4f33c22f6",
       "FND-TGC-d137a7a436",
       "FND-TGC-fa4ab5d6b8"
+    ]
+  },
+  {
+    "id": "G004399",
+    "label": {
+      "en": "Natural hazard",
+      "th": "ภัยธรรมชาติ"
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-ced9ab1b2f",
+      "FND-TGC-89df0b942d",
+      "FND-TGC-794b0f9cb7"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-e88220823f",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-ced9ab1b2f",
+      "FND-TGC-89df0b942d",
+      "FND-TGC-794b0f9cb7"
+    ]
+  },
+  {
+    "id": "G004400",
+    "label": {
+      "en": "Meteorological hazard",
+      "th": "อันตรายทางอุตุนิยมวิทยา"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-e4b6db1362",
+      "FND-TGC-d20d8001be"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-2d11cc7e6e",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-e4b6db1362"
+    ]
+  },
+  {
+    "id": "G004401",
+    "label": {
+      "en": "Hydrological hazard",
+      "th": "อันตรายทางอุทกวิทยา"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-ea708caf06",
+      "FND-TGC-2e60c8455e",
+      "FND-TGC-a8881ac7a1"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-6566e3c38c",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-ea708caf06",
+      "FND-TGC-a8881ac7a1"
+    ]
+  },
+  {
+    "id": "G004402",
+    "label": {
+      "en": "Climatological hazard",
+      "th": "ภัยธรรมชาติด้านภูมิอากาศ"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-05884a59ef",
+      "FND-TGC-56657e88a6"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-9bb585b032",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-05884a59ef"
+    ]
+  },
+  {
+    "id": "G004403",
+    "label": {
+      "en": "Extraterrestrial hazard",
+      "th": "อันตรายจากนอกโลก"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-c53ed1cead",
+      "FND-TGC-10c788dd52",
+      "FND-TGC-4c40b1830d",
+      "FND-TGC-9e8e022fcc"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-f2908524a0",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-c53ed1cead",
+      "FND-TGC-4c40b1830d",
+      "FND-TGC-9e8e022fcc"
+    ]
+  },
+  {
+    "id": "G004404",
+    "label": {
+      "en": "Technological hazard",
+      "th": "อันตรายจากเทคโนโลยี"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Anthropogenic hazard",
+      "Human-induced hazard",
+      "Man-made hazard"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-bba9b022be",
+      "FND-TGC-e00ec7e04f",
+      "FND-TGC-a4e7635711",
+      "FND-TGC-89fcfc30bc"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-87cce6f281",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-bba9b022be",
+      "FND-TGC-e00ec7e04f",
+      "FND-TGC-a4e7635711"
+    ]
+  },
+  {
+    "id": "G004405",
+    "label": {
+      "en": "Chemical hazard",
+      "th": "อันตรายจากสารเคมี"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-4918eb9710",
+      "FND-TGC-f96cba936c"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-e564214166",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-4918eb9710",
+      "FND-TGC-f96cba936c"
+    ]
+  },
+  {
+    "id": "G004406",
+    "label": {
+      "en": "Compound hazard",
+      "th": "ภัยอันตรายซ้อน"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Compound event"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-hazard-1",
+      "FND-TGC-a0cf1960f1"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-5b3d0fe6a2",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-added-hazard-1",
+      "FND-TGC-a0cf1960f1"
+    ]
+  },
+  {
+    "id": "G004407",
+    "label": {
+      "en": "Cascading hazard",
+      "th": "ภัยแบบลูกโซ่"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Cascading event"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-hazard-2",
+      "FND-TGC-ef298ab4e5"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-479170ad5c",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-added-hazard-2",
+      "FND-TGC-ef298ab4e5"
+    ]
+  },
+  {
+    "id": "G004408",
+    "label": {
+      "en": "Convective storm",
+      "th": "พายุพาความร้อน"
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-hazard-0",
+      "FND-TGC-4ff56d30ae",
+      "FND-TGC-e810f31015",
+      "FND-TGC-18d2c0dba4",
+      "FND-TGC-6b694c5863"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-9964cf94c5",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-added-hazard-0",
+      "FND-TGC-4ff56d30ae",
+      "FND-TGC-e810f31015"
+    ]
+  },
+  {
+    "id": "G004409",
+    "label": {
+      "en": "Extreme temperature",
+      "th": "อุณหภูมิสุดขั้ว"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Temperature extreme"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-407f4d9e4c",
+      "FND-TGC-f9aa32e8ec",
+      "FND-TGC-5f59735298",
+      "FND-TGC-b3fb21364d"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-d8c9b14f16",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-407f4d9e4c",
+      "FND-TGC-f9aa32e8ec",
+      "FND-TGC-5f59735298"
+    ]
+  },
+  {
+    "id": "G004410",
+    "label": {
+      "en": "Rockfall",
+      "th": "หินถล่ม"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "rockfalls",
+      "Rock fall"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-c1c080c5c7",
+      "FND-TGC-962cb03d2c",
+      "FND-TGC-c755a1c901",
+      "FND-TGC-d996210f73",
+      "FND-TGC-3ccfff3b68"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-a613b2c9a7",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-c1c080c5c7",
+      "FND-TGC-962cb03d2c",
+      "FND-TGC-c755a1c901"
+    ]
+  },
+  {
+    "id": "G004411",
+    "label": {
+      "en": "Topple",
+      "th": "การพลิกคว่ำ (topple)"
+    },
+    "type": "process",
+    "aliases": [
+      "Toppling",
+      "Rock topple"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-bff88b08a1",
+      "FND-TGC-b4b78d2aab",
+      "FND-TGC-272c126deb"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-3eae47786c",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-bff88b08a1",
+      "FND-TGC-b4b78d2aab",
+      "FND-TGC-272c126deb"
+    ]
+  },
+  {
+    "id": "G004412",
+    "label": {
+      "en": "Translational slide",
+      "th": null
+    },
+    "type": "classification",
+    "aliases": [
+      "Planar slide",
+      "Block slide"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-2d5dbba973",
+      "FND-TGC-61abadd633",
+      "FND-TGC-6739de3fe9"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-12a5470ee4",
+    "source_batch": "hazard-fill-01",
+    "description_findings": [
+      "FND-TGC-2d5dbba973",
+      "FND-TGC-61abadd633",
+      "FND-TGC-6739de3fe9"
+    ]
+  },
+  {
+    "id": "G004413",
+    "label": {
+      "en": "Lateral spread",
+      "th": "การแผ่ขยายด้านข้าง"
+    },
+    "type": "process",
+    "aliases": [
+      "Lateral spreading"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-2dcf53db1e",
+      "FND-TGC-3c36e2ac38",
+      "FND-TGC-da455f8c82",
+      "FND-TGC-899306909f"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-c14ddcdf2d",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-2dcf53db1e",
+      "FND-TGC-3c36e2ac38",
+      "FND-TGC-da455f8c82"
+    ]
+  },
+  {
+    "id": "G004414",
+    "label": {
+      "en": "Debris flow",
+      "th": "การไหลของเศษหินและดิน"
+    },
+    "type": "process",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-4b952effb0",
+      "FND-TGC-2d40a86096",
+      "FND-TGC-934e64d4a9",
+      "FND-TGC-f6586d398c"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-29d76d341e",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-4b952effb0",
+      "FND-TGC-2d40a86096",
+      "FND-TGC-934e64d4a9"
+    ]
+  },
+  {
+    "id": "G004415",
+    "label": {
+      "en": "Meteorological drought",
+      "th": "ภัยแล้งอุตุนิยมวิทยา"
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-54cbecfa3d",
+      "FND-TGC-5eb6d7cf8a",
+      "FND-TGC-78aafd8a75"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-2f00f6bf48",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-54cbecfa3d",
+      "FND-TGC-5eb6d7cf8a",
+      "FND-TGC-78aafd8a75"
+    ]
+  },
+  {
+    "id": "G004416",
+    "label": {
+      "en": "Agricultural drought",
+      "th": "ภัยแล้งทางการเกษตร"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Soil moisture drought"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-694a05db3e",
+      "FND-TGC-fa21cf18cb",
+      "FND-TGC-01aa490d00"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-cc21217fed",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-694a05db3e",
+      "FND-TGC-fa21cf18cb",
+      "FND-TGC-01aa490d00"
+    ]
+  },
+  {
+    "id": "G004417",
+    "label": {
+      "en": "Hydrological drought",
+      "th": "ภัยแล้งทางอุทกวิทยา"
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-a06823bca3",
+      "FND-TGC-4379ed012c",
+      "FND-TGC-bcb387c30a"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-07cbfed4e5",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-a06823bca3",
+      "FND-TGC-4379ed012c",
+      "FND-TGC-bcb387c30a"
+    ]
+  },
+  {
+    "id": "G004418",
+    "label": {
+      "en": "Socioeconomic drought",
+      "th": "ภัยแล้งเชิงสังคมเศรษฐกิจ"
+    },
+    "type": "classification",
+    "aliases": [
+      "Socio-economic drought"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-d0da0bb5ed",
+      "FND-TGC-11caa77f84",
+      "FND-TGC-ae1a3f3707",
+      "FND-TGC-7f306a643b"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-63ac10a0a9",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-d0da0bb5ed",
+      "FND-TGC-11caa77f84",
+      "FND-TGC-ae1a3f3707"
+    ]
+  },
+  {
+    "id": "G004419",
+    "label": {
+      "en": "Animal incident",
+      "th": "เหตุการณ์จากสัตว์"
+    },
+    "type": "event",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-8b14dc9991",
+      "FND-TGC-f90e222942",
+      "FND-TGC-82449e586c"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-dd9b878068",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-8b14dc9991",
+      "FND-TGC-f90e222942",
+      "FND-TGC-82449e586c"
+    ]
+  },
+  {
+    "id": "G004420",
+    "label": {
+      "en": "Insect infestation",
+      "th": "การระบาดของแมลง"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "Infestation"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-ba81597daf"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-f66e03f3a3",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-ba81597daf"
+    ]
+  },
+  {
+    "id": "G004421",
+    "label": {
+      "en": "Space weather",
+      "th": "สภาพอวกาศ"
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-db8ede1456",
+      "FND-TGC-621a535899",
+      "FND-TGC-e0c2d325ae",
+      "FND-TGC-341c68ddba"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-76d05be6d1",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-db8ede1456",
+      "FND-TGC-e0c2d325ae",
+      "FND-TGC-341c68ddba"
+    ]
+  },
+  {
+    "id": "G004422",
+    "label": {
+      "en": "Impact event",
+      "th": "เหตุการณ์การพุ่งชน"
+    },
+    "type": "event",
+    "aliases": [
+      "Airburst",
+      "Impact hazard"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-fb18320a54",
+      "FND-TGC-51a14741cf",
+      "FND-TGC-9c30dc2350"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-3a145232ab",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-fb18320a54",
+      "FND-TGC-51a14741cf",
+      "FND-TGC-9c30dc2350"
+    ]
+  },
+  {
+    "id": "G004423",
+    "label": {
+      "en": "Disaster mitigation",
+      "th": "การบรรเทาภัยพิบัติ"
+    },
+    "type": "process",
+    "aliases": [
+      "hazard mitigation"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-85aff56a5d",
+      "FND-TGC-e972cae1cb",
+      "FND-TGC-d949977f55"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-bc832af1dd",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-85aff56a5d",
+      "FND-TGC-e972cae1cb",
+      "FND-TGC-d949977f55"
+    ]
+  },
+  {
+    "id": "G004424",
+    "label": {
+      "en": "Disaster preparedness",
+      "th": "การเตรียมความพร้อมรับภัยพิบัติ"
+    },
+    "type": "process",
+    "aliases": [
+      "emergency preparedness"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-42010a4318",
+      "FND-TGC-08b48fc8a7",
+      "FND-TGC-2c6317c6e7"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-a4c07db642",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-42010a4318",
+      "FND-TGC-08b48fc8a7",
+      "FND-TGC-2c6317c6e7"
+    ]
+  },
+  {
+    "id": "G004425",
+    "label": {
+      "en": "Disaster response",
+      "th": "การตอบสนองต่อภัยพิบัติ"
+    },
+    "type": "process",
+    "aliases": [
+      "Emergency response"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-fe02743f26",
+      "FND-TGC-749cd652ef",
+      "FND-TGC-38094cee54",
+      "FND-TGC-e539d48e5d"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-577476d16d",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-fe02743f26",
+      "FND-TGC-749cd652ef",
+      "FND-TGC-38094cee54"
+    ]
+  },
+  {
+    "id": "G004426",
+    "label": {
+      "en": "Disaster recovery",
+      "th": "การฟื้นฟูหลังภัยพิบัติ"
+    },
+    "type": "process",
+    "aliases": [
+      "Post-disaster recovery"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-11955b5f53",
+      "FND-TGC-7fa6ec9a63",
+      "FND-TGC-160024d269"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "hazard_fill_01",
+    "provisional_id": "TGN-5222186af8",
+    "source_batch": "hazard-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-11955b5f53",
+      "FND-TGC-7fa6ec9a63",
+      "FND-TGC-160024d269"
     ]
   }
 ]
