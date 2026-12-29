@@ -1148,6 +1148,8 @@ The hierarchy's steps, in order, are avoidance, minimization, restoration and of
 
 A national park is a nature park designated for conservation because of unparalleled national natural, historic, or cultural significance. National parks are usually developed, owned and managed by national governments, though some federal or devolved countries assign them to subnational authorities.
 
+Links: exemplified_by Tourist attraction (G001319)
+
 ## Nationally determined contribution · `G001690` · P
 *concept · concept* · Integrated geography › Environmental governance
 

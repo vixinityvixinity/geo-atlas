@@ -110170,25 +110170,6 @@
     }
   },
   {
-    "id": "R005127",
-    "from": "G001501",
-    "to": "G001120",
-    "type": "is_type_of",
-    "evidence": [],
-    "origin": "inferred",
-    "scientific_status": "pending",
-    "strength": 0.5,
-    "visibility": "provisional",
-    "review_level": "single-model",
-    "provisional": true,
-    "record_origin": "enrich_links_01",
-    "link_review": {
-      "set": "enrich-links-v1",
-      "model": "claude-sonnet-5-5",
-      "confidence": "M"
-    }
-  },
-  {
     "id": "R005128",
     "from": "G001125",
     "to": "G001626",
@@ -131191,5 +131172,643 @@
     "review_level": "single-model",
     "provisional": true,
     "record_origin": "hazard_fill_01"
+  },
+  {
+    "id": "R006232",
+    "provisional_id": "TGR-cb9520bd1a",
+    "from": "G002682",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Rural tourism --is_type_of (subtype to broader class)--> Tourism",
+    "external_evidence": [
+      {
+        "url": "https://www.untourism.int/glossary-tourism-terms",
+        "quote_sha256": "13cb1f3854bde2209180299492f17e28bc1f196aeec251969e6dc6989a8a986e",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006233",
+    "provisional_id": "TGR-f33ea25c02",
+    "from": "G001090",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Domestic tourism --is_type_of (subtype to broader class)--> Tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+        "quote_sha256": "dd41b617a3792219fbd9e77d0cfb5faaf32f9f3d327b9c16e525ebad333ce926",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006234",
+    "provisional_id": "TGR-24d04268d3",
+    "from": "G002076",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Inbound tourism --is_type_of (subtype to broader class)--> Tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+        "quote_sha256": "31c87e8e36c66bef1a629f41470e557a0f9e4789007e578cde3fa6ed4dbbf126",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006235",
+    "provisional_id": "TGR-bba628f1fe",
+    "from": "G002083",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Outbound tourism --is_type_of (subtype to broader class)--> Tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+        "quote_sha256": "3b90890d719298c530878a63584ce5686b2cb6bc837366f0800a11226edd8595",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006236",
+    "provisional_id": "TGR-9ba1b3aeaf",
+    "from": "G004383",
+    "to": "G001319",
+    "type": "includes",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist destination --includes (whole to member or subprocess)--> Tourist attraction",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "74c0442e6770bbacbf6e8b877e725d930cf512d353da827b95c96bea442945da",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006237",
+    "provisional_id": "TGR-3985c45669",
+    "from": "G004390",
+    "to": "G003817",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Recreation --is_type_of (subtype to broader class)--> Leisure",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+        "quote_sha256": "7efe04c1534e617d360277e8f856bd63304da6951695c83eac0aefeb7df8c82c",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006238",
+    "provisional_id": "TGR-7dcd37263c",
+    "from": "G004391",
+    "to": "G001120",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Responsible tourism --contributes_to (factor or process to outcome)--> Sustainable tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+        "quote_sha256": "3cb2a9905aadbef231b0e6b7ad2489a27c00b3cb85e0dedb9b783c17f62b3c65",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006239",
+    "provisional_id": "TGR-b2b4dd5d96",
+    "from": "G004398",
+    "to": "G000962",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Coastal and marine tourism --occurs_in (phenomenon to location)--> Lake",
+    "external_evidence": [
+      {
+        "url": "https://www.untourism.int/glossary-tourism-terms",
+        "quote_sha256": "5d103f2d869fd08dc5007782d913b15cab8e544ef683735e0a23978f76ae1a63",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006240",
+    "provisional_id": "TGR-da3f3d847e",
+    "from": "G004398",
+    "to": "G001025",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Coastal and marine tourism --occurs_in (phenomenon to location)--> River",
+    "external_evidence": [
+      {
+        "url": "https://www.untourism.int/glossary-tourism-terms",
+        "quote_sha256": "5d103f2d869fd08dc5007782d913b15cab8e544ef683735e0a23978f76ae1a63",
+        "kind": "official"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006241",
+    "provisional_id": "TGR-21fb006244",
+    "from": "G002076",
+    "to": "G001091",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Inbound tourism --part_of (component to whole)--> International tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+        "quote_sha256": "2c1293cfc36722c65097587c08bc2b948fe7da97fb7e51343b7258d4edfbfe04",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006242",
+    "provisional_id": "TGR-7c19f412e5",
+    "from": "G002083",
+    "to": "G001091",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Outbound tourism --part_of (component to whole)--> International tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+        "quote_sha256": "2c1293cfc36722c65097587c08bc2b948fe7da97fb7e51343b7258d4edfbfe04",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006243",
+    "provisional_id": "TGR-701422ce85",
+    "from": "G001319",
+    "to": "G000860",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist attraction --exemplified_by (concept to example)--> Beach",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "54a1b52fc2e9841c27fbbb2162e290e44c7908d52ffb8cf0485d1b6ac8c632d7",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006244",
+    "provisional_id": "TGR-d6a0ac5708",
+    "from": "G001319",
+    "to": "G001568",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist attraction --exemplified_by (concept to example)--> National park",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "54a1b52fc2e9841c27fbbb2162e290e44c7908d52ffb8cf0485d1b6ac8c632d7",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006245",
+    "provisional_id": "TGR-43f24216f3",
+    "from": "G001319",
+    "to": "G001044",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist attraction --exemplified_by (concept to example)--> Mountain",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "54a1b52fc2e9841c27fbbb2162e290e44c7908d52ffb8cf0485d1b6ac8c632d7",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006246",
+    "provisional_id": "TGR-7d60750393",
+    "from": "G001319",
+    "to": "G001286",
+    "type": "exemplified_by",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist attraction --exemplified_by (concept to example)--> Forest",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "54a1b52fc2e9841c27fbbb2162e290e44c7908d52ffb8cf0485d1b6ac8c632d7",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006247",
+    "provisional_id": "TGR-981dd929df",
+    "from": "G001319",
+    "to": "G000486",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Tourist attraction --contributes_to (factor or process to outcome)--> Environmental pollution",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+        "quote_sha256": "a66ab1c8954211da6de3b0060b81ea35f8e76383bd552bb07b9e8a2394e1f0c5",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006248",
+    "provisional_id": "TGR-0cc14b58dd",
+    "from": "G003146",
+    "to": "G001501",
+    "type": "part_of",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Volcano tourism --part_of (component to whole)--> Geotourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+        "quote_sha256": "5217e46d77dd97261ad2c8d2e8f8bab36f435482433dacee4515b684f9056c83",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006249",
+    "provisional_id": "TGR-d1fa983b0a",
+    "from": "G003974",
+    "to": "G001228",
+    "type": "occurs_in",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Recreational diving tourism --occurs_in (phenomenon to location)--> Cave",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+        "quote_sha256": "06ce083364f9d069e0db12228628b3428a9a99a73d68fee8b09150b08281b153",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006250",
+    "provisional_id": "TGR-1ab95fff29",
+    "from": "G003488",
+    "to": "G000399",
+    "type": "contrasts_with",
+    "evidence": [],
+    "origin": "supplemental",
+    "scientific_status": "pending",
+    "strength": null,
+    "visibility": "provisional",
+    "justification": "Backpacker --contrasts_with (symmetric contrast)--> Mass tourism",
+    "external_evidence": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+        "quote_sha256": "d0cbcb31356f2a39dbff9f7b7f2b4e850a3aea24632958bd03a5fa9296f50232",
+        "kind": "wikipedia"
+      }
+    ],
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01",
+    "source_batch": "tourism-fill-01"
+  },
+  {
+    "id": "R006251",
+    "from": "G001091",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006252",
+    "from": "G004395",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006253",
+    "from": "G004396",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006254",
+    "from": "G004397",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006255",
+    "from": "G004398",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006256",
+    "from": "G004391",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006257",
+    "from": "G004392",
+    "to": "G004380",
+    "type": "is_type_of",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006258",
+    "from": "G004382",
+    "to": "G004381",
+    "type": "contrasts_with",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006259",
+    "from": "G004384",
+    "to": "G004383",
+    "type": "includes",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006260",
+    "from": "G004384",
+    "to": "G004385",
+    "type": "includes",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006261",
+    "from": "G004380",
+    "to": "G004387",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006262",
+    "from": "G004380",
+    "to": "G004388",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
+  },
+  {
+    "id": "R006263",
+    "from": "G004380",
+    "to": "G004389",
+    "type": "contributes_to",
+    "evidence": [],
+    "origin": "inferred",
+    "scientific_status": "pending",
+    "strength": 0.5,
+    "visibility": "provisional",
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "tourism_fill_01"
   }
 ]

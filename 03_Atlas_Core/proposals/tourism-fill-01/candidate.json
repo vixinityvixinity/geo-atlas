@@ -1,0 +1,4371 @@
+{
+ "schema": 1,
+ "run": "tourism-fill-01",
+ "status": "candidate_not_ingested",
+ "id_authority": "provisional only; no permanent ID reserved or allocated",
+ "core_commit": "bc5be0d216dded53272d47e4dbb1fda698dbae14",
+ "counts": {
+  "gaps": 30,
+  "with_article": 30,
+  "with_cited_reference_text": 6,
+  "topics_with_a_kept_claim": 30,
+  "new_concepts": 19,
+  "thin_concepts_gaining_claims": 11,
+  "claims": 114,
+  "links": 26,
+  "claim_sources": {
+   "wikipedia": 78,
+   "official": 21,
+   "web": 15
+  },
+  "rejected_by_check": 13,
+  "rejected_by_rules": 12,
+  "held_weak_website": 0,
+  "topics_with_textbook_passage": 0,
+  "textbook_claims_needing_scan_check": 0
+ },
+ "concepts": [
+  {
+   "provisional_id": "TGN-7d62dd12af",
+   "label": {
+    "en": "Tourism",
+    "th": "การท่องเที่ยว"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-b5f19e9304",
+   "label": {
+    "en": "Tourist",
+    "th": "นักท่องเที่ยว"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d05246e043",
+   "label": {
+    "en": "Excursionist",
+    "th": ""
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-cbb928bd2d",
+   "label": {
+    "en": "Tourist destination",
+    "th": "จุดหมายปลายทางการท่องเที่ยว"
+   },
+   "type": "region",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-c95ee0baef",
+   "label": {
+    "en": "Leiper's tourism system",
+    "th": "ระบบการท่องเที่ยวของไลเปอร์"
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-1392f97813",
+   "label": {
+    "en": "Tourist flow",
+    "th": "กระแสการท่องเที่ยว"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-c69cfbc170",
+   "label": {
+    "en": "Tourism motivation",
+    "th": "แรงจูงใจในการท่องเที่ยว"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-2e3178c888",
+   "label": {
+    "en": "Economic impacts of tourism",
+    "th": "ผลกระทบทางเศรษฐกิจของการท่องเที่ยว"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-ba8c41eea0",
+   "label": {
+    "en": "Environmental impacts of tourism",
+    "th": "ผลกระทบของการท่องเที่ยวต่อสิ่งแวดล้อม"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5d1c9dead3",
+   "label": {
+    "en": "Sociocultural impacts of tourism",
+    "th": "ผลกระทบทางสังคมและวัฒนธรรมของการท่องเที่ยว"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-e85dca2344",
+   "label": {
+    "en": "Recreation",
+    "th": "การนันทนาการ"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5cdd85105a",
+   "label": {
+    "en": "Responsible tourism",
+    "th": "การท่องเที่ยวอย่างรับผิดชอบ"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-3cdd6c156a",
+   "label": {
+    "en": "Community-based tourism",
+    "th": "การท่องเที่ยวโดยชุมชน"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-91763a63b4",
+   "label": {
+    "en": "Doxey's Irridex",
+    "th": "ดัชนีความระคายเคืองของโดซีย์"
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-2270181272",
+   "label": {
+    "en": "Limits of Acceptable Change",
+    "th": ""
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-70a8134a00",
+   "label": {
+    "en": "Dark tourism",
+    "th": ""
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-84f58fd5f1",
+   "label": {
+    "en": "Wildlife tourism",
+    "th": "การท่องเที่ยวสัตว์ป่า"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-4dd9a955bb",
+   "label": {
+    "en": "Wellness tourism",
+    "th": ""
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-1a271e73c0",
+   "label": {
+    "en": "Coastal and marine tourism",
+    "th": "การท่องเที่ยวชายฝั่งและทางทะเล"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  }
+ ],
+ "memberships": [
+  {
+   "concept": "TGN-7d62dd12af",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-b5f19e9304",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d05246e043",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-cbb928bd2d",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c95ee0baef",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-1392f97813",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c69cfbc170",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-2e3178c888",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-ba8c41eea0",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5d1c9dead3",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-e85dca2344",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5cdd85105a",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-3cdd6c156a",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-91763a63b4",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-2270181272",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-70a8134a00",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-84f58fd5f1",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-4dd9a955bb",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-1a271e73c0",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  }
+ ],
+ "claims": [
+  {
+   "provisional_id": "TGC-142090c052",
+   "subject": "TGN-7d62dd12af",
+   "statement": "Tourism is travel for pleasure and the commercial activity of providing and supporting such travel.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Tourism is travel for pleasure, and the commercial activity of providing and supporting such travel.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-67ff69a7ff",
+   "subject": "TGN-7d62dd12af",
+   "statement": "Tourism can be domestic or international, and global tourism has incoming and outgoing effects on a country's balance of payments.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Tourism can be domestic or international. Global tourism has both incoming and outgoing implications on a country's balance of payments.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-43b84b7293",
+   "subject": "TGN-7d62dd12af",
+   "statement": "Global tourism accounts for roughly 8% of global greenhouse-gas emissions, and its environmental and social impacts are not always beneficial to local communities.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Global tourism accounts for approx. 8% of global greenhouse-gas emissions. Emissions as well as other significant environmental and social impacts are not always beneficial to local communities and their economies.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2efe776d9f",
+   "subject": "TGN-7d62dd12af",
+   "statement": "Many tourist development organizations are shifting to sustainable tourism to minimize the negative effects of growing tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Many tourist development organizations are shifting focus to sustainable tourism to minimize the negative effects of growing tourism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3a527ec607",
+   "subject": "TGN-b5f19e9304",
+   "statement": "A tourist is a visitor whose trip includes an overnight stay; a visitor making a same-day trip is classified as an excursionist.",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "A visitor (domestic, inbound or outbound) is classified as a tourist (or overnight visitor), if his/her trip includes an overnight stay, or as a same-day visitor (or excursionist) otherwise",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e21495c60c",
+   "subject": "TGN-d05246e043",
+   "statement": "Excursionists are classified as same-day visitors to a destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-2467cd7461",
+     "url": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+     "doi": null,
+     "quote": "Excursionists on the other hand are considered same-day visitors (UNWTO, 2020).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3da1ea2d9b",
+   "subject": "TGN-d05246e043",
+   "statement": "Excursionists are also called day trippers.",
+   "evidence": [
+    {
+     "source_id": "SRC-2467cd7461",
+     "url": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+     "doi": null,
+     "quote": "Sometimes referred to as “day trippers.”",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-514fb153a3",
+   "subject": "TGN-d05246e043",
+   "statement": "An excursionist's trip typically ends on the same day they leave the destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-2467cd7461",
+     "url": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+     "doi": null,
+     "quote": "Their trip typically ends on the same day when they leave the destination.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1f35e841e9",
+   "subject": "TGN-d05246e043",
+   "statement": "Excursionists typically spend a few hours or less at a destination before leaving at the end of the day, rather than staying overnight.",
+   "evidence": [
+    {
+     "source_id": "SRC-2467cd7461",
+     "url": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+     "doi": null,
+     "quote": "It is common for travellers to spend a few hours or less to do sightseeing, visit attractions, dine at a local restaurant, then leave at the end of the day.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0bb75ead69",
+   "subject": "TGN-cbb928bd2d",
+   "statement": "A tourist destination is a city, town, or other area that is significantly dependent on revenues from tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "A tourist destination is a city, town, or other area that is significantly dependent on revenues from tourism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c060ccd917",
+   "subject": "TGN-cbb928bd2d",
+   "statement": "From the tourism industry's supply perspective, a destination is usually defined by a geo-political boundary, and its marketing is most commonly funded by governments, while travelers may perceive it differently.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "From the tourism industry supply perspective, a destination is usually defined by a geo-political boundary, and destination marketing is most commonly funded by governments. From the traveler perspective, a destination might be perceived quite differently.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2d14bf8f6a",
+   "subject": "TGN-cbb928bd2d",
+   "statement": "Tourists' expectations of a destination are shaped by its culture, architecture, cuisine, infrastructure, landscape, events, and shopping opportunities.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Tourists’ expectations when visiting a destination are shaped by factors such as its culture, architecture, cuisine, infrastructure, landscape, events, and shopping opportunities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-848b1add8d",
+   "subject": "TGN-c95ee0baef",
+   "statement": "Leiper's model has three basic elements: tourists, geographical elements, and the tourism sector.",
+   "evidence": [
+    {
+     "source_id": "SRC-5bdb22582c",
+     "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+     "doi": null,
+     "quote": "There are three basic elements of Leiper's model: 1. tourists; 2. geographical elements; and 3. the tourism sector.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a667cd918f",
+   "subject": "TGN-c95ee0baef",
+   "statement": "Leiper outlines three geographical elements: the traveller-generating region, the tourist destination region, and the transit route region.",
+   "evidence": [
+    {
+     "source_id": "SRC-5bdb22582c",
+     "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+     "doi": null,
+     "quote": "Leiper outlines three geographical elements in his model as: 1. the traveller-generating region; 2. the tourist destination region; and 3. the transit route region.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0b5a3be1e8",
+   "subject": "TGN-c95ee0baef",
+   "statement": "The model places tourism in the context of external environments such as society, politics and economies.",
+   "evidence": [
+    {
+     "source_id": "SRC-5bdb22582c",
+     "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+     "doi": null,
+     "quote": "It also places tourism in the context of a range of external environments such as society, politics and economies.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6871c5fb97",
+   "subject": "TGN-c95ee0baef",
+   "statement": "The model allows the location of tourism industry sectors within the geographical elements of the system.",
+   "evidence": [
+    {
+     "source_id": "SRC-5bdb22582c",
+     "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+     "doi": null,
+     "quote": "For example, travel agents and tour operators are mostly found in the traveller-generating region, attractions and the hospitality industry are found in the destination region, and the transport industry is largely represented in the transit route region.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d87b1d5e6c",
+   "subject": "TGN-1392f97813",
+   "statement": "Tourism is considered a form of population migration through tourist flows that connect the places of origin and destination of tourists.",
+   "evidence": [
+    {
+     "source_id": "SRC-90bf8a8125",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
+     "doi": null,
+     "quote": "In order to avoid this drawback, it is proposed to consider tourism as a form of population migration through tourist flows connecting the places of origin and destination of tourists, which makes it possible to see this phenomenon holistically.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bdae1184fa",
+   "subject": "TGN-1392f97813",
+   "statement": "A tourist flow has a dual nature and is accounted for in both the region of origin and the region of destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-20ac7c285a",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+     "doi": null,
+     "quote": "Duality of the tourist flow, its accounting in the regions of origin and destination",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e156354f27",
+   "subject": "TGN-1392f97813",
+   "statement": "A tourist flow model (after N. Leiper) allows tourist flows to be aggregated by region of origin or destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-20ac7c285a",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+     "doi": null,
+     "quote": "Tourist flow model (according to N. Leiper) and aggregation of tourist flows by region of origin or destination",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f613892396",
+   "subject": "TGN-1392f97813",
+   "statement": "The motive of migration pushes tourists out of their usual environment, consistent with escapism as a break from the routine of everyday life.",
+   "evidence": [
+    {
+     "source_id": "SRC-90bf8a8125",
+     "url": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
+     "doi": null,
+     "quote": "The motive of migration that pushes tourists out from the usual environment is consistent with the well-known concept of escapism as a break from the routine of everyday life.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c191a33eae",
+   "subject": "TGN-c69cfbc170",
+   "statement": "Tourist motivation is the set of psychological forces that lead people to travel for leisure and shape their choice of destination, activity and travel companion.",
+   "evidence": [
+    {
+     "source_id": "SRC-cfd35b3075",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+     "doi": null,
+     "quote": "Tourist motivation refers to the psychological forces that lead people to travel for leisure and that shape their choice of destination, activity and travel companion.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-17deca282b",
+   "subject": "TGN-c69cfbc170",
+   "statement": "The push–pull framework separates internal forces that prompt travel from destination attributes that attract travellers once travel is decided.",
+   "evidence": [
+    {
+     "source_id": "SRC-cfd35b3075",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+     "doi": null,
+     "quote": "Push factors are internal forces that dispose a person to travel at all, while pull factors are attributes of a destination that attract a traveller once the decision to travel has been made.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1dd04f17cb",
+   "subject": "TGN-c69cfbc170",
+   "statement": "Iso-Ahola argued that tourist motivation reduces to two simultaneous forces: escaping routine environments and seeking psychological rewards.",
+   "evidence": [
+    {
+     "source_id": "SRC-cfd35b3075",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+     "doi": null,
+     "quote": "Iso-Ahola argued that tourist motivation can be reduced to two simultaneous forces: escaping routine personal and interpersonal environments, and seeking psychological rewards that are personal, such as competence and learning, or interpersonal, such as contact with others.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a92e037164",
+   "subject": "TGN-c69cfbc170",
+   "statement": "In Pearce's travel career ladder, the motives that dominate travel choices change as people accumulate travel experience, so motivation depends on a travel career rather than being a fixed trait.",
+   "evidence": [
+    {
+     "source_id": "SRC-cfd35b3075",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+     "doi": null,
+     "quote": "The model's distinctive claim is developmental: as people accumulate travel experience, the motives that dominate their choices change, so that motivation is a function of a travel \"career\" rather than a fixed trait.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8e5c2ed3a1",
+   "subject": "TGN-c69cfbc170",
+   "statement": "Motives are usually measured by self-report, which can lead to inaccurate or socially biased reporting of why people travelled.",
+   "evidence": [
+    {
+     "source_id": "SRC-cfd35b3075",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+     "doi": null,
+     "quote": "Motives are usually measured by self-report, so respondents may not be able or willing to state why they travelled, and socially approved reasons tend to be over-reported.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b0c0e6ba04",
+   "subject": "TGN-2e3178c888",
+   "statement": "Direct economic effects arise from travelers' spending on goods and services at or near the destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Direct economic effects are experienced when travelers buy items like accommodation, entertainment, food and drinks, and retail items within or close to a tourism destination",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c90d978338",
+   "subject": "TGN-2e3178c888",
+   "statement": "Indirect economic effects appear as higher demand for intermediate goods and services, which spreads economic activity to industries outside tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "The indirect effects of tourism are seen in the heightened demand for intermediate goods and services.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-46b6c09b04",
+   "subject": "TGN-2e3178c888",
+   "statement": "Induced spending recirculates tourist money within a community as residents spend it locally.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Induced spending, which is the re-circulation of a tourist dollar within a community, is another way that tourism indirectly has an impact on a community.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f94a43607c",
+   "subject": "TGN-2e3178c888",
+   "statement": "Economic impacts of tourism on residents can be negative as well as positive, for example through leakage of revenues to foreign owners.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Foreign ownership creates leakage (revenues leaving the host community for another nation or multinational business) which strips away the opportunity for locals to make meaningful profits.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1fa884d48b",
+   "subject": "TGN-ba8c41eea0",
+   "statement": "Tourism overall negatively impacts the environment.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "tourism overall negatively impacts the environment",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cdf421d8cf",
+   "subject": "TGN-ba8c41eea0",
+   "statement": "Tourism at wild destinations can cause pollution and deforestation when environmental concerns are neglected.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Tourist destinations and attractions located in the wild may neglect environmental concerns to satisfy the demands of tourists, creating issues such as pollution and deforestation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7a83c563b1",
+   "subject": "TGN-ba8c41eea0",
+   "statement": "Tourist demands can alter, excessively extract, and pollute rivers as a destination develops.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Tourist demands have the potential to alter, excessively extract, and pollute rivers.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d7aecce944",
+   "subject": "TGN-ba8c41eea0",
+   "statement": "Tourism transport contributes substantially to greenhouse gas emissions, with aviation a major share of tourism-related CO2.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "The tourism sector accounts for about 5% of global CO2 emissions with aviation contributing to 40% of CO2 emissions related to tourist transportation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-63d071bb3a",
+   "subject": "TGN-5d1c9dead3",
+   "statement": "Tourism influences destinations across their economy, culture, environment, and communities.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "Tourism has a significant impact on destinations, influencing their economy, culture, environment, and communities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7639a0300e",
+   "subject": "TGN-5d1c9dead3",
+   "statement": "The sociocultural impacts of tourism bring both benefits and challenges to the destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "The sociocultural impacts of tourism are less straightforward, bringing both benefits and challenges to the destination.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6e091c5d0e",
+   "subject": "TGN-5d1c9dead3",
+   "statement": "Interactions between tourists and locals foster cultural exchange.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "The interactions between tourists and locals foster a cultural exchange, particularly exposing tourists to a different culture through direct interactions and overall immersion.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9d60a20181",
+   "subject": "TGN-5d1c9dead3",
+   "statement": "Differing societal and moral values between tourists and hosts can cause friction.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "However, differing expectations in the societal and moral values of the tourists and those from the host location can cause friction between the two parties.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1a5e8f2eea",
+   "subject": "TGN-5d1c9dead3",
+   "statement": "The demonstration effect is a process in which local inhabitants copy the behavioral patterns of tourists.",
+   "evidence": [
+    {
+     "source_id": "SRC-bbbdd42bc3",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+     "doi": null,
+     "quote": "The demonstration effect argues that local inhabitants copy the behavioral patterns of tourists.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9d7db604a6",
+   "subject": "TGN-e85dca2344",
+   "statement": "Recreation is an activity of leisure done for enjoyment, amusement, or pleasure.",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "Recreation is an activity of leisure, often done for enjoyment, amusement, or pleasure and are considered to be \"fun\".",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-84e2997bf2",
+   "subject": "TGN-e85dca2344",
+   "statement": "Recreation requires leisure time that is free from prior commitments to physiological or social needs.",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "People spend their time on activities of daily living, work, sleep, social duties and leisure, the latter time being free from prior commitments to physiologic or social needs, a prerequisite of recreation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2de65157b6",
+   "subject": "TGN-e85dca2344",
+   "statement": "Recreation has health benefits, which led to the development of Therapeutic Recreation.",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "Recreation has many health benefits, and, accordingly, Therapeutic Recreation has been developed to take advantage of this effect.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0dc4acfce7",
+   "subject": "TGN-e85dca2344",
+   "statement": "Recreation's role has increased due to affluence, population trends, and commercialization of recreational offerings.",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "Other factors that account for an increased role of recreation are affluence, population trends, and increased commercialization of recreational offerings.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1582218390",
+   "subject": "TGN-e85dca2344",
+   "statement": "The boundary between work and recreation is blurred, and an activity can change between the two over time.",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "Over time, a recreational activity may become work, and vice versa.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d2f145d02b",
+   "subject": "TGN-5cdd85105a",
+   "statement": "The Center for Responsible Tourism defines responsible tourism as tourism that maximizes benefits to local communities and minimizes negative social or environmental impacts.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "tourism that maximizes the benefits to local communities, minimizes negative social or environmental impacts, and helps local people conserve fragile cultures and habitats or species.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.1",
+     "ok": false,
+     "why": "Quote lacks attribution to the Center for Responsible Tourism"
+    },
+    "sonnet": {
+     "key": "11.1",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5679749382",
+   "subject": "TGN-5cdd85105a",
+   "statement": "Responsible tourism covers economic and social interactions as well as interactions with the physical environment.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "Responsible tourism involves taking responsibility not only for interactions with the physical environment but also for economic and social interactions.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-25babe7289",
+   "subject": "TGN-5cdd85105a",
+   "statement": "All stakeholders, including service providers and consumers, are held responsible for the kind of tourism they develop or engage in.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "All stakeholders are responsible for the kind of tourism they develop or engage in. Both service providers and purchasers or consumers are held accountable.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1321a34d3f",
+   "subject": "TGN-3cdd6c156a",
+   "statement": "Community-based tourism is an alternative form of mass tourism based on relationships with local communities.",
+   "evidence": [
+    {
+     "source_id": "SRC-563dbc4a84",
+     "url": "https://journals.um.si/index.php/oe/en/article/view/5958/3564",
+     "doi": null,
+     "quote": "Community-based tourism (CBT) is purported to be an alternative form of mass tourism based on relationships with local communities",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4c5d197048",
+   "subject": "TGN-3cdd6c156a",
+   "statement": "Community-based tourism is a form of tourism that emphasises and encourages community involvement in showcasing culture, artifacts, heritage and environments.",
+   "evidence": [
+    {
+     "source_id": "SRC-2269f07369",
+     "url": "https://ir.dut.ac.za/bitstream/10321/1582/1/Giampiccoli_LJSS_Vol29_No1_2015.pdf",
+     "doi": null,
+     "quote": "CBT is a form of tourism which emphasises and encourages the involvement of communities in showcasing their culture, artifacts, heritage and environments.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8fa8f635a8",
+   "subject": "TGN-3cdd6c156a",
+   "statement": "Community-based tourism is seen as a strategy to contribute to poverty alleviation in developing countries.",
+   "evidence": [
+    {
+     "source_id": "SRC-2269f07369",
+     "url": "https://ir.dut.ac.za/bitstream/10321/1582/1/Giampiccoli_LJSS_Vol29_No1_2015.pdf",
+     "doi": null,
+     "quote": "community-based tourism (CBT) is specifically seen as a strategy to contribute to poverty alleviation in developing countries",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fd0395a898",
+   "subject": "TGN-3cdd6c156a",
+   "statement": "Community-based tourism development is reported to enhance rural economic growth.",
+   "evidence": [
+    {
+     "source_id": "SRC-563dbc4a84",
+     "url": "https://journals.um.si/index.php/oe/en/article/view/5958/3564",
+     "doi": null,
+     "quote": "it has been proven that community-based tourism development enhances rural economic growth",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6a7f026e72",
+   "subject": "TGN-91763a63b4",
+   "statement": "Doxey's Irridex model assumes that a host community's responses to tourism development depend on social interrelations within that community.",
+   "evidence": [
+    {
+     "source_id": "SRC-f9a69a688c",
+     "url": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf",
+     "doi": null,
+     "quote": "Doxey (1975) proposed the Irridex model, which assumes that the responses of a community to tourism development depend on the social interrelations within the host community.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-669de53ec2",
+   "subject": "TGN-91763a63b4",
+   "statement": "Host attitudes toward tourism are classified into four stages in the Irridex model: euphoria, apathy, annoyance, and antagonism.",
+   "evidence": [
+    {
+     "source_id": "SRC-f9a69a688c",
+     "url": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf",
+     "doi": null,
+     "quote": "Host attitudes can be classiﬁed into four stages, namely, euphoria, apathy, annoyance, and antagonism.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-23d262cde0",
+   "subject": "TGN-91763a63b4",
+   "statement": "In the beginning stage of the Irridex model, hosts are euphoric about the potential economic and social benefits of tourism development.",
+   "evidence": [
+    {
+     "source_id": "SRC-f9a69a688c",
+     "url": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf",
+     "doi": null,
+     "quote": "At the beginning stage, the hosts are euphoric at the potential economic and social beneﬁts brought by tourism development.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cdb80f5d1e",
+   "subject": "TGN-2270181272",
+   "statement": "The Limits of Acceptable Change process was developed by Forest Service research in the early 1980s and has been highly influential.",
+   "evidence": [
+    {
+     "source_id": "SRC-2a6b7a2d87",
+     "url": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+     "doi": null,
+     "quote": "The Limits of Acceptable Change process, developed by Forest Service research in the early 1980s (McCool and Cole 1997, Stankey et al. 1985) has been highly influential.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-18adb34449",
+   "subject": "TGN-2270181272",
+   "statement": "The process clarifies three primary management tasks: establishing management objectives, monitoring conditions in relation to those objectives, and identifying strategies for maintaining or restoring conditions that are out of compliance.",
+   "evidence": [
+    {
+     "source_id": "SRC-2a6b7a2d87",
+     "url": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+     "doi": null,
+     "quote": "It clarifies the three primary tasks of management: (1) establishing management objectives, (2) monitoring conditions in relation to objectives, and (3) identifying effective strategies for maintaining or restoring conditions (where conditions are out of compliance with objectives).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e4cfbf2533",
+   "subject": "TGN-2270181272",
+   "statement": "Setting management objectives is fundamentally a prescriptive process, distinct from the descriptive knowledge that informs it.",
+   "evidence": [
+    {
+     "source_id": "SRC-2a6b7a2d87",
+     "url": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+     "doi": null,
+     "quote": "While descriptive knowledge informs the development of objectives, setting objectives is fundamentally a prescriptive process.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7a7a8064e8",
+   "subject": "TGN-2270181272",
+   "statement": "Decisions about acceptable impact in setting objectives are based more on values than on facts, an area where science is less powerful.",
+   "evidence": [
+    {
+     "source_id": "SRC-2a6b7a2d87",
+     "url": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+     "doi": null,
+     "quote": "These decisions are based more on values than on facts, an arena where science is not at its most powerful.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-813a99d4e9",
+   "subject": "TGN-70a8134a00",
+   "statement": "Dark tourism is defined as tourism involving travel to places historically associated with death and tragedy.",
+   "evidence": [
+    {
+     "source_id": "SRC-ceac6cf70f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+     "doi": null,
+     "quote": "Dark tourism (also thanatourism, black tourism, morbid tourism, or grief tourism) has been defined as tourism involving travel to places historically associated with death and tragedy.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-957ba0d0aa",
+   "subject": "TGN-70a8134a00",
+   "statement": "The main attraction to dark locations is their historical value rather than their associations with death and suffering.",
+   "evidence": [
+    {
+     "source_id": "SRC-ceac6cf70f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+     "doi": null,
+     "quote": "The main attraction to dark locations is their historical value rather than their associations with death and suffering.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-70a65cfb69",
+   "subject": "TGN-70a8134a00",
+   "statement": "The term 'dark tourism' was coined in 1996 by Lennon and Foley.",
+   "evidence": [
+    {
+     "source_id": "SRC-ceac6cf70f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+     "doi": null,
+     "quote": "The term 'dark tourism' was coined in 1996 by Lennon and Foley",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8f52bb66c5",
+   "subject": "TGN-70a8134a00",
+   "statement": "Whether a tourist attraction is educational or exploitative is determined by both its operators and its visitors.",
+   "evidence": [
+    {
+     "source_id": "SRC-ceac6cf70f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+     "doi": null,
+     "quote": "Whether a tourist attraction is educational or exploitative is determined by both its operators and its visitors.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fd0f4df1fa",
+   "subject": "TGN-84f58fd5f1",
+   "statement": "Wildlife tourism is part of many nations' travel industries and centers on observing and interacting with local animal and plant life in natural habitats.",
+   "evidence": [
+    {
+     "source_id": "SRC-02856c677e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+     "doi": null,
+     "quote": "Wildlife tourism is an element of many nations' travel industry centered around observation and interaction with local animal and plant life in their natural habitats.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-dd07a15999",
+   "subject": "TGN-84f58fd5f1",
+   "statement": "The UN World Tourism Organization estimated wildlife tourism's share of global tourism and its annual growth rate.",
+   "evidence": [
+    {
+     "source_id": "SRC-02856c677e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+     "doi": null,
+     "quote": "The United Nations World Tourism Organization estimated that wildlife tourism accounted for 7% of the global tourism industry and was growing by about 3% annually.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-740d377006",
+   "subject": "TGN-84f58fd5f1",
+   "statement": "Wildlife viewing can disturb animals by scaring them, disrupting feeding and nesting, or habituating them to people.",
+   "evidence": [
+    {
+     "source_id": "SRC-02856c677e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+     "doi": null,
+     "quote": "Wildlife viewing can scare away animals, disrupt their feeding and nesting sites, or acclimate them to the presence of people.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b8abc21830",
+   "subject": "TGN-84f58fd5f1",
+   "statement": "Effects of tourism on wildlife are not uniform: behavioural measures often show neutral or positive responses, while physiological measures tend to show negative responses.",
+   "evidence": [
+    {
+     "source_id": "SRC-02856c677e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+     "doi": null,
+     "quote": "A meta-analysis of 102 empirical studies covering 99 species found that behavioural measures often indicated positive or neutral responses to tourist activity, while physiological measures tended to show negative responses.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b718ad101c",
+   "subject": "TGN-84f58fd5f1",
+   "statement": "Growing travel to developing countries has driven resort and hotel construction, including on rain forest and mangrove forest land.",
+   "evidence": [
+    {
+     "source_id": "SRC-02856c677e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+     "doi": null,
+     "quote": "the growing interest in traveling to developing countries has created a boom in resort and hotel construction, including on rain forest and mangrove forest lands.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0d0af46e25",
+   "subject": "TGN-4dd9a955bb",
+   "statement": "Wellness tourism is voluntary travel to destinations for promoting health and well-being through physical, psychological, or spiritual activities.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f61286b58",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+     "doi": null,
+     "quote": "Wellness tourism is voluntary travel to world-wide destinations for the purpose of promoting health and well-being through physical, psychological, or spiritual activities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e28468be2d",
+   "subject": "TGN-4dd9a955bb",
+   "statement": "Wellness tourism aims to control stress levels and promote a healthy lifestyle.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f61286b58",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+     "doi": null,
+     "quote": "Wellness tourism aims to control stress levels and promote a healthy lifestyle.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-dff57bfd8b",
+   "subject": "TGN-4dd9a955bb",
+   "statement": "The global wellness tourism industry was valued at about $850.55 billion in 2021 and was expected to grow to $2.1 trillion by 2030.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f61286b58",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+     "doi": null,
+     "quote": "In 2021, the global wellness tourism industry was valued at $850.55 billion and is expected to grow to $2.1 trillion by 2030.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7269f6a777",
+   "subject": "TGN-4dd9a955bb",
+   "statement": "Wellness tourism faces skepticism about the quality and effectiveness of its treatments and pursuits.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f61286b58",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+     "doi": null,
+     "quote": "Wellness tourism suffers from skepticism about the quality and effectiveness of the treatments and pursuits on offer.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2246e7d941",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Coastal tourism is land-based tourism such as swimming, surfing and sunbathing that takes place on the shore of a sea, lake or river.",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "Coastal tourism refers to land-based tourism activities such as swimming, surfing, sunbathing and other coastal leisure, recreation and sports activities which take place on the shore of a sea, lake or river.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ded8e7c502",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Maritime tourism is sea-based activity such as cruising, yachting and boating, including its land-based services and infrastructure.",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "Maritime tourism refers to sea-based activities such as cruising, yachting, boating and nautical sports and includes their respective land-based services and infrastructure.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-de47c0e0c7",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Coastal tourism is a major component of tourism, and in many places the predominant one.",
+   "evidence": [
+    {
+     "source_id": "SRC-e9439aeba6",
+     "url": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+     "doi": null,
+     "quote": "that coastal tourism is a major component of tourism, if not everywhere the predominant one",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9af8f0cd4b",
+   "subject": "TGN-1a271e73c0",
+   "statement": "Measurement of maritime and coastal tourism is seriously limited by the available data.",
+   "evidence": [
+    {
+     "source_id": "SRC-1c30579ef5",
+     "url": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+     "doi": null,
+     "quote": "The measurement of maritime and coastal tourism is seriously hampered by the available data.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-dc29f20bf1",
+   "subject": "G000766",
+   "statement": "The model was developed primarily from the Product Life Cycle model used in business and management studies.",
+   "evidence": [
+    {
+     "source_id": "SRC-e667fed76e",
+     "url": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+     "doi": null,
+     "quote": "The model was developed primarily from the Product Life Cycle model used in business and management studies",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3f4d52e0cd",
+   "subject": "G000766",
+   "statement": "The model proposed that a tourist area's life cycle could be divided into stages: exploration, involvement, development, consolidation, stagnation, and then a range of options from rejuvenation to decline.",
+   "evidence": [
+    {
+     "source_id": "SRC-e667fed76e",
+     "url": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+     "doi": null,
+     "quote": "It proposed that the life cycle of a tourist area could be divided into a number of stages (exploration, involvement, development, consolidation, stagnation, followed by a range of options from rejuvenation to decline)",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-13c2fd15d5",
+   "subject": "G000766",
+   "statement": "The model suggests that a resort's development may end in decline unless planning, management and development interventions are made.",
+   "evidence": [
+    {
+     "source_id": "SRC-837c4e35cb",
+     "url": "https://revistes.upc.edu/index.php/ACE/article/download/3626/92",
+     "doi": null,
+     "quote": "a generalised process of development which might end in decline without appropriate interventions of planning, management and development of the resort and its resources",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7e6bccd29a",
+   "subject": "G000766",
+   "statement": "The model placed considerable importance on the concept of carrying capacity.",
+   "evidence": [
+    {
+     "source_id": "SRC-e667fed76e",
+     "url": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+     "doi": null,
+     "quote": "placed considerable importance on the concept of carrying capacity",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-95b31c9042",
+   "subject": "G003618",
+   "statement": "Destination management is the coordinated management of all the elements that make up a tourism destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-64924dd1b9",
+     "url": "https://www.untourism.int/policy-destination-management",
+     "doi": null,
+     "quote": "Destination management consists of the coordinated management of all the elements that make up a tourism destination.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4daa9fd713",
+   "subject": "G003618",
+   "statement": "Destination management takes a strategic approach that links separate elements, which can avoid overlapping functions and duplication of effort.",
+   "evidence": [
+    {
+     "source_id": "SRC-64924dd1b9",
+     "url": "https://www.untourism.int/policy-destination-management",
+     "doi": null,
+     "quote": "Joined up management can help to avoid overlapping functions and duplication of effort with regards to promotion, visitor services, training, business support and identify any management gaps that are not being addressed.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-dfc87b45d1",
+   "subject": "G003618",
+   "statement": "Destination management requires a coalition of many organizations and interests working towards a common goal.",
+   "evidence": [
+    {
+     "source_id": "SRC-64924dd1b9",
+     "url": "https://www.untourism.int/policy-destination-management",
+     "doi": null,
+     "quote": "Destination management calls for a coalition of many organizations and interests working towards a common goal",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5627c9bd6b",
+   "subject": "G003618",
+   "statement": "The destination management organization (DMO) should lead and coordinate activities under a coherent strategy.",
+   "evidence": [
+    {
+     "source_id": "SRC-64924dd1b9",
+     "url": "https://www.untourism.int/policy-destination-management",
+     "doi": null,
+     "quote": "The Destination Management Organization’s (DMO) role should be to lead and coordinate activities under a coherent strategy",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-105a6d92a5",
+   "subject": "G004094",
+   "statement": "Voluntourism is a specific kind of international volunteering that combines the nonprofit sector and the tourism sector.",
+   "evidence": [
+    {
+     "source_id": "SRC-f64827e3f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+     "doi": null,
+     "quote": "Volunteer tourism, also known as \"voluntourism\", is a specific kind of international volunteering. It is a relatively new concept, combining the nonprofit sector and the tourism sector.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5c7f00945e",
+   "subject": "G004094",
+   "statement": "Voluntourism is international travel to resource-poor settings whose primary purpose is volunteering and serving the host community.",
+   "evidence": [
+    {
+     "source_id": "SRC-f64827e3f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+     "doi": null,
+     "quote": "Essentially, it is a form of international traveling to resource poor settings, with a primary purpose of volunteering and serving the host community.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-eeea053351",
+   "subject": "G004094",
+   "statement": "Voluntourism activities are generally temporary attempts to address education, health, environmental and economic issues.",
+   "evidence": [
+    {
+     "source_id": "SRC-f64827e3f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+     "doi": null,
+     "quote": "Voluntourism activities are generally temporary attempts to address education, health, environmental and economic issues.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-94f94284ef",
+   "subject": "G004094",
+   "statement": "Voluntourism trips are often short term and the volunteering is regularly packaged with adventure and travel activities.",
+   "evidence": [
+    {
+     "source_id": "SRC-f64827e3f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+     "doi": null,
+     "quote": "the length of the trip is often categorised as short term (under three months), and the volunteering is regularly packaged with adventure and travel activities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9f4d9699ab",
+   "subject": "G004094",
+   "statement": "Shorter-term voluntourism appeals to travellers who want to make a positive change while still receiving a touristic experience.",
+   "evidence": [
+    {
+     "source_id": "SRC-f64827e3f6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+     "doi": null,
+     "quote": "Shorter-term voluntourism is therefore appealing to many, as it is targeted at travellers who want to make a positive change in the world, while still providing a touristic experience.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-73e5505f1a",
+   "subject": "G002076",
+   "statement": "Inbound tourism involves non-residents traveling into the given country.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Inbound tourism, involving non-residents traveling into the given country",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5b5ec0c5d2",
+   "subject": "G002076",
+   "statement": "Inbound tourism is one of the two components of international tourism, which combines it with outbound tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "International tourism, a combination of inbound and outbound tourism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-68c1457a7e",
+   "subject": "G002076",
+   "statement": "The incoming side of tourism has implications for a country's balance of payments.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Global tourism has both incoming and outgoing implications on a country's balance of payments.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7e7ca009af",
+   "subject": "G002083",
+   "statement": "Outbound tourism is tourism in which residents travel to another country.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Outbound tourism, involving residents traveling to another country",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6e4c3c4c27",
+   "subject": "G002083",
+   "statement": "Tourism has outgoing implications for a country's balance of payments.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Global tourism has both incoming and outgoing implications on a country's balance of payments.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-44263f0416",
+   "subject": "G001120",
+   "statement": "Sustainable tourism is a concept covering the whole tourism experience, including economic, social and environmental concerns, and the needs of host communities.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "Sustainable tourism is a concept that covers the complete tourism experience, including concern for economic, social, and environmental issues as well as attention to improving tourists' experiences and addressing the needs of host communities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d4c4a9ef68",
+   "subject": "G001120",
+   "statement": "Tourist development organizations promote sustainable tourism practices to mitigate negative effects of the growing impact of tourism, such as environmental impacts.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "Tourist development organizations are promoting sustainable tourism practices in order to mitigate negative effects caused by the growing impact of tourism, for example its environmental impacts.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8e5ae71784",
+   "subject": "G001120",
+   "statement": "Most of tourism's CO2 emissions come from transportation rather than accommodation or local activities.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "72 percent of tourism's CO2 emissions come from transportation, 24 percent from accommodations, and 4 percent from local activities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2c28c64f18",
+   "subject": "G001120",
+   "statement": "Sustainable tourism is closely tied to sustainable transport, because without travel there is no tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "Without travel there is no tourism, so the concept of sustainable tourism is tightly linked to a concept of sustainable transport.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-64ffa2e10f",
+   "subject": "G001319",
+   "statement": "A tourist attraction is a place of interest that tourists visit, mainly for its natural or cultural value, historical significance, beauty, and the leisure and amusement it offers.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "A tourist attraction is a place of interest that tourists visit, typically for its inherent or exhibited natural or cultural value, historical significance, natural or built beauty, offering leisure and amusement.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-14eca48595",
+   "subject": "G001319",
+   "statement": "Tourists' expectations of a destination are shaped by its culture, architecture, cuisine, infrastructure, landscape, events, and shopping opportunities.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Tourists’ expectations when visiting a destination are shaped by factors such as its culture, architecture, cuisine, infrastructure, landscape, events, and shopping opportunities.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-932a88b4d1",
+   "subject": "G001319",
+   "statement": "Heavy tourist visits to individual sites can cause environmental pollution and resistance from local residents.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "If too many tourists frequent individual places, this can lead to environmental pollution and resistance from the local population, such as in Barcelona or Venice.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e1428b4f4d",
+   "subject": "G001319",
+   "statement": "Some attractions have low quality and overcharge for admission, food, and souvenirs to profit excessively from tourists; such places are called tourist traps.",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "others may be of low quality and overprice their goods and services (such as admission, food, and souvenirs) in order to profit excessively from tourists. Such places are commonly known as tourist traps.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ffbf497b35",
+   "subject": "G003146",
+   "statement": "Volcano tourism is a subset of geotourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism is a part of geotourism which includes events of flow of lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, hot rivers and boiling mud pools.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4284cb5fd6",
+   "subject": "G003146",
+   "statement": "Volcano tourism centers on observing volcanic phenomena such as lava flows, hot springs, geysers, and lakes during volcanic activity.",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism includes observing the flow of hot lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, rivers and hot mud pools during the volcano burst.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fda253d266",
+   "subject": "G003146",
+   "statement": "Iceland, Japan, Hawaii, Italy, and Indonesia are named as volcano tourism destinations.",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Destinations include Iceland, Japan, Hawaii, Italy, and Indonesia.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-995f5a664b",
+   "subject": "G003974",
+   "statement": "Scuba diving tourism is the industry serving recreational divers at destinations away from their home residence.",
+   "evidence": [
+    {
+     "source_id": "SRC-c5bc53de17",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+     "doi": null,
+     "quote": "Scuba diving tourism is the industry based on servicing the requirements of recreational divers at destinations other than where they live.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d7a4b7c049",
+   "subject": "G003974",
+   "statement": "Poor buoyancy control is the main cause of contact damage to reefs by inexperienced divers, and modifying divers' behaviour can reduce that damage.",
+   "evidence": [
+    {
+     "source_id": "SRC-c5bc53de17",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+     "doi": null,
+     "quote": "Several studies have found the main reason for contact by inexperienced divers to be poor buoyancy control, and that damage to reefs by divers can be minimized by modifying the behavior of those divers.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fc91a894d5",
+   "subject": "G003974",
+   "statement": "Customer satisfaction in the industry depends largely on the quality of services provided.",
+   "evidence": [
+    {
+     "source_id": "SRC-c5bc53de17",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+     "doi": null,
+     "quote": "Customer satisfaction is largely dependent on the quality of services provided",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-159fde96f9",
+   "subject": "G003488",
+   "statement": "Backpacking is a form of low-cost, independent travel that often involves staying in inexpensive lodgings and carrying all necessary possessions in a backpack.",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "Backpacking is a form of low-cost, independent travel, which often includes staying in inexpensive lodgings and carrying all necessary possessions in a backpack.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bce65ce311",
+   "subject": "G003488",
+   "statement": "Backpacking has shifted from a marginal form of travel undertaken out of necessity to a mainstream form of tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "Once seen as a marginal form of travel undertaken only through necessity, it has become a mainstream form of tourism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-aebc7eb9e3",
+   "subject": "G003488",
+   "statement": "Backpackers often seek to experience what they consider the 'real' destination rather than a packaged version associated with mass tourism.",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "Backpackers want to experience what they consider the \"real\" destination rather than a packaged version often associated with mass tourism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0cbca0f23b",
+   "subject": "G003488",
+   "statement": "The modern popularity of backpacking can be traced, at least partially, to the hippie trail of the 1960s and 1970s.",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "The modern popularity of backpacking can be traced, at least partially, to the hippie trail of the 1960s and 1970s, which in turn followed sections of the old Silk Road.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-92f43a1253",
+   "subject": "G000399",
+   "statement": "Academics define mass tourism as travel by groups on pre-scheduled tours, usually organized by tourism professionals.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Academics have defined mass tourism as travel by groups on pre-scheduled tours, usually under the organization of tourism professionals.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b02ecc752c",
+   "subject": "G000399",
+   "statement": "A central feature of mass tourism is the relationship between tourism companies, transportation operators and hotels, and package tourism involves a close partnership among these three groups.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "The relationship between tourism companies, transportation operators and hotels is a central feature of mass tourism. Package tourism incorporates a close partnership between these three groups.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ba4cb816c4",
+   "subject": "G000399",
+   "statement": "By the mid-20th century the Mediterranean Coast had become the principal mass tourism destination.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "By the mid-20th century, the Mediterranean Coast became the principal mass tourism destination.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-06647170bd",
+   "subject": "G000399",
+   "statement": "In recent times mass tourism has become a negative experience for local residents of cities and destinations with heavy tourism, especially in summer months.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "In more recent times, mass tourism is something which has become a negative experience for local residents of cities and destinations that experience heavy tourism, especially in summer months.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "provisional_id": "TGR-cb9520bd1a",
+   "from": "G002682",
+   "to": "TGN-7d62dd12af",
+   "type": "is_type_of",
+   "reading": "Rural tourism --is_type_of (subtype to broader class)--> Tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "Rural tourism is a type of tourism activity in which the visitor's experience is related to a wide range of products generally linked to nature-based activities, agriculture, rural lifestyle / culture, angling and sightseeing.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f33ea25c02",
+   "from": "G001090",
+   "to": "TGN-7d62dd12af",
+   "type": "is_type_of",
+   "reading": "Domestic tourism --is_type_of (subtype to broader class)--> Tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Domestic tourism, involving residents of the given country traveling only within this country",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-24d04268d3",
+   "from": "G002076",
+   "to": "TGN-7d62dd12af",
+   "type": "is_type_of",
+   "reading": "Inbound tourism --is_type_of (subtype to broader class)--> Tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Inbound tourism, involving non-residents traveling into the given country",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-bba628f1fe",
+   "from": "G002083",
+   "to": "TGN-7d62dd12af",
+   "type": "is_type_of",
+   "reading": "Outbound tourism --is_type_of (subtype to broader class)--> Tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Outbound tourism, involving residents traveling to another country",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "0.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-9ba1b3aeaf",
+   "from": "TGN-cbb928bd2d",
+   "to": "G001319",
+   "type": "includes",
+   "reading": "Tourist destination --includes (whole to member or subprocess)--> Tourist attraction",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "It may contain one or more tourist attractions and possibly some \"tourist traps\".",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "3.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-3985c45669",
+   "from": "TGN-e85dca2344",
+   "to": "G003817",
+   "type": "is_type_of",
+   "reading": "Recreation --is_type_of (subtype to broader class)--> Leisure",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "Recreation is an activity of leisure, often done for enjoyment, amusement, or pleasure and are considered to be \"fun\".",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "10.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-90f0266fd7",
+   "from": "TGN-e85dca2344",
+   "to": "G003817",
+   "type": "depends_on",
+   "reading": "Recreation --depends_on (dependent concept to prerequisite)--> Leisure",
+   "evidence": [
+    {
+     "source_id": "SRC-aa1d9aacfa",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+     "doi": null,
+     "quote": "People spend their time on activities of daily living, work, sleep, social duties and leisure, the latter time being free from prior commitments to physiologic or social needs, a prerequisite of recreation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "10.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7dcd37263c",
+   "from": "TGN-5cdd85105a",
+   "to": "G001120",
+   "type": "contributes_to",
+   "reading": "Responsible tourism --contributes_to (factor or process to outcome)--> Sustainable tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "the term \"responsible tourism\" refers to the behaviors and practices that can lead to sustainable tourism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "11.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-b2b4dd5d96",
+   "from": "TGN-1a271e73c0",
+   "to": "G000962",
+   "type": "occurs_in",
+   "reading": "Coastal and marine tourism --occurs_in (phenomenon to location)--> Lake",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "which take place on the shore of a sea, lake or river.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-da3f3d847e",
+   "from": "TGN-1a271e73c0",
+   "to": "G001025",
+   "type": "occurs_in",
+   "reading": "Coastal and marine tourism --occurs_in (phenomenon to location)--> River",
+   "evidence": [
+    {
+     "source_id": "SRC-54491565ac",
+     "url": "https://www.untourism.int/glossary-tourism-terms",
+     "doi": null,
+     "quote": "which take place on the shore of a sea, lake or river.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e92233c1cb",
+   "from": "G000766",
+   "to": "G002641",
+   "type": "explains",
+   "reading": "Butler's tourist area life cycle model (TALC) --explains (theory or model to the phenomenon, process or classification it accounts for)--> Resort",
+   "evidence": [
+    {
+     "source_id": "SRC-837c4e35cb",
+     "url": "https://revistes.upc.edu/index.php/ACE/article/download/3626/92",
+     "doi": null,
+     "quote": "the model suggested that there were identifiable stages of development through which resorts passed.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "19.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-21fb006244",
+   "from": "G002076",
+   "to": "G001091",
+   "type": "part_of",
+   "reading": "Inbound tourism --part_of (component to whole)--> International tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "International tourism, a combination of inbound and outbound tourism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "22.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7c19f412e5",
+   "from": "G002083",
+   "to": "G001091",
+   "type": "part_of",
+   "reading": "Outbound tourism --part_of (component to whole)--> International tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "International tourism, a combination of inbound and outbound tourism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "23.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "23.2",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a84bb805fd",
+   "from": "G001120",
+   "to": "G000352",
+   "type": "part_of",
+   "reading": "Sustainable tourism --part_of (component to whole)--> Sustainable Development Goals",
+   "evidence": [
+    {
+     "source_id": "SRC-2156fd195b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+     "doi": null,
+     "quote": "promoting sustainable tourism as part of the Sustainable Development Goals",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "24.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-701422ce85",
+   "from": "G001319",
+   "to": "G000860",
+   "type": "exemplified_by",
+   "reading": "Tourist attraction --exemplified_by (concept to example)--> Beach",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d6a0ac5708",
+   "from": "G001319",
+   "to": "G001568",
+   "type": "exemplified_by",
+   "reading": "Tourist attraction --exemplified_by (concept to example)--> National park",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-43f24216f3",
+   "from": "G001319",
+   "to": "G001044",
+   "type": "exemplified_by",
+   "reading": "Tourist attraction --exemplified_by (concept to example)--> Mountain",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7d60750393",
+   "from": "G001319",
+   "to": "G001286",
+   "type": "exemplified_by",
+   "reading": "Tourist attraction --exemplified_by (concept to example)--> Forest",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.8",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.8",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-981dd929df",
+   "from": "G001319",
+   "to": "G000486",
+   "type": "contributes_to",
+   "reading": "Tourist attraction --contributes_to (factor or process to outcome)--> Environmental pollution",
+   "evidence": [
+    {
+     "source_id": "SRC-62111b0ebe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+     "doi": null,
+     "quote": "If too many tourists frequent individual places, this can lead to environmental pollution and resistance from the local population, such as in Barcelona or Venice.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "25.9",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "25.9",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-0cc14b58dd",
+   "from": "G003146",
+   "to": "G001501",
+   "type": "part_of",
+   "reading": "Volcano tourism --part_of (component to whole)--> Geotourism",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism is a part of geotourism which includes events of flow of lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, hot rivers and boiling mud pools.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "26.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-3e7d7c20fe",
+   "from": "G003146",
+   "to": "G001030",
+   "type": "includes",
+   "reading": "Volcano tourism --includes (whole to member or subprocess)--> Lava",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism includes observing the flow of hot lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, rivers and hot mud pools during the volcano burst.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "26.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7025fbb49c",
+   "from": "G003146",
+   "to": "G001419",
+   "type": "includes",
+   "reading": "Volcano tourism --includes (whole to member or subprocess)--> Hot spring",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism includes observing the flow of hot lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, rivers and hot mud pools during the volcano burst.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "26.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-2fd2264808",
+   "from": "G003146",
+   "to": "G001297",
+   "type": "includes",
+   "reading": "Volcano tourism --includes (whole to member or subprocess)--> Geyser",
+   "evidence": [
+    {
+     "source_id": "SRC-84c9d1eb9b",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+     "doi": null,
+     "quote": "Volcano tourism includes observing the flow of hot lava, hot springs and geysers, lava lakes, crater lakes, boiling ponds, rivers and hot mud pools during the volcano burst.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "26.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "26.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d1fa983b0a",
+   "from": "G003974",
+   "to": "G001228",
+   "type": "occurs_in",
+   "reading": "Recreational diving tourism --occurs_in (phenomenon to location)--> Cave",
+   "evidence": [
+    {
+     "source_id": "SRC-c5bc53de17",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+     "doi": null,
+     "quote": "The popular destinations fall into several groups, including tropical reefs, shipwrecks and cave systems",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "27.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-1ab95fff29",
+   "from": "G003488",
+   "to": "G000399",
+   "type": "contrasts_with",
+   "reading": "Backpacker --contrasts_with (symmetric contrast)--> Mass tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "Backpackers want to experience what they consider the \"real\" destination rather than a packaged version often associated with mass tourism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "28.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f8b15c7a0e",
+   "from": "G003488",
+   "to": "G000064",
+   "type": "occurs_in",
+   "reading": "Backpacker --occurs_in (phenomenon to location)--> Southeast Asia",
+   "evidence": [
+    {
+     "source_id": "SRC-f41e6d546a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+     "doi": null,
+     "quote": "Since the late-20th century, backpackers have visited Southeast Asia in large numbers.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "28.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  }
+ ],
+ "sources": {
+  "SRC-6e33aea7fe": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+   "kind": "wikipedia",
+   "title": "Tourism",
+   "revision": 1391635174,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-54491565ac": {
+   "url": "https://www.untourism.int/glossary-tourism-terms",
+   "link": "https://www.untourism.int/glossary-tourism-terms",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.untourism.int/glossary-tourism-terms"
+  },
+  "SRC-2467cd7461": {
+   "url": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+   "link": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/"
+  },
+  "SRC-62111b0ebe": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+   "kind": "wikipedia",
+   "title": "Tourist attraction",
+   "revision": 1380415887,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-5bdb22582c": {
+   "url": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "link": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf"
+  },
+  "SRC-90bf8a8125": {
+   "url": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
+   "link": "https://periodicals.karazin.ua/socecongeo/article/view/20924",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://periodicals.karazin.ua/socecongeo/article/view/20924"
+  },
+  "SRC-20ac7c285a": {
+   "url": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+   "link": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://periodicals.karazin.ua/socecongeo/article/download/20924/19674"
+  },
+  "SRC-cfd35b3075": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1375255274",
+   "kind": "wikipedia",
+   "title": "Tourist motivation",
+   "revision": 1375255274,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-bbbdd42bc3": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+   "kind": "wikipedia",
+   "title": "Impacts of tourism",
+   "revision": 1391169958,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-aa1d9aacfa": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1385066331",
+   "kind": "wikipedia",
+   "title": "Recreation",
+   "revision": 1385066331,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-2156fd195b": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+   "kind": "wikipedia",
+   "title": "Sustainable tourism",
+   "revision": 1391593622,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-563dbc4a84": {
+   "url": "https://journals.um.si/index.php/oe/en/article/view/5958/3564",
+   "link": "https://journals.um.si/index.php/oe/en/article/view/5958/3564",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://journals.um.si/index.php/oe/en/article/view/5958/3564"
+  },
+  "SRC-2269f07369": {
+   "url": "https://ir.dut.ac.za/bitstream/10321/1582/1/Giampiccoli_LJSS_Vol29_No1_2015.pdf",
+   "link": "https://ir.dut.ac.za/bitstream/10321/1582/1/Giampiccoli_LJSS_Vol29_No1_2015.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://ir.dut.ac.za/bitstream/10321/1582/1/Giampiccoli_LJSS_Vol29_No1_2015.pdf"
+  },
+  "SRC-f9a69a688c": {
+   "url": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf",
+   "link": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://eprints.bournemouth.ac.uk/31131/1/Accepted%20version.pdf"
+  },
+  "SRC-2a6b7a2d87": {
+   "url": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+   "link": "https://www.umt.edu/media/leopold/pubs/607.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.umt.edu/media/leopold/pubs/607.pdf"
+  },
+  "SRC-ceac6cf70f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+   "kind": "wikipedia",
+   "title": "Dark tourism",
+   "revision": 1388739044,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-02856c677e": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391690993",
+   "kind": "wikipedia",
+   "title": "Wildlife tourism",
+   "revision": 1391690993,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-9f61286b58": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+   "kind": "wikipedia",
+   "title": "Wellness tourism",
+   "revision": 1386949750,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-e9439aeba6": {
+   "url": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+   "link": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf"
+  },
+  "SRC-1c30579ef5": {
+   "url": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+   "link": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/study-maritime-and-coastal-tourism_en.pdf"
+  },
+  "SRC-e667fed76e": {
+   "url": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+   "link": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://strathprints.strath.ac.uk/88392/7/Butler-TG-2024-Tourism-destination-development-the-tourism.pdf"
+  },
+  "SRC-837c4e35cb": {
+   "url": "https://revistes.upc.edu/index.php/ACE/article/download/3626/92",
+   "link": "https://revistes.upc.edu/index.php/ACE/article/download/3626/92",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://revistes.upc.edu/index.php/ACE/article/download/3626/92"
+  },
+  "SRC-64924dd1b9": {
+   "url": "https://www.untourism.int/policy-destination-management",
+   "link": "https://www.untourism.int/policy-destination-management",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.untourism.int/policy-destination-management"
+  },
+  "SRC-f64827e3f6": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391287598",
+   "kind": "wikipedia",
+   "title": "International volunteering",
+   "revision": 1391287598,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-84c9d1eb9b": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1377711336",
+   "kind": "wikipedia",
+   "title": "Volcano tourism",
+   "revision": 1377711336,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-c5bc53de17": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+   "kind": "wikipedia",
+   "title": "Scuba diving tourism",
+   "revision": 1370006690,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-f41e6d546a": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+   "kind": "wikipedia",
+   "title": "Backpacking (travel)",
+   "revision": 1393477738,
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ "held": [],
+ "rejected": [
+  {
+   "topic": "Tourist",
+   "statement": "A visitor, and therefore a tourist, is a traveller on a trip to a main destination outside the usual environment for less than a year, for any main purpose other than employment by a resident entity of the place visited.",
+   "quote": "A visitor is a traveller taking a trip to a main destination outside his/her usual environment, for less than a year, for any main purpose (business, leisure or other personal purpose) other than to be employed by a resident entity in the country or place visited",
+   "why": "Quote defines visitor only; says nothing about tourists being visitors (overnight stay).",
+   "url": "https://www.untourism.int/glossary-tourism-terms",
+   "page_id": null
+  },
+  {
+   "topic": "Economic impacts of tourism",
+   "statement": "Tourism generally has a positive effect on the economy of its destination, because tourist purchases and use of hotels and transport add to economic activity.",
+   "quote": "In general, tourism positively affects the economy of its destination.",
+   "why": "Quote gives positive effect but not the mechanism of purchases, hotels, transport.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391169958",
+   "page_id": null
+  },
+  {
+   "topic": "Responsible tourism",
+   "statement": "Responsible tourism refers to the behaviors and practices that can lead to sustainable tourism, while sustainable tourism is the broader concept.",
+   "quote": "the term \"responsible tourism\" refers to the behaviors and practices that can lead to sustainable tourism",
+   "why": "Quote doesn't state sustainable tourism is the broader concept.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391593622",
+   "page_id": null
+  },
+  {
+   "topic": "Dark tourism",
+   "statement": "Dark tourism --overlaps (symmetric overlap)--> Heritage tourism",
+   "quote": "Holocaust tourism contains aspects of both dark tourism and heritage tourism.",
+   "why": "",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388739044",
+   "page_id": null
+  },
+  {
+   "topic": "Wellness tourism",
+   "statement": "Wellness tourism --occurs_in (phenomenon to location)--> North America",
+   "quote": "North America is the biggest market of wellness tourism across the globe with a revenue share of about 40 percent as of 2022.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386949750",
+   "page_id": null
+  },
+  {
+   "topic": "Coastal and marine tourism",
+   "statement": "Coastal and marine tourism --depends_on (dependent concept to prerequisite)--> Coast",
+   "quote": "Proximity to the coast is also a condition for services and facilities that support coastal tourism.",
+   "why": "Quote says proximity to coast supports services, not dependence on Coast concept.",
+   "url": "https://www.untourism.int/glossary-tourism-terms",
+   "page_id": null
+  },
+  {
+   "topic": "Destination management",
+   "statement": "Destination management --includes (whole to member or subprocess)--> Governance",
+   "quote": "UN Tourism.QUEST Certification evaluates the three areas of key performance in destination management at DMO level: Strategic Leadership, Effective Implementation and Efficient Governance.",
+   "why": null,
+   "url": "https://www.untourism.int/policy-destination-management",
+   "page_id": null
+  },
+  {
+   "topic": "Tourist attraction",
+   "statement": "Tourist attraction --exemplified_by (concept to example)--> Island",
+   "quote": "Places of natural beauty such as beaches, tropical island resorts, national parks, mountains, deserts and forests, are examples of traditional tourist attractions that people may visit.",
+   "why": "",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1380415887",
+   "page_id": null
+  },
+  {
+   "topic": "Recreational diving tourism",
+   "statement": "The growth of divers can harm the marine environment, and the effect depends on the specific environment.",
+   "quote": "the expanding impact of divers can adversely affect the marine environment in several ways",
+   "why": "Quote doesn't state effect depends on specific environment.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+   "page_id": null
+  },
+  {
+   "topic": "Recreational diving tourism",
+   "statement": "Recreational diving tourism --occurs_in (phenomenon to location)--> Reef",
+   "quote": "The popular destinations fall into several groups, including tropical reefs, shipwrecks and cave systems",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1370006690",
+   "page_id": null
+  },
+  {
+   "topic": "Backpacker",
+   "statement": "Backpacker --includes (whole to member or subprocess)--> Public transport",
+   "quote": "Traveling via public transport or hitchhiking, using inexpensive lodging such as hostels or homestays, and other methods of lowering costs.",
+   "why": "Quote lists cost-lowering methods; not a whole-member include relation; weakly implied.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+   "page_id": null
+  },
+  {
+   "topic": "Backpacker",
+   "statement": "Backpacker --includes (whole to member or subprocess)--> Homestay",
+   "quote": "Traveling via public transport or hitchhiking, using inexpensive lodging such as hostels or homestays, and other methods of lowering costs.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393477738",
+   "page_id": null
+  },
+  {
+   "topic": "Mass tourism",
+   "statement": "Mass tourism --occurs_in (phenomenon to location)--> Coast",
+   "quote": "By the mid-20th century, the Mediterranean Coast became the principal mass tourism destination.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+   "page_id": null
+  },
+  {
+   "topic": "Environmental impacts of tourism",
+   "statement": null,
+   "quote": "creating issues such as pollution and deforestation",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Environmental impacts of tourism",
+   "statement": null,
+   "quote": "General waste and garbage are also a result of the facilities.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Environmental impacts of tourism",
+   "statement": null,
+   "quote": "greenhouse gas emissions from air travel",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Environmental impacts of tourism",
+   "statement": null,
+   "quote": "Tourist demands have the potential to alter, excessively extract, and pollute rivers.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Community-based tourism",
+   "statement": null,
+   "quote": "Community-based tourism (CBT) is purported to be an alternative form of mass tourism based on relationships with local communities",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Community-based tourism",
+   "statement": null,
+   "quote": "it has been proven that community-based tourism development enhances rural economic growth",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Wildlife tourism",
+   "statement": null,
+   "quote": "many elements are closely aligned to eco-tourism and sustainable tourism.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Wildlife tourism",
+   "statement": null,
+   "quote": "many elements are closely aligned to eco-tourism and sustainable tourism.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Destination management",
+   "statement": null,
+   "quote": "Destination management calls for a coalition of many organizations and interests working towards a common goal, ultimately being the assurance of the competitiveness and sustainability of the tourism destination.",
+   "why": "linked concept too broad",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Sustainable tourism",
+   "statement": null,
+   "quote": "Without travel there is no tourism, so the concept of sustainable tourism is tightly linked to a concept of sustainable transport.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Sustainable tourism",
+   "statement": null,
+   "quote": "Two relevant considerations are tourism's reliance on fossil fuels and tourism's effect on climate change.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Mass tourism",
+   "statement": null,
+   "quote": "Mass tourism and its tourist attractions have emerged as among the most iconic demonstration of western consumer societies.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  }
+ ],
+ "cost_usd": 0.1123
+}

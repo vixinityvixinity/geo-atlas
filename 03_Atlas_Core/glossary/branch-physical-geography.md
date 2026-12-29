@@ -11067,7 +11067,7 @@ Links: depends_on Sea level (G001135)
 
 Caves and caverns are natural voids under the surface of the Earth, and similar voids have also been observed on other rocky worlds such as Mars. Caves often form by the weathering of rock and can extend deep underground. Exogene caves, such as rock shelters, extend a relatively short distance underground, whereas endogene caves extend farther underground than their opening is wide. Speleology is the science of studying caves and the cave environment, while visiting them for recreation is called caving, potholing, or spelunking.
 
-Links: composes Limestone (G001048)
+Links: composes Limestone (G001048); occurs_in Recreational diving tourism (G003974)
 
 ## Caves and deposits · `NAV-fill-caves-and-deposits` · P
 *heading* · Physical geography › Geomorphology › Hydrogeomorphology › Karst
@@ -12234,7 +12234,7 @@ Links: is_type_of Water (G004194); contributes_to Volcanic eruption (G000725)
 
 A lake is a relatively large and fixed body of water on or near the Earth's surface, localized in a basin or interconnected basins surrounded by dry land. Most lakes are fed by springs, precipitation and surface runoff and are fed and drained by creeks and rivers, although some are endorheic without outflow and volcanic lakes have no inflow streams. Natural lakes are generally found in mountainous areas, dormant volcanic craters, rift zones and areas with ongoing glaciation, and also in depressed landforms or along the courses of mature rivers. Lakes are part of the water cycle and are typically larger and deeper than ponds, and distinct from lagoons, which are generally shallow tidal pools dammed by sandbars or other material at coasts.
 
-Links: is_type_of Water resources (G001854); contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258)
+Links: is_type_of Water resources (G001854); contributes_to Carbon cycle (G000398); part_of water cycle (G000339); occurs_in Gypsum (G004258); occurs_in Coastal and marine tourism (G004398)
 
 ## Lake stratification · `G001667` · P
 *concept · phenomenon* · Physical geography › Hydrology
