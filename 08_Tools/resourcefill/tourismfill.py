@@ -27,12 +27,12 @@ UN = "https://www.untourism.int/glossary-tourism-terms"
 # label | existing concept | placement for a new one | Wikipedia article | words that pick its paragraphs | extra pages
 TOPICS = [
     ("Tourism", None, "C:Tourism geography", "Tourism", "", [UN]),
-    ("Tourist", None, "H:Visitor and travel classifications", "Tourism", "tourists? (is|are|as)|defines? tourists?|overnight",
+    ("Tourist", None, "H:Visitor and travel classifications", "Tourism", "overnight|tourist \\(or",
      ["https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Tourist", UN]),
     ("Excursionist", None, "H:Visitor and travel classifications", "Tourism", "excursion|same-day|day.tripper",
      [UN, "https://opentextbc.ca/introtourism2e/chapter/what-is-tourism/"]),
     ("Tourist destination", None, "H:Tourism system and supply", "Tourist attraction", "destination", [UN]),
-    ("Leiper's tourism system", None, "H:Tourism system and supply", None, "leiper|generating region|transit route",
+    ("Leiper's tourism system", None, "H:Tourism system and supply", None, "transit route region|geographical elements",
      ["https://www.pearsonhighered.com/assets/samplechapter/0/2/7/3/027372438X.pdf",
       "https://uhlibraries.pressbooks.pub/ghl2365/?p=23",
       "https://gala.gre.ac.uk/id/eprint/33854/3/33854_Morrison_The-Tourism-System-8th-ed.pdf",
@@ -63,7 +63,7 @@ TOPICS = [
     ("Wellness tourism", None, "H:Travel purposes", "Wellness tourism", "", []),
     ("Coastal and marine tourism", None, "H:Tourism by setting", "Nautical tourism",
      "(coastal|maritime) tourism (is|covers|includes|refers|comprises)|beach.based",
-     ["https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/"
+     [UN, "https://atlantic-maritime-strategy.ec.europa.eu/sites/default/files/documents/page/inline/"
       "study-maritime-and-coastal-tourism_en.pdf",
       "https://www.un.org/depts/los/global_reporting/WOA_RPROC/Chapter_27.pdf"]),
     # existing entries whose shown text does not define the term or leaves out its main point
@@ -111,12 +111,25 @@ def wikipedia(title, words):
 def reference(url, words):
     doc = g.document(url)
     hits = [x[:900] for x in doc["paras"] if re.search(words, x, re.I)]
+    if not hits:  # glossaries set their definitions outside <p>: read every block of the page
+        hits = [x[:900] for x in blocks(url) if re.search(words, x, re.I)]
     text = "\n".join(hits)[:2200]
     if len(text) < 150:
         print("nothing usable", url, doc["error"] or "", flush=True)
         return None
     return {"url": url, "link": url, "doi": None, "kind": g.kind(url, None), "part": "excerpt",
             "citation": url, "text": text}
+
+
+def blocks(url):
+    try:
+        data, _, charset = g.get(url)
+    except Exception as e:  # noqa: BLE001 - a dead page is simply not a source
+        print("unreadable", url, type(e).__name__, str(e)[:100], flush=True)
+        return []
+    page = re.sub(r"(?s)<(script|style|nav|header|footer|noscript)\b.*?</\1>", " ", data.decode(charset, "replace"))
+    parts = [g.text_of(x) for x in re.split(r"(?i)</?(?:p|div|li|dd|dt|td|h\d|br)\b[^>]*>", page)]
+    return [x for x in parts if 40 <= len(x) <= 3000]
 
 
 def fetch(t):
@@ -142,12 +155,11 @@ def fetch(t):
 
 
 # Topics whose first sources gave weak claims or none: fetched and drafted again (their old cache is dropped once).
-REDO = ["Coastal and marine tourism",
-        "Butler's tourist area life cycle model (TALC)"]
+REDO = ["Tourist", "Leiper\'s tourism system", "Coastal and marine tourism"]
 
 
 def redo():
-    mark = RUN / "redo-2.done"
+    mark = RUN / "redo-3.done"
     if mark.exists() or not RUN.exists():
         return
     for i, t in enumerate(TOPICS):
