@@ -720,9 +720,18 @@ function buildDiagram(d, id, parent, opts) {
   fig.dataset.concept = id;
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
   zoomable(fig, { ...opts, diagram: d.id });
-  const cap = element('figcaption', d.title + ' · ', fig);
-  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-  else cap.append('original drawing, not to scale');
+  // The caption starts as one line, so the picture gets the room; a tap shows the whole title and the credit.
+  const cap = element('figcaption', '', fig);
+  const toggle = button('', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', open); more.hidden = !open;
+    const dw = fig.closest('.diagram-window'); if (dw) fitDiagramHeight(dw);
+  }, cap, 'cap-toggle');
+  element('span', d.title, toggle);
+  toggle.setAttribute('aria-expanded', 'false');
+  const more = element('div', '', cap, 'cap-more'); more.hidden = true;
+  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, more); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  else more.append('Original drawing, not to scale');
   for (const g of fig.querySelectorAll('.part')) {
     const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
     if (part.concept === id) g.classList.add('self');

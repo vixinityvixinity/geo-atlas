@@ -344,6 +344,12 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram .zoom-ctl button + button::before { content: ''; position: absolute; left: -4px; inset-block: 5px; width: 1px; background: rgba(0,0,0,.12); }
 .diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
 .diagram figcaption a { color: inherit; }
+.cap-toggle { display: flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 32px; padding: 0; text-align: left; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.cap-toggle > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cap-toggle::after { content: ''; flex: none; width: 5px; height: 5px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.cap-toggle[aria-expanded="true"] > span { white-space: normal; }
+.cap-toggle[aria-expanded="true"]::after { margin-top: 3px; rotate: 225deg; }
+@media (pointer: coarse) { .cap-toggle { min-height: 44px; } }
 .diagram .part { cursor: pointer; outline: none; }
 .diagram .part .tap { fill: transparent; }
 .diagram .part .hit { fill: transparent; stroke: transparent; stroke-width: .8; pointer-events: none; transition: fill .16s ease-out; }
