@@ -119,7 +119,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .note-tool.writing:disabled { opacity: .36; }
 .note-tool:active { background: var(--surface-active); scale: .97; }
 .noting .map-tools > :not(.zoom-controls, .note-tool) { display: none; }
-.noting .map-tools { z-index: 44; } /* Done stays above concept and diagram windows */
+.noting .map-tools { z-index: 50000; } /* Done stays above concept and diagram windows, however often they were raised */
 .note-tool.in-sheet { display: none; }
 
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
@@ -564,7 +564,7 @@ body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .
 .big-view .diagram .zoom-view > svg { width: 100%; height: 100%; }
 .big-view .media-tag, .big-view .lift { display: none; }
 .enlarged :is(.concept-window, .diagram-window, .pip) { visibility: hidden; } /* a window raised often, or opened by turning the iPad, would cover it */
-.enlarged .map-tools { z-index: 44; bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; opacity: 1; pointer-events: auto; }
+.enlarged .map-tools { z-index: 50000; bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; opacity: 1; pointer-events: auto; }
 .enlarged .map-tools > :not(.note-tool) { display: none; }
 .enlarged .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; }
 .diagram.ctl-out:has(.grow) figcaption { padding-right: 140px; }
