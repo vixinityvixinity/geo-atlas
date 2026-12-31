@@ -1,3 +1,13 @@
+# Publishing on GitHub Pages (2026-12-31)
+
+This replaces the ChatGPT Sites steps below, which stay as history.
+
+- Address: https://vixinityvixinity.github.io/geo-atlas/ (public to anyone).
+- Once: repository Settings > Pages > Build and deployment > Source = **GitHub Actions**.
+- Publish, only when the owner asks: Actions > **publish site** > Run workflow on **main**. It requires a passed verify run for that commit, builds with `08_Tools/build_site.py`, deploys, and checks that the live build-manifest.json names the commit.
+- Roll back: revert on main through a PR, wait for verify, run **publish site** again.
+- Marks, labels and pen notes are stored per address. Move them with Outline view > ••• > Save a backup, then Load a backup on the new address.
+
 # TGeo Atlas · English descriptions · publication on hold
 
 Supersedes the f0cee895 handoff for release planning. The live v16 files remain the rollback target. No approval transfers from the earlier handoff.
