@@ -234,6 +234,29 @@ const inked = page => page.evaluate(() => {
     assert.equal((await stored(page)).length, 6);
     assert.deepEqual(errors, []);
 
+    // PC: every press raises a window one step. The tool bar and Done stay above it however often that happens.
+    const pc = await browser.newPage({ viewport: { width: 1400, height: 850 }, reducedMotion: 'reduce' });
+    await backend.navigate(pc, url);
+    await pc.waitForFunction(() => window.__atlas?.model);
+    await pc.locator('#inspector .search-pill').click();
+    await pc.locator('#search').fill('Calcite');
+    await pc.locator('#inspector .list-button').first().click();
+    await pc.locator('.concept-window').waitFor();
+    await pc.locator('.map-tools .note-tool').click();
+    await pc.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
+    const covered = await pc.evaluate(() => {
+      const win = document.querySelector('.concept-window');
+      for (let k = 0; k < 100; k++) win.dispatchEvent(new PointerEvent('pointerdown'));
+      // Stretch the window over the whole screen, so anything under it is caught.
+      Object.assign(win.style, { left: '0', top: '0', right: 'auto', translate: 'none', width: '100vw', height: '100vh', maxWidth: 'none', maxHeight: 'none' });
+      return [...document.querySelectorAll('.ink-map-bar .ink-tools button, .map-tools .note-tool.writing')].filter(el => {
+        const r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return !el.contains(top);
+      }).map(el => el.getAttribute('aria-label') || el.title || el.textContent);
+    });
+    assert.deepEqual(covered, [], 'a raised window covers no pen control');
+    await pc.close();
+
     // Phone: the tools sit above the sheet and fit the screen.
     const phone = await browser.newPage({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
     await backend.navigate(phone, url);
