@@ -40,12 +40,12 @@
     radial-gradient(85% 60% at 100% 100%, #14252b 0%, #14252b00 100%),
     radial-gradient(75% 50% at 0% 100%, #1b2119 0%, #1b211900 100%);
 }
-*, *::before, *::after { box-sizing: border-box; }
+/* iPad Safari and app web views enlarge text block by block; `100%` does not reliably stop that there, `none` does. */
+*, *::before, *::after { box-sizing: border-box; -webkit-text-size-adjust: none; text-size-adjust: none; }
 html, body { height: 100%; }
 body {
   margin: 0; overscroll-behavior: none; color: var(--ink); background: var(--wash), var(--paper); overflow: hidden;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  -webkit-text-size-adjust: 100%;
 }
 button, input { font: inherit; color: inherit; }
 /* Only reading text can be selected. Controls, map chrome and the page itself never turn blue under a held finger or Pencil. */
@@ -156,7 +156,7 @@ canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; po
 @media (min-width: 780px) and (max-height: 640px) { .map-tools { flex-direction: row; align-items: center; } .map-tools .zoom-controls { flex-direction: row-reverse; } .map-tools .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); } }
 .sheet-full .note-tool.in-sheet:not([hidden]) { display: grid; position: absolute; z-index: 3; right: .8rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); }
 /* room to scroll the last diagram above the tool bar */
-.noting #panelContent { padding-bottom: 13rem; }
+.noting .inspector:not(.collapsed) #panelContent { padding-bottom: 13rem; } /* not the folded search bar: it would become a tall empty box */
 
 /* ---- inspector ---- */
 .inspector {
@@ -348,6 +348,12 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram .zoom-ctl button + button::before { content: ''; position: absolute; left: -4px; inset-block: 5px; width: 1px; background: rgba(0,0,0,.12); }
 .diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
 .diagram figcaption a { color: inherit; }
+.cap-toggle { display: flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 32px; padding: 0; text-align: left; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.cap-toggle > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cap-toggle::after { content: ''; flex: none; width: 5px; height: 5px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.cap-toggle[aria-expanded="true"] > span { white-space: normal; }
+.cap-toggle[aria-expanded="true"]::after { margin-top: 3px; rotate: 225deg; }
+@media (pointer: coarse) { .cap-toggle { min-height: 44px; } }
 .diagram .part { cursor: pointer; outline: none; }
 .diagram .part .tap { fill: transparent; }
 .diagram .part .hit { fill: transparent; stroke: transparent; stroke-width: .8; pointer-events: none; transition: fill .16s ease-out; }
@@ -549,7 +555,7 @@ body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .
   .diagram-body { margin-bottom: 20px; padding-bottom: 0; }
 }
 
-/* iPad and phone: an enlarged diagram. It sits under the pen button and tools and over everything else. */
+/* An enlarged diagram. It sits under the pen button and tools and over everything else. */
 .big-view { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--paper); touch-action: none; overscroll-behavior: contain; padding: env(safe-area-inset-top) .6rem calc(env(safe-area-inset-bottom) + 4.8rem + var(--surface-bottom)); }
 .big-view header { display: flex; justify-content: flex-end; }
 .big-view header .win-close { width: 48px; height: 48px; font-size: 1.6rem; }

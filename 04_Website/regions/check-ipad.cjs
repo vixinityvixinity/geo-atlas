@@ -50,6 +50,14 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
   }
   const locate = async (page, id) => { await page.evaluate(id => __atlas.locate(id), id); await settle(page); };
   try {
+    { // Landscape: the search column folds to one field after a result; writing must not stretch it into an empty box.
+      const page = await start(landscape);
+      await page.locator('#inspector .search-pill').tap(); await page.locator('#search').fill('Calcite'); await settle(page);
+      await page.locator('#inspector .list-button').first().tap(); await settle(page);
+      await page.locator('.map-tools .note-tool').tap(); await settle(page);
+      assert((await state(page)).selected && await page.locator('#inspector').evaluate(el => el.classList.contains('collapsed') && el.offsetHeight < 90), 'folded search stays one field while writing');
+      await page.context().close();
+    }
     for (const size of [portrait, large, { width: 1024, height: 1366 }, split]) {
       const page = await start(size), name = size.width + 'x' + size.height;
       await sheetMode(page, size);

@@ -731,9 +731,18 @@ function buildDiagram(d, id, parent, opts) {
   fig.dataset.concept = id;
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
   zoomable(fig, { ...opts, diagram: d.id });
-  const cap = element('figcaption', d.title + ' · ', fig);
-  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-  else cap.append('original drawing, not to scale');
+  // The caption starts as one line, so the picture gets the room; a tap shows the whole title and the credit.
+  const cap = element('figcaption', '', fig);
+  const toggle = button('', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', open); more.hidden = !open;
+    const dw = fig.closest('.diagram-window'); if (dw) fitDiagramHeight(dw);
+  }, cap, 'cap-toggle');
+  element('span', d.title, toggle);
+  toggle.setAttribute('aria-expanded', 'false');
+  const more = element('div', '', cap, 'cap-more'); more.hidden = true;
+  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, more); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  else more.append('Original drawing, not to scale');
   for (const g of fig.querySelectorAll('.part')) {
     const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
     if (part.concept === id) g.classList.add('self');
@@ -777,7 +786,7 @@ function zoomable(fig, opts = {}) {
   const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
-  if (touch.matches) button('⤢', e => { e.stopPropagation(); big?.fig === fig ? shrink() : enlarge(fig); }, ctl, 'grow').setAttribute('aria-label', 'Enlarge diagram');
+  button('⤢', e => { e.stopPropagation(); big?.fig === fig ? shrink() : enlarge(fig); }, ctl, 'grow').setAttribute('aria-label', 'Enlarge diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
   view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
   view.addEventListener('pointerdown', e => {
@@ -819,7 +828,7 @@ function zoomable(fig, opts = {}) {
   return () => observer.disconnect();
 }
 
-// iPad and phone: one diagram fills the screen. The figure itself moves there, so its labels and pen notes come with it
+// One diagram fills the screen. The figure itself moves there, so its labels and pen notes come with it
 // and the same pen writes on it; closing puts it back where it was, at the zoom it had there.
 let big = null;
 // Opening, closing, resizing and dragging never leave text selected: iPadOS would otherwise paint the whole box blue.
@@ -851,7 +860,7 @@ function shrink() {
   if (hold.isConnected) hold.replaceWith(fig); // otherwise the concept was redrawn meanwhile and has its own copy
   box.remove(); document.body.classList.remove('enlarged');
   fig.querySelector('.grow')?.setAttribute('aria-label', 'Enlarge diagram');
-  requestAnimationFrame(() => { if (fig.isConnected) { view._zoom.restore(); fitParts(fig); } });
+  requestAnimationFrame(() => { if (fig.isConnected) { const dw = fig.closest('.diagram-window'); if (dw) fitDiagramHeight(dw); view._zoom.restore(); fitParts(fig); } });
 }
 addEventListener('hashchange', shrink);
 
