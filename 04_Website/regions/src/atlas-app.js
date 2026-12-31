@@ -367,7 +367,13 @@ const expandPanel = () => {
   if (!still() && inspector.animate) { const h1 = inspector.offsetHeight; if (h1 > h0 + 2) inspector.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 280, easing: EASE }); }
 };
 function setPanel(title) {
-  expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome();
+  expandPanel(); panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; backLabel(); syncChrome();
+}
+// The back link names where it goes. In Browse that is one level up; over a concept or search results it is the top.
+let upTo = -1;
+function backLabel(to = -1) {
+  upTo = to;
+  $('browseBack').lastChild.textContent = ' ' + (to < 0 ? 'All branches' : en(model.nodes[to]));
 }
 function renderBrowse(open = false, headingFocus = false) {
   foldedFromBrowse = false;
@@ -379,9 +385,14 @@ function renderBrowse(open = false, headingFocus = false) {
   const h = element('h2', f ? en(f) : 'Browse', panelContent); h.tabIndex = -1;
   if (f) {
     element('p', [other(f), f.type].filter(Boolean).join(' · '), panelContent, 'eyebrow');
-    const actions = element('div', '', panelContent, 'actions');
-    button('Open concept', () => locate(focus), actions);
-    button('Up one level', () => { focusOn(f.parent); panelContent.querySelector('h2').focus(); }, actions);
+    backLabel(f.parent);
+    // The title is the way into the concept itself. A navigation category is only a folder, so its title stays plain.
+    if (!isNav(f)) {
+      h.textContent = '';
+      const i = focus, open = button(en(f), () => locate(i), h, 'title-open');
+      element('span', '›', open, 'title-next').setAttribute('aria-hidden', 'true');
+      open.setAttribute('aria-label', 'Open concept: ' + en(f));
+    }
   } else { element('p', 'Related ideas sit close together. Zoom for detail, tap a concept to read it.', panelContent, 'sub'); element('p', $('count').textContent, panelContent, 'sub'); }
   const list = element('div', '', panelContent, 'cluster-list');
   const entries = f ? (kids[focus] || []).concat(alsoUnder(focus)) : model.nodes.filter(n => n.parent < 0).map(n => n.i);
@@ -1724,7 +1735,7 @@ world.on('longpress', p => quickFind(p));
 function syncInset() { workspace.style.setProperty('--sheet-follow', mobile.matches ? Math.round((sheet.y - sheet.target) * 10) / 10 + 'px' : '0px'); /* floating buttons track the sheet while it moves; written with --inset so both change in the same frame */ const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
 { const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
 $('searchTrigger').onclick = openSearch;
-$('browseBack').onclick = () => { if (!mobile.matches && world.selected >= 0) return stepBack(); if ($('search') && !mobile.matches) renderBrowse(true, true); else { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); } };
+$('browseBack').onclick = () => { if (!mobile.matches && world.selected >= 0) return stepBack(); if ($('search') && !mobile.matches) renderBrowse(true, true); else { focusOn(world.selected >= 0 ? -1 : upTo); setSheet(true); panelContent.querySelector('h2')?.focus(); } };
 $('reset').onclick = () => {
   if (!model) return;
   if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
