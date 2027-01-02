@@ -123,7 +123,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .note-tool.in-sheet { display: none; }
 
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
-.outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
+.outline-tool { height: 44px; display: flex; align-items: center; gap: .4rem; padding: 0 .8rem 0 .7rem; border-radius: 15px; font-size: .86rem; font-weight: 650; transition: scale .14s var(--ease-out); }
 .outline-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 .outline-tool:active { scale: .97; }
 canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .26s var(--ease-out), visibility 0s .26s; }
@@ -463,6 +463,16 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }
 .concept-window > header b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Text is read here: nothing behind it may show through. */
+.concept-window.glass, .diagram-window.glass { background: var(--paper); }
+.concept-window > header b { flex: 1; min-width: 0; }
+.concept-window > header button { flex: none; }
+.win-back, .win-keep { min-height: 32px; padding: 0 .6rem; border-radius: 99px; font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.win-back { margin-left: -.5rem; }
+.win-back[hidden] { display: none; }
+.win-back:hover, .win-keep:hover { background: var(--surface); }
+.win-keep[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+@media (pointer: coarse) { .win-back, .win-keep { min-height: 44px; } }
 .concept-window:not(.front) { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
 .concept-body { flex: 1; overflow: auto; padding: .2rem 1.1rem 1.4rem; overscroll-behavior: contain; }
 .chip.nav::before { background: transparent; border: 1.5px dashed var(--c, var(--accent)); border-radius: 3px; }

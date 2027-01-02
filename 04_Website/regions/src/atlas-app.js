@@ -401,7 +401,7 @@ function renderBrowse(open = false, headingFocus = false) {
     listButton(list, en(n), also ? 'Also classed here †' : leaf ? (other(n) || n.type) : (n.sub - 1) + ' ' + (n.sub === 2 ? 'concept' : 'concepts'),
       () => leaf ? locate(i) : focusOn(i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '', next: !leaf });
   });
-  if (!f) renderSettings();
+  if (!f) { recentSection(panelContent); renderSettings(); }
   fitBrowse(f ? null : list);
   if (open) setSheet(true);
   if (headingFocus) h.focus({ preventScroll: true });
@@ -421,6 +421,15 @@ function fitBrowse(list) {
 }
 const scrollCue = () => inspector.classList.toggle('more', panel.scrollTop + panel.clientHeight < panel.scrollHeight - 6);
 panel.addEventListener('scroll', scrollCue, { passive: true });
+// The last few concepts opened on this device, newest first. Closed, under the branches in Browse.
+function recentSection(parent) {
+  const found = recentIds().map(id => model.index.get(id)).filter(i => i !== undefined);
+  if (!found.length) return;
+  const host = sectionHost; sectionHost = parent;
+  let box; try { box = inspectorSection('Recently read', false); } finally { sectionHost = host; }
+  const list = element('div', '', box, 'concept-list');
+  for (const i of found) { const n = model.nodes[i]; listButton(list, en(n), other(n) || n.type, () => locate(i), { color: colorOf(n) }); }
+}
 function focusOn(i) {
   focus = i < 0 ? -1 : i; renderBrowse(true, false);
   if (focus < 0) world.fit(); else world.fitNodes(subtreeOf(focus));
@@ -517,11 +526,11 @@ new MutationObserver(() => { const v = document.documentElement.dataset.theme ==
 // Every section starts open; opening or closing one applies to that section in every concept, now and later.
 const sectionPrefs = loadPrefSafe('tgeo.sections');
 let sectionHost = null; // a desktop concept window being filled, instead of the panel
-function inspectorSection(label) {
+function inspectorSection(label, startOpen = true) {
   const key = label.split(' · ')[0];
-  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? true;
+  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? startOpen;
   s.addEventListener('toggle', () => {
-    if (sectionPrefs[key] === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
+    if ((sectionPrefs[key] ?? startOpen) === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
     for (const o of document.querySelectorAll('details.inspector-section')) if (o !== s && o.dataset.key === key) o.open = s.open;
   });
   element('summary', label, s); return element('div', '', s, 'inspector-section-content');
@@ -529,7 +538,7 @@ function inspectorSection(label) {
 
 // ---------------------------------------------------------------- inspector
 // Fill records ingested with a single-model review carry review_level 'single-model' in Core; mark them quietly.
-const PROVISIONAL_NOTE = 'Provisional · single-model review';
+const PROVISIONAL_NOTE = 'Provisional: checked by AI, not yet by a person';
 function isProvisional(row) { return Boolean(row) && row.review_level === 'single-model'; }
 function renderReferences(id) {
   const covers = row => row.subject === id || row.related === id;
@@ -600,13 +609,8 @@ function showDefinition(concept, parent, linkTerms = true) {
   const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
   if (linkTerms && textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
   else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
-  if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
-  else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
   const sources = element('div', '', parent, 'description-sources');
-  if (description.status === 'model_drafted_source_checked' || description.status === 'model_drafted_source_checked_provisional') {
-    element('p', description.status.endsWith('_provisional') ? 'model-drafted, source-checked · provisional (single model)' : 'model-drafted, source-checked', sources);
-  }
   for (const source of Object.values(description.sources)) {
     if (source.kind === 'wikipedia_revision') {
       const link = element('a', source.title + ' · Wikipedia revision ' + source.revision, sources);
@@ -623,7 +627,8 @@ function showDefinition(concept, parent, linkTerms = true) {
       const claim = (original.claims || []).find(c => c.id === source.claim_id);
       if (!claim) continue;
       const record = element('details', '', sources);
-      element('summary', 'Textbook claim ' + source.claim_id, record);
+      element('summary', 'Textbook claim', record);
+      element('p', source.claim_id, record, 'eyebrow');
       element('p', claim.statement, record);
       for (const page of claim.evidence || []) {
         element('p', page.source_id + ' · PDF page ' + page.pdf_page, record);
@@ -709,8 +714,8 @@ function startNotes() {
 function startOutline() {
   const tools = document.querySelector('.map-tools'), toggle = element('button', '', tools, 'outline-tool glass');
   tools.insertBefore(toggle, tools.querySelector('.note-tool'));
-  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Outline view'); toggle.setAttribute('aria-pressed', 'false');
-  toggle.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4c4-2 6 1 9 1.500s4 3 3 6-0 5-3 7-6 2-9 0-5-4-4-7.500 1-5.500 4-7z"/><path d="M8.500 10.500h7M9.500 14h5"/></svg>';
+  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Study: outline view'); toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.500l10-4.500 10 4.500-10 4.500z"/><path d="M6 11.500v4.500c3 2.500 9 2.500 12 0v-4.500M22 9.500v5"/></svg><span>Study</span>';
   // Backups carry the pen notes too, which live in the notes file's own store.
   const ink = {
     read: () => loadInk().then(async notes => ({ version: notes.version, strokes: await notes.read() })),
@@ -915,8 +920,8 @@ function labTile(asset, parent) {
 }
 
 // ---------------------------------------------------------------- desktop: concept windows
-// Browse stays docked on the left. Each concept opens in its own draggable, resizable window, so several can be read side by side;
-// its diagram opens in a second window beside it. Offsets and sizes are remembered.
+// Browse stays docked on the left. Concepts are read in one draggable, resizable window: opening another replaces its contents,
+// and Back returns. "Keep open" holds a window, so the next concept opens beside it. A diagram opens in a second window. Offsets and sizes are remembered.
 const conceptWins = new Map(), MAX_WINS = 6;
 function freeArea() {
   const stage = $('stage').getBoundingClientRect(), m = 12;
@@ -1036,14 +1041,42 @@ function slotInColumn(w, width) {
   if (!still() && w.animate) w.animate([{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: EASE });
   return true;
 }
+// Put another concept in an existing window (by default the one not held open). Going back does not remember where it was.
+function reuseWin(i, w = [...conceptWins.values()].find(o => !o._kept), remember = true) {
+  if (!w) return null;
+  const from = w._i;
+  closePeek(); w._diagram?.remove(); w._diagram = null; closeLabsOf(w); w._folded = false;
+  conceptWins.delete(from); conceptWins.set(i, w); w._i = i; w._body.scrollTop = 0;
+  const t = selTrail.indexOf(from); if (t >= 0) selTrail.splice(t, 1);
+  if (remember) { w._history.push(from); if (w._history.length > 30) w._history.shift(); }
+  return w;
+}
+function goBack(w) {
+  const prev = w._history.pop(); if (prev === undefined) return false;
+  if (!conceptWins.has(prev)) reuseWin(prev, w, false);
+  world.select(prev, { silent: true }); openConceptWin(prev);
+  const p = world.position(prev), r = canvas.getBoundingClientRect(), m = 48;
+  if (p.x < m || p.y < m || p.x > r.width - m || p.y > r.height - m) world.flyTo({ ...world.worldPosition(prev), z: world.camera.z });
+  syncChrome();
+  return true;
+}
 function openConceptWin(i) {
   let w = conceptWins.get(i);
+  if (!w && (w = reuseWin(i))) collapsePanel();
   if (!w) {
     if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
     collapsePanel(); // before placing: the map takes the column's width
     w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
-    const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
-    button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
+    w._history = [];
+    const bar = element('header', '', w, 'drag-handle');
+    w._back = button('‹ Back', () => goBack(w), bar, 'win-back'); w._back.setAttribute('aria-label', 'Back to the previous concept');
+    element('b', '', bar);
+    const keep = button('Keep open', () => {
+      w._kept = !w._kept; keep.setAttribute('aria-pressed', String(w._kept)); keep.textContent = w._kept ? 'Kept open' : 'Keep open';
+      if (!w._kept) for (const o of [...conceptWins.values()]) if (o !== w && !o._kept) closeConceptWin(o._i); // back to one reading window
+    }, bar, 'win-keep');
+    keep.setAttribute('aria-pressed', 'false'); keep.title = 'Keep this window, so the next concept opens beside it';
+    button('×', () => closeConceptWin(w._i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
     w._body = element('div', '', w, 'concept-body'); w._i = i;
     const a = freeArea(), size = loadPref('tgeo.size.concept');
     const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
@@ -1051,10 +1084,11 @@ function openConceptWin(i) {
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
     makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
-    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); noteSel(i); });
+    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== w._i) world.select(w._i, { silent: true }); noteSel(w._i); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
   }
+  w._back.hidden = !w._history.length;
   w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
   frontWin(w); noteSel(i);
   sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
@@ -1067,6 +1101,8 @@ function stepBack(cur = world.selected) {
   const k = selTrail.indexOf(cur); if (k >= 0) selTrail.splice(k, 1);
   let prev = -1; while (selTrail.length) { const c = selTrail.pop(); if (conceptWins.has(c) && c !== cur) { prev = c; break; } }
   if (prev < 0 && touch.matches && conceptWins.size) { world.select(-1, { silent: true }); syncChrome(); return; } // iPad: Browse would unfold over the concept and its folded diagram
+  const reading = [...conceptWins.values()].find(w => !w._kept);
+  if (prev < 0 && reading?._history.length && goBack(reading)) return;
   if (prev < 0) { renderBrowse(true); return; } // nothing earlier: just deselect, the camera stays where it is
   world.select(prev, { silent: true }); noteSel(prev); frontWin(conceptWins.get(prev));
   const p = world.position(prev), r = canvas.getBoundingClientRect(), m = 48;
@@ -1532,19 +1568,21 @@ function renderDetail(i, into, win) {
   const panelContent = into || $('panelContent');
   const n = model.nodes[i]; if (!n) return;
   if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
-  element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
+  element('p', [other(n), n.type].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
   // The phone sheet has a fixed height. Read its detent and focus the title
   // before adding lists so the tap handler doesn't force their layout.
   const earlySheet = world.state.gpu && mobile.matches && !into;
   if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
-  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
+  const c = n.concept || {};
+  // One plain sign, up front. The tags, numbers and IDs behind it are under Details at the end.
+  const provisional = n.status === 'core' && !isNav(n) && (isProvisional(c) || (!c.description?.en && c.description_findings?.length));
+  if (provisional) element('p', PROVISIONAL_NOTE, panelContent, 'provisional-note');
+  if (n.status === 'proposed' || isNav(n)) { const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (isNav(n) ? ' nav' : ' proposed')); chip.style.setProperty('--c', colorOf(n)); }
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
   const ov = inspectorSection('Overview', true);
-  const c = n.concept || {};
   if (n.status === 'core') {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
-      panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
       showArticle(n.id, ov);
       if (c.scope_note) element('p', c.scope_note, ov, 'definition'); // provisional, model-drafted
@@ -1560,7 +1598,6 @@ function renderDetail(i, into, win) {
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
-    if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');
     ov.insertAdjacentHTML('beforeend', visual(legacyIds.get(n.id)));
     for (const a of assetsBy.get(n.id) || []) if (!(a.kind === 'simulation' && a.status === 'integrated') && a.caption_en) element('p', a.caption_en, ov, 'eyebrow');
   } else if (n.status === 'proposed') {
@@ -1601,11 +1638,28 @@ function renderDetail(i, into, win) {
   const rel = world.state.gpu ? world.relationships(i) : model.edges.filter(e => e.a === i || e.b === i);
   if (rel.length) {
     const list = element('div', '', inspectorSection('Connections · ' + rel.length), 'concept-list');
-    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
+    if (!provisional) element('p', 'Provisional: these connections are not yet reviewed', list.parentElement, 'links-note eyebrow').after(list);
+    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), relationWords(e), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
   }
   if (n.status === 'core') renderReferences(n.id);
+  renderDetails(n, c, i, rel);
   if (!evidenceReady(n.id)) { const serial = panelSerial; loadEvidence(n.id).then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
   if (!earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
+}
+const relationWords = e => String(e.type || 'related').replaceAll('_', ' ');
+// Bookkeeping for whoever checks the atlas: closed until asked for.
+function renderDetails(n, c, i, rel) {
+  const box = inspectorSection('Details', false);
+  element('p', 'ID ' + n.id + ' · ' + statusLabel(n), box, 'eyebrow');
+  if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, box, 'eyebrow');
+  const d = c.description;
+  if (d?.status?.startsWith('model_drafted_source_checked')) element('p', d.status.endsWith('_provisional') ? 'Text: model-drafted, source-checked by a single model' : 'Text: model-drafted, source-checked', box, 'eyebrow');
+  else if (!d?.en && c.description_findings?.length) element('p', 'Text: composed from single-model-checked findings (see References)', box, 'eyebrow');
+  if (rel.length) {
+    element('h4', 'Connection review and strength', box);
+    const list = element('div', '', box);
+    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; element('p', en(model.nodes[o]) + ': ' + relationWords(e) + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), list, 'eyebrow'); });
+  }
 }
 function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
@@ -1692,6 +1746,7 @@ function openSearch(quiet = false) {
     update();
   }
   if (quiet === true) return;
+  panel.scrollTop = 0; // the sheet may still be scrolled down an article: the box is at the top
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
 
@@ -1808,7 +1863,7 @@ mobile.addEventListener('change', () => {
   world.setTop(mobile.matches ? 64 : 20);
   if (mobile.matches) {
     const win = conceptWins.get(selected);
-    const open = [...conceptWins.values()].sort((a, b) => a.style.zIndex - b.style.zIndex).map(w => w._i);
+    const open = [...conceptWins.values()].sort((a, b) => a.style.zIndex - b.style.zIndex).flatMap(w => [...w._history, w._i]);
     sheetHistory = [...sheetHistory.filter(i => !open.includes(i)), ...open].filter(i => i !== selected);
     sheetDiagram = win?._diagram && !win._diagram.hidden ? win._diagram._activeDiagram : null;
     workspace.classList.remove('floating');
@@ -1831,6 +1886,8 @@ mobile.addEventListener('change', () => {
       world.select(selected, { silent: true });
       world.flyTo({ ...world.worldPosition(selected), z: zoom }, { instant: true });
       openConceptWin(selected);
+      const w = conceptWins.get(selected); // what was read on the sheet is what Back returns to
+      w._history = sheetHistory.filter(i => i !== selected && !conceptWins.has(i)); w._back.hidden = !w._history.length;
     }
     for (const w of conceptWins.values()) {
       clampInto(w);
