@@ -40347,7 +40347,9 @@
     },
     "type": "index",
     "aliases": [
-      "Human Development Index"
+      "Human Development Index",
+      "Inequality-adjusted Human Development Index",
+      "IHDI"
     ],
     "origin": "source",
     "label_status": "editorial_normalization",
@@ -40372,7 +40374,7 @@
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-71fb352cf9",
     "description": {
-      "en": "The Human Development Index (HDI) is a statistical composite index of life expectancy, education, and per capita income indicators used to rank countries into four tiers of human development. A country achieves a higher HDI score when it has higher levels of lifespan, education, and gross national income per capita. The index is based on the human development approach, which frames development in terms of whether people are able to \"be\" and \"do\" desirable things in life.",
+      "en": "The Human Development Index (HDI) is a statistical composite index of life expectancy, education, and per capita income indicators used to rank countries into four tiers of human development. A country achieves a higher HDI score when it has higher levels of lifespan, education, and gross national income per capita. The index is based on the human development approach, which frames development in terms of whether people are able to \"be\" and \"do\" desirable things in life. IHDI adjusts the HDI for inequality in the distribution of each dimension across the population. IHDI equals HDI when there is no inequality across people and falls below HDI as inequality rises.",
       "sentences": [
         {
           "text": "The Human Development Index (HDI) is a statistical composite index of life expectancy, education, and per capita income indicators used to rank countries into four tiers of human development.",
@@ -40420,7 +40422,11 @@
       "FND-TGC-8b97b13250",
       "FND-TGC-90df172def",
       "FND-TGC-823af6b415",
-      "FND-TGC-8488ac3c20"
+      "FND-TGC-8488ac3c20",
+      "FND-TGC-2812671222",
+      "FND-TGC-df0e945a00",
+      "FND-TGC-1c2ff50ebc",
+      "FND-TGC-275ebf4b82"
     ]
   },
   {
@@ -47696,7 +47702,12 @@
       "FND-TGC-3acc0392fe",
       "FND-TGC-71bc720e93",
       "FND-TGC-17aedb6a97",
-      "FND-TGC-09706427a1"
+      "FND-TGC-09706427a1",
+      "FND-TGC-6db81c725a",
+      "FND-TGC-221a984307",
+      "FND-TGC-62b2b236b0",
+      "FND-TGC-46074ea2f8",
+      "FND-TGC-added-dev-uneven"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -47710,49 +47721,10 @@
     "source_batch": "gapfill-01",
     "label_th_status": "unverified",
     "description_findings": [
-      "FND-TGC-9a4b9a7c04",
-      "FND-TGC-3acc0392fe"
-    ],
-    "description": {
-      "en": "Development geography is a branch of geography concerned with the standard of living and quality of life of human inhabitants, where development is a process of change that affects people's lives. Geographers study spatial patterns in development and look for characteristics that can measure it through economic, political and social factors, seeking both the geographical causes and the consequences of varying development. Development is not always positive, as Gunder Frank's dependency theory addresses global economic forces that lead to the development of underdevelopment. Studies compare More Economically Developed Countries with Less Economically Developed Countries, and also look at variations within countries, such as the differences between northern and southern Italy (the Mezzogiorno).",
-      "sentences": [
-        {
-          "text": "Development geography is a branch of geography concerned with the standard of living and quality of life of human inhabitants, where development is a process of change that affects people's lives.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Geographers study spatial patterns in development and look for characteristics that can measure it through economic, political and social factors, seeking both the geographical causes and the consequences of varying development.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Development is not always positive, as Gunder Frank's dependency theory addresses global economic forces that lead to the development of underdevelopment.",
-          "sources": [
-            "WEN"
-          ]
-        },
-        {
-          "text": "Studies compare More Economically Developed Countries with Less Economically Developed Countries, and also look at variations within countries, such as the differences between northern and southern Italy (the Mezzogiorno).",
-          "sources": [
-            "WEN"
-          ]
-        }
-      ],
-      "sources": {
-        "WEN": {
-          "kind": "wikipedia_revision",
-          "title": "Development geography",
-          "revision": 1365814046,
-          "license": "CC BY-SA 4.0",
-          "url": "https://en.wikipedia.org/w/index.php?oldid=1365814046"
-        }
-      },
-      "status": "model_drafted_source_checked_provisional",
-      "provenance": "03_Atlas_Core/proposals/enrich-descriptions, written by 08_Tools/enrichment/rich_descriptions.py"
-    }
+      "FND-TGC-added-dev-uneven",
+      "FND-TGC-62b2b236b0",
+      "FND-TGC-221a984307"
+    ]
   },
   {
     "id": "G000873",
@@ -61109,7 +61081,12 @@
     "findings": [
       "FND-TGC-33098834a1",
       "FND-TGC-f541b120ad",
-      "FND-TGC-a8f7c9f7e1"
+      "FND-TGC-a8f7c9f7e1",
+      "FND-TGC-35049fba44",
+      "FND-TGC-6fde762659",
+      "FND-TGC-c264605bc9",
+      "FND-TGC-80abe9cbcb",
+      "FND-TGC-added-dev-modern"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -61123,6 +61100,9 @@
     "source_batch": "core-concepts-01",
     "label_th_status": "unverified",
     "description_findings": [
+      "FND-TGC-added-dev-modern",
+      "FND-TGC-6fde762659",
+      "FND-TGC-c264605bc9",
       "FND-TGC-f541b120ad",
       "FND-TGC-a8f7c9f7e1"
     ]
@@ -106981,7 +106961,9 @@
     "aliases": [
       "Free-trade zone",
       "customs area",
-      "foreign-trade zone"
+      "foreign-trade zone",
+      "export processing zone",
+      "EPZ"
     ],
     "origin": "supplemental",
     "label_status": "model_proposed",
@@ -106989,7 +106971,11 @@
     "findings": [
       "FND-TGC-5cd73dc18e",
       "FND-TGC-da585755f5",
-      "FND-TGC-3bc50fbc5e"
+      "FND-TGC-3bc50fbc5e",
+      "FND-TGC-3c8b881d60",
+      "FND-TGC-5da5bd4e26",
+      "FND-TGC-0ceb744668",
+      "FND-TGC-faaf9d46ab"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -107005,7 +106991,8 @@
     "description_findings": [
       "FND-TGC-5cd73dc18e",
       "FND-TGC-da585755f5",
-      "FND-TGC-3bc50fbc5e"
+      "FND-TGC-3bc50fbc5e",
+      "FND-TGC-3c8b881d60"
     ]
   },
   {
@@ -115139,7 +115126,14 @@
     "evidence": [],
     "findings": [
       "FND-TGC-a2bc74f6cb",
-      "FND-TGC-5d2a9b0778"
+      "FND-TGC-5d2a9b0778",
+      "FND-TGC-2814d14fd9",
+      "FND-TGC-0b00fa3715",
+      "FND-TGC-4adefc2a28",
+      "FND-TGC-45c99351b6",
+      "FND-TGC-8398ace923",
+      "FND-TGC-9922dbce8e",
+      "FND-TGC-added-dev-gii"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -115155,7 +115149,7 @@
       "FND-TGC-a2bc74f6cb"
     ],
     "description": {
-      "en": "The Gender Empowerment Measure (GEM) is an index designed to measure gender equality, and it is the United Nations Development Programme's attempt to measure gender inequality across countries. It is based on estimates of women's relative economic income, participation in high-paying positions with economic power, and access to professional and parliamentary positions. Since its adoption it has been used in several academic studies as a metric for comparing gender empowerment between countries, though it has also drawn harsh criticism and many proposed alterations and alternatives. It was introduced at the same time as the Gender-related Development Index (GDI) but covers topics such as empowerment that the GDI does not.",
+      "en": "The Gender Empowerment Measure (GEM) is an index designed to measure gender equality, and it is the United Nations Development Programme's attempt to measure gender inequality across countries. It is based on estimates of women's relative economic income, participation in high-paying positions with economic power, and access to professional and parliamentary positions. Since its adoption it has been used in several academic studies as a metric for comparing gender empowerment between countries, though it has also drawn harsh criticism and many proposed alterations and alternatives. It was introduced at the same time as the Gender-related Development Index (GDI) but covers topics such as empowerment that the GDI does not. The GEM was introduced in the 1995 Human Development Report and was followed in 2010 by the Gender Inequality Index, which was designed to remedy its shortcomings.",
       "sentences": [
         {
           "text": "The Gender Empowerment Measure (GEM) is an index designed to measure gender equality, and it is the United Nations Development Programme's attempt to measure gender inequality across countries.",
@@ -160596,7 +160590,12 @@
       "FND-TGC-1fa7bf95d9",
       "FND-TGC-4183b577d7",
       "FND-TGC-c8c1f51aac",
-      "FND-TGC-8cad863127"
+      "FND-TGC-8cad863127",
+      "FND-TGC-c0a0ffda26",
+      "FND-TGC-ece8ccb45e",
+      "FND-TGC-75372901af",
+      "FND-TGC-3f32e6838d",
+      "FND-TGC-82a282c23c"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -160614,7 +160613,7 @@
       "FND-TGC-8cad863127"
     ],
     "description": {
-      "en": "The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries, defining the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods. The poverty line is then set as the income required to satisfy these needs. It was introduced by the International Labour Organization's World Employment Conference in 1976, influenced major development agencies, and was a precursor to the human development approach. A traditional list of basic needs is food (including water), shelter and clothing, while many modern lists add transportation, sanitation, education and healthcare, and agencies use different lists. The approach has been described as consumption-oriented, and Amartya Sen instead focused on 'capabilities' rather than consumption.",
+      "en": "The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries, defining the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods. The poverty line is then set as the income required to satisfy these needs. It was introduced by the International Labour Organization's World Employment Conference in 1976, influenced major development agencies, and was a precursor to the human development approach. A traditional list of basic needs is food (including water), shelter and clothing, while many modern lists add transportation, sanitation, education and healthcare, and agencies use different lists. The approach has been described as consumption-oriented, and Amartya Sen instead focused on 'capabilities' rather than consumption. The basic needs approach was introduced by the International Labour Organization's World Employment Conference in 1976. The basic needs approach influenced development policy and was the precursor to the human development approach.",
       "sentences": [
         {
           "text": "The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries, defining the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods.",
@@ -168572,7 +168571,11 @@
     "findings": [
       "FND-TGC-f7622ed4ec",
       "FND-TGC-ba09728d0d",
-      "FND-TGC-a20cb88d6e"
+      "FND-TGC-a20cb88d6e",
+      "FND-TGC-3942cc0f73",
+      "FND-TGC-850a487cdc",
+      "FND-TGC-8d850fe4db",
+      "FND-TGC-916cee7175"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -168586,8 +168589,9 @@
     "source_batch": "batch-04",
     "label_th_status": "unverified",
     "description_findings": [
-      "FND-TGC-f7622ed4ec",
-      "FND-TGC-ba09728d0d"
+      "FND-TGC-3942cc0f73",
+      "FND-TGC-850a487cdc",
+      "FND-TGC-8d850fe4db"
     ]
   },
   {
@@ -190154,7 +190158,8 @@
     "type": "index",
     "aliases": [
       "Human Poverty Index",
-      "World index of happiness"
+      "HPI-1",
+      "HPI-2"
     ],
     "origin": "supplemental",
     "label_status": "model_proposed",
@@ -191014,7 +191019,13 @@
     "evidence": [],
     "findings": [
       "FND-TGC-c01777521d",
-      "FND-TGC-7119bd6e89"
+      "FND-TGC-7119bd6e89",
+      "FND-TGC-40ad23ccf1",
+      "FND-TGC-abe48dff7e",
+      "FND-TGC-1df5056154",
+      "FND-TGC-fa05a453fc",
+      "FND-TGC-added-dev-sen",
+      "FND-TGC-added-dev-hdi"
     ],
     "review": {
       "transcription": "not_applicable_external_source",
@@ -191028,8 +191039,11 @@
     "source_batch": "batch-05",
     "label_th_status": "unverified",
     "description_findings": [
-      "FND-TGC-c01777521d",
-      "FND-TGC-7119bd6e89"
+      "FND-TGC-40ad23ccf1",
+      "FND-TGC-added-dev-sen",
+      "FND-TGC-abe48dff7e",
+      "FND-TGC-1df5056154",
+      "FND-TGC-added-dev-hdi"
     ]
   },
   {
@@ -212387,7 +212401,6 @@
       "Developmental State Model",
       "hard state",
       "Neo-developmental state",
-      "predatory state",
       "State-led developmentalism"
     ],
     "origin": "supplemental",
@@ -255594,6 +255607,1213 @@
     "description_findings": [
       "FND-TGC-2246e7d941",
       "FND-TGC-ded8e7c502"
+    ]
+  },
+  {
+    "id": "G004427",
+    "label": {
+      "en": "Washington Consensus",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-ae5c4a5ca6",
+      "FND-TGC-45d7ccd06b",
+      "FND-TGC-d270dafd34",
+      "FND-TGC-91fa4e60c8"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-b8aa8618a3",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-ae5c4a5ca6",
+      "FND-TGC-45d7ccd06b",
+      "FND-TGC-d270dafd34",
+      "FND-TGC-91fa4e60c8"
+    ]
+  },
+  {
+    "id": "G004428",
+    "label": {
+      "en": "Rostow's stages of growth",
+      "th": "ทฤษฎีขั้นการเติบโตทางเศรษฐกิจของรอสโตว์"
+    },
+    "type": "model",
+    "aliases": [
+      "Rostovian take-off model",
+      "Rostow model"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-5198116a7c",
+      "FND-TGC-d5e43b8668",
+      "FND-TGC-fa9eaf0f1f",
+      "FND-TGC-fe8916c433",
+      "FND-TGC-added-dev-rostow"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-fa5e7a87fb",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-5198116a7c",
+      "FND-TGC-added-dev-rostow",
+      "FND-TGC-fa9eaf0f1f"
+    ]
+  },
+  {
+    "id": "G004429",
+    "label": {
+      "en": "Terms of trade",
+      "th": "อัตราการแลกเปลี่ยนทางการค้า"
+    },
+    "type": "index",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-7cc7ee85ff",
+      "FND-TGC-e7c6af589a",
+      "FND-TGC-acfb1f6e98",
+      "FND-TGC-08d3cd255d"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-881357176a",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-7cc7ee85ff",
+      "FND-TGC-e7c6af589a",
+      "FND-TGC-acfb1f6e98"
+    ]
+  },
+  {
+    "id": "G004430",
+    "label": {
+      "en": "Core countries",
+      "th": "ประเทศแกน"
+    },
+    "type": "classification",
+    "aliases": [
+      "core nations"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-67b16c489d",
+      "FND-TGC-5c5a0c151b",
+      "FND-TGC-b6229eee8b",
+      "FND-TGC-3dedd89b2e",
+      "FND-TGC-3c0d4529f1"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-3d22c6a1c7",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-67b16c489d",
+      "FND-TGC-5c5a0c151b",
+      "FND-TGC-b6229eee8b"
+    ]
+  },
+  {
+    "id": "G004431",
+    "label": {
+      "en": "Classical economics",
+      "th": "เศรษฐศาสตร์คลาสสิก"
+    },
+    "type": "theory",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-a131fefb7c",
+      "FND-TGC-d348410825",
+      "FND-TGC-ed40467a83",
+      "FND-TGC-6e5acca44c"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-604671b335",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-a131fefb7c",
+      "FND-TGC-d348410825",
+      "FND-TGC-6e5acca44c"
+    ]
+  },
+  {
+    "id": "G004432",
+    "label": {
+      "en": "Theories of imperialism",
+      "th": "ทฤษฎีลัทธิจักรวรรดินิยม"
+    },
+    "type": "theory",
+    "aliases": [
+      "economic imperialism"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-0ec522c3f9",
+      "FND-TGC-6e308eb353",
+      "FND-TGC-e468dbeb87",
+      "FND-TGC-199f2658e0"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-c9bd8a4fd8",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-0ec522c3f9",
+      "FND-TGC-6e308eb353",
+      "FND-TGC-e468dbeb87"
+    ]
+  },
+  {
+    "id": "G004433",
+    "label": {
+      "en": "Friedmann's core–periphery model",
+      "th": "แบบจำลองแกน-ขอบของฟรีดแมน"
+    },
+    "type": "model",
+    "aliases": [
+      "Friedmann model"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-c492c8d5c1",
+      "FND-TGC-729235c3d0"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-d07c0f866c",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-c492c8d5c1",
+      "FND-TGC-729235c3d0"
+    ]
+  },
+  {
+    "id": "G004434",
+    "label": {
+      "en": "Growth pole",
+      "th": "ขั้วการเติบโต"
+    },
+    "type": "theory",
+    "aliases": [
+      "growth pole theory",
+      "growth centre"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-b475c9f44b",
+      "FND-TGC-3a86daa702",
+      "FND-TGC-cfbaea5fc2",
+      "FND-TGC-9ea28118ed"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-9b7d8a0775",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-b475c9f44b",
+      "FND-TGC-3a86daa702",
+      "FND-TGC-cfbaea5fc2"
+    ]
+  },
+  {
+    "id": "G004435",
+    "label": {
+      "en": "Cumulative causation",
+      "th": null
+    },
+    "type": "theory",
+    "aliases": [
+      "circular cumulative causation",
+      "backwash effect",
+      "spread effect"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-f6104e4847",
+      "FND-TGC-18c9f7f22b",
+      "FND-TGC-66ee2ad5a8",
+      "FND-TGC-03987d6449",
+      "FND-TGC-added-dev-backwash",
+      "FND-TGC-added-dev-spread"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-a0f57feb1b",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-f6104e4847",
+      "FND-TGC-66ee2ad5a8",
+      "FND-TGC-added-dev-backwash",
+      "FND-TGC-added-dev-spread"
+    ]
+  },
+  {
+    "id": "G004436",
+    "label": {
+      "en": "Endogenous growth theory",
+      "th": "ทฤษฎีการเติบโตภายใน"
+    },
+    "type": "theory",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-25eb3e51dd",
+      "FND-TGC-c4f5831362",
+      "FND-TGC-532627d14e"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-ee61e016fe",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-25eb3e51dd",
+      "FND-TGC-c4f5831362"
+    ]
+  },
+  {
+    "id": "G004437",
+    "label": {
+      "en": "Convergence (economics)",
+      "th": "การลู่เข้าทางเศรษฐกิจ"
+    },
+    "type": "concept",
+    "aliases": [
+      "catch-up effect"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-77ead61a72",
+      "FND-TGC-8baec5177b",
+      "FND-TGC-1ab79bfd10"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-64806ad4b8",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-77ead61a72",
+      "FND-TGC-8baec5177b"
+    ]
+  },
+  {
+    "id": "G004438",
+    "label": {
+      "en": "Beijing Consensus",
+      "th": null
+    },
+    "type": "model",
+    "aliases": [
+      "China model"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-f065d3d975",
+      "FND-TGC-007876acc6",
+      "FND-TGC-added-dev-beijing"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-282a7331a2",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-added-dev-beijing",
+      "FND-TGC-f065d3d975",
+      "FND-TGC-007876acc6"
+    ]
+  },
+  {
+    "id": "G004439",
+    "label": {
+      "en": "Growth diagnostics",
+      "th": null
+    },
+    "type": "model",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-78f0aecf01",
+      "FND-TGC-9488beee7e",
+      "FND-TGC-d5dae05663",
+      "FND-TGC-f8bd5ec35a"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-9462bc886d",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-78f0aecf01",
+      "FND-TGC-9488beee7e"
+    ]
+  },
+  {
+    "id": "G004440",
+    "label": {
+      "en": "Brundtland Report",
+      "th": "รายงานบรันด์ทแลนด์"
+    },
+    "type": "entity",
+    "aliases": [
+      "Our Common Future"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-8dab383f60",
+      "FND-TGC-5ebfc36b17",
+      "FND-TGC-9497a4eb92",
+      "FND-TGC-dc33d60f34"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-9c6a9d7d42",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-8dab383f60",
+      "FND-TGC-5ebfc36b17"
+    ]
+  },
+  {
+    "id": "G004441",
+    "label": {
+      "en": "Degrowth",
+      "th": "การลดการเติบโต (degrowth)"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-ba527f7229",
+      "FND-TGC-7b2e94401b",
+      "FND-TGC-11622f8ef0",
+      "FND-TGC-9dfeef20a6",
+      "FND-TGC-73ba44914f"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-5265112f7b",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-ba527f7229",
+      "FND-TGC-7b2e94401b",
+      "FND-TGC-11622f8ef0"
+    ]
+  },
+  {
+    "id": "G004442",
+    "label": {
+      "en": "Green growth",
+      "th": "การเติบโตสีเขียว"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-1ab7d76404",
+      "FND-TGC-f1558f088a",
+      "FND-TGC-c11bd11ca5",
+      "FND-TGC-7732c08378",
+      "FND-TGC-b7d3158a9d"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-174131cbc1",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-1ab7d76404",
+      "FND-TGC-f1558f088a"
+    ]
+  },
+  {
+    "id": "G004443",
+    "label": {
+      "en": "Gross National Happiness",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [
+      "GNH"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-28aa4c2dc9",
+      "FND-TGC-418d382b17",
+      "FND-TGC-49cc47c1e6",
+      "FND-TGC-added-dev-gnh"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-edbfaf557a",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-added-dev-gnh",
+      "FND-TGC-418d382b17",
+      "FND-TGC-28aa4c2dc9"
+    ]
+  },
+  {
+    "id": "G004444",
+    "label": {
+      "en": "Gender Development Index",
+      "th": null
+    },
+    "type": "index",
+    "aliases": [
+      "GDI",
+      "Gender-related Development Index"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-c5731b9f7f",
+      "FND-TGC-e8711388c9",
+      "FND-TGC-675529b1f4",
+      "FND-TGC-41bb1a72e5"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-19ef905430",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-c5731b9f7f",
+      "FND-TGC-675529b1f4",
+      "FND-TGC-e8711388c9"
+    ]
+  },
+  {
+    "id": "G004445",
+    "label": {
+      "en": "Poverty gap index",
+      "th": "ดัชนีช่องว่างความยากจน"
+    },
+    "type": "index",
+    "aliases": [
+      "poverty gap"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-9e3ea8345f",
+      "FND-TGC-d089b98b31",
+      "FND-TGC-0f86d37159"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-cb284fd0b4",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-d089b98b31",
+      "FND-TGC-0f86d37159"
+    ]
+  },
+  {
+    "id": "G004446",
+    "label": {
+      "en": "Eastern Economic Corridor",
+      "th": "ระเบียงเศรษฐกิจภาคตะวันออก"
+    },
+    "type": "region",
+    "aliases": [
+      "EEC",
+      "Eastern Special Development Zone"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-532fda3fb8",
+      "FND-TGC-4cba922766",
+      "FND-TGC-2eae51f512"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-961571835a",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-532fda3fb8",
+      "FND-TGC-4cba922766"
+    ]
+  },
+  {
+    "id": "G004447",
+    "label": {
+      "en": "Institutions hypothesis",
+      "th": "สมมติฐานสถาบัน"
+    },
+    "type": "theory",
+    "aliases": [
+      "institutions versus geography",
+      "inclusive and extractive institutions"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-a6bb721ac2",
+      "FND-TGC-c97fe60e01",
+      "FND-TGC-4a073d5cf4"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-e50848addd",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-a6bb721ac2",
+      "FND-TGC-c97fe60e01"
+    ]
+  },
+  {
+    "id": "G004448",
+    "label": {
+      "en": "Keynesian economics",
+      "th": "เศรษฐศาสตร์เคนส์"
+    },
+    "type": "theory",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-e78d3f8ae6",
+      "FND-TGC-cbf9385a73",
+      "FND-TGC-4bd23db0d3",
+      "FND-TGC-6ba10d81f2"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-d1eb3feac5",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-e78d3f8ae6",
+      "FND-TGC-cbf9385a73",
+      "FND-TGC-6ba10d81f2"
+    ]
+  },
+  {
+    "id": "G004449",
+    "label": {
+      "en": "Creative tourism",
+      "th": "การท่องเที่ยวเชิงสร้างสรรค์"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-dev-creative"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-dcc21ef536",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-added-dev-creative"
+    ]
+  },
+  {
+    "id": "G004450",
+    "label": {
+      "en": "Film tourism",
+      "th": null
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "film-induced tourism",
+      "set-jetting"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-78042724a1",
+      "FND-TGC-452ef58761",
+      "FND-TGC-8453d5450c",
+      "FND-TGC-d766228cf3"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-7246ac30c9",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-78042724a1",
+      "FND-TGC-452ef58761"
+    ]
+  },
+  {
+    "id": "G004451",
+    "label": {
+      "en": "Tourism demand and supply",
+      "th": "อุปสงค์และอุปทานการท่องเที่ยว"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-7ff75cc08a",
+      "FND-TGC-added-dev-demand"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-2c4b1d84c8",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-7ff75cc08a",
+      "FND-TGC-added-dev-demand"
+    ]
+  },
+  {
+    "id": "G004452",
+    "label": {
+      "en": "Festival marketplace",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-11cc725f07",
+      "FND-TGC-cbdecb4080"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-66d11eb216",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-cbdecb4080",
+      "FND-TGC-11cc725f07"
+    ]
+  },
+  {
+    "id": "G004453",
+    "label": {
+      "en": "Hazard adjustment",
+      "th": "การปรับตัวต่อภัยธรรมชาติ"
+    },
+    "type": "process",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-b342059f4e",
+      "FND-TGC-63a1253984",
+      "FND-TGC-b6a1da87c1",
+      "FND-TGC-2eb2fc3eaf"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-d2e251a76a",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-b342059f4e",
+      "FND-TGC-b6a1da87c1"
+    ]
+  },
+  {
+    "id": "G004454",
+    "label": {
+      "en": "Hazard intensity",
+      "th": "ความรุนแรงของภัยอันตราย"
+    },
+    "type": "property",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-271b148723",
+      "FND-TGC-c6cd8a9f4c"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-6f593734e3",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-271b148723",
+      "FND-TGC-c6cd8a9f4c"
+    ]
+  },
+  {
+    "id": "G004455",
+    "label": {
+      "en": "Pore water pressure",
+      "th": null
+    },
+    "type": "property",
+    "aliases": [
+      "pore pressure"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-d90ab5c646",
+      "FND-TGC-b36a80f226",
+      "FND-TGC-5c59be60fb",
+      "FND-TGC-77c9b8adb8"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-ad9be62c76",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-d90ab5c646",
+      "FND-TGC-77c9b8adb8"
+    ]
+  },
+  {
+    "id": "G004456",
+    "label": {
+      "en": "Wave action",
+      "th": null
+    },
+    "type": "phenomenon",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-dev-wave"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-5712650225",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "withheld_duplicate_name",
+    "description_findings": [
+      "FND-TGC-added-dev-wave"
+    ]
+  },
+  {
+    "id": "G004457",
+    "label": {
+      "en": "Rear-flank downdraft",
+      "th": "กระแสอากาศจมด้านหลัง (rear flank downdraft)"
+    },
+    "type": "phenomenon",
+    "aliases": [
+      "RFD"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-a3f781f137",
+      "FND-TGC-7054bf955a",
+      "FND-TGC-cfced73fde"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-0956daa338",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-a3f781f137",
+      "FND-TGC-7054bf955a"
+    ]
+  },
+  {
+    "id": "G004458",
+    "label": {
+      "en": "Forward-flank downdraft",
+      "th": null
+    },
+    "type": "process",
+    "aliases": [
+      "FFD"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-f5c3acc46b",
+      "FND-TGC-d037647605"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-0df95c4f13",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-f5c3acc46b",
+      "FND-TGC-d037647605"
+    ]
+  },
+  {
+    "id": "G004459",
+    "label": {
+      "en": "Green mining",
+      "th": "เหมืองแร่สีเขียว"
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-1838691341",
+      "FND-TGC-866c4ca652",
+      "FND-TGC-2f0f22a0a6",
+      "FND-TGC-d2ab56ede0"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-a6519b900c",
+    "source_batch": "dev-fill-01",
+    "label_th_status": "unverified",
+    "description_findings": [
+      "FND-TGC-1838691341",
+      "FND-TGC-866c4ca652"
+    ]
+  },
+  {
+    "id": "G004460",
+    "label": {
+      "en": "Incentive travel",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [
+      "incentive tourism"
+    ],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-dev-incentive"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-added-incentive-travel",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-added-dev-incentive"
+    ]
+  },
+  {
+    "id": "G004461",
+    "label": {
+      "en": "Educational tourism",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-dev-edu"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-added-educational-tourism",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-added-dev-edu"
+    ]
+  },
+  {
+    "id": "G004462",
+    "label": {
+      "en": "Event tourism",
+      "th": null
+    },
+    "type": "concept",
+    "aliases": [],
+    "origin": "supplemental",
+    "label_status": "model_proposed",
+    "evidence": [],
+    "findings": [
+      "FND-TGC-added-dev-event1",
+      "FND-TGC-added-dev-event2"
+    ],
+    "review": {
+      "transcription": "not_applicable_external_source",
+      "scientific": "claude_single_model",
+      "independent": false
+    },
+    "review_level": "single-model",
+    "provisional": true,
+    "record_origin": "dev_fill_01",
+    "provisional_id": "TGN-added-event-tourism",
+    "source_batch": "dev-fill-01",
+    "description_findings": [
+      "FND-TGC-added-dev-event1",
+      "FND-TGC-added-dev-event2"
     ]
   }
 ]

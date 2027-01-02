@@ -1,0 +1,40 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-P016",
+ "file": "03_Atlas_Core/visuals/diagrams/lorenz-curve.svg",
+ "source": {
+  "origin": "original_drawing"
+ },
+ "main_concept": "G001629",
+ "authored_by": "agent (Claude), pending independent review",
+ "parts": [
+  {
+   "part": "lorenz",
+   "label_en": "Lorenz curve",
+   "concept": "G001629",
+   "region": {
+    "svg_text": [
+     "Lorenz curve"
+    ]
+   },
+   "caption_en": "Income share of the poorest part of the population.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  },
+  {
+   "part": "gini",
+   "label_en": "Gini coefficient = A / (A + B)",
+   "concept": "G001070",
+   "region": {
+    "svg_text": [
+     "Gini coefficient = A / (A + B)"
+    ]
+   },
+   "caption_en": "0 is full equality, 1 full inequality.",
+   "status": "accepted",
+   "method": "manual",
+   "role": "subject"
+  }
+ ]
+}
