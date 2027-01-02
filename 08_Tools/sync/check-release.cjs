@@ -37,12 +37,12 @@ async function check(browser, mobile) {
   await activate(langSwitch);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   const reset = page.getByRole('button', {name: 'Reset position'});
-  await activate(reset);
-  assert.equal(await page.locator('#search').count(), 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await langSwitch.count(), 0);
   await activate(view);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   await activate(langSwitch);
-  await activate(reset);
+  await page.keyboard.press('Escape');
   await page.evaluate(() => { location.hash = 'G000015'; });
   await page.waitForFunction(() => __atlas.world.selected >= 0);
   await activate(reset);
