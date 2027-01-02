@@ -203,7 +203,8 @@
     }
 
     // The painted theme shows places, not points, from far out: dots come in as the view comes closer.
-    const dotAlpha = () => S.theme === 'painted' ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : 1;
+    // Canvas switches them on in one step, so its cached pictures of the map never hold half-faded dots.
+    const dotAlpha = () => S.theme !== 'painted' ? 1 : S.gpu ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : +(S.cam.z >= S.fitZ * 1.8);
     S.dotAlpha = dotAlpha;
 
     // ---------- camera ----------
@@ -629,7 +630,7 @@
       let tp1;
       const dots = dotAlpha();
       const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
-        !dim && !S.showLinks && (dots === 0 || dots === 1);
+        !dim && !S.showLinks;
       if (S.firstBase) {
         const tile = S.firstBase;
         S.firstBase = null;
