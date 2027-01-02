@@ -116,6 +116,8 @@ jobs:
           python -B -X utf8 08_Tools/descriptions/test_text_links.py
           python -B -X utf8 08_Tools/descriptions/text_links.py check
           node 04_Website/regions/check-textlinks.cjs
+          node 04_Website/regions/check-story.cjs
+          node 04_Website/regions/check-fill.cjs
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then node 04_Website/regions/check-touch.cjs; fi
       - name: Ingestion pilot preview (reviewed enrichment overlay on Atlas World)
         run: |

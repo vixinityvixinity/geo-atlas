@@ -19,6 +19,7 @@ function precompute(data, prior = readLock()) {
   for (const r of regions) {
     delete r.members;
     delete r.outliers;
+    for (const zone of r.zones || []) zone.loops = zone.loops.map(line => Array.from(line, v => Math.round(v)));
     for (const key of ['inner', 'outer', 'coarse']) {
       r[key] = r[key].map(line => Array.from(line, v => Math.round(v * 10) / 10));
     }

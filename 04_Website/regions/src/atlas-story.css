@@ -1,0 +1,56 @@
+/* River pilot: the story view. */
+.rv-art { display: block; overflow: visible; aspect-ratio: 148 / 110; }
+.rv-art .rv-bleed { fill: #c3cf94; fill-opacity: .16; stroke: #c3cf94; stroke-opacity: .28; stroke-width: 9; stroke-linejoin: round; }
+.rv-art .rv-rim { fill: none; stroke: #6f8a5c; stroke-opacity: .6; stroke-width: 1.1; }
+:root[data-theme="dark"] .rv-art { filter: brightness(.86) saturate(.92); }
+:root[data-theme="dark"] .rv-art .rv-bleed { fill-opacity: .06; stroke-opacity: .12; }
+.rv-story { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: color-mix(in srgb, var(--paper) 93%, transparent);
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px); }
+.rv-story header { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; }
+.rv-back, .rv-close { min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+.rv-close { margin-left: auto; }
+.rv-trail { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.rv-trail .rv-chip + .rv-chip::before { content: "→"; margin-right: 6px; color: var(--muted); }
+.rv-chip { min-height: 40px; padding: 0 10px; border-radius: 999px; white-space: nowrap; color: var(--accent); }
+.rv-chip[aria-current] { font-weight: 700; color: var(--ink); }
+.rv-told { max-width: 70ch; margin: 8px auto 0; text-align: center; color: var(--muted); min-height: 1.47em; }
+.rv-body { max-width: 1100px; margin: 12px auto 0; display: grid; gap: 18px 14px; grid-template-columns: 1fr minmax(240px, 330px) 1fr; grid-template-areas: "causes centre results" "other other other" "foot foot foot"; align-items: center; }
+.rv-causes { grid-area: causes; } .rv-centre { grid-area: centre; } .rv-results { grid-area: results; } .rv-other { grid-area: other; } .rv-foot { grid-area: foot; }
+.rv-col { display: flex; flex-direction: column; gap: 10px; }
+.rv-col h3 { font-size: .8rem; font-weight: 600; color: var(--muted); text-align: center; }
+.rv-row { display: flex; align-items: center; gap: 6px; }
+.rv-causes .rv-row { justify-content: flex-end; } .rv-results .rv-row { justify-content: flex-start; }
+.rv-card { width: 116px; flex: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px; transition: transform 160ms var(--ease-out); }
+.rv-card:active { transform: scale(.97); }
+.rv-card .rv-name { font-weight: 600; font-size: .9rem; }
+.rv-arrow { flex: 1; min-width: 72px; max-width: 150px; position: relative; text-align: center; font-style: normal; font-size: .8rem; line-height: 1.25; color: var(--accent); padding-bottom: 9px; margin-bottom: 18px; }
+.rv-arrow::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: currentColor; opacity: .55; }
+.rv-arrow::before { content: ""; position: absolute; right: -1px; bottom: -2px; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; opacity: .8; }
+.rv-centre { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rv-big { width: 100%; max-width: 330px; }
+.rv-centre h2 { font-size: 1.6rem; line-height: 1.15; outline: none; }
+.rv-read { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); color: var(--accent); font-weight: 600; }
+.rv-other { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px 24px; border-top: 1px solid var(--border); padding-top: 12px; }
+.rv-other h3 { width: 100%; }
+.rv-pair { display: flex; flex-direction: column; align-items: center; width: 150px; text-align: center; }
+.rv-pair p { font-size: .82rem; line-height: 1.3; color: var(--muted); }
+.rv-col.empty { display: flex; }
+.rv-other.empty { display: none; }
+.rv-foot { font-size: .85rem; color: var(--muted); text-align: center; }
+.rv-foot summary { min-height: 40px; cursor: pointer; line-height: 40px; }
+.rv-foot a { color: var(--accent); }
+@media (max-width: 779px) {
+  .rv-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "causes" "centre" "results" "other" "foot"; gap: 14px; }
+  .rv-col.empty { display: none; }
+  /* Stacked top to bottom, so the arrows point down: causes above, results below. */
+  .rv-col:is(.rv-causes, .rv-results) { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 8px 14px; }
+  .rv-col h3 { width: 100%; }
+  .rv-row { flex-direction: column; justify-content: space-between; gap: 4px; width: 120px; }
+  .rv-row .rv-arrow { flex: none; min-width: 0; margin: 0; padding: 0 0 22px; max-width: 120px; }
+  .rv-arrow::after { left: 50%; right: auto; width: 2px; height: 18px; margin-left: -1px; bottom: 2px; }
+  .rv-arrow::before { right: auto; left: 50%; bottom: -3px; margin-left: -5px; border-top: 8px solid currentColor; border-bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+  .rv-story header { flex-wrap: wrap; }
+  .rv-trail { order: 3; flex: 1 0 100%; }
+  .rv-big { max-width: 260px; }
+  .rv-close { padding: 0 12px; }
+}

@@ -61,14 +61,17 @@ async function sample(browser, phone, size, sweep) {
         await next();
         if (w.state.gpu) {
           if (!w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
-        } else if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
+        } else { // without dots (painted theme, far out) the cached picture is the ground alone
+          const cache = w.state.dotAlpha() ? w.state.overview : w.state.ground;
+          if (!cache || cache.layer.hidden) throw Error('Overview cache not exercised');
+        }
       }
       w.flyTo({ ...target, z: 1.5 });
       await next();
       w.flyTo({ ...target, z: 2 }, { instant: true });
       await next();
       const s = w.state;
-      if (s.anim || (s.N >= 1000 && !s.gpu && !s.overview?.layer.hidden) || w.camera.z !== 2 || !s.visible.includes(i) ||
+      if (s.anim || (s.N >= 1000 && !s.gpu && [s.overview, s.ground].some(c => c && !c.layer.hidden)) || w.camera.z !== 2 || !s.visible.includes(i) ||
           !s.labelRects.some(l => l.kind === 2)) throw Error('Detail did not return after motion');
       __atlas.openSearch();
       if (!document.getElementById('search')) throw Error('Search failed to open');
