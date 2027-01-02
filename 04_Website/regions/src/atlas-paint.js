@@ -58,7 +58,7 @@
     t = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(TILE, TILE) : Object.assign(document.createElement('canvas'), { width: TILE, height: TILE });
     const c = t.getContext('2d'); c.lineCap = c.lineJoin = 'round'; c.scale(TILE / 256, TILE / 256);
     // A fine grain under every motif, so that even a sliver of land narrower than the gaps between motifs is drawn.
-    c.fillStyle = ink; spots(9, 107, (x, y) => wrap(c, x, y, () => dot(c, 0, 0, 2.6)));
+    c.fillStyle = ink; c.beginPath(); spots(9, 107, (x, y) => { c.moveTo(x + 2.6, y); c.arc(x, y, 2.6, 0, TAU); }); c.fill();
     PRESETS[name](c, ink, lite); tiles.set(key, t); return t;
   }
   // A repeating fill for the context's world-unit transform. The preset named 'none' or unknown gives null.
