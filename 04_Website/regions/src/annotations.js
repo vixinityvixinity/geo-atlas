@@ -694,7 +694,7 @@
       if (!lifted && e.type !== 'pointercancel') sample(e);
       // A finger the system takes back was not a note; Pencil ink already on the glass is kept.
       // A tap on a concept opens it and leaves no dot behind; the eraser still takes ink that was under it.
-      if (e.type === 'pointerup' && current.tap && !current.removed.size && !ideas?.erased && world.pick(current.tap)) return finish(true);
+      if (e.type === 'pointerup' && current.tap && !current.removed.size && !ideas?.erased && (ideas?.tap(current.tap) || world.pick(current.tap))) return finish(true);
       if (lifted || e.type !== 'pointermove') finish(e.type === 'pointercancel' && current.type !== 'pen');
     }
     // Safari's Scribble, callouts and scrolling would otherwise claim the Pencil.

@@ -215,7 +215,7 @@
   // annotations.js owns the tool bar, Done, Undo and the eraser; this draws the ideas and takes the gestures of its tool.
   // There are two views. On the atlas, ideas sit on the atlas map. On "paper" (a blank map of the reader's own, or
   // the self-test) the atlas is covered and this layer has its own camera and its own Undo.
-  function create({ world, canvas, model, indexOf, element }) {
+  function create({ world, canvas, model, indexOf, element, openConcept }) {
     const stage = canvas.parentElement;
     let store = emptyStore(), unreadable = false;
     try { const saved = localStorage.getItem(KEY); if (saved) store = clean(JSON.parse(saved)); }
@@ -383,7 +383,7 @@
           d.text.setAttribute('x', (a.x + b.x) / 2); d.text.setAttribute('y', (a.y + b.y) / 2 - 6);
         }
       }
-      placeField();
+      placeField(); placeCard();
     }
     // A concept found with search (or opened) while this tool is on is ready to link.
     let seen = -1;
@@ -483,6 +483,63 @@
       if (p.x < 30 || p.x > r.width - 30 || p.y < 60 || p.y > r.height - 130) { const q = posOf(ref); world.flyTo({ x: q.x, y: q.y, z: Math.max(world.camera.z, 1) }); }
     }
     function link(from, to) { change(m => addLink(m, from, to, '')); }
+
+    // ---- reading one of your ideas: what it is linked to, without picking up a tool
+    let card = null;
+    function closeCard() { card?.box.remove(); card = null; }
+    function read(ref) {
+      closeCard();
+      if (!map().nodes[ref]) return;
+      const box = element('div', '', stage.parentElement, 'mm-card'), head = element('div', '', box, 'mm-card-head');
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Your idea');
+      element('b', nameOf(ref), head);
+      const shut = element('button', '×', head); shut.type = 'button'; shut.setAttribute('aria-label', 'Close'); shut.onclick = closeCard;
+      element('small', 'Your idea', box);
+      for (const l of Object.values(map().links)) {
+        const out = l.from === ref, other = out ? l.to : l.to === ref ? l.from : null;
+        if (!other || !exists(other)) continue;
+        const b = element('button', `${out ? '→' : '←'} ${nameOf(other)}${l.rel ? ' · ' + l.rel : ''}`, box, 'mm-card-link'); b.type = 'button';
+        b.onclick = () => { if (other.startsWith('m:')) show(other); else { closeCard(); openConcept(model().nodes[atlasIndex(other)].id); } };
+      }
+      card = { ref, box }; placeCard();
+    }
+    function placeCard() {
+      if (!card) return;
+      const q = posOf(card.ref); if (!q) return closeCard();
+      const p = toScreen(q), r = size(), base = stage.parentElement.getBoundingClientRect(), w = card.box.offsetWidth, h = card.box.offsetHeight;
+      card.box.style.left = Math.max(8, Math.min(r.width - w - 8, p.x - w / 2)) + r.left - base.left + 'px';
+      card.box.style.top = Math.max(8, p.y + 34 + h > r.height - 180 ? p.y - h - 18 : p.y + 34) + r.top - base.top + 'px';
+    }
+    // Brings an idea into view and opens it.
+    function show(ref) {
+      if (!visible) { visible = true; render(); }
+      const q = posOf(ref); if (!q) return;
+      world.flyTo({ x: q.x, y: q.y, z: Math.max(world.camera.z, 1) });
+      read(ref);
+    }
+    // Your ideas whose name matches what was typed into search.
+    const find = q => { const want = fold(q); return want ? Object.values(map().nodes).filter(n => fold(n.name).includes(want)).map(n => ({ ref: n.id, name: n.name })) : []; };
+    // Your idea under a screen point, if any: it takes the tap ahead of the atlas dot beneath it.
+    function ownAt(e) {
+      if (!visible || world.state.outline) return null;
+      const r = size(), over = hit({ x: e.clientX - r.left, y: e.clientY - r.top }, e.pointerType === 'touch', true);
+      return over?.startsWith('m:') ? over : null;
+    }
+    // Without the Idea tool: a tap on your idea reads it. Every other gesture is the map's.
+    let press = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target !== canvas) return;
+      press = null; closeCard();
+      const ref = tool !== 'idea' && e.isPrimary && e.button === 0 && ownAt(e);
+      if (!ref) return;
+      press = { ref, id: e.pointerId, x: e.clientX, y: e.clientY };
+      world.hush();
+    });
+    stage.addEventListener('pointerup', e => {
+      const d = press; press = null;
+      if (d && e.pointerId === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) <= slop(e)) read(d.ref);
+    });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && card) { e.stopPropagation(); closeCard(); } }, true);
 
     // ---- gestures: tap to write, drag from one thing to another to link; every other drag moves the map
     const at = e => { const r = size(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -642,6 +699,7 @@
     function view() {
       const paper = tool === 'idea' ? testing || store.current !== 'atlas' : tool === 'eraser' && own && store.current !== 'atlas';
       const changed = paper !== own;
+      if (changed) closeCard();
       own = paper;
       stage.parentElement.classList.toggle('mymap-own', own);
       if (changed) { picked = null; contacts.clear(); pinch = null; }
@@ -656,12 +714,15 @@
       setTool(next) {
         next = next === 'idea' || next === 'eraser' ? next : null;
         if (tool === next) return;
-        close(); drop(); picked = null; seen = world.selected;
+        close(); drop(); closeCard(); picked = null; seen = world.selected;
         if (next !== 'idea') testing = false;
         tool = next; view();
       },
-      setVisible(on) { if (visible === on) return; if (!on) { close(); drop(); } visible = on; render(); },
+      setVisible(on) { if (visible === on) return; if (!on) { close(); drop(); closeCard(); } visible = on; render(); },
       commit: close,
+      find, show,
+      // For the pen and eraser: a tap on your idea reads it instead of opening the concept beneath.
+      tap(e) { const ref = ownAt(e); if (ref) read(ref); return Boolean(ref); },
       restore,
       step,
       history,
@@ -710,7 +771,7 @@
         if (own) { fit(); draw(); }
       },
       // After adding: bring the new things into view.
-      show(ids) { if (!ids.length) return; if (own) { fit(); draw(); } else reveal(ids[0]); },
+      bringIntoView(ids) { if (!ids.length) return; if (own) { fit(); draw(); } else reveal(ids[0]); },
     }));
   }
 

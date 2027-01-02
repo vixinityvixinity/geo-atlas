@@ -183,7 +183,7 @@
       ideas.change(m => {
         for (const [id, p] of arrange(Object.keys(m.nodes), Object.values(m.links))) Object.assign(m.nodes[id], p);
       });
-      ideas.show(Object.keys(ideas.map().nodes));
+      ideas.bringIntoView(Object.keys(ideas.map().nodes));
     }
 
     // ---- opening a file: a saved map, or the backup that "Export all annotations" makes
@@ -270,7 +270,7 @@
         return made;
       });
       say(made.nodes.length || made.links.length ? `Added ${made.nodes.length} ${made.nodes.length === 1 ? 'idea' : 'ideas'} and ${made.links.length} ${made.links.length === 1 ? 'link' : 'links'}.` : 'That is already on the map.');
-      ideas.show(made.nodes);
+      ideas.bringIntoView(made.nodes);
     }
     ideas.paste = paste;
 

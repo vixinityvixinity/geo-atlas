@@ -160,6 +160,29 @@ async function computer(browser) {
   assert(await page.isVisible('.mymap-layer .mm-node'));
   await page.reload(); await page.waitForSelector('.mymap-layer .mm-node', { state: 'attached' });
   assert.equal((await parts(page)).nodes.length, total);
+
+  // Without any tool: a tap on your idea reads it, not the atlas dot underneath, and search finds it.
+  await idle(page);
+  const mine = await screenOf(page, 'Sandbags'), view = await cam(page);
+  await page.mouse.click(mine.x, mine.y);
+  await page.waitForSelector('.mm-card');
+  assert.match(await page.textContent('.mm-card'), /Sandbags.*Your idea.*My village · protect/s);
+  await page.waitForTimeout(400); await idle(page);
+  assert.equal(await page.evaluate(() => __atlas.world.selected), -1, 'no concept opens');
+  assert.deepEqual(await cam(page), view);
+  await page.click('.mm-card button:has-text("My village")');
+  assert.match(await page.textContent('.mm-card-head'), /My village/);
+  await page.click('.mm-card button[aria-label="Close"]');
+  await idle(page);
+  await page.click('#searchTrigger');
+  await page.fill('#search', 'sandba');
+  const found = page.locator('.concept-list button').first();
+  assert.match(await found.textContent(), /Sandbags.*Your idea/s, 'search lists your idea first');
+  await page.press('#search', 'Enter');
+  await page.waitForSelector('.mm-card');
+  assert.match(await page.textContent('.mm-card-head'), /Sandbags/);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.mm-card', { state: 'detached' });
   assert.deepEqual(errors, []);
   await context.close();
 }
@@ -292,6 +315,8 @@ async function touchScreen(browser, viewport) {
     await touch('touchStart', [[a.x, a.y]]);
     await page.waitForTimeout(hold);
     for (let k = 1; k <= 8; k++) await touch('touchMove', [[a.x + (b.x - a.x) * k / 8, a.y + (b.y - a.y) * k / 8]]);
+    // Rest before lifting, or Chromium reads a flick and eats the next tap to stop it.
+    if (a !== b) { await page.waitForTimeout(150); await touch('touchMove', [[b.x, b.y]]); }
     await touch('touchEnd', []);
   };
   const tap = p => drag(p, p);
@@ -321,6 +346,20 @@ async function touchScreen(browser, viewport) {
   const moved = await screenOf(page, 'Dam');
   assert(Math.hypot(moved.x - spot.x, moved.y - spot.y) < 4, 'held then dragged, it moves');
   assert.equal((await parts(page)).links.length, 1);
+
+  // With the pen, and with no tool, a tap on your idea reads it.
+  const press = async el => { const b = await el.boundingBox(); await tap({ x: b.x + b.width / 2, y: b.y + b.height / 2 }); };
+  await press(tool(page, 'Pen'));
+  assert.equal(await tool(page, 'Pen').getAttribute('aria-pressed'), 'true');
+  await tap(await screenOf(page, 'Dam'));
+  await page.waitForSelector('.mm-card');
+  await press(page.locator('.mm-card button[aria-label="Close"]'));
+  await press(page.locator('.map-tools .note-tool')); await idle(page);
+  await tap(await screenOf(page, 'Dam'));
+  await page.waitForSelector('.mm-card');
+  assert.equal(await page.evaluate(() => __atlas.world.selected), -1);
+  await press(page.locator('.mm-card button[aria-label="Close"]'));
+  await press(page.locator('.map-tools .note-tool')); await press(ideaTool(page)); await idle(page);
 
   // A finger drag from an atlas concept pans; after a tap on it, the drag links.
   const dot = await page.evaluate(([w0, h0]) => {
