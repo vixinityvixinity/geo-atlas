@@ -398,7 +398,10 @@
       const selected = palette.get(state.color);
       if (selected) swatches.scrollLeft = selected.offsetLeft - (swatches.clientWidth - selected.offsetWidth) / 2;
     }
-    if (hooks.ideas) element('span', 'Tap to write · drag to link', colorsBar, 'ink-idea-hint');
+    if (hooks.ideas) {
+      state.ideaRow = element('div', '', colorsBar, 'ink-idea-row');
+      element('span', 'Tap to write · drag to link', state.ideaRow, 'ink-idea-hint');
+    }
     const addColor = button('+', () => pickColor(false), colorsBar, 'ink-add');
     addColor.setAttribute('aria-label', 'Add color');
     const back = button('', () => hooks.undo(), actions);
@@ -483,10 +486,10 @@
         parts.restore.disabled = parts.clear.disabled = !loaded || failed;
       }
       if (ideas) {
-        const on = active && kit.tool === 'idea';
-        document.body.classList.toggle('idea-tool', on);
-        ideas.setActive(on);
+        ideas.setTool(active ? kit.tool : null);
         ideas.setVisible(inkVisible);
+        document.body.classList.toggle('idea-tool', active && kit.tool === 'idea');
+        if (ideas.own) { const h = ideas.history(); kit.paint(h.past, h.future); }
       }
       paint(true);
     }
@@ -519,6 +522,7 @@
     }
     function historyStep(from, to, reverse) {
       ideas?.commit();
+      if (ideas?.own) { ideas.step(reverse); update(); return; }
       const change = from.pop();
       if (!change) return;
       if (change.idea) ideas.restore(reverse ? change.idea.before : change.idea.after);
@@ -785,7 +789,10 @@
       icon(more, 'Ink options', 'More', 'Ink options');
       kit.dock.append(options);
       parts = { options, finger, backup, restore, clear, status, more };
-      if (ideas) Object.assign(ideas, { say, finger: () => finger.checked, onChange: (before, after) => { commit([], [], { before, after }); update(); } });
+      if (ideas) {
+        Object.assign(ideas, { say, finger: () => finger.checked, onChange: (before, after) => { if (before !== null) commit([], [], { before, after }); update(); } });
+        window.AtlasMyMapTools.attach(ideas, { element, button, workspace, row: kit.ideaRow, pop: kit.pop, openPop: kit.openPop, closePop: kit.closePop, say, refresh: update });
+      }
     }
     async function clearSome(pick, withIdeas) {
       kit.closePop();
@@ -799,6 +806,14 @@
     }
     function clearMenu() {
       kit.openPop('Clear ink');
+      if (ideas?.own) {
+        element('strong', 'Clear this map', kit.pop);
+        element('p', 'You can undo this until you reload the page.', kit.pop);
+        const wipe = button('Every idea and link on it', () => { kit.closePop(); ideas.commit(); ideas.clearOwn(); }, kit.pop, 'ink-danger');
+        wipe.disabled = !ideas.count || ideas.testing;
+        button('Cancel', kit.closePop, kit.pop);
+        return;
+      }
       element('strong', 'Clear ink', kit.pop);
       element('p', 'You can undo this until you reload the page.', kit.pop);
       const shown = new Set(layers().filter(layer => layer.getClientRects().length).map(layer => targets.get(layer).target.id));
@@ -854,7 +869,7 @@
       mark(false);
       setWriting(false);
       document.body.classList.remove('idea-tool');
-      ideas?.setActive(false);
+      ideas?.setTool(null);
       paint(true);
     }
     world.on('frame', () => paint());

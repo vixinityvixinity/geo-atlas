@@ -10,6 +10,14 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
 
 function logic() {
   const L = require('./src/my-map.js');
+  const T = require('./src/my-map-tools.js');
+  const read = text => { const p = T.outline(text, () => null); return [p.ideas.size, p.rows.filter(r => r.from !== undefined).length]; };
+  assert.deepEqual(read('a\nb\nc'), [3, 0]);
+  assert.deepEqual(read('A causes B\nB causes C'), [3, 2]);
+  assert.deepEqual(read('Rocks:\n- igneous\n- sedimentary'), [3, 2]);
+  assert.deepEqual(read('Cats\n\tlegs\nDogs\n\tlegs'), [4, 2], 'the same word under two headings stays two ideas');
+  const spots = T.arrange(['a', 'b', 'c', 'd'], [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'c', to: 'a' }]);
+  assert.equal(new Set([...spots.values()].map(p => p.x + ',' + p.y)).size, 4, 'a loop and a loose idea all get their own place');
   assert.deepEqual(L.parseLine('Monsoon causes flooding.'), [{ from: 'Monsoon', rel: 'causes', to: 'flooding' }]);
   assert.deepEqual(L.parseLine('- Erosion is caused by rain'), [{ from: 'rain', rel: 'causes', to: 'Erosion' }]);
   assert.deepEqual(L.parseLine('Coffee -> energy -> study'), [{ from: 'Coffee', rel: '', to: 'energy' }, { from: 'energy', rel: '', to: 'study' }]);
@@ -134,11 +142,14 @@ async function computer(browser) {
   assert(await page.isVisible('.ink-map'), 'the pen drew');
   await tool(page, 'Undo').click();
 
-  // Pasted lines become ideas and links.
+  // Pasted lines are shown first, then become ideas and links.
   await ideaTool(page).click();
   const five = await emptyPoint(page, [1000, 250]);
   await page.mouse.click(five.x, five.y);
   await page.locator(FIELD).evaluate(el => { const d = new DataTransfer(); d.setData('text/plain', 'Rain causes mud\nmud -> slow roads'); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, cancelable: true })); });
+  assert.equal((await parts(page)).nodes.length, 2 + 1, 'nothing is added before the reader says so');
+  assert.equal(await page.locator('.mm-sheet li').count(), 2);
+  await page.click('.mm-sheet .mm-add');
   now = await parts(page);
   assert.deepEqual(await atlas(), points, 'atlas points never move');
   const total = now.nodes.length;
@@ -149,6 +160,124 @@ async function computer(browser) {
   assert(await page.isVisible('.mymap-layer .mm-node'));
   await page.reload(); await page.waitForSelector('.mymap-layer .mm-node', { state: 'attached' });
   assert.equal((await parts(page)).nodes.length, total);
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
+// Blank maps, outlines, files, pictures, tidying and the self-test.
+async function basics(browser, viewport, touch) {
+  const context = await browser.newContext({ viewport, reducedMotion: 'reduce', acceptDownloads: true, ...(touch && { hasTouch: true, isMobile: true }) });
+  const page = await context.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  // A headless tablet has no share sheet; take the download path.
+  await page.addInitScript(() => { navigator.canShare = () => false; });
+  await backend.navigate(page, url);
+  await page.waitForFunction(() => window.__atlas?.model);
+  await idle(page);
+  const press = l => touch ? l.tap() : l.click();
+  const pop = name => page.locator('.ink-pop button', { hasText: name });
+  const menu = async name => { await press(page.locator('.mm-maps')); await press(pop(name)); };
+  const store = () => page.evaluate(() => JSON.parse(localStorage.getItem('tgeo.my-maps')));
+  const current = async () => { const s = await store(); return s.maps[s.current]; };
+  const count = async () => { const m = await current(); return [Object.keys(m.nodes).length, Object.keys(m.links).length]; };
+  const names = () => page.locator('.mm-node').allTextContents();
+  await press(page.locator('.map-tools .note-tool'));
+  await page.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
+  await press(ideaTool(page));
+  assert.match(await page.locator('.mm-maps').textContent(), /On the atlas/);
+
+  // A blank map hides the atlas, and nothing on it is matched to atlas concepts.
+  const camera = await cam(page);
+  await menu('New blank map');
+  assert.equal(await page.locator('#map').isVisible(), false);
+  assert.match(await page.locator('.mm-maps').textContent(), /Blank map 1/);
+
+  // An outline: indented lines belong to the line above, link words still work, and it is previewed first.
+  await menu('Paste a list');
+  await page.fill('.mm-sheet textarea', '# Bread\n- Ingredients:\n  - flour\n  - yeast\n- Method\n  - kneading causes gluten\n## Cake\n- Ingredients\n  - flour');
+  assert.match(await page.locator('.mm-add').textContent(), /^Add 10 ideas, 9 links$/);
+  await press(page.locator('.mm-add'));
+  assert.deepEqual(await count(), [10, 9]);
+  const boxes = await page.locator('.mm-node circle').evaluateAll(list => list.map(c => { const r = c.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }));
+  for (const [x, y] of boxes) assert(x > 0 && x < viewport.width && y > 0 && y < viewport.height, 'everything added is in view');
+  for (let i = 0; i < boxes.length; i++) for (let j = 0; j < i; j++) assert(Math.hypot(boxes[i][0] - boxes[j][0], boxes[i][1] - boxes[j][1]) > 12, 'no two ideas on one spot');
+
+  // Tap empty paper to write, and drag to link, with the same gestures as on the atlas.
+  const r = await page.locator('.mymap-layer').boundingBox();
+  const blankPoint = () => page.evaluate(() => {
+    const svg = document.querySelector('.mymap-layer'), marks = [...document.querySelectorAll('.mm-node circle, .mm-node text, .mm-link line, .mm-link text')].map(e => e.getBoundingClientRect()), box = svg.getBoundingClientRect();
+    for (let y = box.y + 90; y < box.bottom - 160; y += 20) for (let x = box.x + 60; x < box.right - 70; x += 20)
+      if (document.elementFromPoint(x, y) === svg && marks.every(q => x < q.x - 45 || x > q.right + 45 || y < q.y - 45 || y > q.bottom + 45)) return { x, y };
+  });
+  const spot = await blankPoint();
+  await (touch ? page.touchscreen.tap(spot.x, spot.y) : page.mouse.click(spot.x, spot.y));
+  await write(page, 'Oven');
+  assert.deepEqual(await count(), [11, 9]);
+
+  // Undo on a blank map is the blank map's own, and the eraser works there.
+  await press(tool(page, 'Undo')); assert.deepEqual(await count(), [10, 9]);
+  await press(tool(page, 'Redo')); assert.deepEqual(await count(), [11, 9]);
+  await press(tool(page, 'Stroke eraser'));
+  const oven = await screenOf(page, 'Oven');
+  await (touch ? page.touchscreen.tap(oven.x, oven.y) : page.mouse.click(oven.x, oven.y));
+  assert.deepEqual(await count(), [10, 9]);
+  await press(tool(page, 'Undo')); assert.deepEqual(await count(), [11, 9]);
+  await press(ideaTool(page));
+
+  // Tidy up rearranges without adding or losing anything, and Undo puts it back.
+  const before = await current();
+  await menu('Tidy up');
+  assert.deepEqual(await count(), [11, 9]);
+  assert.notDeepEqual(await current(), before);
+  await press(tool(page, 'Undo'));
+  assert.deepEqual(await current(), before);
+
+  // The self-test hides every name; a tap reveals one and changes nothing.
+  await menu('Hide names');
+  assert.equal(await page.locator('.mm-node.secret').count(), 11);
+  assert(!(await names()).some(n => n !== '?'), 'no name can be read');
+  const hidden = await page.evaluate(() => { const g = document.querySelector('.mm-node.secret'), c = g.querySelector('circle').getBoundingClientRect(); return { x: c.x + c.width / 2, y: c.y + c.height / 2 }; });
+  await (touch ? page.touchscreen.tap(hidden.x, hidden.y) : page.mouse.click(hidden.x, hidden.y));
+  assert.equal(await page.locator('.mm-node.secret').count(), 10);
+  assert.equal(await page.locator(FIELD).count(), 0);
+  await press(page.locator('.mm-all')); assert.equal(await page.locator('.mm-node.secret').count(), 0);
+  await press(page.locator('.mm-all')); assert.equal(await page.locator('.mm-node.secret').count(), 11);
+  await press(page.locator('.mm-test .mm-add'));
+  assert.equal(await page.locator('.mm-node.secret').count(), 0);
+  assert.deepEqual(await current(), before);
+
+  // A picture, and a file that opens again after the map is deleted.
+  const save = async name => { const [d] = await Promise.all([page.waitForEvent('download'), menu(name)]); return d; };
+  const png = await save('Save as a picture');
+  assert.equal(png.suggestedFilename(), 'Blank map 1.png');
+  const bytes = require('node:fs').readFileSync(await png.path());
+  assert(bytes.length > 5000 && bytes.subarray(1, 4).toString() === 'PNG');
+  if (process.env.MYMAP_PICTURE) require('node:fs').copyFileSync(await png.path(), process.env.MYMAP_PICTURE);
+  const file = await save('Save to a file');
+  assert.equal(file.suggestedFilename(), 'Blank map 1.json');
+  const saved = require('node:fs').readFileSync(await file.path());
+  await menu('Rename');
+  await page.fill('.ink-pop input', 'Baking'); await page.press('.ink-pop input', 'Enter');
+  assert.match(await page.locator('.mm-maps').textContent(), /Baking/);
+  await menu('Delete this map'); await press(pop('Tap again'));
+  assert.equal(Object.keys((await store()).maps).length, 1);
+  assert(await page.locator('#map').isVisible());
+  await page.setInputFiles('.mm-file', { name: 'x.json', mimeType: 'application/json', buffer: saved });
+  await page.waitForSelector('.mm-node');
+  assert.deepEqual(await count(), [11, 9]);
+  await page.setInputFiles('.mm-file', { name: 'y.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') });
+  assert.match(await page.locator('.ink-status').textContent(), /not a saved map/);
+
+  // The pen returns to the atlas, where it was, and ideas there are untouched; Done leaves the blank map.
+  await press(tool(page, 'Pen'));
+  assert(await page.locator('#map').isVisible());
+  assert.deepEqual(await cam(page), camera);
+  assert.equal(await page.locator('.mm-node').count(), 0);
+  await press(ideaTool(page));
+  assert.equal(await page.locator('#map').isVisible(), false);
+  await press(page.locator('.map-tools .note-tool:not(.in-sheet)'));
+  assert(await page.locator('#map').isVisible());
+  assert.equal(await page.locator('.mm-sheet, .mm-test').count(), 0);
   assert.deepEqual(errors, []);
   await context.close();
 }
@@ -219,6 +348,6 @@ async function touchScreen(browser, viewport) {
 (async () => {
   logic();
   const browser = await chromium.launch(backend.launch);
-  try { await computer(browser); await touchScreen(browser, { width: 820, height: 1180 }); await touchScreen(browser, { width: 390, height: 844 }); } finally { await browser.close(); }
+  try { await computer(browser); await basics(browser, { width: 1280, height: 820 }); await basics(browser, { width: 820, height: 1180 }, true); await basics(browser, { width: 390, height: 844 }, true); await touchScreen(browser, { width: 820, height: 1180 }); await touchScreen(browser, { width: 390, height: 844 }); } finally { await browser.close(); }
   console.log('Idea tool: ok');
 })().catch(error => { console.error(error); process.exit(1); });

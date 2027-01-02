@@ -196,22 +196,40 @@
     return made;
   }
 
-  const logic = { parseLine, nameIndex, plan, apply, clean, mergeStore, addLink, removeNode, freeSpot, emptyStore, emptyMap };
+  // Long names wrap, so that a map stays readable. Each line keeps its trailing space, so the text reads as written.
+  function wrap(text, max = 22) {
+    const lines = [''];
+    for (const word of text.match(/\S+\s*/g) || []) {
+      if (lines.at(-1) && (lines.at(-1) + word).trimEnd().length > max) lines.push('');
+      lines[lines.length - 1] += word;
+    }
+    return lines;
+  }
+
+  const logic = { parseLine, nameIndex, plan, apply, clean, mergeStore, addLink, removeNode, freeSpot, emptyStore, emptyMap, uid, bare, tidy, wrap, str };
   if (typeof module === 'object' && module.exports) { module.exports = logic; return; }
 
   // ---------------------------------------------------------------- on the page
   const NS = 'http://www.w3.org/2000/svg';
   const HOLD = 350; // press on one of your ideas this long, then drag, to move it
   // annotations.js owns the tool bar, Done, Undo and the eraser; this draws the ideas and takes the gestures of its tool.
+  // There are two views. On the atlas, ideas sit on the atlas map. On "paper" (a blank map of the reader's own, or
+  // the self-test) the atlas is covered and this layer has its own camera and its own Undo.
   function create({ world, canvas, model, indexOf, element }) {
     const stage = canvas.parentElement;
     let store = emptyStore(), unreadable = false;
     try { const saved = localStorage.getItem(KEY); if (saved) store = clean(JSON.parse(saved)); }
     catch { unreadable = true; }
-    const map = () => store.maps.atlas;
-    let active = false, visible = true, picked = null, drag = null, field = null, erasing = null;
+    let tool = null, own = false, testing = false, visible = true, picked = null, drag = null, field = null, erasing = null, pinch = null;
+    let cam = { x: 0, y: 0, z: 1 };
+    const key = () => own && Object.hasOwn(store.maps, store.current) ? store.current : 'atlas';
+    const map = () => store.maps[key()];
+    const blank = () => key() !== 'atlas';
+    const adding = () => tool === 'idea' && !testing;
+    const revealed = new Set(), contacts = new Map(), histories = new Map(); // one history per blank map
     const api = {
       onChange: () => {}, say: () => {}, finger: () => false, // set by the tool bar
+      onView: () => {}, // set by my-map-tools.js
     };
     function save() {
       if (unreadable) return api.say('Your saved ideas could not be read. They were left untouched.'); // never write over them
@@ -219,13 +237,36 @@
       catch { api.say('This browser is not saving. Export a backup from More.'); }
     }
     // Every change goes through here, so the tool bar's Undo covers ideas and ink alike.
+    const snapshot = (k = key()) => JSON.stringify([k, store.maps[k] || null]);
+    // The atlas map shares the pen's history. A blank map keeps its own, so Undo there never touches hidden ink.
+    function record(before, after = snapshot()) {
+      if (before === after) return;
+      save();
+      const k = JSON.parse(before)[0];
+      if (k === 'atlas') return api.onChange(before, after);
+      const h = history(k);
+      h.past.push(before); if (h.past.length > 100) h.past.shift();
+      h.future.length = 0;
+      api.onChange(null, null);
+    }
+    function history(k = key()) { if (!histories.has(k)) histories.set(k, { past: [], future: [] }); return histories.get(k); }
+    function step(reverse) {
+      close();
+      const h = history(), from = reverse ? h.past : h.future, to = reverse ? h.future : h.past, json = from.pop();
+      if (!json) return;
+      to.push(snapshot()); restore(json);
+    }
     function change(work) {
-      const before = JSON.stringify(map()), result = work(map()), after = JSON.stringify(map());
-      if (before !== after) { save(); api.onChange(before, after); }
+      const before = snapshot(), result = work(map());
+      record(before);
       render();
       return result;
     }
-    function restore(json) { store.maps.atlas = JSON.parse(json); save(); render(); }
+    function restore(json) {
+      const [k, m] = JSON.parse(json);
+      if (m) store.maps[k] = m; else delete store.maps[k];
+      save(); render();
+    }
 
     // ---- the atlas, as far as this layer needs it
     let atlasNames = null, namedModel = null;
@@ -239,7 +280,7 @@
       for (const i of byWeight) for (const a of nodes[i].concept?.aliases || []) names.push(['a:' + nodes[i].id, a]);
       return atlasNames = names;
     }
-    const names = () => [...Object.values(map().nodes).map(n => [n.id, n.name]), ...atlasIndexOfNames()];
+    const names = () => [...Object.values(map().nodes).map(n => [n.id, n.name]), ...(blank() ? [] : atlasIndexOfNames())];
     const exists = ref => ref.startsWith('m:') ? Boolean(map().nodes[ref]) : atlasIndex(ref) !== undefined;
     const nameOf = ref => ref.startsWith('m:') ? map().nodes[ref]?.name || ''
       : atlasIndex(ref) === undefined ? '(no longer in the atlas)' : atlasLabel(atlasIndex(ref));
@@ -262,12 +303,27 @@
       const q = world.worldPosition(best);
       return { id: nodes[best].id, dx: p.x - q.x, dy: p.y - q.y };
     }
-    function place(n, p) { n.x = p.x; n.y = p.y; const a = anchor(p); if (a) n.at = a; else delete n.at; }
+    function place(n, p) { n.x = p.x; n.y = p.y; const a = blank() ? null : anchor(p); if (a) n.at = a; else delete n.at; }
 
     const size = () => stage.getBoundingClientRect();
-    const toScreen = p => { const o = world.origin(); return { x: o.x + p.x * o.z, y: o.y + p.y * o.z }; };
-    const toMap = p => { const o = world.origin(); return { x: (p.x - o.x) / o.z, y: (p.y - o.y) / o.z }; };
-    const far = () => world.origin().z < .6; // dots too close to aim at: a tap writes, a drag pans
+    const origin = () => own ? { x: size().width / 2 - cam.x * cam.z, y: size().height / 2 - cam.y * cam.z, z: cam.z } : world.origin();
+    const toScreen = p => { const o = origin(); return { x: o.x + p.x * o.z, y: o.y + p.y * o.z }; };
+    const toMap = p => { const o = origin(); return { x: (p.x - o.x) / o.z, y: (p.y - o.y) / o.z }; };
+    const far = () => !own && world.origin().z < .6; // dots too close to aim at: a tap writes, a drag pans
+    const refs = m => { const out = new Set(Object.keys(m.nodes)); for (const l of Object.values(m.links)) { out.add(l.from); out.add(l.to); } return [...out].filter(r => posOf(r, m)); };
+    function fit() {
+      const ps = refs(map()).map(r => posOf(r)), r = size();
+      if (!ps.length) { cam = { x: 0, y: 0, z: 1 }; return; }
+      const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+      const w = Math.max(...xs) - Math.min(...xs) + 220, h = Math.max(...ys) - Math.min(...ys) + 300;
+      cam = { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2, z: Math.max(.1, Math.min(1.2, r.width / w, r.height / h)) };
+    }
+    function zoom(factor, p) {
+      const before = toMap(p);
+      cam.z = Math.max(.1, Math.min(3, cam.z * factor));
+      const after = toMap(p); cam.x += before.x - after.x; cam.y += before.y - after.y;
+      draw();
+    }
 
     // ---- drawing
     const svg = document.createElementNS(NS, 'svg');
@@ -283,7 +339,7 @@
     function render() {
       if (picked && !exists(picked)) picked = null;
       svg.replaceChildren(); drawnLinks = []; drawnNodes = new Map();
-      svg.style.display = visible ? '' : 'none';
+      svg.style.display = visible || own ? '' : 'none';
       const m = map(), ends = new Set(Object.keys(m.nodes));
       for (const l of Object.values(m.links)) {
         if (!posOf(l.from) || !posOf(l.to)) continue;
@@ -291,12 +347,23 @@
         const g = make('g', { class: 'mm-link', 'data-id': l.id }, svg);
         drawnLinks.push({ l, line: make('line', {}, g), head: SYMMETRIC.has(l.rel) ? null : make('path', {}, g), text: make('text', { 'text-anchor': 'middle' }, g, l.rel) });
       }
-      if (active && picked) ends.add(picked);
+      if (adding() && picked) ends.add(picked);
       for (const ref of ends) {
         if (!posOf(ref)) continue;
-        const own = ref.startsWith('m:'), g = make('g', { class: 'mm-node' + (own ? ' own' : ' atlas') + (active && picked === ref ? ' picked' : ''), 'data-id': ref }, svg);
-        make('circle', { r: own ? 8 : 11 }, g);
-        const text = make('text', { y: own ? 24 : 27, 'text-anchor': 'middle' }, g, nameOf(ref));
+        const mine = ref.startsWith('m:'), hidden = testing && !revealed.has(ref);
+        const g = make('g', { class: 'mm-node' + (mine ? ' own' : ' atlas') + (adding() && picked === ref ? ' picked' : '') + (hidden ? ' secret' : ''), 'data-id': ref }, svg);
+        make('circle', { r: mine ? 8 : 11 }, g);
+        const y = mine ? 24 : 27;
+        let text;
+        if (hidden) { // every hidden name is the same size, so its length gives nothing away
+          text = make('g', {}, g);
+          make('rect', { x: -42, y: y - 15, width: 84, height: 22, rx: 11 }, text);
+          make('text', { y, 'text-anchor': 'middle' }, text, '?');
+        } else {
+          const lines = wrap(nameOf(ref));
+          text = make('text', { y, 'text-anchor': 'middle' }, g, lines.length > 1 ? undefined : lines[0]);
+          if (lines.length > 1) lines.forEach((line, k) => make('tspan', { x: 0, dy: k ? 16 : 0 }, text, line));
+        }
         drawnNodes.set(ref, { g, text });
       }
       rubber = make('line', { class: 'mm-rubber' }, svg); rubber.style.display = 'none';
@@ -305,7 +372,7 @@
     }
     function draw() {
       if (svg.style.display !== 'none') {
-        svg.classList.toggle('far', world.origin().z < .45);
+        svg.classList.toggle('far', !own && world.origin().z < .45);
         for (const [ref, d] of drawnNodes) { const p = toScreen(posOf(ref)); d.g.setAttribute('transform', `translate(${p.x} ${p.y})`); }
         for (const d of drawnLinks) {
           const a = toScreen(posOf(d.l.from)), b = toScreen(posOf(d.l.to));
@@ -325,7 +392,7 @@
       const i = world.selected;
       if (i === seen) return;
       seen = i;
-      if (active && i >= 0) { picked = 'a:' + model().nodes[i].id; render(); }
+      if (!own && adding() && i >= 0) { picked = 'a:' + model().nodes[i].id; render(); }
     });
     new ResizeObserver(() => draw()).observe(stage);
     window.visualViewport?.addEventListener('resize', () => placeField());
@@ -354,7 +421,7 @@
       input.onpaste = e => {
         const text = e.clipboardData?.getData('text') || '';
         if (kind !== 'new' || !/\n./.test(text.trim())) return;
-        e.preventDefault(); close(false); addLines(text, mine.where);
+        e.preventDefault(); close(false); api.paste(text, mine.where);
       };
       input.onblur = () => { if (field === mine) close(); };
       placeField();
@@ -401,7 +468,7 @@
     function put(where, name, from, ref) {
       const index = nameIndex(names());
       const lines = !ref && parseLine(name, index.has);
-      if (!from && lines && lines[0].from) return addLines(name, where);
+      if (!from && lines && lines[0].from) return api.paste(name, where, true);
       const hit = index.find(name), to = ref || (hit?.exact ? hit.ref : null);
       if (to && !from) { picked = to; render(); api.say(nameOf(to) + ' is already on the map. Drag from it to link.'); reveal(to); return; }
       change(m => {
@@ -410,14 +477,8 @@
         if (from) addLink(m, from, end, '');
       });
     }
-    function addLines(text, where) {
-      const index = nameIndex(names()), p = plan(text, index.find, index.has), z = Math.max(world.origin().z, 1);
-      if (!p.ideas.size) return;
-      const made = change(m => apply(m, p, { posOf: r => posOf(r, m), home: where, gapX: 150 / z, gapY: 62 / z, taken: Object.keys(m.nodes).map(id => posOf(id, m)), anchor }));
-      api.say(`Added ${made.nodes.length} ${made.nodes.length === 1 ? 'idea' : 'ideas'} and ${made.links.length} ${made.links.length === 1 ? 'link' : 'links'}.`);
-      if (made.nodes.length) reveal(made.nodes[0]);
-    }
     function reveal(ref) {
+      if (own) return;
       const p = toScreen(posOf(ref)), r = size();
       if (p.x < 30 || p.x > r.width - 30 || p.y < 60 || p.y > r.height - 130) { const q = posOf(ref); world.flyTo({ x: q.x, y: q.y, z: Math.max(world.camera.z, 1) }); }
     }
@@ -431,7 +492,7 @@
     function hit(p, touch, ownOnly) {
       const reach = touch ? 24 : 14;
       let best = null, near = reach;
-      if (visible) {
+      if (visible || own) {
         for (const [ref, d] of drawnNodes) {
           const q = toScreen(posOf(ref)), dist = Math.hypot(q.x - p.x, q.y - p.y);
           if ((!ownOnly || ref.startsWith('m:')) && dist <= near) { near = dist; best = ref; }
@@ -444,56 +505,95 @@
           if (Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy) <= reach * .6 || inside(p, d.text)) return d.l.id;
         }
       }
-      if (ownOnly || far()) return null;
+      if (ownOnly || own) return null;
+      if (far()) return null;
       const i = world.hit(p.x, p.y, touch ? 14 : 10);
       return i >= 0 ? 'a:' + model().nodes[i].id : null;
     }
     const isNode = ref => Boolean(ref) && !ref.startsWith('l:');
     function hideGuides() { if (rubber) rubber.style.display = 'none'; if (ring) ring.style.display = 'none'; }
-    function drop() { if (drag) { clearTimeout(drag.hold); if (drag.lifted) restore(drag.before); } drag = null; hideGuides(); }
+    function drop() { if (drag) { clearTimeout(drag.hold); if (drag.lifted) restore(drag.before); if (drag.erase) eraseDone(true); } drag = null; hideGuides(); }
+    function eraseAt(x, y) {
+      if (erasing === null || !(visible || own)) return;
+      const r = size(), over = hit({ x: x - r.left, y: y - r.top }, false, true);
+      if (!over) return;
+      if (over.startsWith('l:')) delete map().links[over]; else removeNode(map(), over);
+      render();
+    }
+    function eraseDone(cancel) {
+      const before = erasing; erasing = null;
+      if (before === null || snapshot(JSON.parse(before)[0]) === before) return null;
+      if (cancel) { restore(before); return null; }
+      return { before, after: snapshot(JSON.parse(before)[0]) };
+    }
     const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
     function down(e) {
-      if (!active || !visible || e.button !== 0 || (e.target !== canvas && !svg.contains(e.target)) || !model() || palm(e)) return;
-      if (drag && drag.id !== e.pointerId && !e.isPrimary) { // a second finger: give the first back to the map and pinch
-        if (drag.taken) world.adopt(drag.last);
-        drop(); return;
+      if (!tool || (!own && (tool !== 'idea' || !visible)) || e.button !== 0 || (e.target !== canvas && !svg.contains(e.target)) || !model() || palm(e)) return;
+      if (own) {
+        if (e.isPrimary) { contacts.clear(); pinch = null; }
+        contacts.set(e.pointerId, at(e));
+        e.stopPropagation(); e.preventDefault(); e.target.setPointerCapture?.(e.pointerId);
+      }
+      if (drag && drag.id !== e.pointerId && !e.isPrimary) { // a second finger: pinch, on the atlas or on paper
+        if (!own && drag.taken) world.adopt(drag.last);
+        drop();
+        if (own && contacts.size === 2) { const [a, b] = [...contacts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+        return;
       }
       drop();
       const wrote = close(); // a tap elsewhere ends the line being written
-      const p = at(e), over = hit(p, e.pointerType === 'touch'), taken = Boolean(over);
+      const p = at(e), over = hit(p, e.pointerType === 'touch'), taken = own || Boolean(over);
+      if (own && tool === 'eraser') {
+        erasing = snapshot();
+        drag = { id: e.pointerId, start: p, last: e, taken, erase: true };
+        return eraseAt(e.clientX, e.clientY);
+      }
       // A drag links from one of the reader's ideas, and with a Pencil or mouse from a concept too. A finger pans
       // the crowded map unless that concept was tapped first, or "Draw with finger" is on.
-      const links = isNode(over) && (over.startsWith('m:') || over === picked || e.pointerType !== 'touch' || api.finger());
+      const links = adding() && isNode(over) && (own || over.startsWith('m:') || over === picked || e.pointerType !== 'touch' || api.finger());
       drag = { id: e.pointerId, start: p, last: e, over, links, taken, moved: false, wrote };
-      if (over?.startsWith('m:')) {
+      if (adding() && over?.startsWith('m:')) {
         const mine = drag;
-        drag.hold = setTimeout(() => { if (drag === mine && !mine.moved) { mine.lifted = true; mine.before = JSON.stringify(map()); drawnNodes.get(over)?.g.classList.add('lifted'); } }, HOLD);
+        drag.hold = setTimeout(() => { if (drag === mine && !mine.moved) { mine.lifted = true; mine.before = snapshot(); drawnNodes.get(over)?.g.classList.add('lifted'); } }, HOLD);
       }
-      if (taken) { world.grab(); e.stopPropagation(); e.preventDefault(); e.target.setPointerCapture?.(e.pointerId); }
+      if (taken && !own) { world.grab(); e.stopPropagation(); e.preventDefault(); e.target.setPointerCapture?.(e.pointerId); }
     }
     function move(e) {
+      if (own && contacts.has(e.pointerId)) {
+        contacts.set(e.pointerId, at(e)); e.stopPropagation();
+        if (pinch && contacts.size === 2) {
+          const [a, b] = [...contacts.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+          cam.x -= (x - pinch.x) / cam.z; cam.y -= (y - pinch.y) / cam.z; zoom(d / pinch.d, { x, y }); pinch = { d, x, y }; return;
+        }
+      }
       if (!drag || e.pointerId !== drag.id) return;
       const p = at(e);
+      if (drag.erase) return eraseAt(e.clientX, e.clientY);
+      const last = drag.point || drag.start;
       if (!drag.moved && Math.hypot(p.x - drag.start.x, p.y - drag.start.y) > slop(e)) { drag.moved = true; clearTimeout(drag.hold); }
       if (drag.taken) e.stopPropagation();
       drag.last = e;
       if (!drag.moved) return;
+      drag.point = p;
       if (drag.lifted) { place(map().nodes[drag.over], toMap(p)); draw(); return; }
       if (drag.links) {
         const a = toScreen(posOf(drag.over)), target = hit(p, e.pointerType === 'touch'), to = isNode(target) && target !== drag.over ? toScreen(posOf(target)) : null;
         const end = to || p;
         rubber.style.display = ''; rubber.setAttribute('x1', a.x); rubber.setAttribute('y1', a.y); rubber.setAttribute('x2', end.x); rubber.setAttribute('y2', end.y);
         ring.style.display = to ? '' : 'none'; if (to) { ring.setAttribute('cx', to.x); ring.setAttribute('cy', to.y); }
-      } else if (drag.taken) { world.adopt(e); drag = null; } // not a link drag after all: pan the map
+      } else if (own) { cam.x -= (p.x - last.x) / cam.z; cam.y -= (p.y - last.y) / cam.z; draw(); }
+      else if (drag.taken) { world.adopt(e); drag = null; } // not a link drag after all: pan the map
     }
     function up(e) {
+      if (own && contacts.delete(e.pointerId)) { e.stopPropagation(); if (contacts.size < 2) pinch = null; }
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag, p = at(e); drag = null;
       clearTimeout(d.hold); hideGuides();
       if (d.taken) e.stopPropagation();
+      if (d.erase) { const step = eraseDone(e.type === 'pointercancel'); if (step) record(step.before, step.after); render(); return; }
       if (e.type === 'pointercancel') { if (d.lifted) restore(d.before); return; }
       if (d.lifted) {
-        if (d.moved) { const after = JSON.stringify(map()); save(); api.onChange(d.before, after); }
+        if (d.moved) record(d.before);
         render(); return;
       }
       if (d.moved) {
@@ -501,6 +601,10 @@
         const over = hit(p, e.pointerType === 'touch');
         if (isNode(over) && over !== d.over) { picked = null; link(d.over, over); }
         else if (!over) { picked = null; render(); open('new', { where: toMap(p), from: d.over }); } // a line into space ends in a new idea
+        return;
+      }
+      if (testing) { // a tap shows a hidden name, and hides it again
+        if (d.over && !d.over.startsWith('l:')) { if (!revealed.delete(d.over)) revealed.add(d.over); render(); api.onView(); }
         return;
       }
       if (!d.over) { // empty map: put a picked concept down, and write here unless this tap only ended a line
@@ -513,47 +617,101 @@
     }
     stage.addEventListener('pointerdown', down, true);
     // What the map does with the same contact: it pans and pinches, but a tap with this tool never opens a concept.
-    stage.addEventListener('pointerdown', e => { if (active && visible && e.target === canvas) world.hush(); });
+    stage.addEventListener('pointerdown', e => { if (!own && adding() && visible && e.target === canvas) world.hush(); });
     stage.addEventListener('pointermove', move, true);
     stage.addEventListener('pointerup', up, true);
     stage.addEventListener('pointercancel', up, true);
     // A tap that opened the text line must not then hand the focus back to the map.
-    canvas.addEventListener('touchend', e => { if (active && field && e.cancelable) e.preventDefault(); }, { passive: false });
-    canvas.addEventListener('mousedown', e => { if (active) e.preventDefault(); });
+    for (const target of [canvas, svg]) {
+      target.addEventListener('touchend', e => { if (tool === 'idea' && field && e.cancelable) e.preventDefault(); }, { passive: false });
+      target.addEventListener('mousedown', e => { if (tool === 'idea') e.preventDefault(); });
+    }
+    svg.addEventListener('wheel', e => { if (!own) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), at(e)); }, { passive: false });
+    document.querySelector('.map-tools').addEventListener('click', e => {
+      const id = own && e.target.closest('button')?.id;
+      if (id !== 'zoomin' && id !== 'zoomout') return;
+      e.stopImmediatePropagation();
+      const r = size(); zoom(id === 'zoomin' ? 1.4 : 1 / 1.4, { x: r.width / 2, y: r.height / 2 });
+    }, true);
+    // On paper the atlas is out of sight, so its keyboard shortcuts are off.
+    window.addEventListener('keydown', e => {
+      if (own && !e.target.matches?.('input,textarea') && !e.ctrlKey && !e.metaKey && !['Tab', 'Enter', ' ', 'Escape'].includes(e.key)) e.stopPropagation();
+    }, true);
+
+    // Which view is on: paper for a blank map or a test while the Idea tool (or its eraser) is chosen.
+    function view() {
+      const paper = tool === 'idea' ? testing || store.current !== 'atlas' : tool === 'eraser' && own && store.current !== 'atlas';
+      const changed = paper !== own;
+      own = paper;
+      stage.parentElement.classList.toggle('mymap-own', own);
+      if (changed) { picked = null; contacts.clear(); pinch = null; }
+      render();
+      if (changed && own) { fit(); draw(); }
+      api.onView();
+    }
 
     render();
-    return Object.assign(api, {
-      setActive(on) {
-        if (active === on) return;
-        if (!on) { close(); drop(); }
-        active = on; picked = null; seen = world.selected;
-        render();
+    // Defined property by property: Object.assign would read each getter once and freeze its first value.
+    return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
+      setTool(next) {
+        next = next === 'idea' || next === 'eraser' ? next : null;
+        if (tool === next) return;
+        close(); drop(); picked = null; seen = world.selected;
+        if (next !== 'idea') testing = false;
+        tool = next; view();
       },
       setVisible(on) { if (visible === on) return; if (!on) { close(); drop(); } visible = on; render(); },
       commit: close,
       restore,
+      step,
+      history,
+      get own() { return own; },
+      get testing() { return testing; },
       // The eraser takes the reader's ideas and links, never the atlas. One swipe is one step of Undo.
-      eraseStart() { erasing = JSON.stringify(map()); },
-      erase(x, y) {
-        if (erasing === null || !visible) return;
-        const r = size(), over = hit({ x: x - r.left, y: y - r.top }, false, true);
-        if (!over) return;
-        if (over.startsWith('l:')) delete map().links[over]; else removeNode(map(), over);
-        render();
+      eraseStart() { erasing = snapshot(); },
+      erase: eraseAt,
+      get erased() { return erasing !== null && snapshot(JSON.parse(erasing)[0]) !== erasing; },
+      eraseEnd(cancel) { const step = eraseDone(cancel); if (step) save(); return step; },
+      clear() {
+        const k = key(), before = snapshot(k);
+        store.maps[k] = emptyMap(store.maps[k].name);
+        const after = snapshot(k);
+        if (before === after) return null;
+        save(); render(); return { before, after };
       },
-      get erased() { return erasing !== null && JSON.stringify(map()) !== erasing; },
-      eraseEnd(cancel) {
-        const before = erasing; erasing = null;
-        if (before === null || JSON.stringify(map()) === before) return null;
-        if (cancel) { restore(before); return null; }
-        save(); return { before, after: JSON.stringify(map()) };
-      },
-      clear() { const before = JSON.stringify(map()); store.maps.atlas = emptyMap(map().name); const after = JSON.stringify(map()); if (before === after) return null; save(); render(); return { before, after }; },
+      clearOwn() { change(m => { m.nodes = {}; m.links = {}; }); },
       get count() { return Object.keys(map().nodes).length + Object.keys(map().links).length; },
       data: () => store,
-      merge(data) { const n = mergeStore(store, data); save(); render(); return n; },
+      merge(data) { const n = mergeStore(store, data); save(); render(); api.onView(); return n; },
       screenOf: ref => toScreen(posOf(ref)),
-    });
+
+      // ---- for my-map-tools.js: several maps, and the self-test
+      get store() { return store; },
+      get current() { return store.current; },
+      key, map, names, nameOf, posOf, anchor, change, render, revealed, size, toMap,
+      open(k) {
+        close(); drop(); testing = false;
+        store.current = Object.hasOwn(store.maps, k) ? k : 'atlas'; picked = null; save();
+        view();
+        if (own) { fit(); draw(); }
+      },
+      create() {
+        const k = 'map-' + uid();
+        let n = 1; while (Object.values(store.maps).some(m => m.name === 'Blank map ' + n)) n++;
+        store.maps[k] = emptyMap('Blank map ' + n); api.open(k);
+        return k;
+      },
+      rename(name) { name = tidy(name).slice(0, 60); if (name && blank()) { map().name = name; save(); api.onView(); } },
+      remove() { const k = key(); if (k === 'atlas') return; delete store.maps[k]; histories.delete(k); save(); api.open('atlas'); },
+      test(on) {
+        if (on === testing) return;
+        close(); drop(); testing = on; revealed.clear(); picked = null;
+        view();
+        if (own) { fit(); draw(); }
+      },
+      // After adding: bring the new things into view.
+      show(ids) { if (!ids.length) return; if (own) { fit(); draw(); } else reveal(ids[0]); },
+    }));
   }
 
   window.AtlasMyMap = { ...logic, create };

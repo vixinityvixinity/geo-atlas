@@ -250,6 +250,7 @@ const inked = page => page.evaluate(() => {
       // Stretch the window over the whole screen, so anything under it is caught.
       Object.assign(win.style, { left: '0', top: '0', right: 'auto', translate: 'none', width: '100vw', height: '100vh', maxWidth: 'none', maxHeight: 'none' });
       return [...document.querySelectorAll('.ink-map-bar .ink-tools button, .map-tools .note-tool.writing')].filter(el => {
+        if (!el.getClientRects().length) return false; // a control of another tool is not on screen
         const r = el.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         return !el.contains(top);
       }).map(el => el.getAttribute('aria-label') || el.title || el.textContent);

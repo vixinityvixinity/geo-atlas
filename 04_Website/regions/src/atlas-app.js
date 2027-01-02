@@ -713,10 +713,12 @@ function loadIdeas() {
   return ideasLoader ||= new Promise((resolve, reject) => {
     const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = 'my-map.css';
     const script = document.createElement('script'); script.src = 'my-map.js';
-    let waiting = 2;
-    style.onload = script.onload = () => { if (!--waiting) resolve(); };
-    style.onerror = script.onerror = () => { style.remove(); script.remove(); ideasLoader = null; reject(); };
-    document.head.append(style, script);
+    const tools = document.createElement('script'); tools.src = 'my-map-tools.js';
+    script.async = tools.async = false; // the tools use what my-map.js defines, so they run in this order
+    let waiting = 3;
+    style.onload = script.onload = tools.onload = () => { if (!--waiting) resolve(); };
+    style.onerror = script.onerror = tools.onerror = () => { style.remove(); script.remove(); tools.remove(); ideasLoader = null; reject(); };
+    document.head.append(style, script, tools);
   });
 }
 // Outline view: the same map as region outlines and concept names only, where study progress is marked.
