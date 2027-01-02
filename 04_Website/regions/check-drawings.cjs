@@ -1,5 +1,5 @@
-// The drawing studio: a concept opens it, a river gets its banks by itself, marks can be labelled, moved, undone,
-// kept on the device and exported. Mouse and synthetic pointers; no physical Pencil required.   node check-drawings.cjs
+// The drawing studio: a concept opens it; marks can be painted, labelled, filled, rubbed out, moved, undone, kept on
+// the device and exported. Mouse and synthetic pointers; no physical Pencil required.   node check-drawings.cjs
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -10,16 +10,12 @@ const backend = require('./test-backend.cjs');
 const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(__dirname, 'dist'), 'index.html')).href;
 
 (async () => {
-  // Which side of a bend is which, on the marks alone: a river flowing east that bows north has its outer bank north.
   require('./src/draw-marks.js');
   const M = globalThis.TGeoMarks;
-  const arc = Array.from({ length: 20 }, (_, i) => [100 + i * 12, 300 - 80 * Math.sin(Math.PI * i / 19), .5]);
-  const river = { id: 'r', type: 'river', seed: 1, size: 38, points: M.controls(arc, 23) };
-  const sides = M.bends(river).map(b => b.side);
-  assert(sides.length && sides.every(s => s === 1), 'cut bank is on the left (north) bank: ' + sides);
-  const reversed = { ...river, points: river.points.slice().reverse() };
-  assert(M.bends(reversed).every(s => s.side === -1), 'the same bend seen downstream the other way');
-  assert.equal(M.bends({ ...river, points: [[100, 300], [200, 300], [300, 300]] }).length, 0, 'a straight reach has no bars');
+  // Drawings made with the retired river brush still open, as plain water paint with nothing added by itself.
+  const old = { id: 'r', type: 'river', seed: 1, size: 38, points: [[100, 300, .5], [200, 240, .5], [300, 300, .5]] };
+  assert.deepEqual([M.upgrade(old).type, M.upgrade(old).material], ['paint', 'water']);
+  assert(M.render([old]).includes(M.PAINT.water.body));
 
   // Held still, a rough stroke becomes the clean shape it was meant to be.
   const wobbly = at => Array.from({ length: 61 }, (_, i) => at(i / 60).map((v, k) => v + 2 * Math.sin(i * (1.7 + k))));
@@ -54,16 +50,17 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     };
     await page.getByRole('button', { name: 'Draw your own' }).click();
     await page.locator('.draw-studio').waitFor();
+    await press('Paint');
     await drag([[300, 420], [420, 300], [540, 420], [660, 540], [780, 420]]);
-    await press('Label');
+    await press('Text');
     await drag([[420, 330], [360, 220]]);
     await page.keyboard.type('Point bar <&>');
     await page.keyboard.press('Enter');
-    await press('Line');
+    await press('Shapes');
     await press('Arrow');
     await drag([[300, 600], [450, 600]]);
     let drawing = await saved();
-    assert.deepEqual(drawing.objects.map(o => o.type), ['river', 'label', 'shape']);
+    assert.deepEqual(drawing.objects.map(o => o.type), ['paint', 'label', 'shape']);
     assert.equal(drawing.title, 'Meander');
     assert(drawing.concept, 'attached to the concept');
 
@@ -89,6 +86,33 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const straight = drawing.objects.at(-1);
     assert.equal(straight.type + ' ' + straight.kind, 'shape line');
     assert.equal(straight.points[0][1], straight.points[1][1], 'nearly level lines are made level');
+    await press('Undo');
+
+    // Rubbing across the middle of a stroke leaves the two ends; rubbing all of it removes it.
+    await press('Pen');
+    await drag([[300, 650], [600, 650]]);
+    await press('Erase');
+    await drag([[450, 620], [450, 690]]);
+    drawing = await saved();
+    assert.equal(drawing.objects.at(-1).type, 'pen');
+    assert.equal(drawing.objects.at(-1).cuts.length, 1);
+    await drag([[290, 650], [610, 650]]);
+    assert.deepEqual((await saved()).objects.map(o => o.type), ['paint', 'label']);
+    await press('Undo');
+    await press('Undo');
+    await press('Undo');
+
+    // Fill colours the area inside a box, and stays within it.
+    await press('Shapes');
+    await press('Box');
+    await drag([[800, 560], [900, 640]]);
+    await press('Fill');
+    await page.mouse.click(850, 600);
+    await page.waitForFunction(() => document.querySelectorAll('.ds-page image').length === 1);
+    drawing = await saved();
+    const filled = drawing.objects.at(-1), box_ = drawing.objects.at(-2);
+    assert(filled.fill && Math.abs(filled.w - (box_.points[1][0] - box_.points[0][0])) < 6, 'fill stays inside the box');
+    await press('Undo');
     await press('Undo');
 
     await press('Drawings and export');
@@ -139,6 +163,39 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Map of Thailand');
     await country('Chiang Mai').waitFor();
     assert.deepEqual((await map()).fills, { Brazil: 'red' }, 'colours are kept when the map changes');
+    await press('Scale bar');
+    await page.locator('.draw-studio').getByText(/km at \d+°N/).waitFor();
+
+    // Geography pieces: typed numbers make the graphs, a key lists the symbols, a flow arrow keeps its width.
+    await press('Drawings and export');
+    await press('New drawing');
+    await press('Insert');
+    await press('Climate graph');
+    await page.getByRole('textbox', { name: /^Temperature/ }).fill('26 28 29');
+    await press('Draw it');
+    await page.locator('.ds-form [role="alert"]').getByText(/12 numbers/).waitFor();
+    await page.getByRole('textbox', { name: /^Temperature/ }).fill('26 28 29 30 30 29 29 29 28 28 27 26');
+    await page.getByRole('textbox', { name: /^Rainfall/ }).fill('9,29,29,65,220,149,155,196,344,242,48,10');
+    await press('Draw it');
+    await press('Insert');
+    await press('Population pyramid');
+    await page.getByRole('textbox', { name: /^Male/ }).fill('8 7 6 4');
+    await page.getByRole('textbox', { name: /^Female/ }).fill('8 7 6 5');
+    await press('Draw it');
+    await press('Insert');
+    await press('Volcano');
+    await page.mouse.click(200, 300);
+    await press('Key');
+    await press('Shapes');
+    await press('Flow arrow: its width shows how much');
+    await press('Wide');
+    await drag([[200, 500], [300, 470], [420, 520]]);
+    const pieces = (await saved()).objects;
+    assert.deepEqual(pieces.map(o => o.type), ['climate', 'pyramid', 'symbol', 'key', 'flow']);
+    assert.deepEqual(pieces[0].rain.slice(0, 2), [9, 29]);
+    assert.deepEqual(pieces[3].kinds, ['volcano']);
+    assert.equal(pieces[4].size, 28);
+    await page.screenshot({ path: path.join(require('node:os').tmpdir(), 'drawing-pieces.png') });
 
     await press('Done');
     await page.locator('.draw-studio').waitFor({ state: 'detached' });
@@ -146,7 +203,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.model);
     await page.evaluate(() => __atlas.locate(__atlas.model.nodes.findIndex(n => n.concept?.label?.en === 'Meander')));
-    await page.locator('.own-drawing').nth(1).waitFor();
+    await page.locator('.own-drawing').nth(2).waitFor();
     await page.locator('.own-drawing').last().click();
     await page.locator('.draw-studio').waitFor();
     await page.waitForTimeout(800);
