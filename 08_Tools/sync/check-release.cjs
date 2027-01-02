@@ -19,7 +19,7 @@ async function check(browser, mobile) {
   await page.goto(url.href);
   await page.waitForFunction(() => window.__atlas?.model?.nodes.length);
   const activate = el => mobile ? el.tap() : el.click();
-  // Phone shows a concept in the bottom sheet; desktop opens it in its own window and keeps Browse in the panel.
+  // Phone shows a concept in the bottom sheet; desktop opens it in its own window and closes Search.
   const detail = mobile ? '#panelContent' : '.concept-window.front .concept-body';
   const label = await page.evaluate(() =>
     JSON.parse(document.querySelector('#atlas-data').textContent).concepts
@@ -31,14 +31,15 @@ async function check(browser, mobile) {
     await page.locator('#panelContent .concept-list button')
       .filter({hasText: label.en}).first().waitFor({state: 'visible'});
   }
-  // The label-language switch lives in search and must survive closing it.
-  const langSwitch = page.locator('.lang-switch');
+  // The label-language switch lives in the View menu and must survive closing it.
+  const langSwitch = page.locator('.lang-switch'), view = page.locator('.view-tool');
+  await activate(view);
   await activate(langSwitch);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   const reset = page.getByRole('button', {name: 'Reset position'});
   await activate(reset);
   assert.equal(await page.locator('#search').count(), 0);
-  await activate(page.locator('#searchTrigger'));
+  await activate(view);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   await activate(langSwitch);
   await activate(reset);
@@ -53,7 +54,7 @@ async function check(browser, mobile) {
       Math.abs(w.camera.y - (s.bounds.minY + s.bounds.maxY) / 2) < 1e-4;
   });
   assert.equal(await page.locator('#sheetToggle').getAttribute('aria-expanded'), 'false');
-  assert.equal(await page.locator('#panelContent h2').first().textContent(), 'Browse');
+  assert.equal(await page.locator('#inspector').isVisible(), false, 'no panel after reset');
   for (const key of ['claims', 'scientific_findings']) {
     const statement = await page.evaluate(async key => {
       await __atlas.loadEvidence();

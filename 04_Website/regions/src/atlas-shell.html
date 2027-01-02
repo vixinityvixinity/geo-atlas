@@ -136,7 +136,7 @@ const atlasReady = unpackAtlas();
 <body>
 <main class="workspace" id="workspace">
   <section class="stage" id="stage" aria-label="Geography concept map">
-    <canvas id="map" tabindex="0" aria-label="Interactive geography map. Drag to pan, pinch or scroll to zoom, tap a concept to read it. Use Browse for keyboard access."></canvas>
+    <canvas id="map" tabindex="0" aria-label="Interactive geography map. Drag to pan, pinch or scroll to zoom, tap a concept to read it. Use Search for keyboard access."></canvas>
     <div class="brand"><b>Geography Atlas</b><span id="mapTitle" aria-live="polite">All branches</span><!-- preview-note --><span id="count" hidden></span></div>
     <button class="search-pill glass" id="searchTrigger" type="button"><span class="icon search-icon" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">/</kbd></button>
     <div class="banner glass" id="banner" hidden></div>
@@ -155,11 +155,11 @@ const atlasReady = unpackAtlas();
       </div>
     </div>
   </section>
-  <aside id="inspector" class="inspector glass" aria-label="Explore geography">
+  <aside id="inspector" class="inspector glass shut" aria-label="Search and reading">
     <div class="sheet-top">
       <button id="sheetToggle" type="button" class="sheet-toggle" aria-controls="panel" aria-expanded="false">
         <span class="grabber" aria-hidden="true"></span>
-        <span id="sheetTitle">Browse</span>
+        <span id="sheetTitle">Search</span>
         <span class="chevron" aria-hidden="true"></span>
       </button>
     </div>
@@ -170,11 +170,13 @@ const atlasReady = unpackAtlas();
   </aside>
 </main>
 <template id="searchTemplate">
-  <h2 tabindex="-1">Search</h2>
-  <label class="search-field"><span class="icon search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try monsoon, GIS or ท่องเที่ยว" aria-label="Search concepts in English or Thai" autocomplete="off"></label>
-  <button type="button" class="lang-switch" aria-pressed="false" aria-label="Show Thai map labels"></button>
+  <div class="search-head">
+    <label class="search-field"><span class="icon search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try monsoon, GIS or ท่องเที่ยว" aria-label="Search concepts in English or Thai" autocomplete="off"></label>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
   <p id="resultStatus" class="result-status" role="status"></p>
   <div class="concept-list"></div>
+  <div class="search-home"></div>
 </template>
 <script type="application/json" id="atlas-lab-pages"><!-- labs --></script>
 <script id="layout-src"><!-- layout --></script>

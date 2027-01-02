@@ -189,7 +189,7 @@ const inked = page => page.evaluate(() => {
       await page.waitForFunction(() => __atlas.world.selected >= 0);
       await page.waitForTimeout(150);
       assert.equal((await stored(page)).length, before, 'a click on a concept left ink');
-      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#panelContent p')).userSelect), 'none', 'Browse text selects');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.brand span')).userSelect), 'none', 'map chrome text selects');
       await page.keyboard.press('Control+z'); // nothing from the click to undo
       await page.keyboard.press('Control+Shift+z');
     }
@@ -238,9 +238,9 @@ const inked = page => page.evaluate(() => {
     const pc = await browser.newPage({ viewport: { width: 1400, height: 850 }, reducedMotion: 'reduce' });
     await backend.navigate(pc, url);
     await pc.waitForFunction(() => window.__atlas?.model);
-    await pc.locator('#inspector .search-pill').click();
+    await pc.locator('#searchTrigger').click();
     await pc.locator('#search').fill('Calcite');
-    await pc.locator('#inspector .list-button').first().click();
+    await pc.locator('#inspector .concept-list .list-button').first().click();
     await pc.locator('.concept-window').waitFor();
     await pc.locator('.map-tools .note-tool').click();
     await pc.locator('.ink-map-bar .ink-tools:not([inert])').waitFor();
@@ -266,7 +266,7 @@ const inked = page => page.evaluate(() => {
     const done = await doneBox(phone), dock = await phone.locator('.ink-map-bar .ink-tools').boundingBox();
     assert(dock.x + dock.width <= done.x && Math.abs(dock.y + dock.height - done.y - done.height) <= 1, 'the tools share Done\'s bottom row ' + JSON.stringify({ done, dock }));
     const box = await phone.locator('.ink-map-bar .ink-tools').boundingBox(), sheet = await phone.locator('#inspector').boundingBox();
-    assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= sheet.y + 1, 'phone tools fit ' + JSON.stringify({ box, sheet }));
+    assert(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= (await phone.locator('#inspector').isVisible() ? sheet.y + 1 : 780), 'phone tools fit ' + JSON.stringify({ box, sheet }));
     console.log('map notes: ok');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
