@@ -25,6 +25,9 @@ const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.le
       const w = __atlas.world, s = w.state, xs = [], ys = [];
       for (let i = 0; i < s.N; i++) { const p = w.position(i); xs.push(p.x); ys.push(p.y); }
       const names = [...s.labels.values()].filter(l => l.on && l.kind === 0), hit = document.getElementById('searchTrigger').getBoundingClientRect();
+      // A branch is named either by the map or under its drawing, never both.
+      const drawn = [...document.querySelectorAll('.rv-cat:not([hidden]):not(.faded) span')];
+      for (const e of drawn) names.push({ size: parseFloat(getComputedStyle(e).fontSize) });
       return { x: [xs.reduce((a, b) => Math.min(a, b)), xs.reduce((a, b) => Math.max(a, b))], y: [ys.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.max(a, b))],
         limit: s.H - s.inset, W: s.W, names: names.length, size: Math.max(...names.map(l => l.size)),
         search: [hit.top - 2, hit.bottom + 2].every(y => document.elementFromPoint(hit.left + hit.width / 2, y)?.closest('#searchTrigger')) };

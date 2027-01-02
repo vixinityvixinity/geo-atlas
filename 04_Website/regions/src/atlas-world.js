@@ -506,7 +506,7 @@
         return true;
       };
       if (dim) { tryPlace(S.sel, 2, true); const l = [...S.nbr].filter(i => i !== S.sel).sort((a, b) => nodes[b].imp - nodes[a].imp); if (z > 0.5) for (const i of l) if (onScreen(i)) tryPlace(i, 2, true); }
-      for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
+      for (const r of S.regions) if (r.depth === 0 && inSight(r) && !S.named?.has(r.v)) tryPlace(r.v, 0, true); // a branch drawing carries its own name
       const subjects = z < 0.15 ? [] : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
       for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
       const deadline = moving ? performance.now() + 2 : Infinity;

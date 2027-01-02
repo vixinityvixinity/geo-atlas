@@ -22,11 +22,53 @@ function startStory() {
     el.addEventListener('click', e => { if (e.detail === 0) open(c.id, el); }); // keyboard; pointer taps come through the map below
     return { c, el, i: nodeOf.get(c.id), spot: null };
   });
-  // The river neighbourhood as one sign while the whole atlas is in view.
+  // The river neighbourhood as one sign.
   const core = ['G001002', 'G001394', 'G001281', 'G001190', 'G001548', 'G001136', 'G000689', 'G000905'];
   const region = tap('rv-region', layer); region.innerHTML = riverArt('river'); make('span', '', region, 'Rivers'); region.hidden = true;
   const toRegion = () => world.fitNodes(core.map(id => nodeOf.get(id)));
   region.addEventListener('click', e => { if (e.detail === 0) toRegion(); });
+  // PLACEHOLDER pictures for the main branches, one pinned inside each branch's own territory.
+  const CATS = { G000027: 'cat_physical', G000038: 'cat_human', G000048: 'cat_integrated', G000054: 'cat_techniques', G000062: 'cat_regional', G000067: 'cat_core' };
+  const cats = Object.entries(CATS).filter(([id]) => nodeOf.has(id)).map(([id, art]) => {
+    const v = nodeOf.get(id), el = tap('rv-cat', layer); el.innerHTML = riverArt(art); make('span', '', el, en(model.nodes[v])); el.hidden = true; el.dataset.id = id;
+    // A tap on a branch picture goes to it, just far enough in that the landmarks take over.
+    const toBranch = () => { const k = cats.find(k => k.v === v); world.flyTo({ x: k.spot.x, y: k.spot.y, z: world.homeView().z * 2.4 }); };
+    el.addEventListener('click', e => { if (e.detail === 0) toBranch(); });
+    return { v, el, toBranch, spot: null };
+  });
+  // The roomiest point inside a territory: where a picture sits best.
+  function roomiest(loops, box) {
+    const edge = (x, y) => { let d = Infinity; for (const l of loops) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) { const ax = l[j], ay = l[j + 1], dx = l[i] - ax, dy = l[i + 1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy)); } return d; };
+    let best = { x: (box[0] + box[2]) / 2, y: (box[1] + box[3]) / 2, r: 0 };
+    for (let a = 1; a < 28; a++) for (let b = 1; b < 28; b++) {
+      const x = box[0] + (box[2] - box[0]) * a / 28, y = box[1] + (box[3] - box[1]) * b / 28;
+      if (!AtlasTerritory.inside(loops, x, y)) continue;
+      const r = edge(x, y); if (r > best.r) best = { x, y, r };
+    }
+    return best;
+  }
+  // World positions and sizes, worked out once per territory build: nothing is nudged while the map moves.
+  let pinnedFor = null;
+  function pin() {
+    if (pinnedFor === world.state.regions) return; pinnedFor = world.state.regions;
+    for (const k of cats) {
+      const r = pinnedFor.find(r => r.depth === 0 && r.v === k.v);
+      k.spot = r ? (({ x, y, r: room }) => ({ x, y, w: Math.max(620, Math.min(1500, room * 2.5)) }))(roomiest(r.coarse, r.box)) : null;
+    }
+    // Where two would touch at the first view (names included), the smaller one is settled beside its
+    // territory's widest part instead. Decided here, once, so that it never moves afterwards.
+    const z = world.homeView()?.z || .14, placed = [];
+    for (const k of cats.filter(k => k.spot).sort((a, b) => b.spot.w - a.spot.w)) {
+      const { x, y, w } = k.spot, h = w * 110 / 148 + 20 / z, wide = Math.max(w, k.el.lastElementChild.textContent.length * (world.state.W < 600 ? 6.4 : 8.5) / z);
+      const clear = p => !placed.some(o => Math.abs(p.x - o.x) < (wide + o.wide) / 2 && Math.abs(p.y - o.y) < (h + o.h) / 2);
+      // The nearest clear spot, in small steps, so a picture stays as close to home as it can.
+      let free = { x, y };
+      search: for (let step = 0; step <= 16; step++) for (const [i, j] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const p = { x: x + i * step * w * .08, y: y + j * step * w * .08 }; if (clear(p)) { free = p; break search; }
+      }
+      k.spot = { x: free.x, y: free.y, w }; placed.push({ ...free, wide, h });
+    }
+  }
 
   // ------------------------------------------------------------ the map's look
   // One button, three looks over the same camera and positions: drawings, dots (the plain map) and outline.
@@ -74,72 +116,79 @@ function startStory() {
   }
 
   // ------------------------------------------------------------ placing
+  // Every drawing is pinned to one world point and grows and shrinks with the map. Nothing is pushed
+  // aside: a drawing that would collide with a more important one fades out, and fades back when there is room.
   let boxes = []; // [{x0,y0,x1,y1,go}] in canvas coordinates: what a tap on the map can hit
   const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
   let shown = [];
   world.state.extraReserved = () => shown; // map names keep clear of the drawings
   function hidden() { return world.state.outline || document.body.classList.contains('noting') || model !== world.state.model; }
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // The largest size is approached gradually, never hit.
+  const soft = (w, max) => w / (1 + (w / max) ** 4) ** .25;
+  // How far the map is zoomed past the first view when each kind of drawing appears.
+  const FROM = [1.9, 3, 6, 11];
   function place() {
     const S = world.state, cam = world.camera, home = world.homeView();
-    boxes = []; shown = []; S.marked = new Set();
+    boxes = []; shown = []; S.marked = new Set(); S.named = new Set();
     layer.hidden = look !== 'drawings' || !!hidden(); if (layer.hidden || !home) return;
-    const ratio = cam.z / home.z, phone = S.W < 600, W = phone ? 66 : 94, H = W * .74 + 16, gap = phone ? 10 : 22;
-    const c = canvas.getBoundingClientRect();
-    const taken = [];
-    for (const e of document.querySelectorAll('.map-tools, .brand, .search-pill, .concept-win:not([hidden]), .diagram-win:not([hidden]), #inspector:not(.collapsed)')) {
-      const b = e.getBoundingClientRect(); if (b.width) taken.push({ x0: b.left - c.left, y0: b.top - c.top, x1: b.right - c.left, y1: b.bottom - c.top });
-    }
-    const inside = r => r.x0 > S.left + 4 && r.x1 < S.W - 4 && r.y0 > 44 && r.y1 < S.H - S.inset - 4;
-    const take = r => { taken.push(r); shown.push(r); };
-    const put = (el, r) => { el.hidden = false; el.style.transform = `translate(${Math.round(r.x0)}px, ${Math.round(r.y0)}px)`; };
+    pin();
+    const ratio = cam.z / home.z, phone = S.W < 600;
+    const put = (el, p, w, alpha, go, opts = {}) => {
+      const label = el.lastElementChild, h = w * 110 / 148, lh = phone ? 16 : 19, tw = Math.max(w, label.textContent.length * (phone ? 6.4 : 8));
+      const r = { x0: p.x - w / 2, y0: p.y - h / 2, x1: p.x + w / 2, y1: p.y + h / 2 + lh };
+      const room = { x0: p.x - tw / 2, y0: r.y0, x1: p.x + tw / 2, y1: r.y1 };
+      const seen = r.x1 > -40 && r.x0 < S.W + 40 && r.y1 > -40 && r.y0 < S.H + 40;
+      if (seen && alpha > .02 && shown.some(t => hits(room, t))) alpha = 0;
+      el.hidden = !seen; el.style.opacity = alpha.toFixed(3); el.classList.toggle('faded', alpha < .02);
+      el.style.width = w.toFixed(1) + 'px'; el.style.transform = `translate(${r.x0.toFixed(1)}px, ${r.y0.toFixed(1)}px)`;
+      if (!seen || alpha < .5) return false;
+      shown.push(room); boxes.push({ ...r, go }); return r;
+    };
     lines.replaceChildren();
     const segment = (a, b, cls) => { const l = document.createElementNS(lines.namespaceURI, 'line'); for (const [k, v] of Object.entries({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls })) l.setAttribute(k, v); lines.append(l); };
-    region.hidden = true;
-    if (ratio < 2.2) { // far: one sign for the area, placed at its middle
-      const pts = core.map(id => world.position(nodeOf.get(id)));
-      const x = pts.reduce((s, p) => s + p.x, 0) / pts.length, y = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-      const w = W * 1.25, h = w * .7 + 19, r = { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 };
-      if (inside(r) && !taken.some(t => hits(r, t))) { put(region, r); take(r); boxes.push({ ...r, go: toRegion }); }
+    const screen = (x, y) => { const o = world.position(0), w = world.worldPosition(0); return { x: o.x + (x - w.x) * cam.z, y: o.y + (y - w.y) * cam.z }; };
+    // First the branches: they own the first view and hand over to the landmarks as the map comes closer.
+    const catAlpha = 1 - smooth(1.6, 2.1, ratio);
+    for (const k of cats) {
+      if (!k.spot || catAlpha < .02) { k.el.hidden = true; continue; }
+      k.el.style.setProperty('--tint', S.colors[model.nodes[k.v].branch]);
+      put(k.el, screen(k.spot.x, k.spot.y), soft(k.spot.w * cam.z, S.W * .6), catAlpha, k.toBranch);
+      // While any of the drawing is on screen its own name stands in for the map's, so a branch is never named twice.
+      if (!k.el.hidden && +k.el.style.opacity > .02) S.named.add(k.v);
     }
-    const level = ratio < 2.2 ? 0 : ratio < 6 ? 1 : ratio < 11 ? 2 : 3;
+    const pts = core.map(id => world.worldPosition(nodeOf.get(id)));
+    const mid = screen(pts.reduce((s, p) => s + p.x, 0) / pts.length, pts.reduce((s, p) => s + p.y, 0) / pts.length);
+    const signAlpha = smooth(1.6, 2.1, ratio) * (1 - smooth(3.4, 4.6, ratio));
+    if (signAlpha < .02) region.hidden = true;
+    else put(region, mid, soft(100 * ratio / 2, phone ? 120 : 190), signAlpha, toRegion);
     const drawn = new Map();
-    for (const m of marks) {
-      m.el.hidden = true;
-      if (m.c.level > level || S.sel === m.i) { m.el.hidden = true; continue; }
-      const p = world.position(m.i);
-      if (p.x < S.left - W || p.x > S.W + W || p.y < -H || p.y > S.H + H) continue;
-      const g = 9, around = [[-W / 2, -H - g], [g, -H / 2], [-W - g, -H / 2], [-W / 2, g], [g, -H - g], [-W - g, -H - g], [g, g], [-W - g, g],
-        [-W / 2, -H * 2], [W * .75, -H / 2], [-W * 1.75, -H / 2], [-W / 2, H]];
-      const order = m.spot === null ? around.map((_, k) => k) : [m.spot, ...around.map((_, k) => k).filter(k => k !== m.spot)];
-      for (const k of order) {
-        const r = { x0: p.x + around[k][0], y0: p.y + around[k][1] }; r.x1 = r.x0 + W; r.y1 = r.y0 + H;
-        const room = { x0: r.x0 - gap, y0: r.y0 - gap, x1: r.x1 + gap, y1: r.y1 + gap };
-        if (!inside(r) || taken.some(t => hits(room, t))) continue;
-        m.spot = k; put(m.el, r); take(r); S.marked.add(m.i); boxes.push({ ...r, go: () => open(m.c.id, m.el) });
-        const box = { x: (r.x0 + r.x1) / 2, y: r.y0 + H / 2 - 8, r };
-        drawn.set(m.c.id, box);
-        // a short leader ties the drawing to the concept's own dot, which stays visible
-        segment(p, { x: Math.max(r.x0 + 8, Math.min(r.x1 - 8, p.x)), y: Math.max(r.y0 + 4, Math.min(r.y1 - 4, p.y)) }, 'rv-leader');
-        break;
-      }
+    for (const m of [...marks].sort((a, b) => a.c.level - b.c.level)) {
+      const at = FROM[Math.min(3, m.c.level)], alpha = smooth(at * .8, at * 1.15, ratio);
+      if (alpha < .02 || S.sel === m.i) { m.el.hidden = true; continue; }
+      // A fixed size in the world: 64px (44 on a phone) when it first appears, then it follows the zoom.
+      const p = world.position(m.i), w = soft((phone ? 46 : 66) * ratio / at, phone ? 130 : 210);
+      const r = put(m.el, p, w, alpha, () => open(m.c.id, m.el));
+      if (!r) continue;
+      S.marked.add(m.i); drawn.set(m.c.id, { x: p.x, y: p.y, w });
     }
     // Close enough to read: the relations between visible landmarks, worded on the line.
-    if (level >= 2) for (const l of data.links) {
+    if (ratio >= FROM[2]) for (const l of data.links) {
       const a = drawn.get(l.from), b = drawn.get(l.to); if (!a || !b) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d < W * 1.7 || d > W * 4) continue; // long lines cross everything and read as noise
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), W = (a.w + b.w) / 2; if (d < W * 1.5 || d > W * 4) continue; // long lines cross everything and read as noise
       const cut = t => ({ x: a.x + dx * t, y: a.y + dy * t }), pad = Math.min(.42, W * .6 / d);
-      const mid = cut(.5), w = l.verb.length * 6.2 + 12, label = { x0: mid.x - w / 2, x1: mid.x + w / 2, y0: mid.y - 9, y1: mid.y + 9 };
-      if (!inside(label) || taken.some(t => hits(label, t))) continue;
-      take(label); segment(cut(pad), cut(1 - pad), 'rv-link');
-      const t = document.createElementNS(lines.namespaceURI, 'text'); t.setAttribute('x', mid.x); t.setAttribute('y', mid.y + 4); t.textContent = l.verb + ' ' + (dx >= 0 ? '→' : '←'); lines.append(t);
+      const m = cut(.5), w = l.verb.length * 6.2 + 12, label = { x0: m.x - w / 2, x1: m.x + w / 2, y0: m.y - 9, y1: m.y + 9 };
+      if (shown.some(t => hits(label, t))) continue;
+      shown.push(label); segment(cut(pad), cut(1 - pad), 'rv-link');
+      const t = document.createElementNS(lines.namespaceURI, 'text'); t.setAttribute('x', m.x); t.setAttribute('y', m.y + 4); t.textContent = l.verb + ' ' + (dx >= 0 ? '→' : '←'); lines.append(t);
     }
     S.reservedAt = -1e9;
   }
   let key = '';
   world.on('drawn', () => {
     const S = world.state, c = world.camera;
-    const k = [c.x.toFixed(1), c.y.toFixed(1), c.z.toFixed(4), S.W, S.H, S.left, S.inset, S.sel, !!S.outline, document.body.classList.contains('noting'), look, document.querySelectorAll('.concept-win,.diagram-win').length].join();
-    if (k !== key) { key = k; place(); world.invalidate(); }
+    const k = [c.x.toFixed(1), c.y.toFixed(1), c.z.toFixed(4), S.W, S.H, S.left, S.inset, S.sel, !!S.outline, document.body.classList.contains('noting'), look, S.regions.length].join();
+    if (k !== key) { key = k; S.labelKey = ''; place(); world.invalidate(); }
   });
   // A tap on a drawing reaches the map canvas, so dragging and pinching work there too.
   stage.addEventListener('pointerup', e => {
