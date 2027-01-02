@@ -363,7 +363,7 @@
       if (i === found) return;
       found = i;
       if (!editing || !onAtlas() || i < 0) return;
-      selected = 'a:' + model().nodes[i].id; moving = null; menu.hidden = true; closePopup(); render(); reveal();
+      selected = 'a:' + model().nodes[i].id; moving = null; menu.hidden = true; closePopup(); render(); reveal(i);
     });
     new ResizeObserver(() => draw()).observe(stage);
 
