@@ -407,7 +407,7 @@ def demographic():
     b += [fill(birth + death[::-1], "#8fbcd0", .42), pen(birth, 3.4, 81, RED, 2), pen(death, 3.4, 82, WATER_D, 2)]
     b += arrow_axes(70, 384, 644, 70)
     b += [ylabel(36, 230, "Births and deaths per 1,000 people"), text(350, 410, "Time", "s", "middle"),
-          text(78, 138, "Birth rate", "h halo"), text(78, 186, "Death rate", "h halo"),
+          text(78, 128, "Birth rate", "h halo"), text(78, 200, "Death rate", "h halo"),
           leader((430, 222), (338, 240), 83), text(438, 222, "Population growth", "h halo"), text(438, 240, "fastest", "s halo")]
     for i, (a, c) in enumerate((("both high,", "little growth"), ("deaths fall", "first"), ("births fall", "later"),
                                 ("both low,", "little growth"), ("births below", "deaths (some)"))):
