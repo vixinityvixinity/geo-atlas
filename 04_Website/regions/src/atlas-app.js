@@ -431,6 +431,14 @@ function renderSettings(view) {
     ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
     : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
+  {
+    element('p', 'Map theme', wrap, 'setting-hint');
+    const seg = element('div', '', wrap, 'segmented map-themes'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Map theme');
+    for (const [value, label] of [['painted', 'Painted'], ['dots', 'Dots']]) {
+      const b = button(label, () => { setLook(value); for (const o of seg.children) o.setAttribute('aria-pressed', o === b); }, seg);
+      b.dataset.look = value; b.setAttribute('aria-pressed', world.state.theme === value);
+    }
+  }
   { const sw = button('', toggleLang, wrap, 'lang-switch'); sw.setAttribute('aria-label', 'Show Thai map labels'); syncLangSwitch(sw); }
   displayAdjust(view);
   const lg = element('div', '', view, 'legend');
