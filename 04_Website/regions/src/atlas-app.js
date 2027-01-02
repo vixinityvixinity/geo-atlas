@@ -1570,7 +1570,7 @@ function renderDetail(i, into, win) {
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
       showArticle(n.id, ov);
-      storyButton(n.id, ov);
+      storyLine(n.id, ov);
       showDefinition(c, ov); // text first; then diagrams (tagged) and the GeoLab still, in a slot that keeps its place while they load
       const media = element('div', '', ov, 'media-slot');
       renderDiagrams(n.id, media, win);

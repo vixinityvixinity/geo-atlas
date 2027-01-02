@@ -1,5 +1,5 @@
-// Map themes and the story view: Painted is the default, the choice is remembered, nothing is laid over the map,
-// and a concept the river pilot covers still unfolds its causes and results.
+// Map themes and the cause and effect chain: Painted is the default, the choice is remembered, nothing is laid over the map,
+// and a concept the river pilot covers shows its causes and results on the map.
 //   node check-story.cjs   (build first: python ../build_regions.py)
 'use strict';
 const backend = require('./test-backend.cjs');
@@ -27,15 +27,24 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.equal(dots.look, 'dots'); assert.equal(dots.dots, 1); assert.deepEqual(dots.camera, first.camera, 'a theme never moves the map');
     await page.reload(); await page.waitForFunction(() => window.__atlas && __atlas.story, null, { timeout: 90000 });
     assert.equal((await state()).look, 'dots', 'theme remembered');
+    // Cause and effect are drawn on the map, with no button and no second screen.
     await page.evaluate(() => { __atlas.setLook('painted'); __atlas.locate('G000035'); });
-    await press(page.getByRole('button', { name: 'See how it connects' }));
-    await page.locator('.rv-story').waitFor();
-    for (const id of ['G001002', 'G001548', 'G001190']) await press(page.locator(`.rv-body .rv-card[data-id="${id}"]`).first());
-    assert.equal(await page.locator('.rv-told').textContent(), 'Erosion helps form a meander. A meander can end in a meander cutoff. A meander cutoff leaves behind an oxbow lake.');
-    await press(page.locator('.rv-close'));
-    assert.equal(await page.locator('.rv-story').count(), 0);
+    const drawn = () => page.evaluate(() => __atlas.story.drawn.map(l => l.from + ' ' + l.verb + ' ' + l.to));
+    await page.waitForFunction(() => __atlas.story.drawn.length === 4);
+    assert.equal(await page.getByRole('button', { name: 'See how it connects' }).count(), 0);
+    assert.equal(await page.evaluate(() => __atlas.world.state.nbrEdges.length), 0, 'other lines step back');
+    assert.ok((await drawn()).includes('G000035 helps form G001002'));
+    for (const to of ['G001002', 'G001548', 'G001190']) {
+      // The pill can still be moving with the camera, so the event goes straight to the button.
+      await page.locator(`.story-verb[data-id="${to}"]`).dispatchEvent('click');
+      await page.waitForFunction(id => __atlas.model.nodes[__atlas.world.selected].id === id, to);
+      await page.waitForFunction(() => !__atlas.world.state.anim);
+    }
+    assert.deepEqual(await drawn(), ['G001548 leaves behind G001190']);
+    await page.evaluate(() => __atlas.world.select(-1, { silent: true }));
+    await page.waitForFunction(() => __atlas.story.drawn.length === 0);
     assert.deepEqual(errors, []);
     await ctx.close();
   }
-  console.log('themes and story: ok'); await browser.close();
+  console.log('themes and chain: ok'); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
