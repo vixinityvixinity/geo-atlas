@@ -1,4 +1,4 @@
-// Quick find: hold a pen on empty map or type on the map -> a field opens there; the search column returns when the last window closes.
+// Quick find: hold a pen on empty map or type on the map -> a field opens there. Search opens, closes and keeps its place.
 //   node check-quickfind.cjs   (build first: python ../build_regions.py)
 'use strict';
 const backend = require('./test-backend.cjs');
@@ -38,12 +38,10 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   await page.waitForFunction(() => document.querySelectorAll('.quick .list-button').length > 0);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => !document.querySelector('.quick') && document.querySelector('.concept-win, [aria-label^="Close concept"]'));
-  // 3. closing the last window brings the folded search column back
-  await page.evaluate(() => { __atlas.openSearch(); });
-  await page.evaluate(() => document.querySelector('#inspector').classList.add('collapsed'));
-  await page.locator('.win-close').first().click();
+  // 3. nothing is docked behind a concept, and closing its window leaves the map clear
+  assert.ok(await page.locator('#inspector').isHidden(), 'no panel behind a concept');
   while (await page.locator('.win-close').count()) await page.locator('.win-close').first().click();
-  assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false, 'column returns');
+  assert.ok(await page.locator('#inspector').isHidden(), 'no panel returns');
   await page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia; });
   empty = await findEmpty(); // closing the window may have moved the camera: pick a spot that is empty now
   // 4. typing on the map opens it; Esc closes it; recents show next time
@@ -57,25 +55,16 @@ const wait = (page, ms) => page.waitForTimeout(ms);
   await page.keyboard.press('Escape');
   await pen('mousePressed', empty.x, empty.y); await wait(page, 80); await pen('mouseReleased', empty.x, empty.y); await wait(page, 600);
   assert.equal(await page.locator('.quick').count(), 0, 'short tap leaves it closed');
-  // 3b. reaching a concept by browsing subsections folds the column too, and closing the last window returns to that subsection
-  await page.evaluate(() => { const a = __atlas; a.openSearch(); document.getElementById('browseBack').click(); });
-  const sub = await page.evaluate(() => { const m = __atlas.model; const l = m.nodes.find(n => n.parent >= 0 && m.nodes[n.parent].parent >= 0 && !m.nodes.some(c => c.parent === n.i)); return l ? l.parent : -1; });
-  assert.ok(sub >= 0, 'a sub-heading with a leaf exists');
-  {
-    await page.evaluate(i => __atlas.focusOn(i), sub);
-    assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false, 'opening a subsection does not fold');
-    const title = await page.evaluate(() => document.querySelector('#panelContent h2').textContent);
-    const leaf = await page.evaluate(i => { const m = __atlas.model; return m.nodes.find(n => n.parent === i && !m.nodes.some(c => c.parent === n.i))?.i ?? -1; }, sub);
-    assert.ok(leaf >= 0, 'a leaf exists');
-    {
-      await page.evaluate(i => __atlas.locate(i), leaf);
-      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), true, 'reaching a concept folds the column');
-      assert.ok(await page.locator('#search').isVisible(), 'search bar shows while folded');
-      while (await page.locator('.win-close').count()) await page.locator('.win-close').first().click();
-      assert.equal(await page.evaluate(() => document.querySelector('#inspector').classList.contains('collapsed')), false);
-      assert.equal(await page.evaluate(() => document.querySelector('#panelContent h2').textContent), title, 'back at the subsection');
-    }
-  }
+  // 3b. "/" opens Search, Escape closes it, and it reopens in the branch the reader was in
+  await page.keyboard.press('/'); assert.ok(await page.locator('#search').isVisible(), '/ opens Search');
+  assert.ok(await page.locator('.search-home .recent').isVisible(), 'Recently read is listed');
+  await page.locator('.search-home > .cluster-list .list-button').first().click();
+  const title = await page.locator('.search-home h2').innerText();
+  await page.locator('#search').focus(); await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#inspector').isHidden(), 'Escape closes Search');
+  await page.keyboard.press('Control+f'); assert.equal(await page.locator('.search-home h2').innerText(), title, 'back in the same branch');
+  await page.mouse.click(1200, 400);
+  assert.ok(await page.locator('#inspector').isHidden(), 'a press on the map closes Search');
   assert.deepEqual(errors, []);
   console.log('quick find: ok'); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

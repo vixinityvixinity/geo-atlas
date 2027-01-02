@@ -272,7 +272,7 @@
         if (!linksReady) installLinks();
         links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z));
       }
-      tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1));
+      tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1) * (s.dotAlpha?.() ?? 1));
       gl.blendEquation(gl.FUNC_ADD);
     }
     // A pan at a fixed zoom moves every line by the same amount. Draw the lines once
@@ -379,7 +379,13 @@
           rgb(rel ? ink : s.colors[s.model.nodes[s.sel].branch]),rel ? .5+.35*w : .8);
       }
       selected.flush();
-      dots.draw((dim ? .38 : 1) * Math.min(1,.65+z*2));
+      const shown = s.dotAlpha?.() ?? 1;
+      if (shown) dots.draw((dim ? .38 : 1) * Math.min(1,.65+z*2) * shown);
+      // Ranked dots that sit on the painting: town symbols, or city lights in the dark.
+      for (const [i,r,ring,col,alpha] of s.marks?.() || []) {
+        const x = s.sx[i], y = s.sy[i];
+        if (x >= -r && x <= s.W+r && y >= -r && y <= s.H+r) nodes.add(x,y,r,ring,rgb(col),alpha);
+      }
       for (const i of s.nbr) {
         if (!s.lod.visible(i)) continue;
         const ring = s.model.nodes[i].status === 'proposed' ? Math.max(.9,Math.min(1.6,1.3*z)) : 0;

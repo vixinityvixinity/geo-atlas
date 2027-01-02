@@ -19,7 +19,7 @@ async function check(browser, mobile) {
   await page.goto(url.href);
   await page.waitForFunction(() => window.__atlas?.model?.nodes.length);
   const activate = el => mobile ? el.tap() : el.click();
-  // Phone shows a concept in the bottom sheet; desktop opens it in its own window and keeps Browse in the panel.
+  // Phone shows a concept in the bottom sheet; desktop opens it in its own window and closes Search.
   const detail = mobile ? '#panelContent' : '.concept-window.front .concept-body';
   const label = await page.evaluate(() =>
     JSON.parse(document.querySelector('#atlas-data').textContent).concepts
@@ -31,17 +31,18 @@ async function check(browser, mobile) {
     await page.locator('#panelContent .concept-list button')
       .filter({hasText: label.en}).first().waitFor({state: 'visible'});
   }
-  // The label-language switch lives in search and must survive closing it.
-  const langSwitch = page.locator('.lang-switch');
+  // The label-language switch lives in the View menu and must survive closing it.
+  const langSwitch = page.locator('.lang-switch'), view = page.locator('.view-tool');
+  await activate(view);
   await activate(langSwitch);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   const reset = page.getByRole('button', {name: 'Reset position'});
-  await activate(reset);
-  assert.equal(await page.locator('#search').count(), 0);
-  await activate(page.locator('#searchTrigger'));
+  await page.keyboard.press('Escape');
+  assert.equal(await langSwitch.count(), 0);
+  await activate(view);
   assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   await activate(langSwitch);
-  await activate(reset);
+  await page.keyboard.press('Escape');
   await page.evaluate(() => { location.hash = 'G000015'; });
   await page.waitForFunction(() => __atlas.world.selected >= 0);
   await activate(reset);
@@ -53,7 +54,7 @@ async function check(browser, mobile) {
       Math.abs(w.camera.y - (s.bounds.minY + s.bounds.maxY) / 2) < 1e-4;
   });
   assert.equal(await page.locator('#sheetToggle').getAttribute('aria-expanded'), 'false');
-  assert.equal(await page.locator('#panelContent h2').first().textContent(), 'Browse');
+  assert.equal(await page.locator('#inspector').isVisible(), false, 'no panel after reset');
   for (const key of ['claims', 'scientific_findings']) {
     const statement = await page.evaluate(async key => {
       await __atlas.loadEvidence();
@@ -80,10 +81,11 @@ async function check(browser, mobile) {
     const sources = panel.locator('.description-sources');
     assert.equal(await sources.count(), description ? 1 : 0);
     if (!description) continue;
-    assert.match(await sources.textContent(), /model-drafted, source-checked/);
+    // How the text was made is bookkeeping: it sits under the closed Details section, not beside the text.
+    assert.match(await panel.locator('.inspector-section[data-key="Details"]').textContent(), /model-drafted, source-checked/);
     for (const source of Object.values(description.sources)) {
       if (source.kind === 'core_claim') {
-        const summary = sources.locator('summary').filter({hasText: source.claim_id});
+        const summary = sources.locator('details').filter({hasText: source.claim_id}).locator(':scope > summary');
         await activate(summary);
         assert.ok(await summary.locator('..').locator('p').first().isVisible());
       } else {
