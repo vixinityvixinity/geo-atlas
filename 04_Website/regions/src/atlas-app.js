@@ -924,8 +924,8 @@ function labTile(asset, parent) {
 }
 
 // ---------------------------------------------------------------- desktop: concept windows
-// Browse stays docked on the left. Each concept opens in its own draggable, resizable window, so several can be read side by side;
-// its diagram opens in a second window beside it. Offsets and sizes are remembered.
+// Browse stays docked on the left. Concepts are read in one draggable, resizable window: opening another replaces its contents,
+// and Back returns. "Keep open" holds a window, so the next concept opens beside it. A diagram opens in a second window. Offsets and sizes are remembered.
 const conceptWins = new Map(), MAX_WINS = 6;
 function freeArea() {
   const stage = $('stage').getBoundingClientRect(), m = 12;
@@ -1045,14 +1045,42 @@ function slotInColumn(w, width) {
   if (!still() && w.animate) w.animate([{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: EASE });
   return true;
 }
+// Put another concept in an existing window (by default the one not held open). Going back does not remember where it was.
+function reuseWin(i, w = [...conceptWins.values()].find(o => !o._kept), remember = true) {
+  if (!w) return null;
+  const from = w._i;
+  closePeek(); w._diagram?.remove(); w._diagram = null; closeLabsOf(w); w._folded = false;
+  conceptWins.delete(from); conceptWins.set(i, w); w._i = i; w._body.scrollTop = 0;
+  const t = selTrail.indexOf(from); if (t >= 0) selTrail.splice(t, 1);
+  if (remember) { w._history.push(from); if (w._history.length > 30) w._history.shift(); }
+  return w;
+}
+function goBack(w) {
+  const prev = w._history.pop(); if (prev === undefined) return false;
+  if (!conceptWins.has(prev)) reuseWin(prev, w, false);
+  world.select(prev, { silent: true }); openConceptWin(prev);
+  const p = world.position(prev), r = canvas.getBoundingClientRect(), m = 48;
+  if (p.x < m || p.y < m || p.x > r.width - m || p.y > r.height - m) world.flyTo({ ...world.worldPosition(prev), z: world.camera.z });
+  syncChrome();
+  return true;
+}
 function openConceptWin(i) {
   let w = conceptWins.get(i);
+  if (!w && (w = reuseWin(i))) collapsePanel();
   if (!w) {
     if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
     collapsePanel(); // before placing: the map takes the column's width
     w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
-    const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
-    button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
+    w._history = [];
+    const bar = element('header', '', w, 'drag-handle');
+    w._back = button('‹ Back', () => goBack(w), bar, 'win-back'); w._back.setAttribute('aria-label', 'Back to the previous concept');
+    element('b', '', bar);
+    const keep = button('Keep open', () => {
+      w._kept = !w._kept; keep.setAttribute('aria-pressed', String(w._kept)); keep.textContent = w._kept ? 'Kept open' : 'Keep open';
+      if (!w._kept) for (const o of [...conceptWins.values()]) if (o !== w && !o._kept) closeConceptWin(o._i); // back to one reading window
+    }, bar, 'win-keep');
+    keep.setAttribute('aria-pressed', 'false'); keep.title = 'Keep this window, so the next concept opens beside it';
+    button('×', () => closeConceptWin(w._i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
     w._body = element('div', '', w, 'concept-body'); w._i = i;
     const a = freeArea(), size = loadPref('tgeo.size.concept');
     const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
@@ -1060,10 +1088,11 @@ function openConceptWin(i) {
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
     makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
-    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); noteSel(i); });
+    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== w._i) world.select(w._i, { silent: true }); noteSel(w._i); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
   }
+  w._back.hidden = !w._history.length;
   w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
   frontWin(w); noteSel(i);
   sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
@@ -1076,6 +1105,8 @@ function stepBack(cur = world.selected) {
   const k = selTrail.indexOf(cur); if (k >= 0) selTrail.splice(k, 1);
   let prev = -1; while (selTrail.length) { const c = selTrail.pop(); if (conceptWins.has(c) && c !== cur) { prev = c; break; } }
   if (prev < 0 && touch.matches && conceptWins.size) { world.select(-1, { silent: true }); syncChrome(); return; } // iPad: Browse would unfold over the concept and its folded diagram
+  const reading = [...conceptWins.values()].find(w => !w._kept);
+  if (prev < 0 && reading?._history.length && goBack(reading)) return;
   if (prev < 0) { renderBrowse(true); return; } // nothing earlier: just deselect, the camera stays where it is
   world.select(prev, { silent: true }); noteSel(prev); frontWin(conceptWins.get(prev));
   const p = world.position(prev), r = canvas.getBoundingClientRect(), m = 48;
@@ -1818,7 +1849,7 @@ mobile.addEventListener('change', () => {
   world.setTop(mobile.matches ? 64 : 20);
   if (mobile.matches) {
     const win = conceptWins.get(selected);
-    const open = [...conceptWins.values()].sort((a, b) => a.style.zIndex - b.style.zIndex).map(w => w._i);
+    const open = [...conceptWins.values()].sort((a, b) => a.style.zIndex - b.style.zIndex).flatMap(w => [...w._history, w._i]);
     sheetHistory = [...sheetHistory.filter(i => !open.includes(i)), ...open].filter(i => i !== selected);
     sheetDiagram = win?._diagram && !win._diagram.hidden ? win._diagram._activeDiagram : null;
     workspace.classList.remove('floating');
@@ -1841,6 +1872,8 @@ mobile.addEventListener('change', () => {
       world.select(selected, { silent: true });
       world.flyTo({ ...world.worldPosition(selected), z: zoom }, { instant: true });
       openConceptWin(selected);
+      const w = conceptWins.get(selected); // what was read on the sheet is what Back returns to
+      w._history = sheetHistory.filter(i => i !== selected && !conceptWins.has(i)); w._back.hidden = !w._history.length;
     }
     for (const w of conceptWins.values()) {
       clampInto(w);
