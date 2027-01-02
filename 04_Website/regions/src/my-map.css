@@ -1,0 +1,55 @@
+/* My map: the reader's own layer. A colour of its own, so it is never mistaken for the atlas. */
+.mymap-layer { --mine: #7442c8; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+:root[data-theme="dark"] .mymap-layer { --mine: #c3a2ff; }
+.mymap-layer text { font: 600 13px var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.mm-node circle { fill: var(--mine); stroke: var(--paper); stroke-width: 2; }
+.mm-node.atlas circle { fill: none; stroke: var(--mine); stroke-width: 2.5; }
+.mm-node.picked circle { stroke: var(--ink); stroke-width: 3; }
+.mm-link line { stroke: var(--mine); stroke-width: 2; }
+.mm-link path { fill: var(--mine); }
+.mm-link text { font-weight: 500; font-size: 12px; fill: var(--mine); }
+.mm-link.picked line { stroke-width: 4; }
+.mm-rubber { stroke: var(--mine); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.mymap-layer.far .mm-link text { display: none; }
+.workspace:has(.outline-tool[aria-pressed="true"]) .mymap-layer { display: none; }
+
+.mymap-ui { position: absolute; inset: 0; z-index: 3000; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .6rem .6rem 0; }
+.mymap-ui[hidden], .mymap-ui [hidden] { display: none; }
+.mymap-bar.glass, .mymap-card.glass, .mymap-popup.glass { background: var(--paper); }
+.mymap-bar, .mymap-card, .mymap-popup { pointer-events: auto; border-radius: 16px; padding: .55rem; display: flex; flex-direction: column; gap: .45rem; width: min(26rem, 100%); }
+.workspace:not(.floating) .mymap-ui { left: var(--covered, 0px); }
+.mymap-row { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.mymap-row > select, .mymap-row > input, .mymap-row > b { flex: 1 1 8rem; min-width: 0; }
+.mymap-ui button, .mymap-ui select, .mymap-ui input, .mymap-ui textarea { font: 500 16px var(--ui); color: var(--ink); min-height: 40px; border-radius: 10px; }
+.mymap-ui button { padding: 0 .75rem; background: var(--surface); font-size: .85rem; font-weight: 600; }
+.mymap-ui button:disabled { opacity: .4; }
+.mymap-ui button.mymap-done { background: var(--accent); color: var(--paper); }
+.mymap-ui button.mymap-danger { color: #a5322a; }
+:root[data-theme="dark"] .mymap-ui button.mymap-danger { color: #ff9d93; }
+.mymap-ui select, .mymap-ui input:not([type="checkbox"]), .mymap-ui textarea { background: var(--paper); border: 1px solid var(--border); padding: 0 .6rem; max-width: 100%; }
+.mymap-ui textarea { width: 100%; padding: .5rem .6rem; resize: none; line-height: 1.35; }
+.mymap-preview, .mymap-menu { display: flex; flex-direction: column; gap: .35rem; max-height: min(40vh, 22rem); overflow-y: auto; font-size: .85rem; }
+.mymap-preview ul { margin: 0; padding-left: 1.1rem; }
+.mymap-preview label { display: flex; align-items: center; gap: .4rem; min-height: 32px; }
+.mymap-note { margin: 0; font-size: .78rem; color: var(--muted); }
+.mymap-note:empty { display: none; }
+.mymap-card { max-height: min(45vh, 24rem); overflow-y: auto; }
+.mymap-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9rem; }
+.mymap-sentence input { flex: 1 1 8rem; min-width: 0; }
+.mymap-ui button.mymap-linkrow { text-align: left; font-weight: 500; flex: none; }
+.mymap-popup { position: absolute; width: 240px; z-index: 1; }
+.mymap-popup small { color: var(--muted); }
+
+/* While adding, the controls take the top of the map. A blank map hides the atlas altogether. */
+.mymap-own .search-pill, .mapping .brand, .mapping .labs-tool, .mapping .labs-menu, .mapping .banner, .mapping .map-tools > .note-tool, .mapping .map-tools > .outline-tool { display: none; }
+.mymap-own #map, .mymap-own .inspector, .mymap-own .concept-window, .mymap-own .diagram-window, .mymap-own .tip, .mymap-own .map-tools > .reset-position { visibility: hidden; }
+.mymap-own .mymap-layer { pointer-events: auto; background: var(--paper); }
+.mymap-own .map-tools { bottom: 1rem; transform: none; }
+.mymap-own .map-tools .zoom-controls { display: flex; }
+.workspace.mymap-own .mymap-ui { left: 0; }
+@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) {
+  .mymap-ui { padding: 3.5rem .4rem 0; } /* the search button keeps the top corner */
+  .workspace.mymap-own .mymap-ui { padding-top: .4rem; }
+  .mymap-card { max-height: 34vh; }
+  .workspace:has(#sheetToggle[aria-expanded="true"]) .mymap-ui { visibility: hidden; } /* search and reading have the screen */
+}

@@ -351,6 +351,7 @@
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
       S.outline?.follow();
       emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
+      S.watchers?.forEach(f => f());
     }
 
     // ---------- text ----------
@@ -405,7 +406,7 @@
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
       S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
-      for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
+      for (const q of ['.map-tools', '.mymap-tool', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
     // Returns false when a time budget (ms) ran out before the names were measured.
@@ -995,7 +996,7 @@
     }
 
     return {
-      grab, adopt, hush, pick, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
+      grab, adopt, hush, pick, watch: f => { (S.watchers ||= []).push(f); }, hit: (x, y, reach) => hitTest(x, y, reach).i, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
       relationships: i => adjacency().relationships(i),
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU
