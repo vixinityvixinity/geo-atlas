@@ -1552,6 +1552,7 @@ function renderDetail(i, into, win) {
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
       showArticle(n.id, ov);
+      storyButton(n.id, ov);
       showDefinition(c, ov); // text first; then diagrams (tagged) and the GeoLab still, in a slot that keeps its place while they load
       const media = element('div', '', ov, 'media-slot');
       renderDiagrams(n.id, media, win);
@@ -1866,6 +1867,8 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
   startNotes();
   startOutline();
+  // The drawings wait until the plain map is on screen, so they never slow its first appearance.
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(startStory)));
   followAtlasLink();
 })();
 

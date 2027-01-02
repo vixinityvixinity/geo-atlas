@@ -406,6 +406,7 @@
       if (now - S.reservedAt < 600) return S.reserved;
       S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
       for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
+      for (const r of S.extraReserved?.() || []) S.reserved.push(r);
       return S.reserved;
     }
     // Returns false when a time budget (ms) ran out before the names were measured.
@@ -429,6 +430,7 @@
       // Below every eligible zoom threshold only region names can appear.
       if (z >= 0.28) for (const i of S.visible) {
         const n = nodes[i];
+        if (S.marked?.has(i)) continue; // a landmark drawing already carries this name
         const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
         if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
         const o = S.labels.get(i);
@@ -587,6 +589,7 @@
     function dropNearby() { S.nearby?.layer.remove(); S.nearby = null; S.inked &&= 'stale'; }
 
     function draw(dt = 1000, now = performance.now()) {
+      emit('drawn');
       if (!S.gpu) return render(dt, now);
       try { return render(dt, now); }
       catch (error) {
