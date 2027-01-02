@@ -80,10 +80,11 @@ async function check(browser, mobile) {
     const sources = panel.locator('.description-sources');
     assert.equal(await sources.count(), description ? 1 : 0);
     if (!description) continue;
-    assert.match(await sources.textContent(), /model-drafted, source-checked/);
+    // How the text was made is bookkeeping: it sits under the closed Details section, not beside the text.
+    assert.match(await panel.locator('.inspector-section[data-key="Details"]').textContent(), /model-drafted, source-checked/);
     for (const source of Object.values(description.sources)) {
       if (source.kind === 'core_claim') {
-        const summary = sources.locator('summary').filter({hasText: source.claim_id});
+        const summary = sources.locator('details').filter({hasText: source.claim_id}).locator(':scope > summary');
         await activate(summary);
         assert.ok(await summary.locator('..').locator('p').first().isVisible());
       } else {
