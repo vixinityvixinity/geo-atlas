@@ -698,7 +698,7 @@ function startNotes() {
   // The Idea tool's layer loads with the pen. It adds the reader's own ideas and links, beside the atlas.
   let notes, ideas;
   const load = () => notes ||= Promise.all([loadInk(), loadIdeas()]).then(([ink]) => {
-    ideas ||= window.AtlasMyMap.create({ world, canvas, element, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)) });
+    ideas ||= window.AtlasMyMap.create({ world, canvas, element, openConcept: id => locate(id), model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)) });
     api.myMap = ideas;
     return ink.map({ ...inkHelpers, world, canvas, ideas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch });
   }).catch(error => { notes = null; throw error; });
@@ -1697,8 +1697,10 @@ function openSearch(quiet = false) {
       }
       const seen = new Set(rows.map(r => r.i));
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
+      const mine = (q && api.myMap?.find(input.value.trim())) || []; // the reader's own ideas come first
+      rows = [...mine.map(idea => ({ idea })), ...rows];
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
-      pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
+      pageList(list, rows, r => { if (r.idea) return ideaButton(list, r.idea, () => { collapsePanel(); if (mobile.matches) { setSheet(false, true); syncInset(); } api.myMap.show(r.idea.ref); }); const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (aliasHit(n, q) || other(n) || n.type), () => { collapsePanel(); locate(r.i); }, { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
     }
     input.addEventListener('input', () => { expandPanel(); update(); });
     input.closest('.search-field').addEventListener('click', expandPanel);
@@ -1708,6 +1710,8 @@ function openSearch(quiet = false) {
   if (quiet === true) return;
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
+
+const ideaButton = (list, idea, action) => listButton(list, idea.name, 'Your idea', action, { color: 'light-dark(#7442c8, #c3a2ff)' });
 
 // ---------------------------------------------------------------- quick find
 // A search that comes to the pen: hold still on empty map (or just start typing) and a small field opens right there, with recent concepts
@@ -1738,8 +1742,10 @@ function quickFind(at, first = '') {
       rows = a.concat(b).slice(0, 7);
     }
     if (head) element('small', head, list, 'quick-head');
+    const mine = (t && api.myMap?.find(input.value.trim())) || [];
+    for (const idea of mine.slice(0, 4)) ideaButton(list, idea, () => { closeQuick(false); api.myMap.show(idea.ref); });
     for (const i of rows.slice(0, 7)) { const n = model.nodes[i]; listButton(list, en(n), t ? (aliasHit(n, t) || other(n) || n.type) : other(n) || n.type, () => pick(i), { color: colorOf(n) }); }
-    if (t && !rows.length) element('small', 'No matches', list, 'quick-head');
+    if (t && !rows.length && !mine.length) element('small', 'No matches', list, 'quick-head');
     list.hidden = !list.children.length;
   }
   input.addEventListener('input', update);

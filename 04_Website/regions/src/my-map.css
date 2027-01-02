@@ -28,3 +28,12 @@
 .idea-tool .ink-colors > * { visibility: hidden; }
 .idea-tool .ink-colors > .ink-idea-hint { display: grid; visibility: visible; }
 .idea-tool #map, .idea-tool .mymap-layer { cursor: crosshair; }
+
+/* Reading one of your ideas. Solid, so the map does not show through the words. */
+.mm-card { --mine: #7442c8; position: absolute; z-index: 50001; width: min(260px, calc(100% - 16px)); max-height: 40%; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 16px; background: var(--paper); border: 1px solid var(--border); box-shadow: 0 6px 24px #0003; color: var(--ink); font-family: var(--ui); }
+:root[data-theme="dark"] .mm-card { --mine: #c3a2ff; }
+.mm-card-head { display: flex; align-items: flex-start; gap: 8px; }
+.mm-card-head b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mm-card-head button { min-width: 36px; min-height: 36px; margin: -8px -8px 0 0; font-size: 1.2rem; color: var(--muted); }
+.mm-card small { color: var(--mine); font-weight: 600; }
+.mm-card button.mm-card-link { min-height: 40px; padding: 0 8px; border-radius: 10px; text-align: left; overflow-wrap: anywhere; background: var(--surface); font-size: .86rem; color: var(--ink); }
