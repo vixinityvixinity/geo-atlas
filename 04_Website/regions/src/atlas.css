@@ -127,6 +127,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .mymap-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 .mymap-tool:active { scale: .97; }
 .noting .map-tools > .mymap-tool { display: none; }
+/* Beside the corner column, not on top of it: a taller column would leave concept windows less room. */
+@media (min-width: 780px) and (min-height: 641px) { @media not all and (orientation: portrait) and (pointer: coarse) { .mymap-tool { position: absolute; right: calc(100% + .55rem); bottom: 0; } } }
 
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
 .outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
