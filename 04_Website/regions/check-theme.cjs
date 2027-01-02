@@ -36,12 +36,15 @@ const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.le
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }), page = await context.newPage();
   await page.goto(url); await ready(page); await both(page, false, 'light device');
   await device(page, 'dark'); await both(page, true, 'follows a live change');
+  const menu = () => page.locator('.view-tool').click();
   const toggle = page.getByRole('button', { name: 'Dark mode' });
+  await menu();
   await toggle.click(); await both(page, false, 'explicit light');
   await page.reload(); await ready(page); await both(page, false, 'explicit choice survives reload');
+  await menu();
   await page.getByRole('button', { name: 'Dark mode' }).click(); await both(page, true, 'back to the device setting');
   await device(page, 'light'); await both(page, false, 'and follows it again');
-  // Brightness and contrast: a closed drop-down under Dark mode, separate values per mode; one root filter, remembered.
+  // Brightness and contrast: a closed drop-down in the View menu, separate values per mode; one root filter, remembered.
   const filter = () => page.evaluate(() => document.documentElement.style.filter), sliders = page.locator('.display-row input'), reset = page.locator('.display-reset'), box = page.locator('.display-adjust');
   const dark = () => page.getByRole('button', { name: 'Dark mode' }).click();
   await device(page, 'light'); await both(page, false, 'light for the slider check');
@@ -56,6 +59,7 @@ const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.le
   assert.equal(await filter(), 'brightness(90%) contrast(100%)');
   await dark(); assert.equal(await filter(), 'brightness(80%) contrast(120%)', 'light value untouched');
   await dark(); await page.reload(); await ready(page);
+  await menu();
   assert.equal(await filter(), 'brightness(90%) contrast(100%)', 'remembered on this device');
   await box.locator('summary').click(); assert.equal(await sliders.nth(0).inputValue(), '90');
   await reset.click(); assert.equal(await filter(), '');

@@ -50,7 +50,7 @@ body {
 button, input { font: inherit; color: inherit; }
 /* Only reading text can be selected. Controls, map chrome and the page itself never turn blue under a held finger or Pencil. */
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-:is(#panelContent:not(:has(> .cluster-list)), .concept-body, .peek) :is(p, li, dd, dt, blockquote, figcaption), input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+:is(#panelContent:not(:has(.cluster-list)), .concept-body, .peek) :is(p, li, dd, dt, blockquote, figcaption), input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 /* While writing, a stroke that strays must not select anything on the page. */
 body.noting :not(input, textarea) { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none; }
 button, button * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -71,8 +71,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .search-icon::after { content: ""; position: absolute; width: 2px; height: .4rem; background: currentColor; right: -.28rem; bottom: -.36rem; transform: rotate(-45deg); }
 
 /* ---- layout ---- */
-.workspace { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); gap: 0; }
-.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.workspace { position: relative; height: 100%; }
+.stage { position: absolute; inset: 0; min-width: 0; min-height: 0; overflow: hidden; }
 #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .map-overview { position: absolute; top: 0; left: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
 #map:active { cursor: grabbing; }
@@ -123,8 +123,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .note-tool.in-sheet { display: none; }
 
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
-.outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
+.outline-tool { height: 44px; display: flex; align-items: center; gap: .4rem; padding: 0 .8rem 0 .7rem; border-radius: 15px; font-size: .86rem; font-weight: 650; transition: scale .14s var(--ease-out); }
 .outline-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.outline-tool:not([aria-pressed="true"]) { display: none !important; } /* Study mode starts in the View menu; this is the way out */
 .outline-tool:active { scale: .97; }
 canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .26s var(--ease-out), visibility 0s .26s; }
 .stage.outlined canvas.skeleton { opacity: 1; visibility: visible; transition-delay: 0s; }
@@ -156,7 +157,7 @@ canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; po
 @media (min-width: 780px) and (max-height: 640px) { .map-tools { flex-direction: row; align-items: center; } .map-tools .zoom-controls { flex-direction: row-reverse; } .map-tools .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); } }
 .sheet-full .note-tool.in-sheet:not([hidden]) { display: grid; position: absolute; z-index: 3; right: .8rem; bottom: calc(env(safe-area-inset-bottom) + .8rem); }
 /* room to scroll the last diagram above the tool bar */
-.noting .inspector:not(.collapsed) #panelContent { padding-bottom: 13rem; } /* not the folded search bar: it would become a tall empty box */
+.noting .inspector #panelContent { padding-bottom: 13rem; }
 
 /* ---- inspector ---- */
 .inspector {
@@ -244,6 +245,20 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 .queue p { font-size: .84rem; line-height: 1.45; margin: .45rem 0; }
 .search-field { display: flex; align-items: center; gap: .6rem; background: var(--surface); border-radius: 14px; padding: 0 .85rem; min-height: 48px; margin-top: .75rem; }
 .search-field input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; font-size: 1rem; min-height: 46px; }
+.search-head { display: flex; align-items: center; gap: .3rem; }
+.search-head .search-field { flex: 1; margin: 0; }
+.search-close { flex: 0 0 44px; height: 44px; border-radius: 12px; font-size: 1.4rem; color: var(--muted); }
+.home-head { font: 650 .82rem/1.4 var(--ui); letter-spacing: 0; color: var(--muted); margin-top: 1rem; }
+.search-home > h2:not(.home-head) { margin-top: .2rem; }
+.search-home > .back { margin: .6rem 0 0; }
+
+/* View settings: one button in the corner for everything about how the map looks. */
+.view-tool { height: 44px; display: flex; align-items: center; gap: .4rem; padding: 0 .8rem 0 .7rem; border-radius: 15px; font-size: .86rem; font-weight: 650; transition: scale .14s var(--ease-out); }
+.view-tool[aria-expanded="true"] { background: var(--surface-active); }
+.view-tool:active { scale: .97; }
+.view-menu { position: absolute; z-index: 44000; right: .9rem; bottom: calc(.95rem + var(--surface-bottom)); width: min(19rem, calc(100% - 1.4rem)); max-height: calc(100% - 5.5rem); overflow: auto; overscroll-behavior: contain; padding: .5rem 1rem .8rem; border-radius: 18px; background: var(--paper); }
+.view-menu .lang-switch { width: 100%; margin: .2rem 0; }
+.noting .view-menu { display: none; }
 .result-status { color: var(--muted); font-size: .78rem; margin: .6rem 0 0; }
 .visual { background: var(--surface); border-radius: 12px; padding: .6rem; margin: .5rem 0; }
 .visual svg { width: 100%; height: auto; display: block; }
@@ -265,8 +280,6 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 
 /* ---- mobile: bottom sheet ---- */
 @media (max-width: 779px), (orientation: portrait) and (pointer: coarse) {
-  .workspace { display: block; }
-  .stage { position: absolute; inset: 0; }
   .banner { top: 4.1rem; }
   /* Phone chrome matches the smaller map names. The pill draws 38px tall; its touch area stays 44px. */
   .brand b { font-size: 1.12rem; }
@@ -278,6 +291,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); }
   .map-tools { flex-direction: row; align-items: center; right: .7rem; }
   .map-tools { bottom: calc(var(--inset, 74px) + .8rem + var(--surface-bottom)); }
+  .view-menu { right: .7rem; bottom: calc(4.4rem + var(--surface-bottom)); }
   .study-bar { left: .7rem; right: .7rem; max-width: none; bottom: calc(var(--inset, 74px) + 4.4rem + var(--surface-bottom)); transform: translateY(var(--sheet-follow, 0px)); }
   .study-tools button { padding: 0 .35rem; min-width: 34px; font-size: .76rem; gap: .25rem; }
   .study-tools .rule { margin: 6px 1px; }
@@ -287,12 +301,12 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .map-tools { transform: translateY(var(--sheet-follow, 0px)); }
   .inspector { position: absolute; left: .5rem; right: .5rem; bottom: calc(.4rem + var(--surface-bottom)); margin: 0; height: min(54dvh, calc(100% - var(--surface-bottom) - 5rem)); border-radius: 24px; will-change: transform; }
   .inspector.closed { clip-path: inset(0 0 calc(100% - var(--dock) - 2px) 0 round 24px); }
+  .inspector.empty { visibility: hidden; }
+  .search-head .search-close { display: none; } /* the sheet's own × closes it */
   .sheet-top { display: flex; align-items: center; }
   .sheet-toggle { min-width: 0; }
   .sheet-close { flex: 0 0 44px; height: 44px; margin-right: 8px; font-size: 1.4rem; color: var(--muted); }
   .sheet-top:has(.sheet-close:not([hidden])) #sheetTitle { opacity: 1; }
-  .inspector .inspector-grip, .inspector > .rz { display: none; }
-  .inspector { translate: none !important; width: auto !important; }
   .diagram.inline .zoom-view {
     width: min(100%, max(180px, (48dvh - 130px) / var(--figure-aspect)));
   }
@@ -401,11 +415,6 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
    Floating, draggable surfaces (desktop). Positions persist in localStorage; double-click a handle to restore. */
 .draggable.dragging { transition: none !important; cursor: grabbing; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
 .draggable { transition: translate .28s cubic-bezier(.23, 1, .32, 1); }
-.workspace.floating { grid-template-columns: minmax(0, 1fr); }
-.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); }
-.inspector-grip { flex: none; height: 14px; cursor: grab; display: grid; place-items: center; }
-.inspector-grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .35; transition: opacity .15s; }
-.inspector-grip:hover::before { opacity: .7; }
 .diagram-window { position: absolute; z-index: 4; right: 1rem; top: 4.2rem; width: clamp(420px, 48vw, 860px); height: min(64vh, 580px); min-width: 320px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .diagram-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .45rem 1rem; cursor: grab; user-select: none; font-size: .9rem; letter-spacing: -.005em; }
 .win-close { width: 32px; height: 32px; border-radius: 50%; font-size: 1.15rem; color: var(--muted); }
@@ -421,48 +430,34 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .thumb-svg svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .thumb-svg .hit, .thumb-svg .tap { display: none; }
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
-@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
+@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) { .diagram-window { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
-.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .labs-tool, .workspace.floating .labs-menu, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
-/* Desktop: Browse docked on the left; concepts open in their own windows on the map, diagrams beside them. */
-.inspector > .search-pill { position: static; flex: none; margin: .25rem 1rem .1rem; justify-content: flex-start; border-radius: 12px; background: var(--surface); color: var(--muted); box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.inspector > .search-pill kbd { margin-left: auto; }
-.inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
+/* Desktop: Search opens a panel in the top left corner; concepts open in their own windows on the map, diagrams beside them. */
 @media (min-width: 780px) and (orientation: landscape), (min-width: 780px) and (pointer: fine), (min-width: 780px) and (pointer: none) {
-  :root { --panel-w: clamp(300px, 34vw, 392px); } /* a narrow desktop window gets a 300px column instead of 392px; wide screens are unchanged */
-  /* A touch-first device (iPad in landscape; portrait uses the bottom sheet) gets a much narrower column: the map is the point, and the longest branch name still fits. */
-  @media (pointer: coarse) {
-    :root { --panel-w: 244px; }
-    .inspector .panel { padding-inline: .8rem; }
-    .inspector .list-button { padding-inline: .45rem; }
-  }
-  /* The map fills the whole stage; the docked Browse panel floats over its left edge (the camera, fit and fly-to treat that strip as covered). */
-  .workspace:not(.floating) { grid-template-columns: minmax(0, 1fr); }
-  .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; justify-self: start; z-index: 6; width: var(--panel-w); margin: .75rem 0 .75rem .75rem; }
-  .workspace:not(.floating) .stage { grid-column: 1; grid-row: 1; }
-  .workspace:not(.floating) .brand { left: calc(var(--covered, 0px) + 1.1rem); } /* the title sits beside the panel, not under it */
-  .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
-  /* The panel is as tall as its content (a search with two results is a short card), up to the full height; the content scrolls beyond that.
-     A height the reader has dragged it to is set inline and still wins. */
-  /* At the top level no taller than the branch list
-     plus a peek of View (--browse-h, measured in JS): the rest is reached by scrolling inside the panel. */
-  :root { --reset-room: .75rem; } /* the panel's bottom margin; Reset position now sits beside the docked panel, so nothing more is reserved */
-  .workspace:not(.floating) .inspector.glass { background: color-mix(in srgb, var(--glass) 100%, var(--paper)); background-color: var(--paper); } /* the map is behind the docked panel now: no title or label may show through it */
-  .workspace:not(.floating) .inspector { align-self: start; max-height: min(var(--browse-h, 100%), calc(100% - .75rem - var(--reset-room) - var(--surface-bottom, 0px))); }
-  .workspace.floating .inspector { height: auto; max-height: min(var(--browse-h, 100%), calc(100% - .75rem - var(--reset-room) - var(--surface-bottom, 0px))); }
-  .inspector:not(.collapsed).more .panel { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); } /* more below: the list fades out instead of ending in a hard edge */
+  :root { --panel-w: clamp(300px, 34vw, 392px); } /* a narrow desktop window gets a 300px panel instead of 392px; wide screens are unchanged */
+  .stage > .search-pill { left: .9rem; right: auto; }
+  .brand { left: calc(var(--beside, 0px) + 1.1rem); } /* the title sits beside the button or the panel, not under it */
+  .view-menu { bottom: calc(.95rem + var(--surface-bottom)); }
+  /* As tall as its content, up to the full height; the content scrolls beyond that. */
+  .inspector { position: absolute; z-index: 44000; left: .75rem; top: .75rem; width: var(--panel-w); margin: 0; max-height: calc(100% - 1.5rem - var(--surface-bottom, 0px)); }
+  .inspector.glass { background: var(--paper); }
+  .inspector.shut { display: none; }
   .inspector .panel { flex: 0 1 auto; min-height: 0; }
-  .inspector.collapsed #panelContent > :not(.search-field), .inspector.collapsed #browseBack { display: none; }
-  .inspector.collapsed .search-field { margin-top: 0; cursor: text; min-height: 44px; }
-  .inspector.collapsed .search-field input { min-height: 42px; }
-  .inspector.collapsed { min-height: 0 !important; } /* beats the resize helper's inline 110 px minimum: the folded bar is only as tall as its field */
-  .inspector.collapsed .panel { padding: .1rem .5rem .5rem; } /* the folded bar is only the field: 44 px touch target, grip above, no wasted padding */
-  .inspector.collapsed .inspector-grip { height: 12px; }
 }
 .concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
 .concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }
 .concept-window > header b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Text is read here: nothing behind it may show through. */
+.concept-window.glass, .diagram-window.glass { background: var(--paper); }
+.concept-window > header b { flex: 1; min-width: 0; }
+.concept-window > header button { flex: none; }
+.win-back, .win-keep { min-height: 32px; padding: 0 .6rem; border-radius: 99px; font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.win-back { margin-left: -.5rem; }
+.win-back[hidden] { display: none; }
+.win-back:hover, .win-keep:hover { background: var(--surface); }
+.win-keep[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+@media (pointer: coarse) { .win-back, .win-keep { min-height: 44px; } }
 .concept-window:not(.front) { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
 .concept-body { flex: 1; overflow: auto; padding: .2rem 1.1rem 1.4rem; overscroll-behavior: contain; }
 .chip.nav::before { background: transparent; border: 1.5px dashed var(--c, var(--accent)); border-radius: 3px; }
@@ -569,7 +564,6 @@ body.lab-up .inspector { opacity: 0; pointer-events: none; transition: opacity .
 .enlarged .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); transform: none; }
 .diagram.ctl-out:has(.grow) figcaption { padding-right: 140px; }
 .inspector .rz { display: none; }
-.workspace.floating .inspector .rz { display: block; }
 
 /* Media in a concept: text first, then tagged diagrams, then the GeoLab still. Slots reserve their height so late content never moves the text. */
 .media-slot { display: block; }
