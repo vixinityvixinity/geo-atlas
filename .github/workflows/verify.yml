@@ -113,6 +113,7 @@ jobs:
           node 04_Website/regions/check-ipad.cjs
           node 04_Website/regions/check-map-notes.cjs
           node 04_Website/regions/check-outline.cjs
+          node 04_Website/regions/check-drawings.cjs
           python -B -X utf8 08_Tools/descriptions/test_text_links.py
           python -B -X utf8 08_Tools/descriptions/text_links.py check
           node 04_Website/regions/check-textlinks.cjs

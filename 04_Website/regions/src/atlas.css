@@ -609,3 +609,10 @@ body.lab-up .labs-tool, body.lab-up .labs-menu { display: none; }
 @media (prefers-reduced-motion: reduce) { .quick { animation: none; } }
 .quick.up { display: flex; flex-direction: column-reverse; transform-origin: 50% 100%; }
 .quick.up .concept-list { margin: 0 0 .4rem; }
+.own-drawings { margin: 10px 0; }
+.own-drawing-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.own-drawing-list:empty { display: none; }
+.own-drawing-list + .draw-button { margin-top: 2px; }
+.own-drawing { padding: 0; border: 1px solid var(--border); border-radius: 12px; background: none; overflow: hidden; cursor: pointer; }
+.own-drawing img { display: block; width: 100%; }
+.draw-button { min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; }
