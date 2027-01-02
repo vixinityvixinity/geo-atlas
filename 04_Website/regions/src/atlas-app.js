@@ -874,7 +874,7 @@ function loadDrawingStudio() {
   });
   return drawingStudio ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'draw-studio.css' }),
-    add('script', { src: 'draw-marks.js' }).then(() => add('script', { src: 'draw-studio.js' })),
+    add('script', { src: 'draw-marks.js' }).then(() => add('script', { src: 'draw-maps.js' })).then(() => add('script', { src: 'draw-studio.js' })),
   ]).then(() => window.TGeoDrawing).catch(error => { drawingStudio = null; throw error; });
 }
 function renderDrawings(id, name, parent) {
@@ -890,6 +890,7 @@ function renderDrawings(id, name, parent) {
     if (!mine) return;
     const studio = await loadDrawingStudio();
     const drawings = (await studio.store.all()).filter(d => d.concept === id);
+    await window.TGeoMarks.loadMaps(drawings.flatMap(d => d.objects)).catch(() => {});
     list.replaceChildren();
     for (const d of drawings) {
       const tile = button('', () => draw(d), list, 'own-drawing');

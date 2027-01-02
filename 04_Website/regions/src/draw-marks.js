@@ -453,6 +453,7 @@
     if (o.type === 'arrow') return arrow(o);
     if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
+    if (o.type === 'map') return globalThis.TGeoMarks.map(o); // draw-maps.js
     return picture(o, exporting);
   }
   // Bottom to top: paint, rivers and kept pictures in the order they were made; then any picture being traced, which
@@ -474,11 +475,11 @@
     }
     return out;
   }
-  // -> [painted, traced, written]
-  const split = objects => [0, 1, 2].map(r => objects.filter(o => rank(o) === r));
+  // -> [painted, traced, written, maps]. Maps lie under everything, so paint and rivers can go on them.
+  const split = objects => [...[0, 1, 2].map(r => objects.filter(o => o.type !== 'map' && rank(o) === r)), objects.filter(o => o.type === 'map')];
   function render(objects, exporting) {
-    const [painted, traced, written] = split(objects);
-    return paint(painted) + plain(traced, exporting) + plain(written, exporting);
+    const [painted, traced, written, maps] = split(objects);
+    return plain(maps) + paint(painted) + plain(traced, exporting) + plain(written, exporting);
   }
   function toSVG(doc, title = 'Drawing') {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${doc.width} ${doc.height}" width="${doc.width}" height="${doc.height}" role="img" aria-label="${esc(title)}">`

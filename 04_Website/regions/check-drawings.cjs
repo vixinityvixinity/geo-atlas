@@ -38,7 +38,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     page.on('request', r => requests.push(r.url()));
     await backend.navigate(page, url);
     await page.waitForFunction(() => window.__atlas?.model);
-    assert(!requests.some(s => s.includes('draw-')), 'no drawing assets on the map');
+    assert(!requests.some(s => s.includes('draw-') || /map-\w+\.js/.test(s)), 'no drawing assets on the map');
     await page.evaluate(() => __atlas.locate(__atlas.model.nodes.findIndex(n => n.concept?.label?.en === 'Meander')));
 
     const drag = async points => {
@@ -97,15 +97,60 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.equal(file.suggestedFilename(), 'Meander.svg');
     assert(svg.startsWith('<svg ') && svg.includes('Point bar &lt;&amp;&gt;'), 'export holds the escaped label');
 
+    // A map template: tap to colour, a legend that follows the colours, and colours that survive a new projection.
+    await press('Drawings and export');
+    await press('New drawing');
+    await press('Map');
+    await press('Map of World');
+    const country = name => page.locator(`.draw-studio [data-area="${name}"]`).first();
+    await country('Brazil').waitFor();
+    const tapOn = async name => {
+      // A point that is really inside the country, not just inside its bounding box.
+      const at = await country(name).evaluate(node => {
+        const r = node.getBoundingClientRect();
+        for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) {
+          const x = r.left + r.width * i / 20, y = r.top + r.height * j / 20;
+          if (document.elementFromPoint(x, y) === node) return [x, y];
+        }
+      });
+      await page.mouse.click(...at);
+    };
+    await tapOn('Brazil');
+    await press('Blue');
+    await tapOn('China');
+    const map = async () => (await saved()).objects.find(o => o.type === 'map');
+    assert.deepEqual((await map()).fills, { Brazil: 'red', China: 'blue' });
+    await page.locator('.draw-studio [data-legend="red"]').click();
+    await page.keyboard.type('Emerging <&>');
+    await page.keyboard.press('Enter');
+    await press('Mercator projection');
+    let shown = await map();
+    assert.equal(shown.projection, 'mercator');
+    assert.deepEqual(shown.fills, { Brazil: 'red', China: 'blue' }, 'colours survive the projection');
+    assert.deepEqual(shown.names, { red: 'Emerging <&>' });
+    await press('Drawings and export');
+    const [mapFile] = await Promise.all([page.waitForEvent('download'), press('Export SVG')]);
+    const mapSvg = fs.readFileSync(await mapFile.path(), 'utf8');
+    assert(mapSvg.includes('Emerging &lt;&amp;&gt;') && mapSvg.includes('Group 2') && mapSvg.includes('Natural Earth'), 'legend and source in the export');
+    await press('Clear a country’s colour');
+    await tapOn('China');
+    assert.deepEqual((await map()).fills, { Brazil: 'red' });
+    await press('Change the map');
+    await press('Map of Thailand');
+    await country('Chiang Mai').waitFor();
+    assert.deepEqual((await map()).fills, { Brazil: 'red' }, 'colours are kept when the map changes');
+
     await press('Done');
     await page.locator('.draw-studio').waitFor({ state: 'detached' });
     await page.locator('.own-drawing').first().waitFor();
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.model);
     await page.evaluate(() => __atlas.locate(__atlas.model.nodes.findIndex(n => n.concept?.label?.en === 'Meander')));
-    await page.locator('.own-drawing').first().click();
+    await page.locator('.own-drawing').nth(1).waitFor();
+    await page.locator('.own-drawing').last().click();
     await page.locator('.draw-studio').waitFor();
-    assert.equal((await saved()).objects.length, 2, 'still there after a reload');
+    await page.waitForTimeout(800);
+    assert.deepEqual(await page.locator('.draw-studio [data-id]').evaluateAll(ns => new Set(ns.map(n => n.dataset.id)).size), 2, 'still there after a reload');
     assert.deepEqual(errors, []);
     console.log('drawings ok');
   } finally { await browser.close(); }

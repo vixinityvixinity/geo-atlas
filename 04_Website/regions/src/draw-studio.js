@@ -1,5 +1,5 @@
 // A small drawing studio for diagrams: paint, a river brush that places banks and sandbars itself, a pen, labels,
-// arrows and pictures. Drawings are kept on this device only; nothing here enters Core.
+// arrows, pictures and map templates (draw-maps.js). Drawings are kept on this device only; nothing here enters Core.
 // Everything drawn is a plain record (points, size, material), so it can be moved, reshaped, saved and exported.
 (() => {
   'use strict';
@@ -14,6 +14,7 @@
     undo: '<path d="M8 5L3.5 9.5 8 14"/><path d="M4 9.500h10a5.5 5.5 0 010 11h-3"/>',
     redo: '<path d="M16 5l4.5 4.5L16 14"/><path d="M20 9.5H10a5.500 5.500 0 000 11h3"/>',
     fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
     select: '<path d="M6 3l12 10-5.5.6 3 6-2.5 1.2-3-6L6 19z"/>',
     label: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
     line: '<path d="M5 19L19 5"/>',
@@ -25,7 +26,7 @@
     more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const TOOLS = [['select', 'Move'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
+  const TOOLS = [['select', 'Move'], ['map', 'Map'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
   const SIZES = { river: [20, 38, 60], paint: [26, 60, 120], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
   const SHAPES = { line: 'Straight line', arrow: 'Arrow', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
   const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
@@ -88,7 +89,8 @@
     } finally { URL.revokeObjectURL(url); }
   }
 
-  function download(drawing) {
+  async function download(drawing) {
+    await M.loadMaps(drawing.objects);
     const title = drawing.title || 'Drawing';
     const link = el('a', { download: title.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.svg' });
     link.href = URL.createObjectURL(new Blob([M.toSVG(drawing, title)], { type: 'image/svg+xml' }));
@@ -121,7 +123,7 @@
     let doc = options.drawing || freshPage(options.concept);
     let objects = doc.objects.slice();
     const past = [], future = [];
-    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
+    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', paintArea: 'red', adding: false, map: null, material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
     let selected = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -138,9 +140,9 @@
     paper.setAttribute('fill', M.PAPER);
     // Settled paint, the paint being laid now, pictures being traced, writing, then the selection marks. A stroke in
     // progress redraws only its own run.
-    const [paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer] = Array.from({ length: 5 }, () => document.createElementNS(NS, 'g'));
+    const [mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer] = Array.from({ length: 6 }, () => document.createElementNS(NS, 'g'));
     selectLayer.setAttribute('class', 'ds-selection');
-    svg.append(paper, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer);
+    svg.append(paper, mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer);
     stage.append(svg);
 
     const history = el('div', { class: 'ds-bar ds-history' });
@@ -179,9 +181,13 @@
     function draw() {
       frame = 0;
       const shown = preview || (draft ? [...objects, draft] : objects);
-      const [painted, traced, written] = M.split(shown);
+      const [painted, traced, written, maps] = M.split(shown);
+      const waiting = maps.filter(o => !M.mapReady(o));
+      if (waiting.length) M.loadMaps(waiting).then(() => { for (const o of shown) if (o.type === 'map') o.stamp = 0; draw(); })
+        .catch(() => say('The map did not load. Check the connection and open the drawing again.'));
       const put = (layer, key, html) => { if (layer.key !== key) { layer.innerHTML = html(); layer.key = key; } };
       const sig = list => list.map(o => o.stamp ||= ++stamps).join();
+      put(mapLayer, sig(maps), () => M.plain(maps));
       put(tracedLayer, sig(traced), () => M.plain(traced));
       let from = painted.length;
       // A stroke joins the run of the same material before it, so that run is redrawn with it.
@@ -295,6 +301,7 @@
       }
       const list = await store.all().catch(() => []);
       const others = list.filter(d => d.id !== doc.id);
+      await M.loadMaps(others.slice(0, 30).flatMap(d => d.objects)).catch(() => {});
       if (others.length) {
         const grid = el('div', { class: 'ds-saved' });
         for (const saved of others.slice(0, 30)) {
@@ -334,6 +341,7 @@
     let editing = null;
     function finishLabel() {
       if (!editing) return;
+      if (editing.group) return finishGroup();
       const { box, object } = editing;
       editing = null;
       const text = box.value.trim().slice(0, 300);
@@ -365,6 +373,77 @@
       box.onblur = finishLabel;
     }
 
+    // ------------------------------------------------------------ maps
+    const mapsHere = () => objects.filter(o => o.type === 'map');
+    const activeMap = () => mapsHere().find(o => o.id === state.map) || mapsHere().at(-1);
+    const changeMap = (map, change) => { commit(objects.map(o => o.id === map.id ? { ...o, ...change, stamp: 0 } : o)); controls(); };
+    function addMap(template) {
+      // One map is changed in place, so its colours carry over.
+      const map = activeMap();
+      state.adding = false;
+      if (map) {
+        changeMap(map, { template });
+        return;
+      }
+      const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {},
+        points: [[20, 76]], w: doc.width - 40, h: doc.height - 250 };
+      state.map = made.id;
+      commit([...objects, made]);
+      controls();
+    }
+    let pill;
+    function named(text) {
+      pill?.remove();
+      pill = el('p', { class: 'ds-note ds-area', role: 'status' });
+      pill.textContent = text;
+      root.append(pill);
+      const mine = pill;
+      setTimeout(() => mine.remove(), 2500);
+    }
+    // A tap on a country colours it; the same colour again clears it. A tap on a legend entry renames it.
+    function tapMap(x, y) {
+      for (const node of document.elementsFromPoint(x, y)) {
+        const map = objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
+        if (map?.type !== 'map') continue;
+        state.map = map.id;
+        const key = node.closest('[data-legend]')?.dataset.legend;
+        if (key) return renameGroup(map, key, x, y);
+        const area = node.dataset.area;
+        if (!area) continue;
+        const fills = { ...map.fills };
+        if (!state.paintArea || fills[area] === state.paintArea) delete fills[area];
+        else fills[area] = state.paintArea;
+        named(area);
+        if (fills[area] !== map.fills[area]) changeMap(map, { fills });
+        controls();
+        return;
+      }
+    }
+    function renameGroup(map, key, x, y) {
+      finishLabel();
+      const box = el('textarea', { class: 'ds-label-input', rows: '1', 'aria-label': 'Legend name', placeholder: 'What this colour means' });
+      box.value = map.names[key] || '';
+      const r = stage.getBoundingClientRect();
+      box.style.left = Math.max(90, Math.min(stage.clientWidth - 90, x - r.left)) + 'px';
+      box.style.top = Math.max(70, Math.min(stage.clientHeight - 60, y - r.top - 40)) + 'px';
+      editing = { box, group: { map: map.id, key } };
+      root.append(box);
+      box.focus();
+      box.onkeydown = e => {
+        e.stopPropagation();
+        if (e.key === 'Enter') { e.preventDefault(); finishLabel(); }
+        if (e.key === 'Escape') { box.value = map.names[key] || ''; finishLabel(); }
+      };
+      box.onblur = finishLabel;
+    }
+    function finishGroup() {
+      const { box, group } = editing;
+      editing = null;
+      const text = box.value.trim().slice(0, 40), map = objects.find(o => o.id === group.map);
+      box.remove();
+      if (map && text !== (map.names[group.key] || '')) changeMap(map, { names: { ...map.names, [group.key]: text } });
+    }
+
     // ------------------------------------------------------------ selection
     function select(id) {
       if (selected === id) return;
@@ -376,13 +455,15 @@
     const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
       : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
       : o.type === 'image' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
-      : o.type === 'label' && o.points[1] ? [o.points[1]] : [];
+      : o.type === 'label' && o.points[1] ? [o.points[1]]
+      : o.type === 'map' ? [(([x, y, w, h]) => [x + w, y + h])(M.mapBounds(o))] : [];
     function bounds(o) {
       if (o.type === 'shape') {
         const line = M.trace(o), xs = line.map(p => p[0]), ys = line.map(p => p[1]);
         return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
       }
       if (o.type === 'image') return [o.points[0][0], o.points[0][1], o.w, o.h];
+      if (o.type === 'map') return M.mapBounds(o);
       if (o.type === 'label') {
         const rows = o.text.split('\n'), w = Math.max(...rows.map(r => r.length)) * o.size * .56, [x, y] = o.points[0];
         const dx = !o.points[1] ? -w / 2 : o.points[1][0] < x ? 0 : -w;
@@ -412,7 +493,7 @@
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
       if (id) return objects.find(o => o.id === id);
       return [...objects].reverse().find(o => {
-        if (o.type === 'image' || o.type === 'label') {
+        if (o.type === 'image' || o.type === 'label' || o.type === 'map') {
           const [x, y, w, h] = bounds(o);
           return p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h;
         }
@@ -424,6 +505,11 @@
     function changed(grab, p) {
       const o = grab.object, dx = p[0] - grab.from[0], dy = p[1] - grab.from[1];
       if (grab.handle !== null) {
+        if (o.type === 'map') {
+          const [, , width] = M.mapBounds(o), k = Math.max(.25, (width + dx) / width);
+          const box = M.mapFrame(o);
+          return { ...o, stamp: 0, points: [[box.x, box.y]], w: box.w * k, h: box.h * k };
+        }
         if (o.type === 'image') {
           const w = Math.max(40, o.w + dx);
           return { ...o, stamp: 0, w, h: o.h * w / o.w };
@@ -500,6 +586,21 @@
         chip('Bring to front', false, '<span>To front</span>', () => commit([...objects.filter(o => o !== chosen), { ...chosen, stamp: 0 }]));
         chip('Delete', false, '<span>Delete</span>', () => { selected = null; commit(objects.filter(o => o !== chosen)); });
       }
+      if (state.tool === 'map') {
+        const map = activeMap(), rule = () => optionsBar.append(el('b', { class: 'ds-rule' }));
+        if (!map || state.adding) {
+          for (const [key, t] of Object.entries(M.mapTemplates)) chip('Map of ' + t.name, map?.template === key, `<span>${t.name}</span>`, () => addMap(key));
+        } else {
+          for (const [key, colour] of Object.entries(M.mapColours))
+            chip(key[0].toUpperCase() + key.slice(1), state.paintArea === key, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.paintArea = key; });
+          chip('Clear a country’s colour', state.paintArea === '', '<i class="ds-swatch ds-tint ds-none"></i>', () => { state.paintArea = ''; });
+          rule();
+          for (const [key, p] of Object.entries(M.mapProjections))
+            chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key }); });
+          rule();
+          chip('Change the map', false, '<span>Change map</span>', () => { state.adding = true; });
+        }
+      }
       if (state.tool === 'line') {
         for (const [key, name] of Object.entries(SHAPES)) chip(name, state.shape === key, icon(key), () => { state.shape = key; });
         optionsBar.append(el('b', { class: 'ds-rule' }));
@@ -525,6 +626,7 @@
       }
       optionsBar.hidden = !optionsBar.children.length;
       hint.textContent = {
+        map: 'Choose a map. Then tap a country to colour it, and tap the legend to name a colour.',
         select: 'Tap something to move, reshape or delete it.',
         line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
         label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
@@ -563,7 +665,7 @@
     // One finger or the Pencil draws; two fingers move and zoom. Once a Pencil has been used, a single finger only
     // moves the page, so a resting palm leaves no marks.
     const pointers = new Map();
-    let stroke = null, grab = null, pinch = null, panning = null, pencilSeen = false, erased = null;
+    let stroke = null, grab = null, pinch = null, panning = null, pencilSeen = false, erased = null, tap = null;
     const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const onPage = e => {
       const [x, y] = local(e);
@@ -571,7 +673,8 @@
     };
     function eraseAt(e) {
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
-      if (!id) return;
+      // A map is not rubbed out by a stray touch; Move, then Delete, removes it.
+      if (!id || objects.find(o => o.id === id)?.type === 'map') return;
       erased.add(id);
       inkLayer.querySelectorAll(`[data-id="${id}"]`).forEach(n => n.remove());
     }
@@ -668,6 +771,7 @@
       pointers.set(e.pointerId, local(e));
       const touches = pointers.size;
       if (e.pointerType === 'touch' && touches >= 2) {
+        tap = null;
         if (stroke?.touch) cancelStroke();
         if (grab?.touch) { grab = null; preview = null; draw(); }
         const [a, b] = [...pointers.values()];
@@ -675,6 +779,8 @@
         panning = null;
         return;
       }
+      // A short tap on a map colours it even for a finger that otherwise only moves the page.
+      tap = state.tool === 'map' && e.button === 0 && !spaceDown && !stroke && !grab ? { pointer: e.pointerId, at: local(e), x: e.clientX, y: e.clientY } : null;
       if (e.button === 1 || spaceDown || (e.pointerType === 'touch' && pencilSeen)) { panning = local(e); return; }
       if (stroke || erased || grab) return;
       if (state.tool === 'select') {
@@ -687,6 +793,7 @@
         else panning = local(e);
         return;
       }
+      if (state.tool === 'map') return;
       if (state.tool === 'erase') { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
       stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', id: newId(),
         seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, points: [onPage(e)] };
@@ -740,6 +847,12 @@
       if (!pointers.delete(e.pointerId)) return;
       if (pointers.size < 2) pinch = null;
       if (!pointers.size) panning = null;
+      if (tap?.pointer === e.pointerId) {
+        const { at, x, y } = tap;
+        tap = null;
+        if (e.type === 'pointerup' && M.dist(at, local(e)) < 10) tapMap(x, y);
+        return;
+      }
       if (grab?.pointer === e.pointerId) {
         const { object, next } = grab;
         grab = null;
