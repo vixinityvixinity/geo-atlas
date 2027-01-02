@@ -49,7 +49,10 @@
         visible.push(i);
       }
       if (z >= .28) query(left, top, right, bottom, add);
-      else for (const i of anchors) add(i);
+      else {
+        for (const i of anchors) add(i);
+        if (s.theme !== 'dots') for (const i of s.marked || []) add(i); // ranked dots show from far out
+      }
       for (const i of s.nbr) add(i);
       // Offscreen region anchors can still have their names placed inside the viewport.
       for (const r of s.regions) if (r.depth <= 1 && stamp[r.v] !== frame) {

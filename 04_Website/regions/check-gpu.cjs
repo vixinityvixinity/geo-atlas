@@ -13,11 +13,12 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await navigate(page, file + '?data=core');
-    const browse = page.locator('#panelContent');
+    const browse = page.locator('.search-home');
+    await page.locator('#searchTrigger').click();
     await browse.getByRole('button', { name: /Physical geography/i }).first().click();
     assert.match(await browse.locator('h2').innerText(), /Physical geography/i);
-    await page.locator('#browseBack').click();
-    assert.equal(await browse.locator('h2').innerText(), 'Browse');
+    await browse.locator('.back').click();
+    assert.equal(await browse.locator('h2').last().innerText(), 'All branches');
     await page.evaluate(() => __atlas.locate(__atlas.data.diagrams[0].main));
     await page.locator('.diagram-window .part .tap').first().click({ timeout: 5000 });
     await page.locator('.peek.open').waitFor({ timeout: 3000 });
@@ -107,6 +108,6 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       await large.evaluate(require('./inspect-lines.cjs'));
       assert.deepEqual(errors, []);
     }
-    console.log('GPU layers, Browse, diagram peek, semantic zoom, Thai labels, selection and Canvas fallback passed');
+    console.log('GPU layers, branch list, diagram peek, semantic zoom, Thai labels, selection and Canvas fallback passed');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

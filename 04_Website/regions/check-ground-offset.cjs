@@ -18,13 +18,13 @@ const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
   });
   // A drag builds the cached bitmap: the ground (WebGL) or the overview (Canvas).
   await page.mouse.move(600, 500); await page.mouse.down(); await page.mouse.move(580, 500, { steps: 4 }); await page.waitForTimeout(800); await page.mouse.up();
-  const r = await page.evaluate(() => ({ log: window.__log, b: __atlas.world.state.bounds }));
+  const r = await page.evaluate(() => ({ log: window.__log, b: (({ ground, overview }) => ground || overview)(__atlas.world.state) }));
   
   const built = r.log.filter(l => l[0] > 500 && l[2] > 0 && l[2] < 1 && l[3] === 0);
   assert.ok(built.length && r.b, 'no offscreen territory bitmap was drawn');
   for (const [W, H, z, , , , tx, ty] of built) {
-    assert.ok(Math.abs(tx + r.b.minX * z) < 1.5, 'bitmap shifted horizontally: x translation ' + tx.toFixed(1) + ', expected ' + (-r.b.minX * z).toFixed(1));
-    assert.ok(Math.abs(ty + r.b.minY * z) < 1.5, 'bitmap shifted vertically');
+    assert.ok(Math.abs(tx + r.b.x * z) < 1.5, 'bitmap shifted horizontally: x translation ' + tx.toFixed(1) + ', expected ' + (-r.b.x * z).toFixed(1));
+    assert.ok(Math.abs(ty + r.b.y * z) < 1.5, 'bitmap shifted vertically');
   }
   console.log('ground offset check passed', built.length, 'bitmap draws');
   await browser.close();

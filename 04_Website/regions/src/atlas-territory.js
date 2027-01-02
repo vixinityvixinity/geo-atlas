@@ -28,7 +28,44 @@
       const spec = SPEC[depth]; if (T.sub[v] < spec.min) continue;
       const members = []; const st = [v]; while (st.length) { const q = st.pop(); members.push(q); mark[q] = v; for (const c of T.kids[q]) st.push(c); }
       const friends = new Set(); for (const m of members) for (const o of adj[m]) if (mark[o] !== v) friends.add(o);
-      regions.push(region(v, depth, members, spec, friends));
+      const built = region(v, depth, members, spec, friends);
+      if (depth === 0) built.zones = zones(members);
+      regions.push(built);
+    }
+    // Where each subject of a branch mostly sits, as smooth areas. Subjects interleave too much for their own
+    // outlines to be painted, so every spot goes to the subject with the most concepts around it.
+    function zones(members) {
+      const groups = new Map();
+      for (const m of members) { let s = m; while (s >= 0 && T.depth[s] > 1) s = nodes[s].parent; if (s < 0 || T.depth[s] !== 1) continue; let g = groups.get(s); if (!g) groups.set(s, g = []); g.push(m); }
+      if (!groups.size) return [];
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const m of members) { x0 = Math.min(x0, x[m]); x1 = Math.max(x1, x[m]); y0 = Math.min(y0, y[m]); y1 = Math.max(y1, y[m]); }
+      const sigma = 110, far = 260; x0 -= far; y0 -= far; x1 += far; y1 += far;
+      const step = Math.max(32, Math.sqrt((x1 - x0) * (y1 - y0) / 40000)), cols = Math.ceil((x1 - x0) / step) + 2, rows = Math.ceil((y1 - y0) / step) + 2;
+      const ids = [...groups.keys()].sort((a, b) => a - b), best = new Float32Array(cols * rows), owner = new Int16Array(cols * rows).fill(-1), field = new Float32Array(cols * rows);
+      ids.forEach((s, k) => {
+        field.fill(0);
+        for (const m of groups.get(s)) {
+          const gx0 = Math.max(0, Math.ceil((x[m] - far - x0) / step)), gx1 = Math.min(cols - 1, Math.floor((x[m] + far - x0) / step)), gy0 = Math.max(0, Math.ceil((y[m] - far - y0) / step)), gy1 = Math.min(rows - 1, Math.floor((y[m] + far - y0) / step));
+          for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) field[gy * cols + gx] += Math.exp(-((x0 + gx * step - x[m]) ** 2 + (y0 + gy * step - y[m]) ** 2) / (2 * sigma * sigma));
+        }
+        for (let c = 0; c < field.length; c++) if (field[c] > best[c] && field[c] > 0.05) { best[c] = field[c]; owner[c] = k; }
+      });
+      // No spot is left without a subject: corridors and far corners take the nearest one.
+      let edge = []; for (let c = 0; c < owner.length; c++) if (owner[c] >= 0) edge.push(c);
+      while (edge.length) {
+        const next = [];
+        for (const c of edge) for (const o of [c % cols ? c - 1 : -1, c % cols < cols - 1 ? c + 1 : -1, c - cols, c + cols]) if (o >= 0 && o < owner.length && owner[o] < 0) { owner[o] = owner[c]; next.push(o); }
+        edge = next;
+      }
+      return ids.map((v, k) => {
+        const f = new Float32Array(cols * rows).fill(0.5);
+        for (let gy = 1; gy < rows - 1; gy++) for (let gx = 1; gx < cols - 1; gx++) if (owner[gy * cols + gx] === k) f[gy * cols + gx] = -0.5;
+        blur(f, cols, rows); blur(f, cols, rows);
+        // Traced a little outside the halfway line, so neighbouring areas overlap instead of leaving seams.
+        const loops = trace({ f, cols, rows, x0, y0, step }, 0.4).map(l => flat(simplify(l, step * 0.3)));
+        return { v, loops };
+      }).filter(z => z.loops.length);
     }
     function region(v, depth, members, spec, friends) {
       const outliers = [], R = spec.r, shut = spec.close, own = i => mark[i] === v;

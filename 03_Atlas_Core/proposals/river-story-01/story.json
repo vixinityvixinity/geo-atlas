@@ -1,0 +1,612 @@
+{
+ "status": "candidate: owner has not approved these links; Core data is unchanged",
+ "start": "G000035",
+ "sources": {
+  "earle133": {
+   "title": "Earle, Physical Geology, 13.3 Stream erosion and deposition",
+   "url": "https://opentextbc.ca/physicalgeology2ed/chapter/13-3-stream-erosion-and-deposition/"
+  },
+  "earle134": {
+   "title": "Earle, Physical Geology, 13.4 Stream types",
+   "url": "https://opentextbc.ca/physicalgeology2ed/chapter/13-4-stream-types/"
+  },
+  "meander": {
+   "title": "Wikipedia: Meander",
+   "url": "https://en.wikipedia.org/wiki/Meander"
+  },
+  "oxbow": {
+   "title": "Wikipedia: Oxbow lake",
+   "url": "https://en.wikipedia.org/wiki/Oxbow_lake"
+  },
+  "island": {
+   "title": "Wikipedia: River island",
+   "url": "https://en.wikipedia.org/wiki/River_island"
+  },
+  "falls": {
+   "title": "Wikipedia: Waterfall",
+   "url": "https://en.wikipedia.org/wiki/Waterfall"
+  },
+  "fan": {
+   "title": "Wikipedia: Alluvial fan",
+   "url": "https://en.wikipedia.org/wiki/Alluvial_fan"
+  },
+  "pool": {
+   "title": "Wikipedia: Plunge pool",
+   "url": "https://en.wikipedia.org/wiki/Plunge_pool"
+  },
+  "flood": {
+   "title": "Wikipedia: Floodplain",
+   "url": "https://en.wikipedia.org/wiki/Floodplain"
+  }
+ },
+ "concepts": [
+  {
+   "id": "G000035",
+   "name": "Erosion",
+   "art": "erosion",
+   "level": 0,
+   "blurb": "Water, wind or ice picks material up and carries it away. In a river it bites hardest where the water is fastest."
+  },
+  {
+   "id": "G001002",
+   "name": "Meander",
+   "art": "meander",
+   "level": 1,
+   "blurb": "A looping bend. The outer bank is worn away while sand piles up on the inner bank, so the loop grows.",
+   "a": "a"
+  },
+  {
+   "id": "G001190",
+   "name": "Oxbow lake",
+   "art": "oxbow",
+   "level": 1,
+   "blurb": "A crescent-shaped lake: a loop the river has cut off and left behind.",
+   "a": "an"
+  },
+  {
+   "id": "G000036",
+   "name": "Delta",
+   "art": "delta",
+   "level": 1,
+   "blurb": "Land built where a river reaches still water, slows down and drops its load.",
+   "a": "a"
+  },
+  {
+   "id": "G000689",
+   "name": "Floodplain",
+   "art": "floodplain",
+   "level": 1,
+   "blurb": "The flat ground beside a river that goes under water when the flow is high.",
+   "a": "a"
+  },
+  {
+   "id": "G001025",
+   "name": "River",
+   "art": "river",
+   "level": 1,
+   "blurb": "Natural water flowing in a channel towards the sea, a lake or another river.",
+   "a": "a"
+  },
+  {
+   "id": "G000588",
+   "name": "Sedimentation",
+   "art": "sediment",
+   "level": 1,
+   "blurb": "Carried material settles out where the water loses speed."
+  },
+  {
+   "id": "G001287",
+   "name": "Waterfall",
+   "art": "waterfall",
+   "level": 1,
+   "blurb": "Water dropping over a steep step in the river bed.",
+   "a": "a"
+  },
+  {
+   "id": "G000905",
+   "name": "Braided river",
+   "art": "braided",
+   "level": 2,
+   "blurb": "Many shallow channels weaving between gravel bars, where there is more sediment than the water can carry.",
+   "a": "a"
+  },
+  {
+   "id": "G001194",
+   "name": "Alluvial fan",
+   "art": "fan",
+   "level": 2,
+   "blurb": "A fan of sediment dropped where a stream leaves a narrow mountain valley.",
+   "a": "an"
+  },
+  {
+   "id": "G000505",
+   "name": "Flood",
+   "art": "flood",
+   "level": 2,
+   "blurb": "Water spilling over land that is usually dry.",
+   "a": "a"
+  },
+  {
+   "id": "G001394",
+   "name": "Cut bank",
+   "art": "cutbank",
+   "level": 2,
+   "blurb": "The outer bank of a bend: steep, and being worn away.",
+   "a": "a"
+  },
+  {
+   "id": "G001281",
+   "name": "Point bar",
+   "art": "pointbar",
+   "level": 2,
+   "blurb": "The sand and gravel slope on the inner side of a bend.",
+   "a": "a"
+  },
+  {
+   "id": "G001548",
+   "name": "Meander cutoff",
+   "art": "cutoff",
+   "level": 2,
+   "blurb": "The river breaks through the narrow neck of a loop and takes the shorter way.",
+   "a": "a"
+  },
+  {
+   "id": "G001136",
+   "name": "Levee",
+   "art": "levee",
+   "level": 2,
+   "blurb": "A low ridge along a channel, built as floodwater drops its sediment right at the edge.",
+   "a": "a"
+  },
+  {
+   "id": "G001388",
+   "name": "Plunge pool",
+   "art": "plungepool",
+   "level": 3,
+   "blurb": "The deep hole scoured at the foot of a waterfall.",
+   "a": "a"
+  },
+  {
+   "id": "G002681",
+   "name": "River island",
+   "art": "island",
+   "level": 3,
+   "blurb": "Land with river water all round it.",
+   "a": "a"
+  },
+  {
+   "id": "G000004",
+   "name": "Sediment transport",
+   "art": "transport",
+   "level": 2,
+   "blurb": "Flowing water moves grains by rolling, bouncing and holding them in suspension."
+  },
+  {
+   "id": "G000404",
+   "name": "Discharge",
+   "art": "discharge",
+   "level": 3,
+   "blurb": "How much water passes a point each second."
+  }
+ ],
+ "links": [
+  {
+   "from": "G000035",
+   "to": "G001002",
+   "kind": "leads",
+   "verb": "helps form",
+   "sources": [
+    "earle134"
+   ],
+   "relationship": "R001010"
+  },
+  {
+   "from": "G000588",
+   "to": "G001002",
+   "kind": "leads",
+   "verb": "helps form",
+   "sources": [
+    "earle134"
+   ],
+   "relationship": "R001011"
+  },
+  {
+   "from": "G000035",
+   "to": "G001394",
+   "kind": "leads",
+   "verb": "carves",
+   "sources": [
+    "meander"
+   ]
+  },
+  {
+   "from": "G000588",
+   "to": "G001281",
+   "kind": "leads",
+   "verb": "builds",
+   "sources": [
+    "earle134",
+    "meander"
+   ]
+  },
+  {
+   "from": "G000035",
+   "to": "G000004",
+   "kind": "leads",
+   "verb": "feeds",
+   "sources": [
+    "earle133"
+   ],
+   "relationship": "R000271"
+  },
+  {
+   "from": "G000004",
+   "to": "G000588",
+   "kind": "leads",
+   "verb": "ends in",
+   "sources": [
+    "earle133"
+   ],
+   "relationship": "R000272"
+  },
+  {
+   "from": "G001394",
+   "to": "G001002",
+   "kind": "part",
+   "verb": "is part of",
+   "sources": [
+    "meander"
+   ],
+   "relationship": "R004796"
+  },
+  {
+   "from": "G001281",
+   "to": "G001002",
+   "kind": "part",
+   "verb": "is part of",
+   "sources": [
+    "meander"
+   ]
+  },
+  {
+   "from": "G001002",
+   "to": "G001548",
+   "kind": "leads",
+   "verb": "can end in",
+   "sources": [
+    "earle134",
+    "oxbow"
+   ]
+  },
+  {
+   "from": "G001548",
+   "to": "G001190",
+   "kind": "leads",
+   "verb": "leaves behind",
+   "sources": [
+    "earle134",
+    "oxbow"
+   ]
+  },
+  {
+   "from": "G001002",
+   "to": "G002681",
+   "kind": "leads",
+   "verb": "can form",
+   "sources": [
+    "island"
+   ],
+   "relationship": "R003361"
+  },
+  {
+   "from": "G001002",
+   "to": "G000689",
+   "kind": "place",
+   "verb": "develops on",
+   "sources": [
+    "earle134",
+    "meander"
+   ],
+   "relationship": "R001012"
+  },
+  {
+   "from": "G000505",
+   "to": "G001548",
+   "kind": "leads",
+   "verb": "can trigger",
+   "sources": [
+    "oxbow",
+    "meander"
+   ],
+   "relationship": "R001481"
+  },
+  {
+   "from": "G000505",
+   "to": "G000689",
+   "kind": "leads",
+   "verb": "builds up",
+   "sources": [
+    "earle133"
+   ],
+   "relationship": "R000280"
+  },
+  {
+   "from": "G000505",
+   "to": "G001136",
+   "kind": "leads",
+   "verb": "builds",
+   "sources": [
+    "earle133"
+   ]
+  },
+  {
+   "from": "G001136",
+   "to": "G000689",
+   "kind": "place",
+   "verb": "lies along the edge of",
+   "sources": [
+    "earle133"
+   ]
+  },
+  {
+   "from": "G000588",
+   "to": "G000689",
+   "kind": "leads",
+   "verb": "builds",
+   "sources": [
+    "earle133"
+   ],
+   "relationship": "R000281"
+  },
+  {
+   "from": "G000588",
+   "to": "G000036",
+   "kind": "leads",
+   "verb": "builds",
+   "sources": [
+    "earle134"
+   ],
+   "relationship": "R000283"
+  },
+  {
+   "from": "G000588",
+   "to": "G001194",
+   "kind": "leads",
+   "verb": "builds",
+   "sources": [
+    "fan"
+   ]
+  },
+  {
+   "from": "G000588",
+   "to": "G000905",
+   "kind": "leads",
+   "verb": "in excess, braids",
+   "sources": [
+    "earle134"
+   ]
+  },
+  {
+   "from": "G000588",
+   "to": "G002681",
+   "kind": "leads",
+   "verb": "can build",
+   "sources": [
+    "island"
+   ]
+  },
+  {
+   "from": "G000905",
+   "to": "G001025",
+   "kind": "type",
+   "verb": "is a kind of",
+   "sources": [
+    "earle134"
+   ],
+   "relationship": "R004707"
+  },
+  {
+   "from": "G001287",
+   "to": "G001025",
+   "kind": "place",
+   "verb": "is found on",
+   "sources": [
+    "falls"
+   ]
+  },
+  {
+   "from": "G001287",
+   "to": "G001388",
+   "kind": "leads",
+   "verb": "scours",
+   "sources": [
+    "pool",
+    "falls"
+   ]
+  },
+  {
+   "from": "G000035",
+   "to": "G001388",
+   "kind": "leads",
+   "verb": "digs",
+   "sources": [
+    "pool"
+   ],
+   "relationship": "R001372"
+  },
+  {
+   "from": "G000404",
+   "to": "G000505",
+   "kind": "leads",
+   "verb": "when too high, causes",
+   "sources": [
+    "flood"
+   ],
+   "relationship": "R000279"
+  },
+  {
+   "from": "G000404",
+   "to": "G000004",
+   "kind": "leads",
+   "verb": "controls",
+   "sources": [
+    "earle133"
+   ],
+   "relationship": "R000275"
+  },
+  {
+   "from": "G001025",
+   "to": "G000036",
+   "kind": "leads",
+   "verb": "can build",
+   "sources": [
+    "earle134"
+   ]
+  }
+ ],
+ "core_changes": [
+  {
+   "action": "reverse",
+   "relationship": "R004797",
+   "from": "G001002",
+   "to": "G001548",
+   "type": "contributes_to",
+   "why": "Core says \"Meander cutoff drives Meander\". A meander leads to its cutoff, not the reverse.",
+   "sources": [
+    "earle134",
+    "oxbow"
+   ]
+  },
+  {
+   "action": "remove",
+   "relationship": "R001131",
+   "why": "Core says \"Levee contributes_to Erosion\". A levee is a deposit and does not cause erosion in general.",
+   "sources": [
+    "earle133"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000035",
+   "to": "G001394",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "meander"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000588",
+   "to": "G001281",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle134",
+    "meander"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001281",
+   "to": "G001002",
+   "type": "part_of",
+   "why": "Missing from Core.",
+   "sources": [
+    "meander"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001548",
+   "to": "G001190",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle134",
+    "oxbow"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000505",
+   "to": "G001136",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle133"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001136",
+   "to": "G000689",
+   "type": "occurs_in",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle133"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000588",
+   "to": "G001194",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "fan"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000588",
+   "to": "G000905",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle134"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G000588",
+   "to": "G002681",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "island"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001287",
+   "to": "G001025",
+   "type": "occurs_in",
+   "why": "Missing from Core.",
+   "sources": [
+    "falls"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001287",
+   "to": "G001388",
+   "type": "drives",
+   "why": "Missing from Core.",
+   "sources": [
+    "pool",
+    "falls"
+   ]
+  },
+  {
+   "action": "add",
+   "from": "G001025",
+   "to": "G000036",
+   "type": "contributes_to",
+   "why": "Missing from Core.",
+   "sources": [
+    "earle134"
+   ]
+  }
+ ]
+}

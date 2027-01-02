@@ -6,6 +6,8 @@ const { chromium, webkit } = require('playwright');
 const backend = require('./test-backend.cjs');
 const url = pathToFileURL(path.join(__dirname, 'dist/index.html')).href;
 const shots = process.env.ATLAS_SHOTS;
+// The concept box now links to diagrams on the map; the figures it used to hold are switched on here to keep covering them.
+const boxFigures = context => context.addInitScript(() => localStorage.setItem('tgeo.panel-figures', '1')).then(() => context);
 const A = 'G003546', B = 'G003124'; // A (calcite) has a diagram
 const portrait = { width: 820, height: 1180 }, landscape = { width: 1180, height: 820 };
 const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 };
@@ -14,7 +16,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
   const browser = process.env.ATLAS_WEBKIT === '1' ? await webkit.launch() : await chromium.launch(backend.launch);
   const errors = [];
   async function start(viewport, touch = true) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
+    const context = await boxFigures(await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { hasTouch: true, isMobile: true } : {}) }));
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
     await backend.navigate(page, url);
@@ -50,20 +52,24 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
   }
   const locate = async (page, id) => { await page.evaluate(id => __atlas.locate(id), id); await settle(page); };
   try {
-    { // Landscape: the search column folds to one field after a result; writing must not stretch it into an empty box.
+    { // Landscape: nothing is docked at rest; a result closes Search and leaves no box behind while writing.
       const page = await start(landscape);
-      await page.locator('#inspector .search-pill').tap(); await page.locator('#search').fill('Calcite'); await settle(page);
-      await page.locator('#inspector .list-button').first().tap(); await settle(page);
+      assert(await page.locator('#inspector').isHidden(), 'no panel at rest');
+      await page.locator('#searchTrigger').tap(); await settle(page);
+      assert(await inView(page.locator('.search-home .cluster-list .list-button').first()), 'the branches are in Search');
+      await page.locator('#search').fill('Calcite'); await settle(page);
+      await page.locator('#inspector .concept-list .list-button').first().tap(); await settle(page);
       await page.locator('.map-tools .note-tool').tap(); await settle(page);
-      assert((await state(page)).selected && await page.locator('#inspector').evaluate(el => el.classList.contains('collapsed') && el.offsetHeight < 90), 'folded search stays one field while writing');
+      assert((await state(page)).selected && await page.locator('#inspector').isHidden(), 'search stays closed while writing');
       await page.context().close();
     }
     for (const size of [portrait, large, { width: 1024, height: 1366 }, split]) {
       const page = await start(size), name = size.width + 'x' + size.height;
       await sheetMode(page, size);
-      await page.locator('#sheetToggle').tap(); await settle(page);
-      assert(await inView(page.locator('#panelContent .list-button').first()), 'Browse opens in the sheet');
-      await shot(page, name + '-browse');
+      assert(await page.locator('#inspector').isHidden(), 'no sheet at rest');
+      await page.locator('#searchTrigger').tap(); await settle(page);
+      assert(await inView(page.locator('#panelContent .list-button').first()), 'Search opens in the sheet with the branches');
+      await shot(page, name + '-search');
       await locate(page, A);
       await sheetMode(page, size, A);
       const inline = page.locator('#panelContent .diagram.inline').first();
@@ -83,7 +89,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       await sheetMode(page, size, A);
       await page.locator('.sheet-close').tap(); await settle(page);
       const closed = await sheetMode(page, size);
-      assert.equal(closed.sheet, false); assert.equal(closed.selected, null); assert.equal(closed.title, 'Browse');
+      assert.equal(closed.sheet, false); assert.equal(closed.selected, null); assert(await page.locator('#inspector').isHidden(), 'nothing left on screen');
       await page.context().close();
     }
 
@@ -96,7 +102,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     await dw.waitFor();
     let s = await state(page);
     assert.equal(s.selected, A); assert(Math.abs(s.z - z) < .01, 'zoom kept');
-    assert.equal(s.w, 244, 'narrow column'); assert.equal((await cw.boundingBox()).width, 300);
+    assert.equal((await cw.boundingBox()).width, 300);
     assert(s.node.x > 0 && s.node.x < landscape.width && s.node.y > 0 && s.node.y < landscape.height, 'concept on screen');
     await shot(page, 'landscape-diagram');
     await page.setViewportSize(portrait); await settle(page);
@@ -137,9 +143,8 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     await page.context().close();
 
     page = await start(landscape);
-    await shot(page, 'landscape-browse');
-    assert.equal((await state(page)).w, 244);
-    assert((await state(page)).left > 200, 'the docked column covers its strip');
+    await shot(page, 'landscape-rest');
+    assert(await page.locator('#inspector').isHidden() && (await state(page)).left === 0, 'nothing covers the map');
     await locate(page, A);
     const thumb = page.locator('.concept-window.front .diagram-thumb').first();
     await page.locator('.diagram-window:visible .win-close').tap(); await settle(page);
@@ -148,7 +153,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
     await shot(page, 'landscape-folded');
     await thumb.tap(); await settle(page);
     assert.equal(await page.locator('.diagram-window:visible').count(), 1);
-    // Tapping empty map folds it as well: nothing vanishes and Browse does not cover the thumbnail.
+    // Tapping empty map folds it as well: nothing vanishes and no panel covers the thumbnail.
     const spot = await page.evaluate(() => {
       const w = __atlas.world, c = document.getElementById('map'), nodes = __atlas.model.nodes.map((n, i) => w.position(i));
       let best = null, far = 30;
@@ -257,7 +262,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       };
       for (const name of ['.diagram-window', '.concept-window']) for (const dir of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
         await page.reload(); await page.waitForFunction(() => window.__atlas?.model);
-        await page.evaluate(() => localStorage.clear());
+        await page.evaluate(() => { localStorage.clear(); localStorage.setItem('tgeo.panel-figures', '1'); });
         await locate(page, A); await page.waitForTimeout(800);
         const host = page.locator(name + ':visible').first();
         await host.evaluate(el => { el.style.zIndex = 999; });
@@ -281,10 +286,12 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       await page.context().close();
     }
 
-    // A mouse keeps the column at every width from 780 px, portrait-shaped windows included.
+    // A mouse keeps the desktop layout at every width from 780 px, portrait-shaped windows included.
     page = await start({ width: 900, height: 1100 }, false);
     s = await state(page);
-    assert(s.w >= 300 && s.w < 400 && s.left > 300, 'PC column');
+    assert(await page.locator('#inspector').isHidden(), 'no panel at rest on a PC');
+    await page.locator('#searchTrigger').click(); await settle(page); s = await state(page);
+    assert(s.w >= 300 && s.w < 400, 'PC panel ' + s.w);
     await page.context().close();
     assert.deepEqual(errors, []);
     console.log('iPad portrait sheet, landscape column, rotation and Split View passed');
