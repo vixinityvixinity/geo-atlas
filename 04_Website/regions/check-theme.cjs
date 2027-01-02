@@ -11,7 +11,7 @@ const theme = page => page.evaluate(() => ({ root: document.documentElement.data
 // The browser reports a changed device setting on its next frame.
 const device = async (page, colorScheme) => { await page.emulateMedia({ colorScheme }); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); };
 const both = async (page, dark, note) => assert.deepEqual(await theme(page),
-  { root: dark, map: dark, scheme: dark ? 'dark' : 'light', bar: dark ? '#0d0e10' : '#f5f4ee' }, note);
+  { root: dark, map: dark, scheme: dark ? 'dark' : 'light', bar: dark ? '#111b1b' : '#f5f4ee' }, note);
 const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.length && !__atlas.world.state.raf);
 
 (async () => {

@@ -25,7 +25,7 @@ const sheet = { open: false, y: 0, vy: 0, target: 0, frame: 0, time: 0, grab: nu
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const world = AtlasWorld.create(canvas);
 // The map's theme, remembered on this device. Only the chosen theme's textures are ever drawn.
-const LOOKS = ['painted', 'dots'], LOOK_KEY = 'tgeo.map-theme';
+const LOOKS = ['painted', 'towns', 'dots'], LOOK_KEY = 'tgeo.map-theme';
 function setLook(value) {
   if (!LOOKS.includes(value)) return;
   world.setLook(value);
@@ -434,7 +434,7 @@ function renderSettings(view) {
   {
     element('p', 'Map theme', wrap, 'setting-hint');
     const seg = element('div', '', wrap, 'segmented map-themes'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Map theme');
-    for (const [value, label] of [['painted', 'Painted'], ['dots', 'Dots']]) {
+    for (const [value, label] of [['painted', 'Painted'], ['towns', 'With dots'], ['dots', 'Dots']]) {
       const b = button(label, () => { setLook(value); for (const o of seg.children) o.setAttribute('aria-pressed', o === b); }, seg);
       b.dataset.look = value; b.setAttribute('aria-pressed', world.state.theme === value);
     }
@@ -525,7 +525,7 @@ systemDark.addEventListener('change', e => {
 });
 function applyDark(v) {
   dark = v; document.documentElement.dataset.theme = v ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = v ? '#0d0e10' : '#f5f4ee';
+  document.querySelector('meta[name="theme-color"]').content = v ? '#111b1b' : '#f5f4ee';
   world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay();
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.

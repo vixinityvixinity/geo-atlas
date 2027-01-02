@@ -16,7 +16,7 @@
   try { choice = localStorage.getItem('geography-atlas-appearance'); } catch {}
   if (choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
     document.documentElement.dataset.theme = 'dark';
-    document.querySelector('meta[name="theme-color"]').content = '#0d0e10';
+    document.querySelector('meta[name="theme-color"]').content = '#111b1b';
   }
 }
 </script>

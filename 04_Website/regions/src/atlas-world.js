@@ -9,7 +9,7 @@
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const PAPER = { light: '#f5f4ee', dark: '#0d0e10' }, INK = { light: '#202d24', dark: '#e4ece4' };
+  const PAPER = { light: '#f5f4ee', dark: '#111b1b' }, INK = { light: '#202d24', dark: '#e4ece4' };
   const SERIF = 'Georgia, "Iowan Old Style", "Noto Serif Thai", "Thonburi", serif';
   const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Thai", "Thonburi", sans-serif';
   const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
@@ -184,6 +184,12 @@
         const key = col + '|' + (n.status === 'proposed' ? 1 : 0); let m = map.get(key);
         if (!m) map.set(key, m = { col, hollow: n.status === 'proposed', ids: [] }); m.ids.push(i);
       }
+      // City lights: in the dark, ordinary dots step back so the ranked ones carry the light.
+      if (S.theme !== 'dots') ranked(); // the level of detail keeps these on screen from far out
+      if (S.dark && S.theme !== 'dots') {
+        S.tint = S.tint.map((col, i) => S.marked.has(i) ? blend(col, '#ffffff', 0.45) : blend(col, PAPER.dark, 0.42));
+        for (const b of map.values()) b.col = blend(b.col, PAPER.dark, 0.42);
+      }
       S.buckets = [...map.values()];
       S.ink = S.colors.map(c => blend(c, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58));
     }
@@ -205,7 +211,7 @@
 
     // The painted theme shows places, not points, from far out: dots come in as the view comes closer.
     // Canvas switches them on in one step, so its cached pictures of the map never hold half-faded dots.
-    const dotAlpha = () => S.theme !== 'painted' ? 1 : S.gpu ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : +(S.cam.z >= S.fitZ * 1.8);
+    const dotAlpha = () => S.theme === 'dots' ? 1 : S.gpu ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : +(S.cam.z >= S.fitZ * 1.8);
     S.dotAlpha = dotAlpha;
 
     // ---------- camera ----------
@@ -379,7 +385,7 @@
     let segTh;
     const textCache = new Map();
     let measured = 0;
-    const subjectFont = () => (S.theme === 'painted' ? '600 ' : '400 ') + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
+    const subjectFont = () => (S.theme !== 'dots' ? '600 ' : '400 ') + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
     function prepareSubjects() {
@@ -430,6 +436,46 @@
       for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
+    // "Painted with dots": a few large dots in every subject, more as the view comes closer. They are the concepts
+    // with the atlas's highest score (links, subtopics, place in the hierarchy), kept apart so they never pile up.
+    // The score describes this atlas, not how important an idea is in geography.
+    const TIERS = [{ per: 3, gap: 330, r: 6.5, from: 0 }, { per: 9, gap: 200, r: 5.2, from: 1.2 }, { per: 20, gap: 130, r: 4.2, from: 2 }];
+    function ranked() {
+      const model = S.model;
+      if (S.rankedFor === model) return S.rankedList;
+      S.rankedFor = model; S.rankedList = []; S.marked = new Set();
+      const nodes = model.nodes, subject = i => { let v = i, g = 0; while (v >= 0 && nodes[v].depth > 1 && g++ < 80) v = nodes[v].parent; return v; };
+      const order = nodes.map((n, i) => i).filter(i => nodes[i].depth > 1).sort((a, b) => nodes[b].imp - nodes[a].imp || a - b), count = new Map();
+      TIERS.forEach((t, tier) => {
+        for (const i of order) {
+          const s = subject(i);
+          if (S.marked.has(i) || (count.get(s) || 0) >= t.per || S.rankedList.some(([j]) => (S.hx[i] - S.hx[j]) ** 2 + (S.hy[i] - S.hy[j]) ** 2 < t.gap * t.gap)) continue;
+          count.set(s, (count.get(s) || 0) + 1); S.marked.add(i); S.rankedList.push([i, tier]);
+        }
+      });
+      return S.rankedList;
+    }
+    // The ranked dots that show at this zoom, as [node, radius on screen, ring width, colour, opacity].
+    // "With dots" draws them as town symbols: a ring in the subject's colour around paper, and a centre.
+    // Painted in the dark draws them as small city lights.
+    function marks() {
+      const town = S.theme === 'towns';
+      if (!S.model || !(town || (S.dark && S.theme === 'painted'))) return [];
+      const t = S.cam.z / S.fitZ, phone = S.W < 600, dim = S.sel >= 0 ? 0.38 : 1, out = [];
+      const fade = 1 - 0.5 * smooth(1.35, 2.4, t), paper = S.dark ? PAPER.dark : PAPER.light;
+      for (const [i, tier] of ranked()) {
+        if (S.lod && !S.lod.visible(i)) continue;
+        if (town) {
+          const { r, from } = TIERS[tier], alpha = (from ? smooth(from, from + 0.6, t) : 1) * dim, size = r * (phone ? 0.82 : 1);
+          if (alpha > 0.02) out.push([i, size + 1.6, 0, paper, alpha * 0.9], [i, size, Math.max(1.5, size * 0.3), S.nodeInk[i], alpha], [i, size * 0.38, 0, S.nodeInk[i], alpha]);
+        } else {
+          const size = tier ? 1.5 : 2.6, col = blend(S.colors[S.model.nodes[i].branch], '#ffffff', 0.6);
+          out.push([i, size * 3.6, 0, col, fade * 0.13 * dim], [i, size, 0, col, fade * 0.95 * dim]);
+        }
+      }
+      return out;
+    }
+    S.marks = marks;
     // Returns false when a time budget (ms) ran out before the names were measured.
     function placeLabels(now, moving = false, budget = 0) {
       const { W, H, sx, sy, rad } = S, z = S.cam.z, nodes = S.model.nodes, phone = W < 600, bottom = H - S.inset, dim = S.sel >= 0;
@@ -486,7 +532,7 @@
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
         const size = kind === 0 ? (phone ? 13.5 : 20) : kind === 1 ? (phone ? 11 : 15) : conceptSize(n);
         const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() : conceptFont(i);
-        const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
+        const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = Math.max(r, kind === 2 && S.theme === 'towns' && S.marked?.has(i) ? 6 : 0) + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
         const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 94 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
         const seen = new Set(), here = onScreen(i);
@@ -528,8 +574,11 @@
       if (dim) { tryPlace(S.sel, 2, true); const l = [...S.nbr].filter(i => i !== S.sel).sort((a, b) => nodes[b].imp - nodes[a].imp); if (z > 0.5) for (const i of l) if (onScreen(i)) tryPlace(i, 2, true); }
       for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
       // The painted theme also names the large subjects from far out, so its textures can be read at once.
-      const subjects = z < 0.15 ? (S.theme === 'painted' ? S.regions.filter(r => r.depth === 1 && r.count >= (phone ? 260 : 130) && inSight(r)) : []) : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
+      const subjects = z < 0.15 ? (S.theme !== 'dots' ? S.regions.filter(r => r.depth === 1 && r.count >= (phone ? 260 : 130) && inSight(r)) : []) : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
       for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
+      // Large dots are named like towns, as far as there is room.
+      let named = 0;
+      for (const [i] of S.theme === 'towns' ? ranked() : []) { if (named >= Math.round(W * H / 22000)) break; if (onScreen(i) && !next.has(i) && tryPlace(i, 2, false)) named++; }
       const deadline = moving ? performance.now() + 2 : Infinity;
       const startCount = next.size;
       for (let k = 0; k < list.length && next.size < limit; k++) {
@@ -776,7 +825,7 @@
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z;
-      const painted = S.theme === 'painted' && root.AtlasPaint;
+      const painted = S.theme !== 'dots' && root.AtlasPaint;
       const outline = (r, px) => !r.outer || detailZoom < 0.35 || px < 150
         ? (r.rough ||= trail(r.coarse)) : detailPath(r, 'fine', r.outer, vx0, vy0, vx1, vy1);
       // The sea goes down first, for all branches at once, so that no branch's rings cross another's land.
@@ -805,22 +854,21 @@
       const { dark } = S, rc = S.colors[r.branch], name = S.model.nodes[r.v].id;
       ctx.save();
       if (dark) a /= 0.8; // territories dim in dark; these colours are already deep
-      ctx.globalAlpha = Math.min(1, a * (dark ? 0.26 : 0.3)); ctx.fillStyle = dark ? blend(rc, '#000000', 0.4) : rc;
+      ctx.globalAlpha = Math.min(1, a * (dark ? 0.28 : 0.3)); ctx.fillStyle = dark ? blend(rc, '#000000', 0.53) : rc;
       ctx.fill(path, 'evenodd');
       ctx.clip(path, 'evenodd');
       const art = 1 - 0.65 * smooth(0.22, 0.9, detailZoom);
       for (const zone of r.zones?.length ? r.zones : [{ v: r.v, loops: null }]) {
         const area = zone.loops ? (zone.path ||= trail(zone.loops)) : path;
         const col = S.subCol?.get(zone.v) || rc, deep = blend(col, '#1d3327', 0.3), lite = blend(col, '#fffaf0', 0.65);
-        if (zone.loops) { ctx.globalAlpha = a * (dark ? 0.2 : 0.3); ctx.fillStyle = dark ? blend(col, '#000000', 0.55) : col; ctx.fill(area, 'evenodd'); }
+        if (zone.loops) { ctx.globalAlpha = a * 0.3; ctx.fillStyle = dark ? blend(col, '#000000', 0.68) : col; ctx.fill(area, 'evenodd'); }
         const texture = root.AtlasPaint.pattern(ctx, root.AtlasPaint.presetFor(S.model.nodes[zone.v].id, name), dark ? col : deep, dark ? blend(col, '#000000', 0.35) : lite);
-        if (texture) { ctx.globalAlpha = a * art * (dark ? 0.16 : 0.62); ctx.fillStyle = texture; ctx.fill(area, 'evenodd'); }
+        if (texture) { ctx.globalAlpha = a * art * (dark ? 0.11 : 0.62) * (S.theme === 'towns' ? 0.4 : 1); ctx.fillStyle = texture; ctx.fill(area, 'evenodd'); } // quieter under the large dots
       }
       ctx.restore();
       if (!dark) { ctx.strokeStyle = blend(rc, '#1d3327', 0.3); ctx.lineWidth = 1.8 / z; ctx.globalAlpha = a * 0.8; ctx.stroke(path); return; }
-      // In the dark the light is kept for the borders: a thin bright line with a soft halo.
-      ctx.strokeStyle = rc; for (const [w, o] of [[11, 0.07], [5, 0.14]]) { ctx.lineWidth = w / z; ctx.globalAlpha = a * o; ctx.stroke(path); }
-      ctx.strokeStyle = blend(rc, '#ffffff', 0.25); ctx.lineWidth = 1.2 / z; ctx.globalAlpha = Math.min(1, a); ctx.stroke(path);
+      // In the dark the borders stay faint; the light is kept for the important ideas (marks, above).
+      ctx.strokeStyle = rc; ctx.lineWidth = 1.2 / z; ctx.globalAlpha = Math.min(1, a * 0.4); ctx.stroke(path);
     }
     function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
       const { N, model, dark } = S, m = 24;
@@ -880,6 +928,10 @@
         if (!any) continue;
         ctx.globalAlpha = (dim ? 0.38 : 1) * shown;
         if (b.hollow && z > 0.42) { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = b.col; ctx.lineWidth = clamp(1.3 * z, 0.9, 1.6); ctx.stroke(); } else { ctx.fillStyle = b.col; if (b.hollow) ctx.globalAlpha *= 0.75; ctx.fill(); }
+      }
+      if (ctx.canvas === canvas) for (const [i, r, ring, col, alpha] of marks()) {
+        ctx.globalAlpha = alpha; ctx.beginPath(); ctx.arc(sx[i], sy[i], ring ? r - ring / 2 : r, 0, TAU);
+        if (ring) { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = ring; ctx.stroke(); } else { ctx.fillStyle = col; ctx.fill(); }
       }
       ctx.globalAlpha = 1;
       if (dim) for (const i of S.nbr) {

@@ -29,7 +29,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0d0e10;
-  --sea: #0b1016;
+  --sea: #0a1115;
   --grid: rgb(127 178 214 / .09);
   --ink: #e4ece4;
   --muted: #a3b8ac;
@@ -39,7 +39,10 @@
   --surface: #222326;
   --surface-active: #2e2f33;
   --shadow: 0 1px 2px #0006, 0 8px 28px #0007;
-  --wash: none;
+  --wash:
+    radial-gradient(75% 55% at 34% 42%, #182625 0%, #18262500 100%),
+    radial-gradient(85% 60% at 100% 100%, #14252b 0%, #14252b00 100%),
+    radial-gradient(75% 50% at 0% 100%, #1b2119 0%, #1b211900 100%);
 }
 /* iPad Safari and app web views enlarge text block by block; `100%` does not reliably stop that there, `none` does. */
 *, *::before, *::after { box-sizing: border-box; -webkit-text-size-adjust: none; text-size-adjust: none; }
