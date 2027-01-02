@@ -1,0 +1,6 @@
+## River pilot: landmarks and stories on the map
+
+- A few river ideas stand out on the map with a drawing and a name. More appear as you zoom in, and the relations between them are worded on the lines.
+- Tapping one opens what leads to it, what it leads to, and its parts, with the path walked written out as sentences.
+- The link text and 14 proposed Core link changes are candidates in `03_Atlas_Core/proposals/river-story-01/story.json`. Core data is unchanged.
+- Check: `node 04_Website/regions/check-story.cjs`.
