@@ -1692,6 +1692,7 @@ function openSearch(quiet = false) {
     update();
   }
   if (quiet === true) return;
+  panel.scrollTop = 0; // the sheet may still be scrolled down an article: the box is at the top
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
 
