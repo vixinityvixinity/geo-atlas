@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Redraw our own figures (meander, stratovolcano) and draw the Prebisch-Singer sketch. Deterministic, no model calls.
+"""Redraw our own figures and draw the Prebisch-Singer sketch. Deterministic, no model calls.
 
   python3 08_Tools/diagrams/redraw.py && python3 08_Tools/diagrams/links.py build
 
@@ -8,6 +8,7 @@ to read on a phone. CSS is scoped to each figure's class because inline SVG styl
 Label strings are the contract with visuals/links/*.json (region.svg_text): change both together.
 """
 import math
+import re
 from pathlib import Path
 
 DRAW = Path(__file__).resolve().parents[2] / "03_Atlas_Core/visuals/diagrams"
@@ -171,7 +172,180 @@ def prebisch_singer():
          "manufactures; two causes are given: slow demand growth and unequal sharing of productivity gains. No real data.", b, 532)
 
 
+def note(y, s):
+    return text(24, y, s, "s")
+
+
+def arrow_axes(x0, y0, x1, y1):
+    return [path(f"M{x0} {y1}V{y0}H{x1}", stroke=RULE, w=1.2),
+            path(f"M{x1} {y0}l-9-5M{x1} {y0}l-9 5M{x0} {y1}l-5 9M{x0} {y1}l5 9", stroke=RULE, w=1.2)]
+
+
+def ylabel(x, y, s):
+    return f'<text class="s" x="{x}" y="{y}" text-anchor="middle" transform="rotate(-90 {x} {y})">{s}</text>'
+
+
+def concentric():
+    cx, cy = 236, 300
+    b = []
+    rings = [(206, "#dbe7d3"), (168, "#efe4c4"), (128, "#ecd3bd"), (86, "#d9b9b0"), (44, "#b4432e")]
+    for r, fill in rings:
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="#fff" stroke-width="2"/>')
+    names = ["Commuter zone", "Better residences", "Working-class homes", "Zone in transition", "Central business district"]
+    extra = ["5 · travel in to the centre", "4 · middle-class suburbs", "3 · near the factories",
+             "2 · mixed use, poorer housing", "1 · shops and offices"]
+    for i, (name, sub, radius) in enumerate(zip(names, extra, [187, 148, 107, 65, 0])):
+        ly, ang = 134 + i * 80, math.radians([-48, -30, -12, 6, 0][i])
+        px, py = (cx + radius * math.cos(ang), cy + radius * math.sin(ang)) if radius else (cx + 14, cy + 14)
+        b += [leader(462, ly - 5, round(px, 1), round(py, 1)), text(470, ly, name, "h"), text(470, ly + 19, sub, "s")]
+    b.append(note(544, "An idealised model from 1920s Chicago. Real cities are bent by transport, relief and planning."))
+    save("concentric-zone-model.svg", "fg-burgess", "Concentric zone model", "Burgess, 1925. Land use in rings outward from the centre.",
+         "Five rings: central business district, zone in transition, working-class homes, better residences, commuter zone.", b, 562)
+
+
+def smooth(points):
+    """Monotone-looking curve through control points: flat tangents at every point."""
+    d = f"M{points[0][0]} {points[0][1]}"
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        m = (x0 + x1) / 2
+        d += f"C{m} {y0} {m} {y1} {x1} {y1}"
+    return d
+
+
+def demographic():
+    xs = [70, 182, 294, 406, 518, 630]
+    b = []
+    for i in range(5):
+        b.append(f'<rect x="{xs[i]}" y="76" width="112" height="308" fill="{"#f5f5f7" if i % 2 == 0 else "#fbfbfd"}"/>')
+        b.append(text(xs[i] + 56, 98, f"Stage {i + 1}", "h", "middle"))
+    birth = [(70, 150), (182, 150), (294, 154), (406, 312), (518, 326), (630, 338)]
+    death = [(70, 160), (182, 162), (294, 292), (406, 328), (518, 332), (630, 326)]
+    rev = smooth(birth)
+    back = smooth(death[::-1])
+    b += [path(rev + "L" + back[1:] + "Z", "#9ec5e8", extra=' opacity=".45"'),
+          path(smooth(birth), stroke=RED, w=3), path(smooth(death), stroke=WATER_D, w=3)]
+    b += arrow_axes(70, 384, 644, 70)
+    b += [ylabel(36, 230, "Births and deaths per 1,000 people"), text(350, 410, "Time", "s", "middle"),
+          text(78, 138, "Birth rate", "h", fill=RED), text(78, 186, "Death rate", "h", fill=WATER_D),
+          leader(430, 222, 338, 240), text(438, 222, "Population growth", "h"), text(438, 240, "fastest", "s", fill=INK)]
+    for i, (a, c) in enumerate((("both high,", "little growth"), ("deaths fall", "first"), ("births fall", "later"),
+                                ("both low,", "little growth"), ("births below", "deaths (some)"))):
+        b += [text(xs[i] + 56, 434, a, "s", "middle"), text(xs[i] + 56, 451, c, "s", "middle")]
+    b.append(note(484, "Shaded gap = natural increase (births minus deaths). Stage 5 is a later addition that not all accept."))
+    save("demographic-transition-model.svg", "fg-dtm", "Demographic transition model", "Schematic, not real data",
+         "Death rate falls in stage 2 while the birth rate stays high; the birth rate falls in stage 3; both are low in stage 4; "
+         "in a proposed stage 5 births fall below deaths.", b, 502)
+
+
+def pyramid():
+    ages = ["0–4", "5–9", "10–14", "15–19", "20–24", "25–29", "30–34", "35–39", "40–44", "45–49", "50–54",
+            "55–59", "60–64", "65–69", "70–74", "75–79", "80+"]
+    share = [round(v * .72) for v in (196, 186, 175, 163, 150, 137, 124, 111, 98, 86, 74, 62, 51, 40, 30, 21, 15)]
+    b = [text(250, 88, "Males", "h", "end"), text(322, 88, "Females", "h")]
+    for i, (age, w) in enumerate(zip(ages, share)):
+        y, dep = 440 - i * 20, i < 3 or i >= 13
+        for x, fill, width in ((256 - w, "#3a7ca5" if dep else "#a9c9de", w), (316, "#c4624b" if dep else "#e5b3a6", w * .97)):
+            b.append(f'<rect x="{x:g}" y="{y}" width="{width:.0f}" height="18" rx="2" fill="{fill}"/>')
+        b.append(text(286, y + 13, age, "s", "middle"))
+    for y0, y1, label, sub in ((120, 198, "Old-age dependents", "65 and over"), (202, 398, "Working-age population", "15–64"),
+                               (402, 458, "Youth dependents", "0–14")):
+        m = (y0 + y1) / 2
+        b += [path(f"M470 {y0}h6V{y1}h-6", stroke=RULE, w=1.2), text(486, m, label, "h"), text(486, m + 18, sub, "s")]
+    b += [text(286, 482, "Age group (years)", "s", "middle"),
+          note(512, "A wide base means many births; steep narrowing upwards means high death rates or fast growth.")]
+    save("population-pyramid.svg", "fg-pyramid", "Population pyramid", "An illustrative young, growing population. Not a real country.",
+         "Bars by five-year age group, widest at the youngest ages. Ages 0 to 14 and 65 and over are the dependants.", b, 530)
+
+
+def lewis():
+    b = arrow_axes(72, 392, 644, 78)
+    for i, shift in enumerate((0, 135, 270)):
+        b += [path(f"M{96 + shift} 112L{330 + shift} 362", stroke=WATER_D, w=2.4, extra="" if not i else ' opacity=".6"'),
+              text(334 + shift, 378, f"D{i + 1}", "s")]
+    b += [path("M72 278H420C478 276 540 226 600 104", stroke=RED, w=3.2),
+          path("M420 278V392", stroke=RULE, w=1.2, extra=' stroke-dasharray="4 4"'),
+          f'<circle cx="420" cy="278" r="5" fill="{RED}"/>',
+          leader(448, 236, 424, 272), text(454, 230, "Lewis turning point", "h", "end"),
+          text(80, 266, "Labour supply", "h", fill=RED), text(108, 108, "Labour demand", "h", fill=WATER_D),
+          text(80, 302, "surplus labour: wage stays flat", "s"),
+          ylabel(40, 235, "Wage and marginal product"), text(358, 416, "Workers in the modern sector", "s", "middle"),
+          note(452, "Reinvested profits shift labour demand outwards (D1, D2, D3). Once the rural surplus is used up,"),
+          note(470, "hiring more workers pushes the wage up.")]
+    save("dual-sector-model.svg", "fg-lewis", "Lewis dual-sector model", "Schematic, not to scale",
+         "Labour supply is flat while surplus rural labour lasts and rises after the Lewis turning point.", b, 488)
+
+
+def solow():
+    x = lambda k: 72 + k * 55  # noqa: E731
+    y = lambda v: 392 - v * 66  # noqa: E731
+    ks = [i / 10 for i in range(101)]
+    out = lambda k: 1.45 * math.sqrt(k)  # noqa: E731
+    s, cost = .45, .24
+    star = (s * 1.45 / cost) ** 2
+    b = arrow_axes(72, 392, 644, 78)
+    b += [path(poly([(x(k), y(out(k))) for k in ks]), stroke=WATER_D, w=3),
+          path(poly([(x(k), y(s * out(k))) for k in ks]), stroke=RED, w=3),
+          path(poly([(x(0), y(0)), (x(10), y(cost * 10))]), stroke=INK, w=2),
+          path(f"M{x(star):.1f} 392V{y(cost * star):.1f}", stroke=RULE, w=1.2, extra=' stroke-dasharray="4 4"'),
+          f'<circle cx="{x(star):.1f}" cy="{y(cost * star):.1f}" r="5" fill="{RED}"/>',
+          text(636, round(y(out(10))) - 10, "Output f(k)", "h", "end", WATER_D),
+          text(636, round(y(s * out(10))) + 30, "Investment s·f(k)", "h", "end", RED),
+          text(636, round(y(cost * 10)) - 12, "Break-even investment (n+δ)k", "h", "end"),
+          text(round(x(star)), 412, "Steady state k*", "h", "middle"),
+          text(x(star) - 120, 370, "k grows →", "s", "middle"), text(x(star) + 100, 370, "← k shrinks", "s", "middle"),
+          ylabel(40, 235, "Output and investment per worker"), text(190, 434, "Capital per worker (k)", "s", "middle"),
+          note(464, "Basic version without technological progress: s = saving rate, n = labour-force growth, δ = depreciation.")]
+    save("solow-swan-model.svg", "fg-solow", "Solow–Swan model: the steady state", "Schematic, not to scale",
+         "Investment meets break-even investment at the steady-state capital per worker.", b, 482)
+
+
+def kuznets():
+    pts = [(104 + i * 5, 372 - 250 * math.sin(math.pi * i / 104) ** 1.3) for i in range(105)]
+    b = arrow_axes(72, 392, 644, 78)
+    b += [path("M364 392V122", stroke=RULE, w=1.2, extra=' stroke-dasharray="4 4"'), path(poly(pts), stroke=RED, w=3.4),
+          text(364, 106, "Turning point", "h", "middle"), leader(150, 184, round(pts[24][0]), round(pts[24][1], 1)), text(92, 176, "Kuznets curve", "h", fill=RED),
+          text(214, 416, "inequality rises", "s", "middle"), text(510, 416, "inequality falls", "s", "middle"),
+          text(358, 438, "Income per person", "s", "middle"), ylabel(40, 235, "Inequality (for example, Gini coefficient)"),
+          note(470, "A hypothesis, and the evidence is mixed. A separate “environmental” version puts pollution on this axis.")]
+    save("kuznets-curve.svg", "fg-kuznets", "Kuznets curve", "The proposed inverted U. Schematic.",
+         "Inequality first rises and then falls as income per person grows.", b, 488)
+
+
+def lorenz():
+    x = lambda p: 96 + p * 330  # noqa: E731
+    y = lambda p: 420 - p * 330  # noqa: E731
+    curve = [(x(i / 60), y((i / 60) ** 2.4)) for i in range(61)]
+    b = [path(poly(curve) + "Z", "#a9d3ee"), path(poly(curve) + f"L{x(1):g} {y(0):g}Z", "#ececf0"),
+         path(f"M96 90V420H426", stroke=RULE, w=1.2), path(f"M96 420L426 90", stroke=INK, w=2), path(poly(curve), stroke=RED, w=3.4),
+         text(88, 95, "100", "s", "end"), text(88, 424, "0", "s", "end"), text(426, 440, "100", "s", "middle"),
+         text(261, 462, "Share of people, poorest first (%)", "s", "middle"), ylabel(46, 255, "Share of total income (%)"),
+         text(285, 272, "A", "t", "middle"), text(372, 374, "B", "t", "middle"),
+         leader(448, 108, 408, 108), text(456, 113, "Line of equality", "h"),
+         leader(448, 230, round(x(.82), 1), round(y(.82 ** 2.4), 1)), text(456, 235, "Lorenz curve", "h", fill=RED),
+         text(456, 320, "Gini coefficient = A / (A + B)", "h"), text(456, 342, "0 = equal, 1 = one has all", "s"),
+         note(494, "The further the curve sags below the line, the more unequal the incomes.")]
+    save("lorenz-curve.svg", "fg-lorenz", "Lorenz curve", "Schematic example",
+         "The Lorenz curve sags below the line of equality; the Gini coefficient is A divided by A plus B.", b, 512)
+
+
+def world_map():
+    """Restyle the map that dev_diagrams.py drew: the country shapes and classes are kept exactly."""
+    old = (DRAW / "world-system-map.svg").read_text(encoding="utf-8")
+    land = "".join(re.findall(r'<path d="[^"]*" fill="#[0-9a-f]{6}" stroke="#fff" stroke-width="\.5"/>', old))
+    b = [land]
+    for x, colour, label in ((24, "#2a6f97", "Core countries"), (196, "#d99a2b", "Semi-periphery countries"),
+                             (444, "#c4503a", "Periphery countries")):
+        b += [f'<rect x="{x}" y="389" width="14" height="14" rx="3" fill="{colour}"/>', text(x + 22, 401, label, "h")]
+    b += [note(432, "Grey: not named as an example. The authors call the boundaries approximate and also describe"),
+          note(450, "most of Africa as periphery. The picture is of about 2000.")]
+    save("world-system-map.svg", "fg-world", "Core, semi-periphery and periphery",
+         "Examples named by Chase-Dunn, Kawano and Brewer (2000)",
+         "World map colouring the countries the authors name as core, semi-periphery and periphery.", b, 468)
+
+
 if __name__ == "__main__":
     meander()
     stratovolcano()
     prebisch_singer()
+    for draw in (concentric, demographic, pyramid, lewis, solow, kuznets, lorenz, world_map):
+        draw()
