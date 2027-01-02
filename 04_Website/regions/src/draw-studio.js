@@ -394,12 +394,8 @@
     const activeMap = () => mapsHere().find(o => o.id === state.map) || mapsHere().at(-1);
     const changeMap = (map, change) => { commit(objects.map(o => o.id === map.id ? { ...o, ...change, stamp: 0 } : o)); controls(); };
     function addMap(template) {
-      const map = activeMap(), swap = state.adding === 'change';
+      const map = activeMap();
       state.adding = false;
-      if (map && swap) {
-        changeMap(map, { template });
-        return;
-      }
       const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {},
         points: [[20, 76]], w: doc.width - 40, h: doc.height - 250 };
       // A further map goes beside the others on a wide page and below them on a tall one, so nothing is covered.
@@ -420,14 +416,38 @@
       controls();
       draw();
     }
+    // Undo brings it back.
+    function deleteMap() {
+      const map = activeMap();
+      if (!map) return;
+      pill?.remove();
+      commit(objects.filter(o => o.id !== map.id));
+      controls();
+    }
     let pill;
-    function named(text) {
+    // Says what was tapped. With `name`, also offers to name the colour just used, without getting in the way.
+    function named(text, name) {
       pill?.remove();
       pill = el('p', { class: 'ds-note ds-area', role: 'status' });
       pill.textContent = text;
+      if (name) {
+        const b = el('button', { type: 'button' }, 'Name this colour');
+        b.onclick = () => { pill.remove(); name(); };
+        pill.append(b);
+      }
       root.append(pill);
       const mine = pill;
-      setTimeout(() => mine.remove(), 2500);
+      setTimeout(() => mine.remove(), name ? 7000 : 2500);
+    }
+    // The offer to name a colour, made the first time a map uses it.
+    function offerName(mapId, area, colour) {
+      const map = objects.find(o => o.id === mapId);
+      const first = !map.names[colour] && Object.values(map.fills).filter(c => c === colour).length === 1;
+      named(area, first && (() => {
+        const entry = svg.querySelector(`[data-id="${mapId}"] [data-legend="${colour}"]`)?.getBoundingClientRect();
+        const now = objects.find(o => o.id === mapId);
+        if (entry && now) renameGroup(now, colour, entry.left + entry.width / 2, entry.top + 20);
+      }));
     }
     // A tap on a country colours it; the same colour again clears it. A tap on a legend entry renames it.
     function tapMap(x, y) {
@@ -442,8 +462,9 @@
         const fills = { ...map.fills };
         if (!state.paintArea || fills[area] === state.paintArea) delete fills[area];
         else fills[area] = state.paintArea;
-        named(area);
         if (fills[area] !== map.fills[area]) changeMap(map, { fills });
+        if (fills[area] && fills[area] !== map.fills[area]) offerName(map.id, area, fills[area]);
+        else named(area);
         controls();
         return;
       }
@@ -662,8 +683,12 @@
         return x < area.x + area.width && x + w > area.x && y < area.y + area.height && y + h > area.y;
       });
       if (marked) return false;
-      if (map.fills[node.dataset.area] !== colour) changeMap(map, { fills: { ...map.fills, [node.dataset.area]: colour } });
-      named(node.dataset.area);
+      const area_ = node.dataset.area;
+      if (map.fills[area_] === colour) named(area_);
+      else {
+        changeMap(map, { fills: { ...map.fills, [area_]: colour } });
+        offerName(map.id, area_, colour);
+      }
       return true;
     }
     async function flood(p, colour) {
@@ -826,6 +851,9 @@
         if (!map || state.adding) {
           for (const [key, t] of Object.entries(M.mapTemplates)) chip('Map of ' + t.name, false, `<span>${t.name}</span>`, () => addMap(key));
         } else {
+          const lead = el('span', { class: 'ds-lead' });
+          lead.textContent = 'Pick a colour, tap a country';
+          optionsBar.append(lead);
           for (const [key, colour] of Object.entries(M.mapColours))
             chip(key[0].toUpperCase() + key.slice(1), state.paintArea === key, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.paintArea = key; });
           chip('Clear a country’s colour', state.paintArea === '', '<i class="ds-swatch ds-tint ds-none"></i>', () => { state.paintArea = ''; });
@@ -834,8 +862,8 @@
             chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key }); });
           rule();
           if (M.mapTemplates[map.template].scale) chip('Scale bar', !!map.scale, '<span>Scale bar</span>', () => changeMap(map, { scale: !map.scale }));
-          chip('Add another map', false, '<span>Add map</span>', () => { state.adding = 'add'; });
-          chip('Change the map', false, '<span>Change map</span>', () => { state.adding = 'change'; });
+          chip('Add another map', false, '<span>Add map</span>', () => { state.adding = true; });
+          chip('Delete this map', false, '<span>Delete map</span>', () => deleteMap());
         }
       }
       if (state.tool === 'insert') {
@@ -1190,6 +1218,9 @@
         const id = selected;
         select(null);
         commit(objects.filter(o => o.id !== id));
+      } else if ((key === 'delete' || key === 'backspace') && state.tool === 'map' && activeMap()) {
+        e.preventDefault();
+        deleteMap();
       } else if (key === 'escape') { closeMenu(); select(null); }
     };
     addEventListener('keydown', keys, true);

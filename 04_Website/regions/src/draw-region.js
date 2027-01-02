@@ -5,6 +5,9 @@
   'use strict';
   // Gaps of up to about this many page units are closed (the raster is two pixels to a unit).
   const REACH = [6, 12, 20];
+  // How far a pixel may differ from the tapped one (summed over red, green, blue, alpha) and still take the colour.
+  // Kept low: white ink on the paper differs by only 23, and map land by 42.
+  const TOLERANCE = 16;
   function region(data, W, H, sx, sy) {
     const N = W * H, at = (sy * W + sx) * 4;
     const seed = [data[at], data[at + 1], data[at + 2], data[at + 3]];
@@ -13,7 +16,7 @@
     let tail = 0;
     for (let i = 0; i < N; i++) {
       if (Math.abs(data[i * 4] - seed[0]) + Math.abs(data[i * 4 + 1] - seed[1]) + Math.abs(data[i * 4 + 2] - seed[2])
-        + Math.abs(data[i * 4 + 3] - seed[3]) >= 40) { depth[i] = 0; queue[tail++] = i; }
+        + Math.abs(data[i * 4 + 3] - seed[3]) >= TOLERANCE) { depth[i] = 0; queue[tail++] = i; }
     }
     for (let head = 0; head < tail; head++) {
       const i = queue[head], d = depth[i] + 1, x = i % W;

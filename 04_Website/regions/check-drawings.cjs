@@ -127,6 +127,21 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Undo');
     await press('Undo');
 
+    // A white line on the paper is still a wall.
+    await press('Shapes');
+    await press('White ink');
+    await press('Box');
+    await drag([[800, 560], [900, 640]]);
+    await press('Fill');
+    await page.mouse.click(850, 600);
+    await page.waitForFunction(() => document.querySelectorAll('.ds-page image').length === 1);
+    const pale = (await saved()).objects.find(o => o.fill === true);
+    assert(pale.w < 140 && pale.h < 140, `pale ink holds the colour: ${pale.w} x ${pale.h}`);
+    await press('Undo');
+    await press('Undo');
+    await press('Shapes');
+    await press('Ink ink');
+
     await press('Drawings and export');
     const [file] = await Promise.all([page.waitForEvent('download'), press('Export SVG')]);
     const svg = fs.readFileSync(await file.path(), 'utf8');
@@ -152,6 +167,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
       await page.mouse.click(...at);
     };
     await tapOn('Brazil');
+    await page.getByRole('button', { name: 'Name this colour' }).waitFor();
     await press('Blue');
     await tapOn('China');
     const map = async () => (await saved()).objects.find(o => o.type === 'map');
@@ -171,17 +187,22 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Clear a country’s colour');
     await tapOn('China');
     assert.deepEqual((await map()).fills, { Brazil: 'red' });
-    await press('Change the map');
-    await press('Map of Thailand');
-    await country('Chiang Mai').waitFor();
-    assert.deepEqual((await map()).fills, { Brazil: 'red' }, 'colours are kept when the map changes');
     // A second map goes beside the first, with its own colours and legend.
     await press('Add another map');
-    await press('Map of World');
+    await press('Map of Thailand');
+    await country('Chiang Mai').waitFor();
     const maps = (await saved()).objects.filter(o => o.type === 'map');
-    assert.deepEqual(maps.map(o => o.template), ['thailand', 'world']);
+    assert.deepEqual(maps.map(o => o.template), ['world', 'thailand']);
     assert(maps[1].points[0][0] > maps[0].points[0][0] + 300, 'beside, not on top');
     assert.deepEqual(maps[1].fills, {});
+    // The active map can be deleted from the Map tool or with the key, and comes back with Undo.
+    const count = async () => (await saved()).objects.filter(o => o.type === 'map').length;
+    await press('Delete this map');
+    assert.equal(await count(), 1);
+    await press('Undo');
+    assert.equal(await count(), 2);
+    await page.keyboard.press('Delete');
+    assert.equal(await count(), 1);
     await press('Undo');
     await press('Scale bar');
     await page.locator('.draw-studio').getByText(/km at \d+°N/).waitFor();
