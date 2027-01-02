@@ -51,6 +51,18 @@ const emptyPoint = (page, from) => page.evaluate(([x0, y0]) => {
     if (document.elementFromPoint(x, y) === map && w.hit(x - box.x, y - box.y, 24) < 0 && ideas.every(q => Math.hypot(q.x - x, q.y - y) > 80)) return { x, y };
   }
 }, from);
+// Search stays reachable while adding, clear of the adding controls, and what it finds is ready to link.
+const search = async (page, name) => {
+  const clear = await page.evaluate(() => {
+    const b = document.querySelector('#searchTrigger'), r = b.getBoundingClientRect();
+    return r.width > 0 && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  });
+  assert(clear, 'the search button is visible and uncovered while adding');
+  await page.click('#searchTrigger');
+  await page.fill('#search', name); await page.press('#search', 'Enter');
+  await page.waitForFunction(name => document.querySelector('.mymap-card')?.textContent.includes(name + ' · in the atlas'), name);
+  await page.waitForSelector('.mymap-card', { state: 'visible' });
+};
 const add = async (page, text) => {
   await page.fill('.mymap-bar textarea', text);
   await page.press('.mymap-bar textarea', 'Enter');
@@ -70,6 +82,8 @@ async function computer(browser) {
   const points = await atlas();
   await page.click('.mymap-tool');
   await page.waitForSelector('.mymap-bar');
+  await search(page, 'Delta');
+  await idle(page);
 
   await page.fill('.mymap-bar textarea', 'Monsoon causes flooding\nFlooding affects My village');
   await page.press('.mymap-bar textarea', 'Enter');
@@ -150,6 +164,9 @@ async function tablet(browser) {
   await idle(page);
   await page.tap('.mymap-tool');
   await page.waitForSelector('.mymap-bar');
+  await search(page, 'Delta');
+  await page.tap('.mymap-card button:has-text("Close")');
+  await idle(page);
   await add(page, 'Dam prevents Flood risk here');
   await idle(page);
   const a = await screenOf(page, 'Dam'), b = await screenOf(page, 'Flood risk here');
@@ -193,9 +210,23 @@ async function tablet(browser) {
   await context.close();
 }
 
+async function phone(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const page = await context.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await backend.navigate(page, url);
+  await page.waitForFunction(() => window.__atlas?.model);
+  await idle(page);
+  await page.tap('.mymap-tool');
+  await page.waitForSelector('.mymap-bar');
+  await search(page, 'Delta');
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
 (async () => {
   logic();
   const browser = await chromium.launch(backend.launch);
-  try { await computer(browser); await tablet(browser); } finally { await browser.close(); }
+  try { await computer(browser); await tablet(browser); await phone(browser); } finally { await browser.close(); }
   console.log('My map: ok');
 })().catch(error => { console.error(error); process.exit(1); });

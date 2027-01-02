@@ -41,13 +41,15 @@
 .mymap-popup small { color: var(--muted); }
 
 /* While adding, the controls take the top of the map. A blank map hides the atlas altogether. */
-.mapping .search-pill, .mapping .brand, .mapping .labs-tool, .mapping .labs-menu, .mapping .banner, .mapping .map-tools > .note-tool, .mapping .map-tools > .outline-tool { display: none; }
+.mymap-own .search-pill, .mapping .brand, .mapping .labs-tool, .mapping .labs-menu, .mapping .banner, .mapping .map-tools > .note-tool, .mapping .map-tools > .outline-tool { display: none; }
 .mymap-own #map, .mymap-own .inspector, .mymap-own .concept-window, .mymap-own .diagram-window, .mymap-own .tip, .mymap-own .map-tools > .reset-position { visibility: hidden; }
 .mymap-own .mymap-layer { pointer-events: auto; background: var(--paper); }
 .mymap-own .map-tools { bottom: 1rem; transform: none; }
 .mymap-own .map-tools .zoom-controls { display: flex; }
 .workspace.mymap-own .mymap-ui { left: 0; }
-@media (max-width: 779px) {
-  .mymap-ui { padding: .4rem .4rem 0; }
+@media (max-width: 779px), (orientation: portrait) and (pointer: coarse) {
+  .mymap-ui { padding: 3.5rem .4rem 0; } /* the search button keeps the top corner */
+  .workspace.mymap-own .mymap-ui { padding-top: .4rem; }
   .mymap-card { max-height: 34vh; }
+  .workspace:has(#sheetToggle[aria-expanded="true"]) .mymap-ui { visibility: hidden; } /* search and reading have the screen */
 }

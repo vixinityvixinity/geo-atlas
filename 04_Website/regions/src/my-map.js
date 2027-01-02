@@ -209,7 +209,7 @@
 
   // ---------------------------------------------------------------- on the page
   const NS = 'http://www.w3.org/2000/svg';
-  function create({ world, canvas, model, indexOf, element, button, launch }) {
+  function create({ world, canvas, model, indexOf, element, button, launch, reveal }) {
     const workspace = document.getElementById('workspace'), stage = document.getElementById('stage');
     let store = emptyStore(), problem = '';
     try { const saved = localStorage.getItem(KEY); if (saved) store = clean(JSON.parse(saved)); }
@@ -355,7 +355,16 @@
         d.text.setAttribute('x', (a.x + b.x) / 2); d.text.setAttribute('y', (a.y + b.y) / 2 - 6);
       }
     }
-    world.watch(draw);
+    // A concept found with search while adding becomes the selected one, ready to link.
+    let found = -1;
+    world.watch(() => {
+      draw();
+      const i = world.selected;
+      if (i === found) return;
+      found = i;
+      if (!editing || !onAtlas() || i < 0) return;
+      selected = 'a:' + model().nodes[i].id; moving = null; menu.hidden = true; closePopup(); render(); reveal();
+    });
     new ResizeObserver(() => draw()).observe(stage);
 
     // ---- controls
@@ -722,7 +731,7 @@
       editing = on; selected = moving = pending = drag = null; closePopup(); closePreview(); menu.hidden = true;
       ui.hidden = !on;
       for (const b of launch) { b.setAttribute('aria-pressed', on); }
-      if (on) { world.select(-1, { silent: true }); fillPicker(); if (!onAtlas()) fitOwn(); }
+      if (on) { world.select(-1, { silent: true }); found = -1; fillPicker(); if (!onAtlas()) fitOwn(); }
       applyMode(); render();
       if (on) hint();
     }

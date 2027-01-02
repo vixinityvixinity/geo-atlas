@@ -721,7 +721,7 @@ function startMyMap() {
     style.onerror = script.onerror = () => { style.remove(); script.remove(); reject(); };
     document.head.append(style, script);
   }).then(() => (api.myMap = window.AtlasMyMap.create({
-    world, canvas, element, button, launch: [open], model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id))
+    world, canvas, element, button, launch: [open], reveal: () => { if (mobile.matches) { setSheet(false); syncInset(); } }, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id))
   }))).catch(error => { loading = null; throw error; });
   open.onclick = () => load().then(m => m.toggle(), () => { open.title = 'Couldn’t load My map. Tap to retry.'; });
   let saved = false;
