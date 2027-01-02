@@ -43,7 +43,8 @@ async function sample(browser, phone, size, sweep) {
     await page.waitForFunction(() => __atlas.world.state.regions.every(r => r.outer && r.inner));
     const result = await page.evaluate(async size => {
       const w = __atlas.world, m = w.metrics();
-      if (!__atlas.built.get('core').precomputed || m.overlappingDots || m.nodes !== size || !m.labels || !m.regions || m.labelOverlaps || m.labelsUnderControls) throw Error(JSON.stringify(m));
+      const drawnNames = document.querySelectorAll('.rv-cat:not([hidden]):not(.faded) span').length; // branch names under the drawings
+      if (!__atlas.built.get('core').precomputed || m.overlappingDots || m.nodes !== size || !(m.labels || drawnNames) || !m.regions || m.labelOverlaps || m.labelsUnderControls) throw Error(JSON.stringify(m));
       const b = await w.benchmark(2);
       return { ready: Math.round(window.firstMap), layout: Math.round(__atlas.built.get('core').layoutMs),
         draw95: b.drawMsP95, frame95: b.frameMsP95, avg: b.frameMsAvg, dots: m.overlappingDots };
