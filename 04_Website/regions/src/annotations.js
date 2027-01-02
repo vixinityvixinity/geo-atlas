@@ -75,8 +75,8 @@
     markNotes(data.strokes);
     return added;
   }
-  function download(strokes) {
-    const file = new Blob([JSON.stringify({ version, strokes })], { type: 'application/json' });
+  function download(strokes, ideas) {
+    const file = new Blob([JSON.stringify({ version, strokes, ...(ideas && { ideas }) })], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
     link.download = 'TGeo-annotations-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -223,6 +223,7 @@
   const icons = {
     Pen: 'M4 20l5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z M13 7l4 4M5 15l4 4',
     Highlighter: 'M9 17l-3-3 10-11 5 5-10 10z M8 12l5 5M7 15l-4 5h5l2-3M13 21h8',
+    Idea: 'M9 16.5l6-9 M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     'Stroke eraser': 'M10 20H8l-5-5a2 2 0 0 1 0-3l9-9a2 2 0 0 1 3 0l6 6-11 11h11M7 8l9 9',
     Undo: 'M9 5l-6 6 6 6 M4 11h10q7 0 7 8',
     Redo: 'M15 5l6 6-6 6 M20 11H10q-7 0-7 8',
@@ -349,12 +350,14 @@
     const state = { dock, pop, tools, openPop, closePop, tool: 'pen', color: presets.pen.selected, visible: true };
     let brushTool = 'pen';
     const choices = new Map(), palette = new Map();
-    for (const [value, name] of [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']]) {
+    const list = [['pen', 'Pen'], ['highlighter', 'Highlighter'], ['eraser', 'Stroke eraser']];
+    if (hooks.ideas) list.splice(2, 0, ['idea', 'Idea']);
+    for (const [value, name] of list) {
       const btn = button('', () => {
         if (state.tool === 'eraser' && value === 'eraser') return hooks.clear();
         state.tool = value;
         state.visible = true;
-        if (value !== 'eraser') {
+        if (value !== 'eraser' && value !== 'idea') {
           brushTool = value;
           state.color = presets[value].selected;
           renderPalette();
@@ -362,6 +365,7 @@
         hooks.change();
       }, brushes);
       icon(btn, name, value === 'eraser' ? 'Eraser' : name, name);
+      if (value === 'idea') { btn.className = 'ink-idea'; btn.title = 'Idea: tap to write one, drag between two to link'; }
       if (value === 'eraser') btn.title = 'Stroke eraser · tap again to clear ink';
       choices.set(value, btn);
     }
@@ -394,6 +398,10 @@
       const selected = palette.get(state.color);
       if (selected) swatches.scrollLeft = selected.offsetLeft - (swatches.clientWidth - selected.offsetWidth) / 2;
     }
+    if (hooks.ideas) {
+      state.ideaRow = element('div', '', colorsBar, 'ink-idea-row');
+      element('span', 'Tap to write · drag to link', state.ideaRow, 'ink-idea-hint');
+    }
     const addColor = button('+', () => pickColor(false), colorsBar, 'ink-add');
     addColor.setAttribute('aria-label', 'Add color');
     const back = button('', () => hooks.undo(), actions);
@@ -419,7 +427,7 @@
   let mapNotes;
   function map(helpers) {
     if (mapNotes) return mapNotes;
-    const { element, button, world, canvas, launch } = helpers;
+    const { element, button, world, canvas, launch, ideas } = helpers;
     const target = { kind: 'map', id: 'atlas' };
     const stage = canvas.parentElement, workspace = stage.parentElement, S = world.state;
     const layer = element('canvas', '', stage, 'ink-map');
@@ -477,6 +485,12 @@
         parts.backup.disabled = !loaded;
         parts.restore.disabled = parts.clear.disabled = !loaded || failed;
       }
+      if (ideas) {
+        ideas.setTool(active ? kit.tool : null);
+        ideas.setVisible(inkVisible);
+        document.body.classList.toggle('idea-tool', active && kit.tool === 'idea');
+        if (ideas.own) { const h = ideas.history(); kit.paint(h.past, h.future); }
+      }
       paint(true);
     }
     function save(add, remove) {
@@ -499,15 +513,19 @@
       patch(add, remove);
       save(add, remove);
     }
-    function commit(add, remove) {
-      if (!add.length && !remove.length) return;
-      undo.push({ add, remove });
+    // One step of history may hold ink, the reader's ideas, or both (an eraser swipe across them).
+    function commit(add, remove, idea) {
+      if (!add.length && !remove.length && !idea) return;
+      undo.push({ add, remove, idea });
       redo = [];
       apply(add, remove);
     }
     function historyStep(from, to, reverse) {
+      ideas?.commit();
+      if (ideas?.own) { ideas.step(reverse); update(); return; }
       const change = from.pop();
       if (!change) return;
+      if (change.idea) ideas.restore(reverse ? change.idea.before : change.idea.after);
       to.push(change);
       apply(reverse ? change.remove : change.add, reverse ? change.add : change.remove);
       update();
@@ -551,6 +569,7 @@
         }
         const next = [x, y, e.pressure || state.last?.[2] || .5];
         if (!Number.isFinite(x + y)) continue;
+        if (!sheet && !state.stroke) ideas?.erase(e.clientX, e.clientY);
         if (e.pointerType === 'pen' && Number.isFinite(e.tiltX) && Number.isFinite(e.tiltY)) next.push(e.tiltX, e.tiltY);
         if (state.last && x === state.last[0] && y === state.last[1]) continue;
         const a = state.last || next;
@@ -580,6 +599,7 @@
       if (!state) return;
       current = null;
       const sheet = state.sheet;
+      const idea = !sheet && ideas?.eraseEnd(cancel);
       if (sheet) {
         quiet = { view: sheet.view, until: performance.now() + 500 };
         // A finger also reached the diagram's own gestures; let go of it there.
@@ -592,7 +612,7 @@
       } else if (state.stroke?.points.length) {
         if (sheet) { sheet.entry.strokes.push(state.stroke); sheet.entry.nodes.set(state.stroke.id, state.paint.g); }
         commit([state.stroke], []);
-      } else if (state.removed.size) commit([], [...state.removed]);
+      } else if (state.removed.size || idea) commit([], [...state.removed], idea);
       update();
     }
     const palm = e => e.pointerType === 'touch' && Math.max(e.width, e.height) > 42;
@@ -608,7 +628,7 @@
     // selects, drags a card or opens a label.
     function down(e) {
       const on = surface(e.target);
-      if (!on) return;
+      if (!on || kit.tool === 'idea') return; // the idea tool's gestures belong to its own layer
       const isPen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
       // A new tip contact is definitive even if the previous lift never arrived.
       if (isPen && current) finish(current.type !== 'pen');
@@ -659,6 +679,7 @@
       }
       // A mouse or finger that goes down and up in one spot may be choosing a concept. The Pencil always writes.
       current.tap = on.canvas && !isPen ? e : null;
+      if (on.canvas && kit.tool === 'eraser') ideas?.eraseStart();
       sample(e);
       update();
     }
@@ -673,7 +694,7 @@
       if (!lifted && e.type !== 'pointercancel') sample(e);
       // A finger the system takes back was not a note; Pencil ink already on the glass is kept.
       // A tap on a concept opens it and leaves no dot behind; the eraser still takes ink that was under it.
-      if (e.type === 'pointerup' && current.tap && !current.removed.size && world.pick(current.tap)) return finish(true);
+      if (e.type === 'pointerup' && current.tap && !current.removed.size && !ideas?.erased && (ideas?.tap(current.tap) || world.pick(current.tap))) return finish(true);
       if (lifted || e.type !== 'pointermove') finish(e.type === 'pointercancel' && current.type !== 'pen');
     }
     // Safari's Scribble, callouts and scrolling would otherwise claim the Pencil.
@@ -730,8 +751,9 @@
       file.accept = '.json,application/json';
       const backup = button('', async () => {
         options.hidden = true;
-        try { download(await read()); }
-        catch { download(strokes); say('Storage unavailable. Only the map notes were exported.'); }
+        ideas?.commit();
+        try { download(await read(), ideas?.data()); }
+        catch { download(strokes, ideas?.data()); say('Storage unavailable. Only the map notes were exported.'); }
       }, options);
       const restore = button('', () => file.click(), options);
       const clear = button('', () => {
@@ -747,17 +769,19 @@
         file.value = '';
         options.hidden = true;
         try {
-          const count = await merge(JSON.parse(await source.text()));
+          const data = JSON.parse(await source.text());
+          const count = await merge(data);
+          const added = data.ideas && ideas ? ideas.merge(data.ideas) : 0;
           await reload();
           refreshAll();
-          say(count + (count === 1 ? ' stroke added.' : ' strokes added.'));
+          say(count + (count === 1 ? ' stroke' : ' strokes') + (added ? ` and ${added} idea items` : '') + ' added.');
         } catch { say('Couldn’t import. Check the backup file and available storage.'); }
       };
       const status = element('div', '', bar, 'ink-status glass');
       status.setAttribute('role', 'status');
       kit = inkDock(bar, helpers, {
         beforePop: () => { options.hidden = true; }, clear: clearMenu,
-        change: () => { if (inkVisible !== kit.visible) { inkVisible = kit.visible; layers().forEach(layer => show(layer, targets.get(layer))); } update(); },
+        ideas, change: () => { if (inkVisible !== kit.visible) { inkVisible = kit.visible; layers().forEach(layer => show(layer, targets.get(layer))); } update(); },
         undo: () => historyStep(undo, redo, true), redo: () => historyStep(redo, undo, false)
       });
       // Options close the tool row, and their menu opens from that end.
@@ -765,24 +789,39 @@
       icon(more, 'Ink options', 'More', 'Ink options');
       kit.dock.append(options);
       parts = { options, finger, backup, restore, clear, status, more };
+      if (ideas) {
+        Object.assign(ideas, { say, finger: () => finger.checked, onChange: (before, after) => { if (before !== null) commit([], [], { before, after }); update(); } });
+        window.AtlasMyMapTools.attach(ideas, { element, button, workspace, row: kit.ideaRow, pop: kit.pop, openPop: kit.openPop, closePop: kit.closePop, say, refresh: update });
+      }
     }
-    async function clearSome(pick) {
+    async function clearSome(pick, withIdeas) {
       kit.closePop();
+      ideas?.commit();
       try {
         const gone = (await read()).filter(pick);
         kit.visible = true;
-        commit([], gone);
+        commit([], gone, withIdeas && ideas?.clear());
         update();
       } catch { say('Couldn’t read your ink. Check device storage.'); }
     }
     function clearMenu() {
       kit.openPop('Clear ink');
+      if (ideas?.own) {
+        element('strong', 'Clear this map', kit.pop);
+        element('p', 'You can undo this until you reload the page.', kit.pop);
+        const wipe = button('Every idea and link on it', () => { kit.closePop(); ideas.commit(); ideas.clearOwn(); }, kit.pop, 'ink-danger');
+        wipe.disabled = !ideas.count || ideas.testing;
+        button('Cancel', kit.closePop, kit.pop);
+        return;
+      }
       element('strong', 'Clear ink', kit.pop);
       element('p', 'You can undo this until you reload the page.', kit.pop);
       const shown = new Set(layers().filter(layer => layer.getClientRects().length).map(layer => targets.get(layer).target.id));
       const map = button('Map notes', () => clearSome(s => s.target.kind === 'map'), kit.pop, 'ink-danger');
       const here = button('Diagrams on screen', () => clearSome(s => s.target.kind === 'diagram' && shown.has(s.target.id)), kit.pop, 'ink-danger');
-      const all = button('Everything on this device', () => clearSome(() => true), kit.pop, 'ink-danger');
+      const own = ideas && button('My ideas and links', () => clearSome(() => false, true), kit.pop, 'ink-danger');
+      if (own) own.disabled = !ideas.count;
+      const all = button('Everything on this device', () => clearSome(() => true, true), kit.pop, 'ink-danger');
       map.disabled = !strokes.length || failed;
       here.disabled = !shown.size || failed;
       all.disabled = failed;
@@ -823,11 +862,14 @@
     function stop() {
       if (!active) return;
       finish(current?.type !== 'pen');
+      ideas?.commit();
       active = false;
       listening.abort();
       bar.hidden = true;
       mark(false);
       setWriting(false);
+      document.body.classList.remove('idea-tool');
+      ideas?.setTool(null);
       paint(true);
     }
     world.on('frame', () => paint());
