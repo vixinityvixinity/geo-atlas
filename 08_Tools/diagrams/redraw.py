@@ -3,15 +3,15 @@
 
   python3 08_Tools/diagrams/redraw.py && python3 08_Tools/diagrams/links.py build
 
-Nature drawings take their shape from hand-placed curves. Charts keep exact data points; only paper, pen and colour
-change. Label strings are the contract with visuals/links/*.json (region.svg_text): change both together.
+Nature drawings take their shape from hand-placed curves and are painted unevenly. Models and charts are ruled:
+straight lines, true circles, even widths, exact data points. Label strings are the contract with visuals/links/*.json (region.svg_text): change both together.
 """
 import math
 import random
 import re
 from pathlib import Path
 
-from paint import (INK, P, arrowhead, block, box, fill, leader, line, noise, normals, off, pen, rough, save,
+from paint import (INK, P, arrowhead, fill, leader, line, noise, normals, off, pen, rough, save,
                    spline, stipple, text, wash)
 
 DRAW = Path(__file__).resolve().parents[2] / "03_Atlas_Core/visuals/diagrams"
@@ -311,21 +311,26 @@ def stratovolcano():
          "ash plume, lava flow and a parasitic cone fed by a side vent.", b, 638)
 
 
-# ---------------------------------------------------------------- charts: exact data, painted surface
+# ---------------------------------------------------------------- models and charts: ruled and exact
+# Nature is painted unevenly; a model or a graph is not. Straight lines, true circles and even widths, in the
+# same soft colours so the set still belongs together.
 RULE, PANEL = "#8d8270", "#efe6d2"
 
 
-def stroke(pts, w=1.4, colour=INK, seed=1):
-    """A pen line through exact points; straight segments are only resampled, never moved."""
-    out = []
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 4))
-        out += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
-    return pen(out + [pts[-1]], w, seed, colour, 2)
+def stroke(pts, w=1.4, colour=INK):
+    return line(pts, colour, w)
 
 
 def dashed(a, b, colour=RULE):
     return line([a, b], colour, 1.4, 1, ' stroke-dasharray="4 5"')
+
+
+def pointer(a, b):
+    return line([a, b], INK, 1.2) + f'<circle cx="{b[0]:.1f}" cy="{b[1]:.1f}" r="2.8" fill="{INK}"/>'
+
+
+def panel(x, y, w, h, colour, op):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{colour}" fill-opacity="{op:g}"/>'
 
 
 def dot(x, y, colour=RED):
@@ -337,8 +342,10 @@ def note(y, s):
 
 
 def arrow_axes(x0, y0, x1, y1):
-    return [stroke([(x0, y1), (x0, y0)], 1.8, RULE, 3), stroke([(x0, y0), (x1, y0)], 1.8, RULE, 4),
-            arrowhead((x1 + 1, y0), (x0, y0), RULE, 10, 1.8, 5), arrowhead((x0, y1 - 1), (x0, y0), RULE, 10, 1.8, 7)]
+    """y0 is the height of the horizontal axis, y1 the top of the vertical one."""
+    return [stroke([(x0, y1), (x0, y0), (x1, y0)], 1.6, RULE),
+            stroke([(x1 - 8, y0 - 5), (x1, y0), (x1 - 8, y0 + 5)], 1.6, RULE),
+            stroke([(x0 - 5, y1 + 8), (x0, y1), (x0 + 5, y1 + 8)], 1.6, RULE)]
 
 
 def ylabel(x, y, s):
@@ -350,13 +357,13 @@ def prebisch_singer():
     swing = [(x, 150 + (x - 88) * .24 - 30 * math.sin((x - 88) / 132 * 2 * math.pi)) for x in range(88, 617, 4)]
     b = arrow_axes(64, 330, 640, 96)
     b += [text(352, 356, "Time, over many decades", "s", "middle"), ylabel(40, 213, "Primary prices ÷ manufacture prices"),
-          pen(swing, 2, 2, "#d9978a", 2), pen(trend, 3.8, 3, RED, 2),
-          leader((452, 148), (430, trend[43][1] - 2), 4), text(460, 140, "Long-run trend: falling", "h"),
+          stroke(swing, 2, "#d9978a"), stroke(trend, 3.4, RED),
+          pointer((452, 148), (430, trend[43][1] - 2)), text(460, 140, "Long-run trend: falling", "h"),
           text(460, 158, "booms and slumps come and go", "s"),
           text(88, 316, "Sketch of the idea. No real price data.", "s")]
     for x, head, colour, lines in ((24, "Demand", "#e8cf8c", ("As incomes rise, spending on food and", "raw materials grows more slowly than", "spending on manufactures.")),
                                    (352, "Productivity gains", "#b9d6df", ("Makers of manufactures keep them as", "higher wages and profits; primary", "producers pass them on as lower prices."))):
-        b += [block(box(x, 380, 304, 108), colour, x, .38), text(x + 14, 405, head, "h")]
+        b += [panel(x, 380, 304, 108, colour, .38), text(x + 14, 405, head, "h")]
         b += [text(x + 14, 429 + 20 * n, row, "s") for n, row in enumerate(lines)]
     b.append(text(24, 514, "A hypothesis: how strong and steady the fall has been is still debated.", "s"))
     save(DRAW / "prebisch-singer.svg", "fg-prebisch", "Prebisch–Singer hypothesis", "The terms of trade of primary-product exporters worsen over time",
@@ -367,32 +374,31 @@ def prebisch_singer():
 def concentric():
     cx, cy = 236, 300
     b = []
-    rings = [(206, "#c9d6ae"), (168, "#ecd9a2"), (128, "#e3bd95"), (86, "#d39f90"), (44, "#b4523c")]
-    for i, (r, colour) in enumerate(rings):
-        ring = [(cx + r * math.cos(t / 120 * 6.2832), cy + r * math.sin(t / 120 * 6.2832)) for t in range(120)]
-        edge = rough(ring + ring[:1], 20 + i, 1.8, 24)
-        b += [fill(edge, "#fbf6ea"), fill(edge, colour, .78), fill(rough(ring, 40 + i, 3.5, 34), colour, .25), line(edge, colour, 2.2, .9)]
+    rings = [(206, "#d3ddba"), (168, "#eedfae"), (128, "#e7c5a1"), (86, "#dcab9d"), (44, "#c06a54")]
+    b += [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{colour}" stroke="#fbf6ea" stroke-width="2"/>' for r, colour in rings]
     names = ["Commuter zone", "Better residences", "Working-class homes", "Zone in transition", "Central business district"]
     extra = ["5 · travel in to the centre", "4 · middle-class suburbs", "3 · near the factories",
              "2 · mixed use, poorer housing", "1 · shops and offices"]
     for i, (name, sub, radius) in enumerate(zip(names, extra, [187, 148, 107, 65, 0])):
         ly, ang = 134 + i * 80, math.radians([-48, -30, -12, 6, 0][i])
         px, py = (cx + radius * math.cos(ang), cy + radius * math.sin(ang)) if radius else (cx + 14, cy + 14)
-        b += [leader((462, ly - 5), (px, py), 60 + i), text(470, ly, name, "h halo"), text(470, ly + 19, sub, "s halo")]
+        b += [pointer((462, ly - 5), (px, py)), text(470, ly, name, "h halo"), text(470, ly + 19, sub, "s halo")]
     b.append(note(544, "An idealised model from 1920s Chicago. Real cities are bent by transport, relief and planning."))
     save(DRAW / "concentric-zone-model.svg", "fg-burgess", "Concentric zone model", "Burgess, 1925. Land use in rings outward from the centre.",
          "Five rings: central business district, zone in transition, working-class homes, better residences, commuter zone.", b, 562)
 
 
-def eased(points):
-    """Points on a curve with a flat tangent at every control point (the cubic with handles at mid-x)."""
+def smooth_through(points, steps=28):
+    """A smooth curve through every point that never overshoots them (monotone cubic, Fritsch-Carlson)."""
+    d = [(y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, points[1:])]
+    m = [d[0]] + [0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(d, d[1:])] + [d[-1]]
     out = []
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        m = (x0 + x1) / 2
-        for i in range(28):
-            t, u = i / 28, 1 - i / 28
-            out.append((u ** 3 * x0 + 3 * u * u * t * m + 3 * u * t * t * m + t ** 3 * x1,
-                        u ** 3 * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t ** 3 * y1))
+    for i, ((x0, y0), (x1, y1)) in enumerate(zip(points, points[1:])):
+        h = x1 - x0
+        for k in range(steps):
+            u = k / steps
+            out.append((x0 + h * u, (2 * u ** 3 - 3 * u * u + 1) * y0 + (u ** 3 - 2 * u * u + u) * h * m[i]
+                        + (3 * u * u - 2 * u ** 3) * y1 + (u ** 3 - u * u) * h * m[i + 1]))
     return out + [points[-1]]
 
 
@@ -400,15 +406,15 @@ def demographic():
     xs = [70, 182, 294, 406, 518, 630]
     b = []
     for i in range(5):
-        b += [block(box(xs[i] + 2, 78, 108, 304), "#e9dec4" if i % 2 == 0 else "#f3ecda", 70 + i, .6, 1.4, 0),
+        b += [panel(xs[i], 78, 112, 306, "#e9dec4" if i % 2 == 0 else "#f3ecda", .6),
               text(xs[i] + 56, 98, f"Stage {i + 1}", "h", "middle")]
-    birth = eased([(70, 150), (182, 150), (294, 154), (406, 312), (518, 326), (630, 338)])
-    death = eased([(70, 160), (182, 162), (294, 292), (406, 328), (518, 332), (630, 326)])
-    b += [fill(birth + death[::-1], "#8fbcd0", .42), pen(birth, 3.4, 81, RED, 2), pen(death, 3.4, 82, WATER_D, 2)]
+    birth = smooth_through([(70, 150), (182, 150), (294, 154), (406, 312), (518, 326), (630, 338)])
+    death = smooth_through([(70, 160), (182, 162), (294, 292), (406, 328), (518, 332), (630, 326)])
+    b += [fill(birth + death[::-1], "#8fbcd0", .42), stroke(birth, 3, RED), stroke(death, 3, WATER_D)]
     b += arrow_axes(70, 384, 644, 70)
     b += [ylabel(36, 230, "Births and deaths per 1,000 people"), text(350, 410, "Time", "s", "middle"),
           text(78, 128, "Birth rate", "h halo"), text(78, 200, "Death rate", "h halo"),
-          leader((430, 222), (338, 240), 83), text(438, 222, "Population growth", "h halo"), text(438, 240, "fastest", "s halo")]
+          pointer((430, 222), (338, 240)), text(438, 222, "Population growth", "h halo"), text(438, 240, "fastest", "s halo")]
     for i, (a, c) in enumerate((("both high,", "little growth"), ("deaths fall", "first"), ("births fall", "later"),
                                 ("both low,", "little growth"), ("births below", "deaths (some)"))):
         b += [text(xs[i] + 56, 434, a, "s", "middle"), text(xs[i] + 56, 451, c, "s", "middle")]
@@ -418,12 +424,8 @@ def demographic():
          "in a proposed stage 5 births fall below deaths.", b, 502)
 
 
-def bar(x, y, width, height, colour, seed):
-    """Both ends stay exactly at the data; only the long edges waver."""
-    n = noise(seed, 14)
-    xs = [x + width * i / 12 for i in range(13)]
-    shape = [(px, y + .8 * n(px)) for px in xs] + [(px, y + height + .8 * n(px + 99)) for px in xs[::-1]]
-    return fill(shape, colour, .9) + line(shape + shape[:1], "#6b5438", .7, .55)
+def bar(x, y, width, height, colour):
+    return f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" rx="1.5" fill="{colour}"/>'
 
 
 def pyramid():
@@ -433,12 +435,12 @@ def pyramid():
     b = [text(250, 88, "Males", "h", "end"), text(322, 88, "Females", "h")]
     for i, (age, w) in enumerate(zip(ages, share)):
         y, dep = 440 - i * 20, i < 3 or i >= 13
-        b += [bar(256 - w, y, w, 18, "#4d87a6" if dep else "#b5d2dc", 100 + i),
-              bar(316, y, round(w * .97), 18, "#c4705a" if dep else "#e9c0ad", 130 + i), text(286, y + 13, age, "s", "middle")]
+        b += [bar(256 - w, y, w, 18, "#4d87a6" if dep else "#b5d2dc"),
+              bar(316, y, round(w * .97), 18, "#c4705a" if dep else "#e9c0ad"), text(286, y + 13, age, "s", "middle")]
     for y0, y1, label, sub in ((120, 198, "Old-age dependents", "65 and over"), (202, 398, "Working-age population", "15–64"),
                                (402, 458, "Youth dependents", "0–14")):
         m = (y0 + y1) / 2
-        b += [stroke([(470, y0), (477, y0 + 3), (477, y1 - 3), (470, y1)], 1.6, RULE, y0), text(486, m, label, "h"), text(486, m + 18, sub, "s")]
+        b += [stroke([(470, y0), (476, y0), (476, y1), (470, y1)], 1.4, RULE), text(486, m, label, "h"), text(486, m + 18, sub, "s")]
     b += [text(286, 482, "Age group (years)", "s", "middle"),
           note(512, "A wide base means many births; steep narrowing upwards means high death rates or fast growth.")]
     save(DRAW / "population-pyramid.svg", "fg-pyramid", "Population pyramid", "An illustrative young, growing population. Not a real country.",
@@ -448,12 +450,12 @@ def pyramid():
 def lewis():
     b = arrow_axes(72, 392, 644, 78)
     for i, shift in enumerate((0, 135, 270)):
-        b += [stroke([(96 + shift, 112), (330 + shift, 362)], 2.8, WATER_D if not i else "#6f9db8", 140 + i), text(334 + shift, 378, f"D{i + 1}", "s")]
+        b += [stroke([(96 + shift, 112), (330 + shift, 362)], 2.4, WATER_D if not i else "#6f9db8"), text(334 + shift, 378, f"D{i + 1}", "s")]
     flat = [(x, 278) for x in range(72, 421, 4)]
     rise = [(u ** 3 * 420 + 3 * u * u * t * 478 + 3 * u * t * t * 540 + t ** 3 * 600,
              u ** 3 * 278 + 3 * u * u * t * 276 + 3 * u * t * t * 226 + t ** 3 * 104) for t, u in ((i / 50, 1 - i / 50) for i in range(1, 51))]
-    b += [pen(flat + rise, 3.6, 143, RED, 2), dashed((420, 278), (420, 392)), dot(420, 278),
-          leader((448, 236), (424, 272), 144), text(454, 230, "Lewis turning point", "h halo", "end"),
+    b += [stroke(flat + rise, 3.2, RED), dashed((420, 278), (420, 392)), dot(420, 278),
+          pointer((448, 236), (424, 272)), text(454, 230, "Lewis turning point", "h halo", "end"),
           text(80, 266, "Labour supply", "h halo"), text(108, 108, "Labour demand", "h halo"),
           text(80, 302, "surplus labour: wage stays flat", "s halo"),
           ylabel(40, 235, "Wage and marginal product"), text(358, 416, "Workers in the modern sector", "s", "middle"),
@@ -471,8 +473,8 @@ def solow():
     s, cost = .45, .24
     star = (s * 1.45 / cost) ** 2
     b = arrow_axes(72, 392, 644, 78)
-    b += [pen([(x(k), y(out(k))) for k in ks], 3.4, 150, WATER_D, 2), pen([(x(k), y(s * out(k))) for k in ks], 3.4, 151, RED, 2),
-          stroke([(x(0), y(0)), (x(10), y(cost * 10))], 2.4, INK, 152), dashed((x(star), 392), (x(star), y(cost * star))),
+    b += [stroke([(x(k), y(out(k))) for k in ks], 3, WATER_D), stroke([(x(k), y(s * out(k))) for k in ks], 3, RED),
+          stroke([(x(0), y(0)), (x(10), y(cost * 10))], 2, INK), dashed((x(star), 392), (x(star), y(cost * star))),
           dot(x(star), y(cost * star)),
           text(636, round(y(out(10))) - 10, "Output f(k)", "h halo", "end"),
           text(636, round(y(s * out(10))) + 30, "Investment s·f(k)", "h halo", "end"),
@@ -488,8 +490,8 @@ def solow():
 def kuznets():
     pts = [(104 + i * 5, 372 - 250 * max(0.0, math.sin(math.pi * i / 104)) ** 1.3) for i in range(105)]
     b = arrow_axes(72, 392, 644, 78)
-    b += [fill(pts + [(624, 392), (104, 392)], "#e9c0ad", .3), dashed((364, 392), (364, 122)), pen(pts, 3.8, 160, RED, 2),
-          text(364, 106, "Turning point", "h", "middle"), leader((150, 184), pts[24], 161), text(92, 176, "Kuznets curve", "h halo"),
+    b += [fill(pts + [(624, 392), (104, 392)], "#e9c0ad", .3), dashed((364, 392), (364, 122)), stroke(pts, 3.4, RED),
+          text(364, 106, "Turning point", "h", "middle"), pointer((150, 184), pts[24]), text(92, 176, "Kuznets curve", "h halo"),
           text(214, 416, "inequality rises", "s", "middle"), text(510, 416, "inequality falls", "s", "middle"),
           text(358, 438, "Income per person", "s", "middle"), ylabel(40, 235, "Inequality (for example, Gini coefficient)"),
           note(470, "A hypothesis, and the evidence is mixed. A separate “environmental” version puts pollution on this axis.")]
@@ -502,12 +504,12 @@ def lorenz():
     y = lambda p: 420 - p * 330  # noqa: E731
     arc = [(x(i / 60), y((i / 60) ** 2.4)) for i in range(61)]
     b = [fill(arc, "#a7cfdf", .85), fill(arc + [(x(1), y(0))], "#e8dcc0", .8),
-         stroke([(96, 90), (96, 420), (426, 420)], 1.8, RULE, 170), stroke([(96, 420), (426, 90)], 2.2, INK, 171), pen(arc, 3.8, 172, RED, 2),
+         stroke([(96, 90), (96, 420), (426, 420)], 1.6, RULE), stroke([(96, 420), (426, 90)], 2, INK), stroke(arc, 3.4, RED),
          text(88, 95, "100", "s", "end"), text(88, 424, "0", "s", "end"), text(426, 440, "100", "s", "middle"),
          text(261, 462, "Share of people, poorest first (%)", "s", "middle"), ylabel(46, 255, "Share of total income (%)"),
          text(285, 272, "A", "t", "middle"), text(372, 374, "B", "t", "middle"),
-         leader((448, 108), (408, 108), 173), text(456, 113, "Line of equality", "h"),
-         leader((448, 230), (x(.82), y(.82 ** 2.4)), 174), text(456, 235, "Lorenz curve", "h"),
+         pointer((448, 108), (408, 108)), text(456, 113, "Line of equality", "h"),
+         pointer((448, 230), (x(.82), y(.82 ** 2.4))), text(456, 235, "Lorenz curve", "h"),
          text(456, 320, "Gini coefficient = A / (A + B)", "h"), text(456, 342, "0 = equal, 1 = one has all", "s"),
          note(494, "The further the curve sags below the line, the more unequal the incomes.")]
     save(DRAW / "lorenz-curve.svg", "fg-lorenz", "Lorenz curve", "Schematic example",
@@ -520,10 +522,10 @@ def world_map():
     land = re.findall(r'<path d="[^"]*" fill="#[0-9a-f]{6}" stroke="#fff" stroke-width="\.5"/>', old)
     ys = [float(v) for p in land for v in re.findall(r"[ML ]-?[\d.]+[ ,](-?[\d.]+)", p)]
     top, bottom = (max(min(ys), 72), max(ys)) if ys else (72, 372)
-    b = [block(box(20, top - 6, 640, bottom - top + 12), "#cfe0e4", 180, .55, 2.5, .5), "".join(land)]
+    b = [panel(20, top - 6, 640, bottom - top + 12, "#cfe0e4", .55), "".join(land)]
     for x, colour, label in ((24, "#2a6f97", "Core countries"), (196, "#d99a2b", "Semi-periphery countries"),
                              (444, "#c4503a", "Periphery countries")):
-        b += [block(box(x, 389, 14, 14), colour, x, .95, .8, .8), text(x + 22, 401, label, "h")]
+        b += [panel(x, 389, 14, 14, colour, 1), text(x + 22, 401, label, "h")]
     b += [note(432, "Grey: not named as an example. The authors call the boundaries approximate and also describe"),
           note(450, "most of Africa as periphery. The picture is of about 2000.")]
     save(DRAW / "world-system-map.svg", "fg-world", "Core, semi-periphery and periphery",
