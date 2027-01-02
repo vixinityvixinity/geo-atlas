@@ -268,9 +268,10 @@
     function strokeLinks(z, dim) {
       // Cap the contribution of all overlapping links before drawing dots.
       gl.blendEquation(gl.MAX);
-      if (s.showLinks) {
+      const shown = s.showLinks ? s.linkAlpha?.() ?? 1 : 0;
+      if (shown) {
         if (!linksReady) installLinks();
-        links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z));
+        links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z) * shown);
       }
       tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1) * (s.dotAlpha?.() ?? 1));
       gl.blendEquation(gl.FUNC_ADD);
@@ -284,7 +285,7 @@
       if (strip.failed || !s.inMotion || z !== lastZ) return false;
       const { W, H, DPR: d, cam } = s, LW = layer.width, LH = layer.height;
       const w = Math.ceil(LW * strip.size), h = Math.ceil(LH * strip.size);
-      const key = [z, w, h, d, dim, s.showLinks].join('|');
+      const key = [z, w, h, d, dim, s.showLinks, s.linkAlpha?.()].join('|');
       // Offset of the screen inside the strip, in device pixels from its top left.
       const at = () => [Math.round(((cam.x - strip.x) * z - (W / 2 + s.left / 2)) * d + w / 2), Math.round(((cam.y - strip.y) * z - midY) * d + h / 2)];
       let [left, top] = strip.key === key ? at() : [-1, -1];

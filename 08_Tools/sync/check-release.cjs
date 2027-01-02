@@ -24,25 +24,20 @@ async function check(browser, mobile) {
   const label = await page.evaluate(() =>
     JSON.parse(document.querySelector('#atlas-data').textContent).concepts
       .find(c => c.id === 'G000001').label);
-  assert.ok(label.en && label.th);
+  assert.ok(label.en && label.th); // Thai stays in the data while the interface is English only
   await activate(page.locator('#searchTrigger'));
-  for (const query of [label.en, label.th, 'G000001']) {
+  for (const query of [label.en, 'G000001']) {
     await page.locator('#search').fill(query);
     await page.locator('#panelContent .concept-list button')
       .filter({hasText: label.en}).first().waitFor({state: 'visible'});
   }
-  // The label-language switch lives in the View menu and must survive closing it.
-  const langSwitch = page.locator('.lang-switch'), view = page.locator('.view-tool');
+  // No language switch: the View menu closes with Escape and opens again.
+  const view = page.locator('.view-tool');
   await activate(view);
-  await activate(langSwitch);
-  assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.lang-switch').count(), 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.view-menu').count(), 0);
   const reset = page.getByRole('button', {name: 'Reset position'});
-  await page.keyboard.press('Escape');
-  assert.equal(await langSwitch.count(), 0);
-  await activate(view);
-  assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
-  await activate(langSwitch);
-  await page.keyboard.press('Escape');
   await page.evaluate(() => { location.hash = 'G000015'; });
   await page.waitForFunction(() => __atlas.world.selected >= 0);
   await activate(reset);

@@ -259,7 +259,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 .search-home > .back { margin: .6rem 0 0; }
 
 /* View settings: one button in the corner for everything about how the map looks. */
-.view-tool { height: 44px; display: flex; align-items: center; gap: .4rem; padding: 0 .8rem 0 .7rem; border-radius: 15px; font-size: .86rem; font-weight: 650; transition: scale .14s var(--ease-out); }
+.view-tool { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 15px; transition: scale .14s var(--ease-out); }
 .view-tool[aria-expanded="true"] { background: var(--surface-active); }
 .view-tool:active { scale: .97; }
 .view-menu { position: absolute; z-index: 44000; right: .9rem; bottom: calc(.95rem + var(--surface-bottom)); width: min(19rem, calc(100% - 1.4rem)); max-height: calc(100% - 5.5rem); overflow: auto; overscroll-behavior: contain; padding: .5rem 1rem .8rem; border-radius: 18px; background: var(--paper); }

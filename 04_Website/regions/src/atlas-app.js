@@ -233,8 +233,11 @@ async function load(key, { keepFocus = false } = {}) {
 const isNav = n => n.type === 'navigation category' || /^NAV-/.test(n.id || '');
 const statusLabel = n => isNav(n) ? 'Navigation category' : n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
+// Thai is off in the interface for now; the labels stay in Core. Set true to bring back the map label switch, the
+// second-language line under names and search in Thai (and the search box placeholder in atlas-shell.html).
+const THAI = false;
 const en = n => (lang === 'th' && n.label && n.label.th) || (n.label && n.label.en) || n.id;
-const other = n => n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
+const other = n => THAI && n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
 const categoryPath = id => { const out = []; let c = categories.get(id), k = 0; while (c && k++ < 6) { out.unshift(c.label); c = categories.get((c.parents || [])[0]); } return out.join(' › '); };
 const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v] || []) stack.push(c); } return out; };
 
@@ -403,7 +406,8 @@ function focusOn(i) {
 let viewMenu = null;
 const viewButton = element('button', '', document.querySelector('.map-tools'), 'view-tool glass');
 viewButton.type = 'button'; viewButton.setAttribute('aria-haspopup', 'dialog'); viewButton.setAttribute('aria-expanded', 'false'); viewButton.setAttribute('aria-label', 'View settings');
-viewButton.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg><span>View</span>';
+viewButton.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>';
+viewButton.title = 'View settings';
 function closeViewMenu(refocus = false) {
   if (!viewMenu) return;
   viewMenu.remove(); viewMenu = null; viewButton.setAttribute('aria-expanded', 'false'); if (refocus) viewButton.focus({ preventScroll: true });
@@ -428,9 +432,10 @@ function renderSettings(view) {
     element('p', 'Outlines and names only, where you mark what you have studied.', wrap, 'setting-hint');
   }
   mk('Relationship lines', world.state.gpu
-    ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
-    : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
+    ? 'Draws every recorded relationship once you zoom in. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
+    : 'Draws every recorded relationship once you zoom in. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
+  displayAdjust(wrap); // directly under Dark mode: each mode keeps its own values
   {
     element('p', 'Map theme', wrap, 'setting-hint');
     const seg = element('div', '', wrap, 'segmented map-themes'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Map theme');
@@ -439,8 +444,7 @@ function renderSettings(view) {
       b.dataset.look = value; b.setAttribute('aria-pressed', world.state.theme === value);
     }
   }
-  { const sw = button('', toggleLang, wrap, 'lang-switch'); sw.setAttribute('aria-label', 'Show Thai map labels'); syncLangSwitch(sw); }
-  displayAdjust(view);
+  if (THAI) { const sw = button('', toggleLang, wrap, 'lang-switch'); sw.setAttribute('aria-label', 'Show Thai map labels'); syncLangSwitch(sw); }
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
   row('dot', 'Core concept (in the atlas)', 'background:var(--accent)');
@@ -1663,13 +1667,13 @@ world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidde
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
 // When the typed text matches an alternative name and not the visible name, say which name matched.
 function aliasHit(n, q) {
-  if (!q || fold(n.label.en).includes(q) || (n.label.th && fold(n.label.th).includes(q))) return '';
+  if (!q || fold(n.label.en).includes(q) || (THAI && n.label.th && fold(n.label.th).includes(q))) return '';
   const a = ((n.concept && n.concept.aliases) || []).find(x => fold(x).includes(q));
   return a ? 'Also called ' + a : '';
 }
 function buildSearch() {
   const idx = model.index;
-  searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
+  searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, THAI && n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
   for (const r of searchRows) r.text = fold(r.text);
   // Result order is importance first, then catalogue order. Sorting once here (stable) lets every key press filter in order and only split off the prefix matches, instead of sorting all matches each time.
   searchRows.byImp = searchRows.slice().sort((a, b) => model.nodes[b.i].imp - model.nodes[a.i].imp);

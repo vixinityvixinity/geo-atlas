@@ -212,6 +212,13 @@
     // Canvas switches them on in one step, so its cached pictures of the map never hold half-faded dots.
     const dotAlpha = () => S.theme === 'dots' ? 1 : S.gpu ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : +(S.cam.z >= S.fitZ * 1.8);
     S.dotAlpha = dotAlpha;
+    // Relationship lines come in with the zoom, at the same point as the painted map's dots and parent lines, in every
+    // theme: over the whole atlas they are too dense to read. A selected concept's own lines are drawn apart from this.
+    const linkAlpha = () => smooth(1.35, 2.4, S.cam.z / S.fitZ);
+    S.linkAlpha = linkAlpha;
+    // A small map (a phone, a split screen, a side pane) has room for fewer names and large dots from far out.
+    const snug = () => (S.W - S.left) * (S.H - S.inset) < 8e5;
+    const farSnug = () => snug() && S.cam.z < S.fitZ * 1.35;
 
     // ---------- camera ----------
     const midY = () => (S.top + S.H - S.inset) / 2;
@@ -375,7 +382,7 @@
     let segTh;
     const textCache = new Map();
     let measured = 0;
-    const subjectFont = () => (S.theme !== 'dots' ? '600 ' : '400 ') + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
+    const subjectFont = () => (S.theme !== 'dots' ? '600 ' : '400 ') + (S.W < 600 ? 11 : snug() ? 13 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
     function prepareSubjects() {
@@ -459,8 +466,10 @@
           const { r, from } = TIERS[tier], alpha = (from ? smooth(from, from + 0.6, t) : 1) * dim, size = r * (phone ? 0.82 : 1);
           if (alpha > 0.02) out.push([i, size + 1.6, 0, paper, alpha * 0.9], [i, size, Math.max(1.5, size * 0.3), S.nodeInk[i], alpha], [i, size * 0.38, 0, S.nodeInk[i], alpha]);
         } else {
+          // On a small map only each subject's few brightest show from far out; the rest light up on the way in.
+          const alpha = tier && snug() ? smooth(1.15, 1.8, t) : 1;
           const size = tier ? 1.5 : 2.6, col = blend(S.colors[S.model.nodes[i].branch], '#ffffff', 0.6);
-          out.push([i, size * 3.6, 0, col, fade * 0.13 * dim], [i, size, 0, col, fade * 0.95 * dim]);
+          if (alpha > 0.02) out.push([i, size * (snug() ? 3 : 3.6), 0, col, fade * 0.13 * dim * alpha], [i, size, 0, col, fade * 0.95 * dim * alpha]);
         }
       }
       return out;
@@ -473,7 +482,7 @@
       const key = (a, b) => a * 4099 + b;
       const eachCell = (g, x0, y0, x1, y1, f) => { for (let a = Math.floor(x0 / g); a <= Math.floor(x1 / g); a++) for (let b = Math.floor(y0 / g); b <= Math.floor(y1 / g); b++) if (f(key(a, b))) return true; return false; };
       const occupy = (x0, y0, x1, y1) => { const r = { x0, y0, x1, y1 }; eachCell(cell, x0, y0, x1, y1, k => { let l = taken.get(k); if (!l) taken.set(k, l = []); l.push(r); }); };
-      const blocked = (x0, y0, x1, y1, gap) => eachCell(cell, x0 - gap, y0 - gap, x1 + gap, y1 + gap, k => { const l = taken.get(k); if (l) for (const r of l) if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + 1 && y1 > r.y0 - 1) return true; return false; });
+      const blocked = (x0, y0, x1, y1, gap, up = 1) => eachCell(cell, x0 - gap, y0 - gap, x1 + gap, y1 + gap, k => { const l = taken.get(k); if (l) for (const r of l) if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + up && y1 > r.y0 - up) return true; return false; });
       if (dotAlpha() > 0) for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
       const covered = (x0, y0, x1, y1, self, cap) => { let c = 0; eachCell(DC, x0 - 8, y0 - 8, x1 + 8, y1 + 8, k => { const l = dots.get(k); if (l) for (const j of l) { if (j === self) continue; const r = rad[j] + 1; if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return true; } return false; }); return c; };
       for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
@@ -520,7 +529,7 @@
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
-        const size = kind === 0 ? (phone ? 13.5 : 20) : kind === 1 ? (phone ? 11 : 15) : conceptSize(n);
+        const size = kind === 0 ? (phone ? 13.5 : snug() ? 17 : 20) : kind === 1 ? (phone ? 11 : snug() ? 13 : 15) : conceptSize(n);
         const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() : conceptFont(i);
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = Math.max(r, kind === 2 && S.theme === 'towns' && S.marked?.has(i) ? 6 : 0) + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
@@ -538,7 +547,7 @@
             if (moving && best) return;
             const x0 = x + dx, y0 = y + dy, id = max + ':' + k;
             if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) return;
-            if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) return;
+            const airy = kind === 1 && farSnug(); if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : airy ? 14 : 5, airy ? 10 : 1)) return;
             if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.coarse, q.x, q.y)) return; }
             // Coverage cost saturates at 15 dots for region names. Dense branch
             // labels remain mandatory even at the smallest phone overview.
@@ -565,10 +574,17 @@
       for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
       // The painted theme also names the large subjects from far out, so its textures can be read at once.
       const subjects = z < 0.15 ? (S.theme !== 'dots' ? S.regions.filter(r => r.depth === 1 && r.count >= (phone ? 260 : 130) && inSight(r)) : []) : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
-      for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
+      // Far out on a small map, branch names come first and only the biggest subjects join them, with room around each.
+      const few = farSnug(), room = few ? Math.round((W - S.left) * (H - S.inset) / 75000) : phone ? 16 : 40;
+      let subjectCount = 0;
+      for (const r of few ? subjects.slice().sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v) : subjects) {
+        if (subjectCount >= room) break;
+        if (tryPlace(r.v, r.depth === 1 ? 1 : 2, false)) subjectCount++;
+        else if (!few) subjectCount++;
+      }
       // Large dots are named like towns, as far as there is room.
       let named = 0;
-      for (const [i] of S.theme === 'towns' ? ranked() : []) { if (named >= Math.round(W * H / 22000)) break; if (onScreen(i) && !next.has(i) && tryPlace(i, 2, false)) named++; }
+      for (const [i] of S.theme === 'towns' ? ranked() : []) { if (named >= Math.round(W * H / (farSnug() ? 60000 : 22000))) break; if (onScreen(i) && !next.has(i) && tryPlace(i, 2, false)) named++; }
       const deadline = moving ? performance.now() + 2 : Infinity;
       const startCount = next.size;
       for (let k = 0; k < list.length && next.size < limit; k++) {
@@ -886,12 +902,13 @@
         for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
       }
       // Relationships: off until asked for. Strength sets width and opacity; unreviewed ones are dashed.
-      if (S.showLinks) {
+      const linkShown = S.showLinks ? linkAlpha() : 0;
+      if (linkShown > 0) {
         const bins = [[], [], [], []];
         for (const e of model.edges) if (!off(e.a, e.b)) bins[e.w == null ? 0 : e.w < 0.4 ? 1 : e.w < 0.7 ? 2 : 3].push(e);
         ctx.strokeStyle = dark ? '#b9cfc2' : '#3f5f4e'; ctx.setLineDash([4, 4]);
         const alphas = [0.16, 0.2, 0.28, 0.4], widths = [0.7, 0.8, 1.1, 1.5];
-        bins.forEach((l, b) => { if (!l.length) return; ctx.beginPath(); ctx.lineWidth = widths[b]; ctx.globalAlpha = alphas[b] * (dim ? 0.4 : 1) * clamp(0.5 + z * 0.5, 0.5, 1); for (const e of l) { ctx.moveTo(sx[e.a], sy[e.a]); ctx.lineTo(sx[e.b], sy[e.b]); } ctx.stroke(); });
+        bins.forEach((l, b) => { if (!l.length) return; ctx.beginPath(); ctx.lineWidth = widths[b]; ctx.globalAlpha = alphas[b] * linkShown * (dim ? 0.4 : 1) * clamp(0.5 + z * 0.5, 0.5, 1); for (const e of l) { ctx.moveTo(sx[e.a], sy[e.a]); ctx.lineTo(sx[e.b], sy[e.b]); } ctx.stroke(); });
         ctx.setLineDash([]);
       }
       if (dim) {
