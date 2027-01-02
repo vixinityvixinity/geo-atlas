@@ -29,7 +29,7 @@
     const S = {
       model: null, N: 0, hx: null, hy: null,
       W: 1, H: 1, left: 0, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
-      dark: false, theme: 'painted', lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
+      dark: false, theme: 'painted', lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [], chains: null,
       pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
       regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, heldTimer: 0, heldKey: null, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
@@ -322,7 +322,10 @@
       S.sel = i; S.nbr = new Set(); S.nbrEdges = []; S.labelKey = '';
       if (i >= 0) {
         S.nbr.add(i);
-        for (const a of adjacency().neighbors(i)) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
+        // A concept with a drawn chain lights up that chain alone; its other lines would bury the arrows.
+        const chain = S.chains?.get(i);
+        if (chain) for (const j of chain) S.nbr.add(j);
+        else for (const a of adjacency().neighbors(i)) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
         if (fly) flyTo({ x: px(i), y: py(i), z: Math.min(Math.max(S.cam.z, zoom || 1.35), zMax()) });
       }
       invalidate(); if (!silent) emit('select', i);
@@ -387,6 +390,7 @@
       S.outline?.follow();
       emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
       emit('follow'); // and the diagrams laid out on it
+      emit('chain'); // and the cause and effect arrows
     }
 
     // ---------- text ----------
@@ -1145,6 +1149,7 @@
     return {
       grab, adopt, hush, pick, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
       relationships: i => adjacency().relationships(i),
+      setChains(m) { S.chains = m; if (S.sel >= 0) select(S.sel, { silent: true }); else invalidate(); },
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU
         // overview depends only on the original branch and subject loops.
