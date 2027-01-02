@@ -351,6 +351,7 @@
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
       S.outline?.follow();
       emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
+      S.watchers?.forEach(f => f());
     }
 
     // ---------- text ----------
@@ -995,7 +996,7 @@
     }
 
     return {
-      grab, adopt, hush, pick, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
+      grab, adopt, hush, pick, watch: f => { (S.watchers ||= []).push(f); }, hit: (x, y, reach) => hitTest(x, y, reach).i, origin: () => ({ x: toScreenX(0), y: toScreenY(0), z: S.cam.z }),
       relationships: i => adjacency().relationships(i),
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU
