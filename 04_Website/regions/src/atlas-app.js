@@ -709,8 +709,8 @@ function startNotes() {
 function startOutline() {
   const tools = document.querySelector('.map-tools'), toggle = element('button', '', tools, 'outline-tool glass');
   tools.insertBefore(toggle, tools.querySelector('.note-tool'));
-  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Outline view'); toggle.setAttribute('aria-pressed', 'false');
-  toggle.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4c4-2 6 1 9 1.500s4 3 3 6-0 5-3 7-6 2-9 0-5-4-4-7.500 1-5.500 4-7z"/><path d="M8.500 10.500h7M9.500 14h5"/></svg>';
+  toggle.type = 'button'; toggle.title = 'Outline view: mark what you have studied'; toggle.setAttribute('aria-label', 'Study: outline view'); toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.500l10-4.500 10 4.500-10 4.500z"/><path d="M6 11.500v4.500c3 2.500 9 2.500 12 0v-4.500M22 9.500v5"/></svg><span>Study</span>';
   // Backups carry the pen notes too, which live in the notes file's own store.
   const ink = {
     read: () => loadInk().then(async notes => ({ version: notes.version, strokes: await notes.read() })),

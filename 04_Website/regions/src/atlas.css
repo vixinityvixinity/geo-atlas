@@ -123,7 +123,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .note-tool.in-sheet { display: none; }
 
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
-.outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
+.outline-tool { height: 44px; display: flex; align-items: center; gap: .4rem; padding: 0 .8rem 0 .7rem; border-radius: 15px; font-size: .86rem; font-weight: 650; transition: scale .14s var(--ease-out); }
 .outline-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 .outline-tool:active { scale: .97; }
 canvas.skeleton { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .26s var(--ease-out), visibility 0s .26s; }
