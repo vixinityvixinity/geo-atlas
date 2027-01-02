@@ -1206,6 +1206,7 @@ function inlineDiagram(d, id, parent, before) {
   fig.style.setProperty('--figure-aspect', aspectOf(d));
   fig.classList.add('inline');
   const view = fig.querySelector('.zoom-view'); if (!view) return fig;
+  fig.classList.add('ctl-out'); fig.append(view.querySelector('.zoom-ctl')); // beside the caption, as on desktop, never over a label
   const lift = button('', e => { e.stopPropagation(); liftDiagram(d, id, fig); }, view, 'lift');
   lift.setAttribute('aria-label', 'Float this diagram over the map'); lift.title = 'Float over the map';
   let hold = 0, at = null, from = null, lifted = false;
