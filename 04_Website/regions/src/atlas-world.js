@@ -24,6 +24,7 @@
 
   function create(canvas, background) {
     const ctx = canvas.getContext('2d');
+    const sea = root.AtlasSea?.grid(canvas);
     const reducedQuery = !background && matchMedia('(prefers-reduced-motion: reduce)');
     const S = {
       model: null, N: 0, hx: null, hy: null,
@@ -277,7 +278,14 @@
       const b = S.bounds, vw = (S.W - S.left) / z, vh = (S.H - S.top - S.inset) / z;
       const x = clamp(S.cam.x, b.minX + vw * 0.15, b.maxX - vw * 0.15), y = clamp(S.cam.y, b.minY + vh * 0.15, b.maxY - vh * 0.15);
       const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
-      const nx = (b.maxX - b.minX) < vw * 0.7 ? cx : x, ny = (b.maxY - b.minY) < vh * 0.7 ? cy : y;
+      let nx = (b.maxX - b.minX) < vw * 0.7 ? cx : x, ny = (b.maxY - b.minY) < vh * 0.7 ? cy : y;
+      // The bounds are a box and the land is not: a view resting in an empty corner is drawn back to the nearest concept.
+      let dx = 0, dy = 0, far = Infinity;
+      for (let i = 0; i < S.N; i++) {
+        const ex = S.hx[i] - nx, ey = S.hy[i] - ny, ox = Math.sign(ex) * Math.max(0, Math.abs(ex) - vw * 0.2), oy = Math.sign(ey) * Math.max(0, Math.abs(ey) - vh * 0.2), d = ox * ox + oy * oy;
+        if (d < far) { far = d; dx = ox; dy = oy; if (!d) break; }
+      }
+      nx += dx; ny += dy;
       if (Math.abs(nx - S.cam.x) > 0.5 || Math.abs(ny - S.cam.y) > 0.5 || Math.abs(z - S.cam.z) > 1e-3) flyTo({ x: nx, y: ny, z });
     }
 
@@ -360,7 +368,9 @@
       } else if (S.inertia) {
         const f = Math.pow(0.9975, dt); S.inertia.x *= f; S.inertia.y *= f;
         S.cam.x -= S.inertia.x * dt / 1000 / S.cam.z; S.cam.y -= S.inertia.y * dt / 1000 / S.cam.z;
-        if (Math.hypot(S.inertia.x, S.inertia.y) < 12) { S.inertia = null; settleLimits(); }
+        // A throw that leaves the map is not left to coast over empty sea.
+        const { x, y } = S.cam, b = S.bounds;
+        if (Math.hypot(S.inertia.x, S.inertia.y) < 12 || x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) { S.inertia = null; settleLimits(); }
         emit('camera');
       }
     }
@@ -611,10 +621,24 @@
     // The texture resolution may be much lower than its display zoom. Bake
     // detail through the whole cached range so motion never drops a layer.
     const cacheZoom = 0.65;
+    // The coast rings are drawn once the map is up, so the first view does not wait for them.
+    function seaRings() {
+      const have = S.rings;
+      if (have && have.dark === S.dark && have.of === S.regions) return have;
+      if (!S.ringsDue && typeof document !== 'undefined' && root.AtlasSea) S.ringsDue = setTimeout(function draw() {
+        if (S.pointers.size || S.anim || S.inertia || S.wheeling || S.bench) { S.ringsDue = setTimeout(draw, 200); return; }
+        S.ringsDue = 0;
+        const paths = S.regions.filter(r => r.depth === 0).map(r => r.rough ||= trail(r.coarse));
+        S.rings = { ...root.AtlasSea.rings(paths, S.bounds, S.dark), of: S.regions };
+        dropNearby(); S.ground?.layer.remove(); S.ground = null; S.overview?.layer.remove(); S.overview = null;
+        S.inked = ''; invalidate();
+      }, 120);
+      return null;
+    }
     function overview(ground = false) {
       const key = ground ? 'ground' : 'overview';
       if (S[key]) return S[key];
-      const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
+      const m = root.AtlasSea?.REACH || 0, s = S.bounds, b = { minX: s.minX - m, minY: s.minY - m }, w = s.maxX - s.minX + 2 * m, h = s.maxY - s.minY + 2 * m;
       const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
@@ -625,7 +649,7 @@
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
       canvas.before(layer);
-      return S[key] = { layer, z };
+      return S[key] = { layer, z, x: b.minX, y: b.minY };
     }
 
     // Deep in the map, filling the territory outlines again on every frame is the
@@ -689,6 +713,7 @@
       const bare = !!S.gpu && !still && !canvas.matches(':focus-visible');
       if (!model) return false;
       const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2 + S.left / 2, hh = midY();
+      sea?.(hw - cx * z, hh - cy * z, z);
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
@@ -732,11 +757,11 @@
         conceal(bare);
       } else if (tp1 === undefined && (cached || useGround)) {
         // Without dots the ground alone is the whole picture under the names.
-        const ground = !!useGround || dots === 0, { layer, z: scale } = overview(ground);
+        const ground = !!useGround || dots === 0, { layer, z: scale, x: ox, y: oy } = overview(ground);
         const stale = ground ? S.overview : S.ground; if (stale && !stale.layer.hidden) stale.layer.hidden = true;
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
-        const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
+        const left = hw + (ox - cx) * z, top = hh + (oy - cy) * z;
         layer.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) scale(' + z / scale + ')';
         tp1 = performance.now();
         if (useGround) {
@@ -831,14 +856,20 @@
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z;
       const painted = S.theme !== 'dots' && root.AtlasPaint;
+      const outline = (r, px) => !r.outer || detailZoom < 0.35 || px < 150
+        ? (r.rough ||= trail(r.coarse)) : detailPath(r, 'fine', r.outer, vx0, vy0, vx1, vy1);
+      // The sea goes down first, for all branches at once, so that no branch's rings cross another's land.
+      // Rings reach past a branch's box, so a branch just off screen still gets its own.
+      const reach = root.AtlasSea?.REACH || 0;
+      root.AtlasSea?.coast(ctx, seaRings(), S.regions.filter(r => r.depth === 0 && r.box[2] >= vx0 - reach && r.box[0] <= vx1 + reach && r.box[3] >= vy0 - reach && r.box[1] <= vy1 + reach)
+        .map(r => outline(r, r.size * detailZoom)), detailZoom, dark ? PAPER.dark : PAPER.light);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
         // Subjects are told apart by their texture here; their own outlines would only tangle over it.
         if (painted && r.depth > 0) continue;
         if (r.depth > 1 && detailZoom < 0.45) continue;
         const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? 1 : smooth(54, 120, px); if (show < 0.02) continue;
-        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
-          ? (r.rough ||= trail(r.coarse)) : detailPath(r, 'fine', r.outer, vx0, vy0, vx1, vy1);
+        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = outline(r, px);
         if (painted) { paintBranch(ctx, r, path, a, z, detailZoom); continue; }
         const rc = r.depth ? S.subCol.get(r.depth === 1 ? r.v : subOf(r.v)) || S.colors[r.branch] : S.colors[r.branch]; ctx.fillStyle = rc; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
         if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(detailPath(r, 'soft', r.inner, vx0, vy0, vx1, vy1), 'evenodd'); }
