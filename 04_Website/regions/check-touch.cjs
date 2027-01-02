@@ -11,7 +11,7 @@ const release = process.env.ATLAS_RELEASE_DIST;
 const url = pathToFileURL(path.join(release || path.join(__dirname, 'dist'), 'index.html')).href;
 
 const S = () => __atlas.world.state;                       // evaluated in the page
-const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia; }, null, { timeout: 8000 });
+const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia && !s.ringsDue; }, null, { timeout: 8000 });
 const cam = page => page.evaluate(() => ({ ...__atlas.world.camera }));
 const touch = (cdp, type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1 })) });
 const wait = (page, ms) => page.waitForTimeout(ms);
