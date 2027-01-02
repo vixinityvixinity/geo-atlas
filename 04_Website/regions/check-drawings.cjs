@@ -255,6 +255,23 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
       ['w', -20, 0, [-20, 0, 0, 0]], ['nw', -20, -20, [-20, -20, 0, 0]], ['se', 20, 20, [0, 0, 20, 20]]]) {
       (await pull(id, dx, dy)).forEach((v, i) => assert(Math.abs(v - edges[i]) <= 1, `box ${id}`));
     }
+    // Moving or zooming the page keeps the tool and the selection; a tap on empty paper lets go.
+    const picked = async () => [await tool(), await page.locator('.ds-selection rect').count()];
+    await drag([[800, 200], [760, 240]]);
+    await page.mouse.wheel(0, -60);
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -60);
+    await page.keyboard.up('Control');
+    const touch = await context.newCDPSession(page);
+    const fingers = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) });
+    await fingers('touchStart', [[800, 200]]);
+    await fingers('touchStart', [[800, 200], [900, 300]]);
+    await fingers('touchMove', [[780, 180], [920, 320]]);
+    await fingers('touchEnd', []);
+    assert.deepEqual(await picked(), ['select', 1]);
+    await press('Fit to screen');
+    await page.mouse.click(800, 200);
+    assert.deepEqual(await picked(), ['select', 0]);
     // A circle stays a circle from a corner.
     await fresh();
     await press('Shapes');

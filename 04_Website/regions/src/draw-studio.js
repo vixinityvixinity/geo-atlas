@@ -1119,6 +1119,7 @@
       view.x = (w - page.width * view.k) / 2;
       view.y = top + (h - top - bottom - page.height * view.k) / 2;
       place();
+      outline(objects.find(o => o.id === selected));
     }
     function zoom(factor, cx, cy) {
       const k = Math.max(.25, Math.min(6, view.k * factor));
@@ -1136,7 +1137,7 @@
     // One finger or the Pencil draws; two fingers move and zoom. Once a Pencil has been used, a single finger only
     // moves the page, so a resting palm leaves no marks.
     const pointers = new Map();
-    let stroke = null, grab = null, pinch = null, panning = null, pencilSeen = false, erased = null, tap = null;
+    let stroke = null, grab = null, pinch = null, panning = null, blank = null, pencilSeen = false, erased = null, tap = null;
     const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const fromScreen = (x, y) => { const r = stage.getBoundingClientRect(); return [(x - r.left - view.x) / view.k, (y - r.top - view.y) / view.k]; };
     const onPage = e => {
@@ -1271,8 +1272,10 @@
       const touches = pointers.size;
       if (e.pointerType === 'touch' && touches >= 2) {
         tap = null;
+        blank = null;
         if (stroke?.touch) cancelStroke();
-        if (grab?.touch) { grab = null; preview = null; draw(); }
+        // Zooming is not picking: the first finger's choice is taken back.
+        if (grab?.touch) { const { was } = grab; grab = null; preview = null; select(was); draw(); }
         const [a, b] = [...pointers.values()];
         pinch = { d: M.dist(a, b), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
         panning = null;
@@ -1293,9 +1296,15 @@
           const [x, y, w, h] = outlineBox(current);
           if (p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h) object = current;
         }
-        select(object?.id || null);
-        if (object) grab = { pointer: e.pointerId, touch: e.pointerType === 'touch', object, from: p, handle, next: null };
-        else panning = local(e);
+        const was = selected;
+        if (object) {
+          select(object.id);
+          grab = { pointer: e.pointerId, touch: e.pointerType === 'touch', object, was, from: p, handle, next: null };
+        } else {
+          // Dragging empty paper moves the page and keeps the selection; only a tap there lets it go.
+          panning = local(e);
+          blank = { pointer: e.pointerId, at: local(e) };
+        }
         return;
       }
       if (state.tool === 'map') return watchPress(e);
@@ -1386,6 +1395,10 @@
     function end(e) {
       if (!pointers.delete(e.pointerId)) return;
       letGo();
+      if (blank?.pointer === e.pointerId) {
+        if (e.type === 'pointerup' && M.dist(blank.at, local(e)) < 6) select(null);
+        blank = null;
+      }
       if (pointers.size < 2) pinch = null;
       if (!pointers.size) panning = null;
       if (tap?.pointer === e.pointerId) {
