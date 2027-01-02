@@ -19,7 +19,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const before = await page.evaluate(() => [...Array(__atlas.model.nodes.length).keys()].map(i => __atlas.world.worldPosition(i)));
     const tapAt = async (box, fy = .5) => { if (phone) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * fy); else await page.mouse.click(box.x + box.width / 2, box.y + box.height * fy); };
     // The first view shows the six branch pictures; a tap on one hands over to its landmarks.
-    await page.waitForFunction(() => document.querySelectorAll('.rv-cat:not([hidden]):not(.faded)').length === 6);
+    await page.waitForFunction(() => document.querySelectorAll('.rv-cat:not([hidden]):not(.faded) svg').length === 6);
     // Pinned: zooming changes a picture's size and nothing else about where it sits on the map.
     const pinned = () => page.evaluate(() => [...document.querySelectorAll('.rv-cat')].map(el => {
       const c = document.getElementById('map') || document.querySelector('canvas'), r = el.querySelector('svg').getBoundingClientRect(), b = c.getBoundingClientRect(), cam = __atlas.world.camera;

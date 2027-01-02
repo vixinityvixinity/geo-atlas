@@ -26,7 +26,7 @@ function startStory() {
   const core = ['G001002', 'G001394', 'G001281', 'G001190', 'G001548', 'G001136', 'G000689', 'G000905'];
   const region = tap('rv-region', layer); make('span', '', region, 'Rivers'); region.hidden = true;
   const toRegion = () => world.fitNodes(core.map(id => nodeOf.get(id)));
-  // One drawing per task, the opening sign first, so a finger on the map is never kept waiting.
+  // One drawing per task, the branch pictures first, so a finger on the map is never kept waiting.
   const unpainted = [() => region.insertAdjacentHTML('afterbegin', riverArt('river')), ...marks.map(m => () => m.el.insertAdjacentHTML('afterbegin', drawing(m.c)))];
   const paint = () => { unpainted.shift()(); if (unpainted.length) setTimeout(paint); };
   setTimeout(paint);
@@ -34,12 +34,13 @@ function startStory() {
   // PLACEHOLDER pictures for the main branches, one pinned inside each branch's own territory.
   const CATS = { G000027: 'cat_physical', G000038: 'cat_human', G000048: 'cat_integrated', G000054: 'cat_techniques', G000062: 'cat_regional', G000067: 'cat_core' };
   const cats = Object.entries(CATS).filter(([id]) => nodeOf.has(id)).map(([id, art]) => {
-    const v = nodeOf.get(id), el = tap('rv-cat', layer); el.innerHTML = riverArt(art); make('span', '', el, en(model.nodes[v])); el.hidden = true; el.dataset.id = id;
+    const v = nodeOf.get(id), el = tap('rv-cat', layer); make('span', '', el, en(model.nodes[v])); el.hidden = true; el.dataset.id = id;
     // A tap on a branch picture goes to it, just far enough in that the landmarks take over.
     const toBranch = () => { const k = cats.find(k => k.v === v); world.flyTo({ x: k.spot.x, y: k.spot.y, z: world.homeView().z * 2.4 }); };
     el.addEventListener('click', e => { if (e.detail === 0) toBranch(); });
-    return { v, el, toBranch, spot: null };
+    return { v, el, art, toBranch, spot: null };
   });
+  unpainted.unshift(...cats.map(k => () => k.el.insertAdjacentHTML('afterbegin', riverArt(k.art)))); // they are the first view
   // The roomiest point inside a territory: where a picture sits best.
   function roomiest(loops, box) {
     const edge = (x, y) => { let d = Infinity; for (const l of loops) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) { const ax = l[j], ay = l[j + 1], dx = l[i] - ax, dy = l[i + 1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy)); } return d; };
