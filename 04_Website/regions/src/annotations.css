@@ -101,8 +101,17 @@
   .ink-map-bar { bottom: calc(var(--inset, 0px) + .8rem + var(--surface-bottom)); }
   .sheet-full .ink-map-bar { bottom: calc(env(safe-area-inset-bottom) + .8rem + var(--surface-bottom)); }
 }
-@media (max-width: 659px) {
+/* Four tools: only the right side needs room for Done until the screen is wide enough to centre around it. */
+@media (max-width: 939px) {
   .ink-map-bar { padding-left: 8px; padding-right: calc(.7rem + 44px + 8px); }
+}
+@media (min-width: 640px) and (max-width: 939px) {
+  .ink-tools { column-gap: 8px; }
+  .ink-tools button { min-width: 50px; padding-inline: 4px; }
+}
+@media (max-width: 439px) {
+  .ink-tools button { min-width: 40px; padding-inline: 1px; font-size: 10.5px; }
+  .ink-tools .ink-colors button { min-width: 44px; }
 }
 .ink-map-bar .ink-dock { margin-top: 0; }
 .ink-map-bar .ink-options { position: absolute; z-index: 3; right: 0; bottom: calc(100% + 8px); max-height: 44dvh; }

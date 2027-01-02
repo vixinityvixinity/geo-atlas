@@ -695,42 +695,29 @@ function startNotes() {
   // A full-height phone sheet covers the corner buttons, so it carries its own pen.
   const inSheet = open.cloneNode(true); inSheet.classList.add('in-sheet'); $('inspector').append(inSheet);
   const launch = [open, inSheet];
-  let notes;
-  const load = () => notes ||= loadInk().then(ink => ink.map({
-    ...inkHelpers, world, canvas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch
-  })).catch(error => { notes = null; throw error; });
+  // The Idea tool's layer loads with the pen. It adds the reader's own ideas and links, beside the atlas.
+  let notes, ideas;
+  const load = () => notes ||= Promise.all([loadInk(), loadIdeas()]).then(([ink]) => {
+    ideas ||= window.AtlasMyMap.create({ world, canvas, element, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)) });
+    api.myMap = ideas;
+    return ink.map({ ...inkHelpers, world, canvas, ideas, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id)), launch });
+  }).catch(error => { notes = null; throw error; });
   api.reloadNotes = () => load().then(n => n.reload());
   for (const btn of launch) btn.onclick = () => load().then(n => n.toggle(), () => { btn.title = 'Couldn’t load the pen. Tap to retry.'; });
   let saved = false;
-  try { saved = localStorage.getItem('tgeo.map-notes') === '1'; } catch {}
+  try { saved = localStorage.getItem('tgeo.map-notes') === '1' || localStorage.getItem('tgeo.my-maps') !== null; } catch {}
   if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
 }
-// My map: the reader's own ideas and links, beside the atlas or on a blank map. Its file loads on the first tap
-// of the button, or at idle when this device already has a map saved.
-function startMyMap() {
-  const tools = document.querySelector('.map-tools'), open = element('button', '', tools, 'mymap-tool glass');
-  tools.insertBefore(open, tools.querySelector('.outline-tool'));
-  open.type = 'button'; open.title = 'My map: add ideas and links'; open.setAttribute('aria-label', 'My map'); open.setAttribute('aria-pressed', 'false');
-  open.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="17" r="2.600"/><circle cx="17" cy="15" r="2.600"/><path d="M8.600 16.500l5.800-1M7 7h8M11 3v8"/></svg>';
-  let loading;
-  const load = () => loading ||= new Promise((resolve, reject) => {
+let ideasLoader;
+function loadIdeas() {
+  return ideasLoader ||= new Promise((resolve, reject) => {
     const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = 'my-map.css';
     const script = document.createElement('script'); script.src = 'my-map.js';
     let waiting = 2;
     style.onload = script.onload = () => { if (!--waiting) resolve(); };
-    style.onerror = script.onerror = () => { style.remove(); script.remove(); reject(); };
+    style.onerror = script.onerror = () => { style.remove(); script.remove(); ideasLoader = null; reject(); };
     document.head.append(style, script);
-  }).then(() => (api.myMap = window.AtlasMyMap.create({
-    world, canvas, element, button, launch: [open], reveal: i => { // the phone sheet showing a found concept makes way for the adding controls
-      const fold = () => { if (mobile.matches) { setSheet(false); syncInset(); } }, id = model.nodes[i].id;
-      fold();
-      if (!evidenceReady(id)) loadEvidence(id).then(fold).catch(() => {}); // its text arriving reopens the sheet
-    }, model: () => model, indexOf: id => model.index.get(id) ?? model.index.get(aliases.get(id))
-  }))).catch(error => { loading = null; throw error; });
-  open.onclick = () => load().then(m => m.toggle(), () => { open.title = 'Couldn’t load My map. Tap to retry.'; });
-  let saved = false;
-  try { saved = localStorage.getItem('tgeo.my-maps') !== null; } catch {}
-  if (saved) (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+  });
 }
 // Outline view: the same map as region outlines and concept names only, where study progress is marked.
 function startOutline() {
@@ -1893,7 +1880,6 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
   startNotes();
   startOutline();
-  startMyMap();
   followAtlasLink();
 })();
 
