@@ -401,7 +401,7 @@ function renderBrowse(open = false, headingFocus = false) {
     listButton(list, en(n), also ? 'Also classed here †' : leaf ? (other(n) || n.type) : (n.sub - 1) + ' ' + (n.sub === 2 ? 'concept' : 'concepts'),
       () => leaf ? locate(i) : focusOn(i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '', next: !leaf });
   });
-  if (!f) renderSettings();
+  if (!f) { recentSection(panelContent); renderSettings(); }
   fitBrowse(f ? null : list);
   if (open) setSheet(true);
   if (headingFocus) h.focus({ preventScroll: true });
@@ -421,6 +421,15 @@ function fitBrowse(list) {
 }
 const scrollCue = () => inspector.classList.toggle('more', panel.scrollTop + panel.clientHeight < panel.scrollHeight - 6);
 panel.addEventListener('scroll', scrollCue, { passive: true });
+// The last few concepts opened on this device, newest first. Closed, under the branches in Browse.
+function recentSection(parent) {
+  const found = recentIds().map(id => model.index.get(id)).filter(i => i !== undefined);
+  if (!found.length) return;
+  const host = sectionHost; sectionHost = parent;
+  let box; try { box = inspectorSection('Recently read', false); } finally { sectionHost = host; }
+  const list = element('div', '', box, 'concept-list');
+  for (const i of found) { const n = model.nodes[i]; listButton(list, en(n), other(n) || n.type, () => locate(i), { color: colorOf(n) }); }
+}
 function focusOn(i) {
   focus = i < 0 ? -1 : i; renderBrowse(true, false);
   if (focus < 0) world.fit(); else world.fitNodes(subtreeOf(focus));
