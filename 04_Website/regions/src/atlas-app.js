@@ -864,6 +864,44 @@ function shrink() {
 }
 addEventListener('hashchange', shrink);
 
+// The reader's own drawings of a concept, kept on this device and never part of the atlas. The drawing studio's
+// files load on the first tap, or when something has been drawn here before.
+let drawingStudio;
+function loadDrawingStudio() {
+  const add = (tag, attrs) => new Promise((resolve, reject) => {
+    const node = Object.assign(document.createElement(tag), attrs, { onload: resolve, onerror: () => { node.remove(); reject(new Error('Drawing tool did not load')); } });
+    document.head.append(node);
+  });
+  return drawingStudio ||= Promise.all([
+    add('link', { rel: 'stylesheet', href: 'draw-studio.css' }),
+    add('script', { src: 'draw-marks.js' }).then(() => add('script', { src: 'draw-studio.js' })),
+  ]).then(() => window.TGeoDrawing).catch(error => { drawingStudio = null; throw error; });
+}
+function renderDrawings(id, name, parent) {
+  const box = element('div', '', parent, 'own-drawings');
+  const list = element('div', '', box, 'own-drawing-list');
+  const draw = drawing => loadDrawingStudio()
+    .then(studio => studio.open({ drawing, concept: { id, name }, onClose: refresh }))
+    .catch(() => { add.textContent = 'Couldn’t load the drawing tool. Tap to retry.'; });
+  const add = button('Draw your own', () => draw(), box, 'draw-button');
+  async function refresh() {
+    let mine = null;
+    try { mine = localStorage.getItem('tgeo.has-drawings'); } catch {}
+    if (!mine) return;
+    const studio = await loadDrawingStudio();
+    const drawings = (await studio.store.all()).filter(d => d.concept === id);
+    list.replaceChildren();
+    for (const d of drawings) {
+      const tile = button('', () => draw(d), list, 'own-drawing');
+      const img = document.createElement('img');
+      img.alt = d.title || 'Your drawing';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(window.TGeoMarks.toSVG(d, img.alt));
+      tile.append(img);
+    }
+  }
+  refresh().catch(() => {});
+}
+
 function renderDiagrams(id, parent, win) {
   if (diagramsPending(id)) {
     const sk = element('span', '', parent, 'skeleton figure');
@@ -1557,6 +1595,7 @@ function renderDetail(i, into, win) {
       renderDiagrams(n.id, media, win);
       const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
       for (const a of labs) labTile(a, media);
+      renderDrawings(n.id, en(n), ov);
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
