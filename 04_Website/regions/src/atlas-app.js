@@ -1867,7 +1867,8 @@ else Object.defineProperty(window, '__atlas', { configurable: true, get() { acti
   await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
   startNotes();
   startOutline();
-  startStory();
+  // The drawings wait until the plain map is on screen, so they never slow its first appearance.
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(startStory)));
   followAtlasLink();
 })();
 
