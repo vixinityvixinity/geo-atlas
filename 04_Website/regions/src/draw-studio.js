@@ -1,0 +1,926 @@
+// A small drawing studio for diagrams: pen, paint, fill, lines and shapes, text, pictures, select and move, and an
+// eraser. Drawings are kept on this device only; nothing here enters Core.
+// Everything drawn is a plain record (points, size, material), so it can be moved, reshaped, saved and exported.
+(() => {
+  'use strict';
+  const M = globalThis.TGeoMarks;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const ICONS = {
+    bucket: '<path d="M11 4l8 8-7.500 7.500a2 2 0 01-2.8 0L3.500 14.300a2 2 0 010-2.8z"/><path d="M4 13h14M20 16s2 2.500 2 3.800a2 2 0 01-4 0c0-1.300 2-3.800 2-3.800z"/>',
+    paint: '<path d="M14 4l6 6-8.5 8.5a3 3 0 01-2 .9L4 20l.6-5.5a3 3 0 01.9-2z"/><path d="M11 7l6 6"/>',
+    pen: '<path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19z"/>',
+    erase: '<path d="M8 20h11"/><path d="M4.5 14.5l9-9a2 2 0 012.8 0l3.2 3.2a2 2 0 010 2.8L12 19H8.5l-4-4a.4.4 0 010-.5z"/>',
+    undo: '<path d="M8 5L3.5 9.5 8 14"/><path d="M4 9.500h10a5.5 5.5 0 010 11h-3"/>',
+    redo: '<path d="M16 5l4.5 4.5L16 14"/><path d="M20 9.5H10a5.500 5.500 0 000 11h3"/>',
+    fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    select: '<path d="M6 3l12 10-5.5.6 3 6-2.5 1.2-3-6L6 19z"/>',
+    label: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+    line: '<path d="M5 19L19 5"/>',
+    arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    axes: '<path d="M5 3v16h16M3 5l2-2 2 2M19 17l2 2-2 2"/>',
+    rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
+    ellipse: '<circle cx="12" cy="12" r="8"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2.5 4 3.500"/>',
+    more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
+  };
+  const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  const TOOLS = [['select', 'Move'], ['pen', 'Pen'], ['paint', 'Paint'], ['fill', 'Fill'], ['line', 'Shapes'], ['label', 'Text'], ['image', 'Image'], ['erase', 'Erase']];
+  const SIZES = { erase: [10, 24, 55], paint: [14, 40, 100], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
+  const SHAPES = { line: 'Straight line', arrow: 'Arrow', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
+  const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
+  const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock' };
+
+  const el = (tag, attrs = {}, html) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (html !== undefined) node.innerHTML = html;
+    return node;
+  };
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+
+  // ------------------------------------------------------------ kept on this device
+  let connection;
+  function database() {
+    return connection ||= new Promise((resolve, reject) => {
+      const request = indexedDB.open('tgeo-drawings', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('drawings', { keyPath: 'id' });
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = db.onclose = () => { db.close(); connection = null; };
+        resolve(db);
+      };
+      request.onerror = () => reject(request.error);
+    }).catch(error => { connection = null; throw error; });
+  }
+  async function transaction(mode, work) {
+    const db = await database();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('drawings', mode);
+      tx.onabort = tx.onerror = () => reject(tx.error);
+      const result = work(tx.objectStore('drawings'));
+      tx.oncomplete = () => resolve(result?.result);
+    });
+  }
+  const store = {
+    all: () => transaction('readonly', s => s.getAll()).then(list => list.sort((a, b) => b.updated - a.updated)),
+    put: drawing => transaction('readwrite', s => s.put(drawing)).then(done => {
+      // Tells the atlas, on a later visit, that there are drawings to show.
+      try { localStorage.setItem('tgeo.has-drawings', '1'); } catch {}
+      return done;
+    }),
+    remove: id => transaction('readwrite', s => s.delete(id)),
+  };
+
+  // A chosen picture, scaled down so that it stays light enough to keep on the device.
+  async function readPicture(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const w = img.naturalWidth || 800, h = img.naturalHeight || 600;
+      const k = Math.min(1, 1600 / Math.max(w, h));
+      const canvas = el('canvas', { width: Math.round(w * k), height: Math.round(h * k) });
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const src = /png|gif|svg|webp/.test(file.type) ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', .85);
+      return { src, w: canvas.width, h: canvas.height };
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  function download(drawing) {
+    const title = drawing.title || 'Drawing';
+    const link = el('a', { download: title.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.svg' });
+    link.href = URL.createObjectURL(new Blob([M.toSVG(drawing, title)], { type: 'image/svg+xml' }));
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  }
+
+  const freshPage = concept => {
+    const tall = innerHeight > innerWidth * 1.15;
+    return { id: newId(), title: concept?.name || '', concept: concept?.id || null,
+      width: tall ? 760 : 1100, height: tall ? 1040 : 760, objects: [], updated: 0 };
+  };
+
+  // Opens the studio over whatever is on screen. options: { drawing, concept: {id, name}, onClose }.
+  function open(options = {}) {
+    const root = el('div', {});
+    document.body.append(root);
+    const before = document.activeElement;
+    const studio = mount(root, { ...options, onClose: () => {
+      root.remove();
+      before?.focus?.();
+      options.onClose?.();
+    } });
+    return studio;
+  }
+
+  function mount(root, options = {}) {
+    let doc = options.drawing || freshPage(options.concept);
+    let objects = doc.objects.map(M.upgrade);
+    const past = [], future = [];
+    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', colour: PENS.Ink, reshape: false };
+    let selected = null;
+    const view = { x: 0, y: 0, k: 1 };
+
+    root.classList.add('draw-studio');
+    root.innerHTML = '';
+    const stage = el('div', { class: 'ds-stage' });
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'ds-page');
+    const paper = document.createElementNS(NS, 'rect');
+    paper.setAttribute('class', 'ds-paper');
+    paper.setAttribute('width', doc.width);
+    paper.setAttribute('height', doc.height);
+    paper.setAttribute('rx', 18);
+    paper.setAttribute('fill', M.PAPER);
+    // Settled paint, the paint being laid now, pictures being traced, writing, then the selection marks. A stroke in
+    // progress redraws only its own run.
+    const [paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer] = Array.from({ length: 5 }, () => document.createElementNS(NS, 'g'));
+    selectLayer.setAttribute('class', 'ds-selection');
+    svg.append(paper, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer);
+    stage.append(svg);
+
+    const history = el('div', { class: 'ds-bar ds-history' });
+    const undoButton = el('button', { type: 'button', 'aria-label': 'Undo', title: 'Undo' }, icon('undo'));
+    const redoButton = el('button', { type: 'button', 'aria-label': 'Redo', title: 'Redo' }, icon('redo'));
+    const fitButton = el('button', { type: 'button', 'aria-label': 'Fit to screen', title: 'Fit to screen' }, icon('fit'));
+    const menuButton = el('button', { type: 'button', 'aria-label': 'Drawings and export', title: 'Drawings and export', 'aria-expanded': 'false' }, icon('more'));
+    history.append(undoButton, redoButton, fitButton, menuButton);
+    const head = el('div', { class: 'ds-bar ds-head' });
+    const doneButton = el('button', { type: 'button', class: 'ds-done' }, 'Done');
+    const titleInput = el('input', { class: 'ds-title', 'aria-label': 'Drawing name', placeholder: 'Untitled drawing', maxlength: '80' });
+    if (options.onClose) head.append(doneButton);
+    head.append(titleInput);
+    const menu = el('div', { class: 'ds-menu' });
+    menu.hidden = true;
+    const picker = el('input', { type: 'file', accept: 'image/*', class: 'ds-file' });
+    const dock = el('div', { class: 'ds-bar ds-dock', role: 'toolbar', 'aria-label': 'Drawing tools' });
+    const optionsBar = el('div', { class: 'ds-bar ds-options' });
+    const hint = el('p', { class: 'ds-hint' });
+    root.append(stage, head, history, hint, optionsBar, dock, menu, picker);
+
+    for (const [tool, name] of TOOLS) {
+      const b = el('button', { type: 'button', 'data-tool': tool }, icon(tool === 'fill' ? 'bucket' : tool) + `<span>${name}</span>`);
+      b.onclick = () => {
+        finishLabel();
+        if (tool === 'image') return picker.click();
+        state.tool = tool;
+        if (tool !== 'select') select(null);
+        controls();
+      };
+      dock.append(b);
+    }
+
+    // ------------------------------------------------------------ drawing and history
+    let frame = 0, draft = null, preview = null, stamps = 0;
+    function draw() {
+      frame = 0;
+      const shown = preview || (draft ? [...objects, draft] : objects);
+      const [painted, traced, written] = M.split(shown);
+      const put = (layer, key, html) => { if (layer.key !== key) { layer.innerHTML = html(); layer.key = key; } };
+      const sig = list => list.map(o => o.stamp ||= ++stamps).join();
+      put(tracedLayer, sig(traced), () => M.plain(traced));
+      let from = painted.length;
+      // A stroke joins the run of the same material before it, so that run is redrawn with it.
+      if (draft && M.groupOf(draft)) {
+        from--;
+        while (from && M.groupOf(painted[from - 1]) === M.groupOf(draft)) from--;
+      }
+      put(paintLayer, sig(painted.slice(0, from)), () => M.paint(painted.slice(0, from)));
+      put(liveLayer, sig(painted.slice(from)), () => M.paint(painted.slice(from)));
+      put(writingLayer, sig(written), () => M.plain(written));
+      outline(shown.find(o => o.id === selected));
+      undoButton.disabled = !past.length;
+      redoButton.disabled = !future.length;
+      hint.hidden = objects.length > 0 || !!draft;
+    }
+    const soon = () => { frame ||= requestAnimationFrame(draw); };
+    function commit(next) {
+      past.push(objects);
+      if (past.length > 100) past.shift();
+      future.length = 0;
+      objects = next;
+      save();
+      draw();
+    }
+    function step(from, to) {
+      if (!from.length) return;
+      to.push(objects);
+      objects = from.pop();
+      if (!objects.some(o => o.id === selected)) selected = null;
+      save();
+      controls();
+      draw();
+    }
+    undoButton.onclick = () => step(past, future);
+    redoButton.onclick = () => step(future, past);
+
+    // ------------------------------------------------------------ saving
+    let timer = 0, kept = !!options.drawing;
+    const record_ = () => ({ ...doc, objects: objects.map(({ stamp, ...o }) => o), updated: Date.now() });
+    function flush() {
+      clearTimeout(timer);
+      timer = 0;
+      // An untouched new page is not worth keeping.
+      if (!objects.length && !kept) return Promise.resolve();
+      kept = true;
+      return store.put(record_()).catch(() => say('This browser would not keep the drawing. Export it to keep a copy.'));
+    }
+    function save() { clearTimeout(timer); timer = setTimeout(flush, 500); }
+    const hidden = () => { if (timer) flush(); };
+    addEventListener('pagehide', hidden);
+    document.addEventListener('visibilitychange', hidden);
+    function say(text) {
+      const note = el('p', { class: 'ds-note', role: 'status' });
+      note.textContent = text;
+      root.append(note);
+      setTimeout(() => note.remove(), 4000);
+    }
+    function load(next) {
+      doc = next;
+      objects = doc.objects.map(M.upgrade);
+      kept = next.updated > 0;
+      past.length = future.length = 0;
+      selected = null;
+      titleInput.value = doc.title || '';
+      paper.setAttribute('width', doc.width);
+      paper.setAttribute('height', doc.height);
+      svg.setAttribute('width', doc.width);
+      svg.setAttribute('height', doc.height);
+      svg.setAttribute('viewBox', `0 0 ${doc.width} ${doc.height}`);
+      controls();
+      draw();
+      if (stage.clientWidth) fit();
+    }
+    titleInput.oninput = () => { doc = { ...doc, title: titleInput.value }; if (objects.length || kept) save(); };
+    titleInput.onkeydown = e => { if (e.key === 'Enter') titleInput.blur(); };
+    doneButton.onclick = async () => {
+      finishLabel();
+      await flush();
+      removeEventListener('pagehide', hidden);
+      document.removeEventListener('visibilitychange', hidden);
+      removeEventListener('keydown', keys, true);
+      removeEventListener('keyup', keys, true);
+      options.onClose?.();
+    };
+
+    // ------------------------------------------------------------ menu: export, new page, saved drawings
+    function closeMenu() { menu.hidden = true; menuButton.setAttribute('aria-expanded', 'false'); }
+    menuButton.onclick = async () => {
+      if (!menu.hidden) return closeMenu();
+      finishLabel();
+      await flush();
+      menu.replaceChildren();
+      const item = (text, act) => {
+        const b = el('button', { type: 'button' });
+        b.textContent = text;
+        b.onclick = act;
+        menu.append(b);
+        return b;
+      };
+      item('Export SVG', () => { closeMenu(); download(record_()); });
+      item('New drawing', () => { closeMenu(); load(freshPage(options.concept)); });
+      if (kept) {
+        let sure = false;
+        const remove = item('Delete this drawing', async () => {
+          if (!sure) { sure = true; remove.textContent = 'Tap again to delete it'; return; }
+          closeMenu();
+          clearTimeout(timer);
+          await store.remove(doc.id).catch(() => {});
+          load(freshPage(options.concept));
+        });
+      }
+      const list = await store.all().catch(() => []);
+      const others = list.filter(d => d.id !== doc.id);
+      if (others.length) {
+        const grid = el('div', { class: 'ds-saved' });
+        for (const saved of others.slice(0, 30)) {
+          const b = el('button', { type: 'button' });
+          const thumb = el('img', { alt: '' });
+          thumb.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(M.toSVG(saved));
+          const name = el('span');
+          name.textContent = saved.title || 'Untitled drawing';
+          b.append(thumb, name);
+          b.onclick = () => { closeMenu(); load(saved); };
+          grid.append(b);
+        }
+        menu.append(grid);
+      }
+      menu.hidden = false;
+      menuButton.setAttribute('aria-expanded', 'true');
+    };
+
+    // ------------------------------------------------------------ pictures
+    picker.onchange = async () => {
+      const file = picker.files[0];
+      picker.value = '';
+      if (!file) return;
+      try {
+        const { src, w, h } = await readPicture(file);
+        const k = Math.min(1, doc.width * .9 / w, doc.height * .9 / h);
+        const made = { id: newId(), type: 'image', src, w: w * k, h: h * k, trace: false,
+          points: [[(doc.width - w * k) / 2, (doc.height - h * k) / 2]] };
+        commit([...objects, made]);
+        state.tool = 'select';
+        select(made.id);
+        controls();
+      } catch { say('That picture could not be opened.'); }
+    };
+
+    // ------------------------------------------------------------ labels
+    let editing = null;
+    function finishLabel() {
+      if (!editing) return;
+      const { box, object } = editing;
+      editing = null;
+      const text = box.value.trim().slice(0, 300);
+      box.remove();
+      const others = objects.filter(o => o.id !== object.id);
+      const existed = others.length !== objects.length;
+      if (!text) { if (existed) commit(others); return; }
+      if (existed && text === object.text) return draw();
+      const made = { ...object, text, stamp: 0 };
+      commit(existed ? objects.map(o => o.id === object.id ? made : o) : [...objects, made]);
+    }
+    function writeLabel(object) {
+      finishLabel();
+      const box = el('textarea', { class: 'ds-label-input', rows: '1', 'aria-label': 'Label text', placeholder: 'Label' });
+      box.value = object.text || '';
+      const [x, y] = object.points[0];
+      const sx = Math.max(90, Math.min(stage.clientWidth - 90, x * view.k + view.x));
+      const sy = Math.max(70, Math.min(stage.clientHeight - 60, y * view.k + view.y));
+      box.style.left = sx + 'px';
+      box.style.top = sy + 'px';
+      editing = { box, object };
+      root.append(box);
+      box.focus();
+      box.onkeydown = e => {
+        e.stopPropagation();
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); finishLabel(); }
+        if (e.key === 'Escape') { box.value = object.text || ''; finishLabel(); }
+      };
+      box.onblur = finishLabel;
+    }
+
+    // ------------------------------------------------------------ selection
+    function select(id) {
+      if (selected === id) return;
+      selected = id;
+      state.reshape = false;
+      controls();
+      draw();
+    }
+    const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
+      : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
+      : o.type === 'image' && !o.fill ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
+      : o.type === 'label' && o.points[1] ? [o.points[1]] : [];
+    function bounds(o) {
+      if (o.type === 'shape') {
+        const line = M.trace(o), xs = line.map(p => p[0]), ys = line.map(p => p[1]);
+        return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      }
+      if (o.type === 'image') return [o.points[0][0], o.points[0][1], o.w, o.h];
+      if (o.type === 'label') {
+        const rows = o.text.split('\n'), w = Math.max(...rows.map(r => r.length)) * o.size * .56, [x, y] = o.points[0];
+        const dx = !o.points[1] ? -w / 2 : o.points[1][0] < x ? 0 : -w;
+        return [x + dx, y - o.size, w, rows.length * o.size * 1.25];
+      }
+      const xs = o.points.map(p => p[0]), ys = o.points.map(p => p[1]);
+      const pad = o.type === 'paint' ? o.size / 2 : 4;
+      return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
+    }
+    function outline(o) {
+      if (!o) { selectLayer.innerHTML = ''; return; }
+      const [x, y, w, h] = bounds(o), k = view.k;
+      selectLayer.innerHTML = `<rect x="${x - 6 / k}" y="${y - 6 / k}" width="${w + 12 / k}" height="${h + 12 / k}" rx="${8 / k}" stroke-width="${1.5 / k}" stroke-dasharray="${6 / k} ${5 / k}"/>`
+        + handleSpots(o).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${9 / k}" stroke-width="${2 / k}"/>`).join('');
+    }
+    // The thing under the finger: what the screen shows there, else whatever lies close enough to catch.
+    function hit(e, p) {
+      const reach = 16 / view.k;
+      const near = o => {
+        const within = (o.size || 0) / 2 + reach;
+        const line = o.type === 'shape' ? M.resample(M.trace(o), 6) : M.spline(o.points, 6);
+        return line.some(q => M.dist(q, p) < within);
+      };
+      // Thin lines drawn over paint are caught first, with room for a fingertip.
+      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape') && near(o) && !M.rubbed(o, p));
+      if (thin) return thin;
+      const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
+      const shown = id && objects.find(o => o.id === id);
+      if (shown && !M.rubbed(shown, p)) return shown;
+      return [...objects].reverse().find(o => {
+        if (M.rubbed(o, p)) return false;
+        if (o.type === 'image' || o.type === 'label') {
+          const [x, y, w, h] = bounds(o);
+          return p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h;
+        }
+        return near(o);
+      });
+    }
+    const moved = (o, dx, dy) => ({ ...o, stamp: 0, points: o.points.map(p => [p[0] + dx, p[1] + dy, ...p.slice(2)]),
+      ...(o.cuts && { cuts: o.cuts.map(c => ({ r: c.r, points: c.points.map(p => [p[0] + dx, p[1] + dy]) })) }) });
+    // ------------------------------------------------------------ rubbing out
+    // The eraser's path is cut from everything it passes over; a line or stroke rubbed out entirely is removed.
+    function rubbedOut(list, trail, r, finished) {
+      const path = (trail.length > 1 ? M.resample(trail, 4) : trail).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+      return list.flatMap(o => {
+        const [x, y, w, h] = bounds(o);
+        if (!path.some(p => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r)) return [o];
+        const next = { ...o, stamp: 0, cuts: [...(o.cuts || []), { r, points: path }] };
+        const stroke = o.type === 'pen' || o.type === 'paint' || (o.type === 'shape' && !o.fill);
+        if (finished && stroke) {
+          const line = o.type === 'shape' ? M.resample(M.trace(o), 4) : M.spline(o.points, 4);
+          const spare = o.type === 'paint' ? Math.min(r - 2, o.size / 2) : 0;
+          if (line.every(q => M.rubbed(next, q, spare))) return [];
+        }
+        return [next];
+      });
+    }
+    // ------------------------------------------------------------ fill
+    // The area round the tapped point, up to whatever lines and colours bound it, as the page shows it.
+    let filling = false;
+    async function flood(p, colour) {
+      if (filling) return;
+      filling = true;
+      const page = doc, before = objects;
+      try {
+        const k = 2, W = page.width * k, H = page.height * k;
+        const img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(M.toSVG({ ...page, objects: before }));
+        await img.decode();
+        const canvas = el('canvas', { width: W, height: H });
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, W, H);
+        const data = ctx.getImageData(0, 0, W, H).data;
+        const sx = Math.floor(p[0] * k), sy = Math.floor(p[1] * k);
+        if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+        const seed = data.slice((sy * W + sx) * 4, (sy * W + sx) * 4 + 4);
+        const same = i => Math.abs(data[i * 4] - seed[0]) + Math.abs(data[i * 4 + 1] - seed[1])
+          + Math.abs(data[i * 4 + 2] - seed[2]) + Math.abs(data[i * 4 + 3] - seed[3]) < 48;
+        const mask = new Uint8Array(W * H), stack = [sy * W + sx];
+        let x0 = sx, x1 = sx, y0 = sy, y1 = sy;
+        mask[sy * W + sx] = 1;
+        while (stack.length) {
+          const i = stack.pop(), x = i % W, y = (i - x) / W;
+          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
+            if (j >= 0 && j < W * H && !mask[j] && same(j)) { mask[j] = 1; stack.push(j); }
+        }
+        // One pixel wider all round, so no pale seam is left against a line.
+        x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1);
+        const w = x1 - x0 + 1, h = y1 - y0 + 1;
+        const out = el('canvas', { width: w, height: h }), pen = out.getContext('2d');
+        pen.fillStyle = colour;
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+          const i = y * W + x;
+          if (mask[i] || (x > 0 && mask[i - 1]) || (x < W - 1 && mask[i + 1]) || mask[i - W] || mask[i + W]) pen.fillRect(x - x0, y - y0, 1, 1);
+        }
+        // The page may have changed while the area was being found.
+        if (doc !== page || objects !== before) return;
+        commit([...objects, { id: newId(), type: 'image', fill: true, src: out.toDataURL('image/png'), w: w / k, h: h / k,
+          points: [[x0 / k, y0 / k]] }]);
+      } catch { say('That area could not be filled.'); } finally { filling = false; }
+    }
+    // Dragging a handle, or pushing a line into a new shape: the points near the finger follow it most.
+    function changed(grab, p) {
+      const o = grab.object, dx = p[0] - grab.from[0], dy = p[1] - grab.from[1];
+      if (grab.handle !== null) {
+        if (o.type === 'image') {
+          const w = Math.max(40, o.w + dx);
+          return { ...o, stamp: 0, w, h: o.h * w / o.w };
+        }
+        if (o.type === 'shape' && o.kind === 'ellipse') {
+          // One dot sets the width, the other the height; near enough to round stays a circle.
+          const [c, r] = o.points, size = [Math.abs(r[0] - c[0]), Math.abs(r[1] - c[1])];
+          const was = Math.abs(size[0] - size[1]) < 1;
+          size[grab.handle] = Math.max(6, Math.abs(p[grab.handle] - c[grab.handle]));
+          if (was) size[1 - grab.handle] = size[grab.handle];
+          return { ...o, stamp: 0, points: [c, [c[0] + size[0], c[1] + size[1]]] };
+        }
+        if (o.type === 'shape') {
+          const other = o.points[1 - grab.handle];
+          const to = snap(p);
+          return { ...o, stamp: 0, points: o.points.map((q, j) => j === grab.handle ? (o.kind === 'line' ? straighten(other, to) : to) : q) };
+        }
+        const i = o.type === 'label' ? 1 : grab.handle;
+        return { ...o, stamp: 0, points: o.points.map((q, j) => j === i ? [q[0] + dx, q[1] + dy] : q) };
+      }
+      if (state.reshape && o.points.length > 2) {
+        const line = M.resample(o.points, 10);
+        let along = 0, at = 0, best = Infinity;
+        const lengths = line.map((q, i) => along += i ? M.dist(line[i - 1], q) : 0);
+        line.forEach((q, i) => { const d = M.dist(q, grab.from); if (d < best) { best = d; at = lengths[i]; } });
+        const reach = Math.max(50, o.size * 1.6);
+        return { ...o, stamp: 0, points: line.map((q, i) => {
+          const pull = Math.exp(-(((lengths[i] - at) / reach) ** 2));
+          return [q[0] + dx * pull, q[1] + dy * pull, q[2] ?? .5];
+        }).filter((_, i) => i % 2 === 0 || i === line.length - 1) };
+      }
+      if (o.type === 'label' && o.points[1]) return { ...o, stamp: 0, points: [[o.points[0][0] + dx, o.points[0][1] + dy], o.points[1]] };
+      return moved(o, dx, dy);
+    }
+
+    function controls() {
+      for (const b of dock.children) b.setAttribute('aria-pressed', b.dataset.tool === state.tool);
+      root.dataset.tool = state.tool;
+      optionsBar.replaceChildren();
+      const chip = (label, on, html, act) => {
+        const b = el('button', { type: 'button', 'aria-label': label, title: label, 'aria-pressed': on }, html);
+        b.onclick = () => { act(); controls(); };
+        optionsBar.append(b);
+      };
+      // Any colour at all, through the device's own picker.
+      const any = (now, set) => {
+        const holder = el('label', { class: 'ds-any', title: 'Any colour' }, '<i></i>');
+        const input = el('input', { type: 'color', 'aria-label': 'Any colour', value: /^#[0-9a-f]{6}$/i.test(now) ? now : '#e07a5f' });
+        input.onchange = () => { set(input.value); controls(); };
+        holder.append(input);
+        optionsBar.append(holder);
+      };
+      const tints = (now, set) => {
+        for (const [name, colour] of [['', 'transparent'], ...Object.entries(M.TINTS)])
+          chip(name ? name + ' fill' : 'No fill', (now || '') === name, `<i class="ds-swatch ds-tint${name ? '' : ' ds-none'}" style="background:${colour}"></i>`, () => set(name));
+      };
+      if (state.tool === 'paint') {
+        for (const colour of [PENS.Ink, '#e07a5f', '#f2cc8f'])
+          chip('Paint ' + colour, state.material === 'colour' && state.paintColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.material = 'colour'; state.paintColour = colour; });
+        any(state.paintColour, colour => { state.material = 'colour'; state.paintColour = colour; });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'fill') {
+        for (const [name, colour] of Object.entries(M.TINTS))
+          chip(name + ' fill', state.fillColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.fillColour = colour; });
+        any(state.fillColour, colour => { state.fillColour = colour; });
+      }
+      if (state.tool === 'erase') {
+        chip('Rub out part', state.rub, '<span>Rub out</span>', () => { state.rub = true; });
+        chip('Remove whole things', !state.rub, '<span>Whole object</span>', () => { state.rub = false; });
+        if (state.rub) optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'paint') for (const [key, name] of Object.entries(MATERIALS))
+        chip(name, state.material === key, `<i class="ds-swatch" style="background:${M.PAINT[key].body};border-color:${M.PAINT[key].rim}"></i><span>${name}</span>`, () => { state.material = key; });
+                  const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
+      if (chosen) {
+        const update = next => commit(objects.map(o => o.id === selected ? { ...next, stamp: 0 } : o));
+        if (chosen.type === 'paint') {
+          chip('Move it', !state.reshape, '<span>Move</span>', () => { state.reshape = false; });
+          chip('Reshape it by dragging the line', state.reshape, '<span>Reshape</span>', () => { state.reshape = true; });
+        }
+        if (chosen.type === 'label') chip('Edit the words', false, '<span>Edit</span>', () => writeLabel(chosen));
+        if (chosen.type === 'image' && !chosen.fill) {
+          chip('Trace over it: faint, and left out of the export', chosen.trace, '<span>Trace over</span>', () => update({ ...chosen, trace: !chosen.trace }));
+        }
+        if (chosen.type === 'shape') {
+          chip('Dashed', chosen.dash, '<span>Dashed</span>', () => update({ ...chosen, dash: !chosen.dash }));
+          if (chosen.kind === 'rect' || chosen.kind === 'ellipse' || chosen.closed)
+            {
+            tints(chosen.fill, fill => update({ ...chosen, fill }));
+            any(chosen.fill, fill => update({ ...chosen, fill }));
+          }
+        }
+        chip('Duplicate', false, '<span>Copy</span>', () => {
+          const copy = { ...moved(chosen, 24, 24), id: newId() };
+          commit([...objects, copy]);
+          selected = copy.id;
+          draw();
+        });
+        chip('Bring to front', false, '<span>To front</span>', () => commit([...objects.filter(o => o !== chosen), { ...chosen, stamp: 0 }]));
+        chip('Delete', false, '<span>Delete</span>', () => { selected = null; commit(objects.filter(o => o !== chosen)); });
+      }
+      if (state.tool === 'line') {
+        for (const [key, name] of Object.entries(SHAPES)) chip(name, state.shape === key, icon(key), () => { state.shape = key; });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+        chip('Dashed', state.dash, '<span>Dashed</span>', () => { state.dash = !state.dash; });
+        if (state.shape === 'rect' || state.shape === 'ellipse') {
+          tints(state.fill, fill => { state.fill = fill; });
+          any(state.fill, fill => { state.fill = fill; });
+        }
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'pen' || state.tool === 'line' || state.tool === 'label') for (const [name, colour] of Object.entries(PENS))
+        chip(name + ' ink', state.colour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.colour = colour; });
+      if (state.tool === 'pen' || state.tool === 'line' || state.tool === 'label') any(state.colour, colour => { state.colour = colour; });
+      const sizes = state.tool === 'erase' && !state.rub ? null : SIZES[state.tool];
+      if (sizes) {
+        if (optionsBar.children.length) optionsBar.append(el('b', { class: 'ds-rule' }));
+        ['Thin', 'Medium', 'Wide'].forEach((name, i) => chip(name, state.size[state.tool] === i,
+          `<i class="ds-dot" style="--d:${7 + i * 6}px"></i>`, () => { state.size[state.tool] = i; }));
+      }
+      optionsBar.hidden = !optionsBar.children.length;
+      hint.textContent = {
+        select: 'Tap something to move, reshape or delete it.',
+        line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
+        label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
+        fill: 'Tap inside an area to fill it with colour.',
+        paint: 'Paint with your finger or Pencil.',
+        pen: 'Draw freely. Hold still at the end of a stroke to turn it into a clean line, shape or curve.',
+        erase: 'Drag to rub out, or remove whole things.',
+      }[state.tool];
+    }
+
+    // ------------------------------------------------------------ view
+    function place() { svg.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; }
+    let fitted = true;
+    function fit() {
+      fitted = true;
+      const w = stage.clientWidth, h = stage.clientHeight;
+      const top = 64, bottom = 150;
+      view.k = Math.min((w - 20) / doc.width, (h - top - bottom) / doc.height);
+      view.x = (w - doc.width * view.k) / 2;
+      view.y = top + (h - top - bottom - doc.height * view.k) / 2;
+      place();
+    }
+    function zoom(factor, cx, cy) {
+      const k = Math.max(.25, Math.min(6, view.k * factor));
+      view.x = cx - (cx - view.x) * k / view.k;
+      view.y = cy - (cy - view.y) * k / view.k;
+      view.k = k;
+      fitted = false;
+      place();
+      outline(objects.find(o => o.id === selected));
+    }
+    fitButton.onclick = fit;
+    new ResizeObserver(() => { if (fitted) fit(); }).observe(stage);
+
+    // ------------------------------------------------------------ pointers
+    // One finger or the Pencil draws; two fingers move and zoom. Once a Pencil has been used, a single finger only
+    // moves the page, so a resting palm leaves no marks.
+    const pointers = new Map();
+    let stroke = null, grab = null, pinch = null, panning = null, pencilSeen = false, erased = null;
+    const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const onPage = e => {
+      const [x, y] = local(e);
+      return [(x - view.x) / view.k, (y - view.y) / view.k, e.pointerType === 'pen' ? e.pressure || .5 : .5];
+    };
+    function eraseAt(e) {
+      const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
+      if (!id) return;
+      erased.add(id);
+      inkLayer.querySelectorAll(`[data-id="${id}"]`).forEach(n => n.remove());
+    }
+    function cancelStroke() {
+      clearTimeout(holdTimer);
+      stroke = null;
+      preview = null;
+      draft = null;
+      erased = null;
+      for (const layer of [tracedLayer, paintLayer, liveLayer, writingLayer]) layer.key = null;
+      draw();
+    }
+    // Lines within a few degrees of level, upright or 45° are made exactly so.
+    function straighten(a, b) {
+      const angle = Math.atan2(b[1] - a[1], b[0] - a[0]), step = Math.PI / 4, near = Math.round(angle / step) * step;
+      if (Math.abs(angle - near) > .07) return b;
+      const d = (b[0] - a[0]) * Math.cos(near) + (b[1] - a[1]) * Math.sin(near);
+      return [a[0] + d * Math.cos(near), a[1] + d * Math.sin(near)];
+    }
+    // Ends, corners and centres of clean shapes catch a nearby point, so lines meet and rings share a centre.
+    function snap(p) {
+      let best = p, reach = 12 / view.k;
+      for (const o of objects) {
+        if (o.type !== 'shape') continue;
+        const spots = o.kind === 'ellipse' ? [o.points[0]] : o.kind === 'axes' || o.kind === 'rect' ? M.trace(o) : [o.points[0], o.points.at(-1)];
+        for (const q of spots) { const d = M.dist(p, q); if (d < reach) { reach = d; best = [q[0], q[1]]; } }
+      }
+      return best;
+    }
+    // A filled ring drawn round earlier shapes goes under them, so zones can be drawn in either order.
+    function placed(made) {
+      if (!made.fill) return [...objects, made];
+      const [x, y, w, h] = bounds(made);
+      const at = objects.findIndex(o => {
+        if (o.type === 'image' || o.type === 'paint') return false;
+        const [x2, y2, w2, h2] = bounds(o);
+        return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h;
+      });
+      return at < 0 ? [...objects, made] : [...objects.slice(0, at), made, ...objects.slice(at)];
+    }
+    // Holding still at the end of a pen stroke cleans it up.
+    let holdTimer = 0, holdAt = null;
+    function watchHold(p) {
+      if (state.tool !== 'pen' || stroke.clean) return;
+      if (holdAt && M.dist(p, holdAt) < 6 / view.k) return;
+      holdAt = p;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (!stroke?.points || stroke.points.length < 3) return;
+        stroke.clean = M.recognise(stroke.points);
+        if (!stroke.clean) return;
+        draft = record(stroke.points);
+        navigator.vibrate?.(8);
+        draw();
+      }, 550);
+    }
+
+    const record = (points, done) => {
+      const t = state.tool;
+      const base = { id: stroke.id, seed: stroke.seed, size: SIZES[t][state.size[t]] };
+      if (t === 'line') {
+        const a = stroke.start, b = points.at(-1).slice(0, 2);
+        const made = { ...base, type: 'shape', colour: state.colour, dash: state.dash, kind: state.shape === 'arrow' ? 'line' : state.shape };
+        if (state.shape === 'arrow') made.arrow = true;
+        if (made.kind === 'line') return { ...made, points: [a, straighten(a, snap(b))] };
+        if (made.kind === 'axes') return { ...made, points: [[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])]] };
+        made.fill = state.fill;
+        if (made.kind === 'rect') return { ...made, points: [a, snap(b)] };
+        const r = M.dist(a, b);
+        return { ...made, points: [a, [a[0] + r, a[1] + r]] };
+      }
+      if (stroke.clean) {
+        const made = { id: base.id, seed: base.seed, type: 'shape', colour: state.colour, size: SIZES.line[state.size.pen], ...stroke.clean };
+        // Still held down: the end of a straight line follows the finger.
+        if (made.kind === 'line') made.points = [made.points[0], straighten(made.points[0], points.at(-1).slice(0, 2))];
+        return made;
+      }
+      if (t === 'label') {
+        const a = points[0], b = points.at(-1), dragged = M.dist(a, b) > 24 / view.k;
+        return { ...base, type: 'label', colour: state.colour, text: '', points: (dragged ? [b, a] : [a]).map(q => [q[0], q[1]]) };
+      }
+      const spacing = t === 'paint' ? 12 : 5;
+      const pts = points.length > 1 ? M.controls(points, spacing) : points;
+      if (t === 'paint') return { ...base, type: 'paint', material: state.material, ...(state.material === 'colour' && { colour: state.paintColour }), open: true, points: pts };
+      return { ...base, type: 'pen', colour: state.colour, points: pts };
+    };
+    stage.addEventListener('pointerdown', e => {
+      if (e.button > 1) return;
+      closeMenu();
+      if (editing) { e.preventDefault(); finishLabel(); return; }
+      if (document.activeElement === titleInput) titleInput.blur();
+      if (e.pointerType === 'pen') pencilSeen = true;
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+      pointers.set(e.pointerId, local(e));
+      const touches = pointers.size;
+      if (e.pointerType === 'touch' && touches >= 2) {
+        if (stroke?.touch) cancelStroke();
+        if (grab?.touch) { grab = null; preview = null; draw(); }
+        const [a, b] = [...pointers.values()];
+        pinch = { d: M.dist(a, b), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+        panning = null;
+        return;
+      }
+      if (e.button === 1 || spaceDown || (e.pointerType === 'touch' && pencilSeen)) { panning = local(e); return; }
+      if (stroke || erased || grab) return;
+      if (state.tool === 'select') {
+        const p = onPage(e);
+        const current = objects.find(o => o.id === selected);
+        let handle = handleSpots(current).findIndex(q => M.dist(q, p) < 18 / view.k);
+        const object = handle >= 0 ? current : hit(e, p);
+        select(object?.id || null);
+        if (object) grab = { pointer: e.pointerId, touch: e.pointerType === 'touch', object, from: p, handle: handle >= 0 ? handle : null, next: null };
+        else panning = local(e);
+        return;
+      }
+      if (state.tool === 'erase' && !state.rub) { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
+      if (state.tool === 'erase') {
+        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', rub: SIZES.erase[state.size.erase], points: [onPage(e)] };
+        preview = rubbedOut(objects, stroke.points, stroke.rub);
+        soon();
+        return;
+      }
+      stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', id: newId(),
+        seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, points: [onPage(e)] };
+      stroke.start = snap(stroke.points[0].slice(0, 2));
+      holdAt = null;
+      watchHold(stroke.points[0]);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, local(e));
+      if (pinch && pointers.size >= 2) {
+        const [a, b] = [...pointers.values()];
+        const d = M.dist(a, b), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        view.x += c[0] - pinch.c[0];
+        view.y += c[1] - pinch.c[1];
+        zoom(d / (pinch.d || d), c[0], c[1]);
+        pinch = { d, c };
+        return;
+      }
+      if (panning) {
+        const p = local(e);
+        view.x += p[0] - panning[0];
+        view.y += p[1] - panning[1];
+        panning = p;
+        fitted = false;
+        place();
+        return;
+      }
+      if (grab?.pointer === e.pointerId) {
+        const p = onPage(e);
+        if (!grab.next && M.dist(p, grab.from) < 4 / view.k) return;
+        grab.next = changed(grab, p);
+        preview = objects.map(o => o === grab.object ? grab.next : o);
+        soon();
+        return;
+      }
+      if (stroke?.pointer !== e.pointerId) return;
+      if (erased) { eraseAt(e); return; }
+      for (const sample of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) {
+        const p = onPage(sample);
+        if (M.dist(p, stroke.points.at(-1)) >= 1.5) stroke.points.push(p);
+      }
+      if (!stroke.rub) watchHold(onPage(e));
+      // A finger that has stopped still counts where it is now.
+      if (state.tool === 'line' || stroke.clean) stroke.points.push(onPage(e));
+      if (stroke.rub) { preview = rubbedOut(objects, stroke.points, stroke.rub); soon(); return; }
+      // A label appears once it has words; until then only its pointer line would show.
+      draft = state.tool === 'label' || state.tool === 'fill' ? null : record(stroke.points);
+      soon();
+    });
+    function end(e) {
+      if (!pointers.delete(e.pointerId)) return;
+      if (pointers.size < 2) pinch = null;
+      if (!pointers.size) panning = null;
+      if (grab?.pointer === e.pointerId) {
+        const { object, next } = grab;
+        grab = null;
+        preview = null;
+        if (next && e.type !== 'pointercancel') commit(objects.map(o => o === object ? next : o));
+        else draw();
+        controls();
+        return;
+      }
+      if (stroke?.pointer !== e.pointerId) return;
+      clearTimeout(holdTimer);
+      if (e.type === 'pointercancel') return cancelStroke();
+      if (erased) {
+        const gone = erased;
+        erased = null;
+        stroke = null;
+        if (gone.size) commit(objects.filter(o => !gone.has(o.id)));
+        return;
+      }
+      const points = stroke.points;
+      if (stroke.rub) {
+        const next = rubbedOut(objects, points, stroke.rub, true);
+        const changed_ = next.length !== objects.length || next.some((o, i) => o !== objects[i]);
+        stroke = null;
+        preview = null;
+        if (changed_) commit(next); else draw();
+        return;
+      }
+      if (state.tool === 'fill') {
+        const at = points[0];
+        stroke = null;
+        draft = null;
+        if (M.dist(at, points.at(-1)) < 12 / view.k) flood(at, state.fillColour);
+        return;
+      }
+      const long = points.length > 1 && M.dist(points[0], points.at(-1)) + points.length > 12;
+      // A tap leaves a dab of paint, a dot of ink or a label, but not a line or a shape.
+      const needsLine = state.tool === 'line';
+      const made = long || !needsLine ? record(long ? points : [points[0]]) : null;
+      stroke = null;
+      draft = null;
+      if (made?.type === 'label') {
+        const old = made.points.length === 1 && hit(e, points[0]);
+        draw();
+        // Written after the finger lifts, so the keyboard opens from the touch itself.
+        writeLabel(old?.type === 'label' ? old : made);
+      } else if (made) commit(placed(made)); else draw();
+    }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      const [x, y] = local(e);
+      if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * .01), x, y);
+      else { view.x -= e.deltaX; view.y -= e.deltaY; fitted = false; place(); }
+    }, { passive: false });
+    for (const type of ['contextmenu', 'selectstart', 'gesturestart', 'dblclick'])
+      root.addEventListener(type, e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
+
+    let spaceDown = false;
+    // While the studio is open the page beneath it gets no keys.
+    const keys = e => {
+      if (!root.isConnected) return;
+      e.stopPropagation();
+      if (e.target.closest?.('input, textarea')) {
+        if (e.type === 'keydown') e.target.onkeydown?.(e);
+        return;
+      }
+      if (e.code === 'Space') { spaceDown = e.type === 'keydown'; if (e.target === document.body) e.preventDefault(); return; }
+      if (e.type !== 'keydown') return;
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && key === 'z') {
+        e.preventDefault();
+        e.shiftKey ? step(future, past) : step(past, future);
+      } else if ((key === 'delete' || key === 'backspace') && selected) {
+        e.preventDefault();
+        const id = selected;
+        select(null);
+        commit(objects.filter(o => o.id !== id));
+      } else if (key === 'escape') { closeMenu(); select(null); }
+    };
+    addEventListener('keydown', keys, true);
+    addEventListener('keyup', keys, true);
+
+    load(doc);
+    return { get drawing() { return record_(); }, flush };
+  }
+
+  globalThis.TGeoDrawing = { mount, open, store };
+})();
