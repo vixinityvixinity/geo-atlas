@@ -142,7 +142,7 @@ const mapDiagrams = (() => {
       const item = { ...place, h: place.w * aspectOf(d), el };
       el.className = 'md-item'; el.dataset.diagram = m.id; el.style.width = BASE + 'px'; el.style.zIndex = ++top;
       const grow = document.createElement('div'); grow.className = 'md-grow'; el.append(grow);
-      buildDiagram(d, m.main, grow, { pinch: false, dblTap: false });
+      buildDiagram(d, '', grow, { pinch: false, dblTap: false }); // no box is "here" on the map, so every label, the main concept's too, opens its box
       const tool = (name, label, text) => { const b = document.createElement('button'); b.type = 'button'; b.className = name; b.setAttribute('aria-label', label); b.title = label; b.textContent = text; grow.append(b); return b; };
       tool('md-close', 'Fold this diagram back into its triangle', '×').addEventListener('click', e => { e.stopPropagation(); hide(m); });
       handle(m, item, tool('md-size', 'Resize this diagram', ''));

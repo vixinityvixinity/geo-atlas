@@ -6,6 +6,8 @@ const { chromium, webkit } = require('playwright');
 const backend = require('./test-backend.cjs');
 const url = pathToFileURL(path.join(__dirname, 'dist/index.html')).href;
 const shots = process.env.ATLAS_SHOTS;
+// The concept box now links to diagrams on the map; the figures it used to hold are switched on here to keep covering them.
+const boxFigures = context => context.addInitScript(() => localStorage.setItem('tgeo.panel-figures', '1')).then(() => context);
 const A = 'G003546', B = 'G003124'; // A (calcite) has a diagram
 const portrait = { width: 820, height: 1180 }, landscape = { width: 1180, height: 820 };
 const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 };
@@ -14,7 +16,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
   const browser = process.env.ATLAS_WEBKIT === '1' ? await webkit.launch() : await chromium.launch(backend.launch);
   const errors = [];
   async function start(viewport, touch = true) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
+    const context = await boxFigures(await browser.newContext({ viewport, deviceScaleFactor: 1, ...(touch ? { hasTouch: true, isMobile: true } : {}) }));
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
     await backend.navigate(page, url);
@@ -260,7 +262,7 @@ const large = { width: 1032, height: 1376 }, split = { width: 507, height: 1180 
       };
       for (const name of ['.diagram-window', '.concept-window']) for (const dir of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
         await page.reload(); await page.waitForFunction(() => window.__atlas?.model);
-        await page.evaluate(() => localStorage.clear());
+        await page.evaluate(() => { localStorage.clear(); localStorage.setItem('tgeo.panel-figures', '1'); });
         await locate(page, A); await page.waitForTimeout(800);
         const host = page.locator(name + ':visible').first();
         await host.evaluate(el => { el.style.zIndex = 999; });

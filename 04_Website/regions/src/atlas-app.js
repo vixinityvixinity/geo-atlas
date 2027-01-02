@@ -675,17 +675,20 @@ function diagramsFor(id) {
 }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
-  const box = svg.getBoundingClientRect(), k = Math.min(box.width / svg.viewBox.baseVal.width, box.height / svg.viewBox.baseVal.height); if (!k) return; // the enlarged view letterboxes
+  // A figure lying on the map is scaled with the camera (and grows as it opens): size its targets from the layout, not from what is on screen.
+  const box = fig.closest('.md-item') ? { width: svg.parentElement.clientWidth, height: svg.parentElement.clientHeight } : svg.getBoundingClientRect(), k = Math.min(box.width / svg.viewBox.baseVal.width, box.height / svg.viewBox.baseVal.height); if (!k) return; // the enlarged view letterboxes
+  // On the map a reader zooms for a bigger target, so there a target is just its label: padded targets there cover neighbours.
+  const onMap = !!fig.closest('.md-item'), minW = onMap ? 0 : 44, minH = onMap ? 0 : 36;
   const set = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
   for (const g of fig.querySelectorAll('.part')) {
     const t = g.querySelector('text');
     if (!t || g.querySelector('polygon.hit')) { // a hotspot over a third-party image: the outline is fixed, only the tap target grows
-      const b = g.querySelector('.hit').getBBox(), w = Math.max(b.width + 8, 44 / k), h = Math.max(b.height + 6, 36 / k);
+      const b = g.querySelector('.hit').getBBox(), w = Math.max(b.width + (onMap ? 2 : 8), minW / k), h = Math.max(b.height + (onMap ? 2 : 6), minH / k);
       set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h); continue;
     }
     const b = t.getBBox();
     set(g.querySelector('.hit'), b.x - 5, b.y - 2, b.width + 10, b.height + 4);
-    const w = Math.max(b.width + 16, 44 / k), h = Math.max(b.height + 12, 36 / k);
+    const w = Math.max(b.width + (onMap ? 10 : 16), minW / k), h = Math.max(b.height + (onMap ? 4 : 12), minH / k);
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
   }
 }

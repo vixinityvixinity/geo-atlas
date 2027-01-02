@@ -18,10 +18,12 @@ const stored = page => page.evaluate(() => new Promise((resolve, reject) => {
   };
 }));
 
+// The concept box now links to diagrams on the map; the figures it used to hold are switched on here to keep covering them.
+const boxFigures = context => context.addInitScript(() => localStorage.setItem('tgeo.panel-figures', '1')).then(() => context);
 (async () => {
   const browser = await chromium.launch(backend.launch);
   try {
-    const context = await browser.newContext({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' });
+    const context = await boxFigures(await browser.newContext({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' }));
     const page = await context.newPage();
     const errors = [], requests = [];
     page.on('pageerror', e => errors.push(e.message));
