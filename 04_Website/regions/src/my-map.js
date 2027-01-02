@@ -579,7 +579,8 @@
     canvas.addEventListener('mousedown', e => { if (active) e.preventDefault(); });
 
     render();
-    return Object.assign(api, {
+    // Defined property by property: Object.assign would read each getter once and freeze its first value.
+    return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
       setActive(on) {
         if (active === on) return;
         if (!on) { close(); drop(); }
@@ -614,7 +615,7 @@
       data: () => store,
       merge(data) { const n = mergeStore(store, data); save(); render(); return n; },
       screenOf: ref => toScreen(posOf(ref)),
-    });
+    }));
   }
 
   window.AtlasMyMap = { ...logic, create };
