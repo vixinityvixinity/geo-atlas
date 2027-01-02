@@ -129,6 +129,7 @@ async function computer(browser) {
   await page.mouse.click(...Object.values(await screenOf(page, 'Sandbags')));
   now = await parts(page);
   assert.equal(now.nodes.length, 2); assert.equal(now.links.length, 1, 'its links go with it');
+  assert.equal(await page.evaluate(() => __atlas.myMap.count), 3, 'the count follows the map');
   await tool(page, 'Undo').click();
   now = await parts(page);
   assert.equal(now.nodes.length, 3); assert.equal(now.links.length, 3);
