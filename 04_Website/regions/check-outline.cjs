@@ -18,12 +18,14 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const note = () => page.locator('.study-note span').textContent();
     const marked = state => page.evaluate(s => Object.values(__atlas.outline.study.data().marks).filter(m => m[0] === s).length, state);
     const settle = () => page.waitForTimeout(600);
+    // Study mode starts in the View menu; while it is on, its own button in the corner turns it off.
+    const study = async () => { if (await page.locator('.outline-tool').isVisible()) return page.tap('.outline-tool'); await page.tap('.view-tool'); await page.tap('.study-toggle'); };
     const view = z => page.evaluate(z => {
       const W = __atlas.world, S = W.state, i = S.regions.filter(r => r.depth === 1).sort((a, b) => b.count - a.count)[0].v;
       W.flyTo({ x: S.hx[i], y: S.hy[i], z }, { instant: true }); W.invalidate();
     }, z);
     await open();
-    await page.tap('.outline-tool'); await settle();
+    await study(); await settle();
     assert.match(await note(), /^0 studied of [\d,]+$/);
     for (const z of [0.6, 2]) {
       await view(z); await settle();
@@ -68,12 +70,12 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.tap('[data-do="label"]');
     // Kept after a reload, and a backup loads back into an empty browser.
     const planned = await marked(3);
-    await open(); await page.tap('.outline-tool'); await settle();
+    await open(); await study(); await settle();
     assert.equal(await marked(3), planned);
     await page.tap('[data-do="more"]');
     const [download] = await Promise.all([page.waitForEvent('download'), page.tap('[data-do="backup"]')]);
     const saved = fs.readFileSync(await download.path(), 'utf8');
-    await page.evaluate(() => localStorage.clear()); await open(); await page.tap('.outline-tool'); await settle();
+    await page.evaluate(() => localStorage.clear()); await open(); await study(); await settle();
     assert.equal(await marked(3), 0);
     await page.locator('.study-menu input').setInputFiles({ name: 'study.json', mimeType: 'application/json', buffer: Buffer.from(saved) }); await settle();
     assert.equal(await marked(3), planned);
@@ -84,7 +86,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.equal(await page.evaluate(() => __atlas.outline.study.labels().length), 1);
     await page.tap('[data-do="undo"]'); await settle();
     assert.equal(await marked(3), planned);
-    await page.tap('.outline-tool'); await settle();
+    await study(); await settle();
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.skeleton')).visibility), 'hidden');
     assert.deepEqual(errors, []);
     console.log('outline view: ok');
