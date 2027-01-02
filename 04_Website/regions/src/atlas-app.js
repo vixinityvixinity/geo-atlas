@@ -24,6 +24,14 @@ const canvas = $('map');
 const sheet = { open: false, y: 0, vy: 0, target: 0, frame: 0, time: 0, grab: null };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const world = AtlasWorld.create(canvas);
+// The map's theme, remembered on this device. Only the chosen theme's textures are ever drawn.
+const LOOKS = ['painted', 'dots'], LOOK_KEY = 'tgeo.map-theme';
+function setLook(value) {
+  if (!LOOKS.includes(value)) return;
+  world.setLook(value);
+  try { localStorage.setItem(LOOK_KEY, value); } catch {}
+}
+try { const saved = localStorage.getItem(LOOK_KEY); if (LOOKS.includes(saved)) world.setLook(saved); } catch {}
 
 function element(tag, value, parent, className) { const e = document.createElement(tag); e.textContent = value; if (className) e.className = className; parent.append(e); return e; }
 function button(label, action, parent, className) { const e = element('button', label, parent, className); e.type = 'button'; e.addEventListener('click', action); return e; }
@@ -1858,7 +1866,7 @@ if (!original) for (const type of ['pointerdown','wheel','keydown','click','hash
   window.addEventListener(type, () => activate?.(), { capture: true, once: true, passive: true });
 }
 window.addEventListener('hashchange', followAtlasLink);
-const api = { world, load, loadEvidence, evidenceReady, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
+const api = { world, setLook, get look() { return world.state.theme; }, load, loadEvidence, evidenceReady, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
 if (original) window.__atlas = api;
 else Object.defineProperty(window, '__atlas', { configurable: true, get() { activate?.(); return api; } });
 (async () => {

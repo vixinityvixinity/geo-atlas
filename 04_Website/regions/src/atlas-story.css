@@ -1,37 +1,9 @@
-/* River pilot: landmarks on the map and the story view. */
-.rv-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.rv-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rv-lines .rv-leader { stroke: var(--muted); stroke-width: 1; opacity: .55; }
-.rv-lines .rv-link { stroke: var(--accent); stroke-width: 1.4; opacity: .6; stroke-dasharray: 5 4; }
-.rv-lines text { font: 600 11px var(--ui); fill: var(--accent); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-.rv-mark, .rv-region { position: absolute; left: 0; top: 0; padding: 0; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-.rv-cat { position: absolute; left: 0; top: 0; padding: 0; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-.rv-cat .rv-art { width: 100%; }
-.rv-cat .rv-art .rv-bleed { fill: var(--tint); stroke: var(--tint); }
-.rv-cat .rv-art .rv-rim { stroke: var(--tint); stroke-opacity: .95; stroke-width: 1.6; }
-.rv-cat span { font: 700 17px/19px var(--serif, Georgia, serif); white-space: nowrap; color: color-mix(in srgb, var(--tint) 55%, var(--ink)); text-shadow: 0 0 6px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper); }
-:is(.rv-cat, .rv-mark, .rv-region) { transition: opacity 200ms ease-out; }
-:is(.rv-cat, .rv-mark, .rv-region).faded { visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
-@media (prefers-reduced-motion: reduce) { :is(.rv-cat, .rv-mark, .rv-region) { transition: none; } }
+/* River pilot: the story view. */
 .rv-art { display: block; overflow: visible; aspect-ratio: 148 / 110; }
 .rv-art .rv-bleed { fill: #c3cf94; fill-opacity: .16; stroke: #c3cf94; stroke-opacity: .28; stroke-width: 9; stroke-linejoin: round; }
 .rv-art .rv-rim { fill: none; stroke: #6f8a5c; stroke-opacity: .6; stroke-width: 1.1; }
-.rv-mark .rv-art { width: 100%; }
-.rv-mark span, .rv-region span { font: 600 12px/17px var(--ui); white-space: nowrap; text-shadow: 0 0 6px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper); }
-.rv-region .rv-art { width: 100%; }
-.rv-region span { font: 700 15px/19px var(--ui); }
 :root[data-theme="dark"] .rv-art { filter: brightness(.86) saturate(.92); }
 :root[data-theme="dark"] .rv-art .rv-bleed { fill-opacity: .06; stroke-opacity: .12; }
-@media (max-width: 599px) { .rv-mark span { font-size: 10.5px; } .rv-cat span { font-size: 12.5px; line-height: 16px; } }
-
-/* The three map looks, growing out of their button. */
-.rv-looks { position: absolute; z-index: 6; display: flex; flex-direction: column; padding: 4px; border-radius: 15px; transform-origin: 100% 100%; animation: rv-grow 160ms var(--ease-out); }
-.rv-looks button { min-height: 44px; min-width: 130px; padding: 0 14px 0 32px; border-radius: 11px; text-align: left; position: relative; font-weight: 600; }
-.rv-looks button[aria-checked="true"] { background: var(--surface-active); }
-.rv-looks button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 12px; }
-@keyframes rv-grow { from { opacity: 0; transform: scale(.94); } }
-@media (prefers-reduced-motion: reduce) { .rv-looks { animation: none; } }
-
 .rv-story { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: color-mix(in srgb, var(--paper) 93%, transparent);
   padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px); }
 .rv-story header { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; }
@@ -50,8 +22,7 @@
 .rv-causes .rv-row { justify-content: flex-end; } .rv-results .rv-row { justify-content: flex-start; }
 .rv-card { width: 116px; flex: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px; transition: transform 160ms var(--ease-out); }
 .rv-card:active { transform: scale(.97); }
-.rv-card .rv-art { width: 100%; }
-.rv-name { font-weight: 600; font-size: .9rem; }
+.rv-card .rv-name { font-weight: 600; font-size: .9rem; }
 .rv-arrow { flex: 1; min-width: 72px; max-width: 150px; position: relative; text-align: center; font-style: normal; font-size: .8rem; line-height: 1.25; color: var(--accent); padding-bottom: 9px; margin-bottom: 18px; }
 .rv-arrow::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: currentColor; opacity: .55; }
 .rv-arrow::before { content: ""; position: absolute; right: -1px; bottom: -2px; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; opacity: .8; }

@@ -28,7 +28,7 @@
     const S = {
       model: null, N: 0, hx: null, hy: null,
       W: 1, H: 1, left: 0, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
-      dark: false, lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
+      dark: false, theme: 'painted', lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
       pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
       regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, heldTimer: 0, heldKey: null, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
@@ -85,6 +85,13 @@
     }
 
     // ---------- model ----------
+    // 'painted', or the plain dot map. The choice changes only what is drawn under the names.
+    function setLook(theme) {
+      if (theme === S.theme) return;
+      S.theme = theme; S.inked &&= 'stale'; S.labelKey = '';
+      if (S.model) paint();
+      invalidate();
+    }
     function setModel(model, hx, hy, colors, regions) {
       S.model = model; S.N = model.nodes.length; S.hx = hx; S.hy = hy; S.colors = colors;
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
@@ -194,6 +201,10 @@
       const r = (n.depth === 0 ? 5.4 : 2.2 + n.imp * (3 + Math.min(2, z))) * clamp(0.46 + 0.56 * z, 0.5, 1.25);
       return Math.min(r, 11.8 * z);
     }
+
+    // The painted theme shows places, not points, from far out: dots come in as the view comes closer.
+    const dotAlpha = () => S.theme === 'painted' ? smooth(1.35, 2.4, S.cam.z / S.fitZ) : 1;
+    S.dotAlpha = dotAlpha;
 
     // ---------- camera ----------
     const midY = () => (S.top + S.H - S.inset) / 2;
@@ -357,7 +368,7 @@
     let segTh;
     const textCache = new Map();
     let measured = 0;
-    const subjectFont = () => '400 ' + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
+    const subjectFont = () => (S.theme === 'painted' ? '600 ' : '400 ') + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
     function prepareSubjects() {
@@ -406,7 +417,6 @@
       if (now - S.reservedAt < 600) return S.reserved;
       S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
       for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
-      for (const r of S.extraReserved?.() || []) S.reserved.push(r);
       return S.reserved;
     }
     // Returns false when a time budget (ms) ran out before the names were measured.
@@ -417,7 +427,7 @@
       const eachCell = (g, x0, y0, x1, y1, f) => { for (let a = Math.floor(x0 / g); a <= Math.floor(x1 / g); a++) for (let b = Math.floor(y0 / g); b <= Math.floor(y1 / g); b++) if (f(key(a, b))) return true; return false; };
       const occupy = (x0, y0, x1, y1) => { const r = { x0, y0, x1, y1 }; eachCell(cell, x0, y0, x1, y1, k => { let l = taken.get(k); if (!l) taken.set(k, l = []); l.push(r); }); };
       const blocked = (x0, y0, x1, y1, gap) => eachCell(cell, x0 - gap, y0 - gap, x1 + gap, y1 + gap, k => { const l = taken.get(k); if (l) for (const r of l) if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + 1 && y1 > r.y0 - 1) return true; return false; });
-      for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
+      if (dotAlpha() > 0) for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
       const covered = (x0, y0, x1, y1, self, cap) => { let c = 0; eachCell(DC, x0 - 8, y0 - 8, x1 + 8, y1 + 8, k => { const l = dots.get(k); if (l) for (const j of l) { if (j === self) continue; const r = rad[j] + 1; if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return true; } return false; }); return c; };
       for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
 
@@ -430,7 +440,6 @@
       // Below every eligible zoom threshold only region names can appear.
       if (z >= 0.28) for (const i of S.visible) {
         const n = nodes[i];
-        if (S.marked?.has(i)) continue; // a landmark drawing already carries this name
         const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
         if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
         const o = S.labels.get(i);
@@ -506,8 +515,9 @@
         return true;
       };
       if (dim) { tryPlace(S.sel, 2, true); const l = [...S.nbr].filter(i => i !== S.sel).sort((a, b) => nodes[b].imp - nodes[a].imp); if (z > 0.5) for (const i of l) if (onScreen(i)) tryPlace(i, 2, true); }
-      for (const r of S.regions) if (r.depth === 0 && inSight(r) && !S.named?.has(r.v)) tryPlace(r.v, 0, true); // a branch drawing carries its own name
-      const subjects = z < 0.15 ? [] : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
+      for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
+      // The painted theme also names the large subjects from far out, so its textures can be read at once.
+      const subjects = z < 0.15 ? (S.theme === 'painted' ? S.regions.filter(r => r.depth === 1 && r.count >= (phone ? 260 : 130) && inSight(r)) : []) : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
       for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
       const deadline = moving ? performance.now() + 2 : Infinity;
       const startCount = next.size;
@@ -589,7 +599,6 @@
     function dropNearby() { S.nearby?.layer.remove(); S.nearby = null; S.inked &&= 'stale'; }
 
     function draw(dt = 1000, now = performance.now()) {
-      emit('drawn');
       if (!S.gpu) return render(dt, now);
       try { return render(dt, now); }
       catch (error) {
@@ -618,8 +627,9 @@
       const dim = S.sel >= 0, tp0 = performance.now();
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
       let tp1;
+      const dots = dotAlpha();
       const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
-        !dim && !S.showLinks;
+        !dim && !S.showLinks && (dots === 0 || dots === 1);
       if (S.firstBase) {
         const tile = S.firstBase;
         S.firstBase = null;
@@ -655,7 +665,9 @@
         S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
         conceal(bare);
       } else if (tp1 === undefined && (cached || useGround)) {
-        const { layer, z: scale } = overview(!!useGround);
+        // Without dots the ground alone is the whole picture under the names.
+        const ground = !!useGround || dots === 0, { layer, z: scale } = overview(ground);
+        const stale = ground ? S.overview : S.ground; if (stale && !stale.layer.hidden) stale.layer.hidden = true;
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
         const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
@@ -752,16 +764,38 @@
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z;
+      const painted = S.theme === 'painted' && root.AtlasPaint;
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
+        // Subjects are told apart by their texture here; their own outlines would only tangle over it.
+        if (painted && r.depth > 0) continue;
         if (r.depth > 1 && detailZoom < 0.45) continue;
         const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? 1 : smooth(54, 120, px); if (show < 0.02) continue;
         const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
           ? (r.rough ||= trail(r.coarse)) : detailPath(r, 'fine', r.outer, vx0, vy0, vx1, vy1);
+        if (painted) { paintBranch(ctx, r, path, a, z, detailZoom); continue; }
         const rc = r.depth ? S.subCol.get(r.depth === 1 ? r.v : subOf(r.v)) || S.colors[r.branch] : S.colors[r.branch]; ctx.fillStyle = rc; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
         if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(detailPath(r, 'soft', r.inner, vx0, vy0, vx1, vy1), 'evenodd'); }
         ctx.strokeStyle = rc; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
+    }
+    // One branch in the painted theme: a wash, then each subject's colour and texture inside the branch's outline.
+    // The textures fade as the view comes closer, so names stay easy to read.
+    function paintBranch(ctx, r, path, a, z, detailZoom) {
+      const { dark } = S, rc = S.colors[r.branch], name = S.model.nodes[r.v].id;
+      ctx.save();
+      ctx.globalAlpha = a * (dark ? 0.4 : 0.3); ctx.fillStyle = rc; ctx.fill(path, 'evenodd');
+      ctx.clip(path, 'evenodd');
+      const art = 1 - 0.65 * smooth(0.22, 0.9, detailZoom);
+      for (const zone of r.zones?.length ? r.zones : [{ v: r.v, loops: null }]) {
+        const area = zone.loops ? (zone.path ||= trail(zone.loops)) : path;
+        const col = S.subCol?.get(zone.v) || rc, deep = blend(col, dark ? '#000000' : '#1d3327', dark ? 0.1 : 0.3), lite = blend(col, '#fffaf0', dark ? 0.35 : 0.65);
+        if (zone.loops) { ctx.globalAlpha = a * (dark ? 0.28 : 0.3); ctx.fillStyle = col; ctx.fill(area, 'evenodd'); }
+        const texture = root.AtlasPaint.pattern(ctx, root.AtlasPaint.presetFor(S.model.nodes[zone.v].id, name), dark ? lite : deep, dark ? deep : lite);
+        if (texture) { ctx.globalAlpha = a * art * (dark ? 0.4 : 0.62); ctx.fillStyle = texture; ctx.fill(area, 'evenodd'); }
+      }
+      ctx.restore();
+      ctx.strokeStyle = blend(rc, dark ? '#ffffff' : '#1d3327', dark ? 0.2 : 0.3); ctx.lineWidth = 1.8 / z; ctx.globalAlpha = a * 0.8; ctx.stroke(path);
     }
     function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
       const { N, model, dark } = S, m = 24;
@@ -783,8 +817,10 @@
       }
       // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
-      const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
-      for (const deep of [false, true]) {
+      // A cached picture of the whole map is only used while its dots are fully in.
+      const shown = ctx.canvas === canvas ? dotAlpha() : 1;
+      const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1) * shown;
+      for (const deep of shown ? [false, true] : []) {
         if (deep && detailZoom < 0.26) continue;
         const paths = new Map();
         for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue;
@@ -813,11 +849,11 @@
       const tp1 = performance.now();
       // Concepts. All of them, batched by colour; proposed ones hollow.
       const dot = (x, y, r) => { if (r < 0.8) ctx.rect(x - r, y - r, 2 * r, 2 * r); else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } };
-      for (const b of S.buckets) {
+      for (const b of shown ? S.buckets : []) {
         ctx.beginPath(); let any = false;
         for (const i of b.ids) { const x = sx[i], y = sy[i]; if (x < -m || x > W + m || y < -m || y > H + m || (dim && S.nbr.has(i))) continue; any = true; dot(x, y, b.hollow ? Math.max(0.7, rad[i] - 0.4) : rad[i]); }
         if (!any) continue;
-        ctx.globalAlpha = dim ? 0.38 : 1;
+        ctx.globalAlpha = (dim ? 0.38 : 1) * shown;
         if (b.hollow && z > 0.42) { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = b.col; ctx.lineWidth = clamp(1.3 * z, 0.9, 1.6); ctx.stroke(); } else { ctx.fillStyle = b.col; if (b.hollow) ctx.globalAlpha *= 0.75; ctx.fill(); }
       }
       ctx.globalAlpha = 1;
@@ -1022,7 +1058,7 @@
           if (!S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
-      on, setModel, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,
+      on, setModel, setLook, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, 
       // The launch model gained its records in place: rebuild what was derived from the bare one.
       hydrate: c => { S.colors = c; if (S.gpu) { S.adj = root.AtlasGraph.adjacency(S.model); S.lod = root.AtlasLOD.create(S); } else S.adj = null; paint(); S.labelKey = ''; invalidate(); },

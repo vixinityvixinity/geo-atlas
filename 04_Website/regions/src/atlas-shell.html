@@ -60,6 +60,7 @@ const firstLayer = (async () => {
   if (!geometry || !globalThis.OffscreenCanvas || !globalThis.Worker || location.hash ||
       !matchMedia('(max-width: 779px)').matches || document.documentElement.dataset.theme === 'dark' ||
       preferWebGL) return;
+  try { if (localStorage.getItem('tgeo.map-theme') === 'dots') return; } catch {}
   async function raster({ data: { W, H, DPR, payload } }) {
     try {
       const buffer = await inflate(payload);
