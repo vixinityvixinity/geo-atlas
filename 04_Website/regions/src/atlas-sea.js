@@ -35,17 +35,14 @@
     const el = document.createElement('div');
     el.className = 'map-sea'; el.setAttribute('aria-hidden', 'true');
     canvas.parentNode.prepend(el);
-    let size = '', move = '';
+    let fine = -1, move = '';
     return (ox, oy, z) => { // screen position of the world's origin, and the zoom
       const gap = z * 2 ** Math.ceil(Math.log2(80 / z)); // 80 to 160 px
-      const next = gap.toFixed(2) + 'px ' + Math.min(1, (gap - 80) / 80).toFixed(2);
-      if (next !== size) {
-        size = next;
-        el.style.setProperty('--gap', gap.toFixed(2) + 'px');
-        el.style.setProperty('--fine', Math.min(1, (gap - 80) / 80).toFixed(2));
-      }
+      // The drawing of the grid stays 100 px apart and is scaled, so panning and zooming repaint nothing.
+      const next = Math.round(Math.min(1, (gap - 80) / 80) * 4) / 4;
+      if (next !== fine) el.style.setProperty('--fine', fine = next);
       const at = v => (((v + 160) % gap) + gap) % gap;
-      const to = 'translate3d(' + at(ox).toFixed(2) + 'px,' + at(oy).toFixed(2) + 'px,0)';
+      const to = 'translate3d(' + at(ox).toFixed(2) + 'px,' + at(oy).toFixed(2) + 'px,0) scale(' + (gap / 100).toFixed(4) + ')';
       if (to !== move) el.style.transform = move = to;
     };
   }
