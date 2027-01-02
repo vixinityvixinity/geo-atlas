@@ -43,7 +43,7 @@
    "part": "lithosphere-2"
   },
   {
-   "diagram": "VIS-P004",
+   "diagram": "VIS-A065",
    "part": "lithosphere"
   }
  ],
@@ -127,14 +127,18 @@
  ],
  "G000410": [
   {
-   "diagram": "VIS-P004",
+   "diagram": "VIS-A067",
    "part": "transform"
+  },
+  {
+   "diagram": "VIS-A067",
+   "part": "motion"
   }
  ],
  "G000435": [
   {
-   "diagram": "VIS-P004",
-   "part": "divergent"
+   "diagram": "VIS-A065",
+   "part": "motion"
   }
  ],
  "G000490": [
@@ -253,8 +257,8 @@
  ],
  "G000604": [
   {
-   "diagram": "VIS-P004",
-   "part": "convergent"
+   "diagram": "VIS-A066",
+   "part": "motion"
   }
  ],
  "G000613": [
@@ -361,6 +365,12 @@
   {
    "diagram": "VIS-A017",
    "part": "earthquakes"
+  }
+ ],
+ "G000796": [
+  {
+   "diagram": "VIS-A065",
+   "part": "ridge"
   }
  ],
  "G000806": [
@@ -523,7 +533,7 @@
  ],
  "G000867": [
   {
-   "diagram": "VIS-P004",
+   "diagram": "VIS-A065",
    "part": null
   }
  ],
@@ -649,6 +659,12 @@
    "part": "caldera"
   }
  ],
+ "G001039": [
+  {
+   "diagram": "VIS-A066",
+   "part": "subduction"
+  }
+ ],
  "G001044": [
   {
    "diagram": "VIS-A041",
@@ -673,7 +689,7 @@
    "part": "asthenosphere"
   },
   {
-   "diagram": "VIS-P004",
+   "diagram": "VIS-A065",
    "part": "asthenosphere"
   }
  ],
@@ -729,7 +745,7 @@
    "part": "trench"
   },
   {
-   "diagram": "VIS-P004",
+   "diagram": "VIS-A066",
    "part": "trench"
   }
  ],
@@ -869,8 +885,8 @@
  ],
  "G001346": [
   {
-   "diagram": "VIS-P004",
-   "part": "volcanic-arc"
+   "diagram": "VIS-A066",
+   "part": "arc"
   }
  ],
  "G001351": [
@@ -1133,6 +1149,10 @@
   {
    "diagram": "VIS-A014",
    "part": "partial-melting"
+  },
+  {
+   "diagram": "VIS-A065",
+   "part": "melting"
   }
  ],
  "G001935": [
@@ -1301,6 +1321,18 @@
    "part": "curve"
   }
  ],
+ "G002748": [
+  {
+   "diagram": "VIS-A066",
+   "part": "wedge"
+  }
+ ],
+ "G002886": [
+  {
+   "diagram": "VIS-P017",
+   "part": "trend"
+  }
+ ],
  "G002903": [
   {
    "diagram": "VIS-A044",
@@ -1317,6 +1349,10 @@
   {
    "diagram": "VIS-A002",
    "part": "flux-melting-as-water-is-added-to-rock"
+  },
+  {
+   "diagram": "VIS-A066",
+   "part": "flux"
   }
  ],
  "G003157": [

@@ -8,7 +8,7 @@ re-saved versions); SVGs sharing most of their path shapes (translated or recolo
 name that differs only by a colour or language suffix. Also run by `links.py validate`.
 
 Resolve a pair in its link file (links/VIS-*.json), never by deleting the diagram:
-  "retired": {"duplicate_of": "VIS-A042", "reason": "..."}   not shown on the site; the ID and file stay
+  "retired": {"duplicate_of": "VIS-A042" or a list, "reason": "..."}   not shown on the site; the ID and file stay
   "distinct_from": {"VIS-A049": "why these are two figures"}  keep both
 """
 import hashlib
@@ -100,11 +100,15 @@ def check(lists, titles):
     for d in lists:
         mark = d.get("retired")
         if mark:
-            keep = by_id.get(mark.get("duplicate_of"))
-            if keep is None or keep is d or retired(keep):
+            names = mark.get("duplicate_of")
+            names = names if isinstance(names, list) else [names]  # a figure may be replaced by several
+            keeps = [by_id.get(n) for n in names]
+            if not keeps or any(k is None or k is d or retired(k) for k in keeps):
                 errors.append(f"{d['diagram']}: retired.duplicate_of must name another diagram that is still shown")
-            elif subjects(d) - subjects(keep):  # nothing the retired copy was listed under may lose its figure
-                errors.append(f"{d['diagram']}: {keep['diagram']} is missing subject links {sorted(subjects(d) - subjects(keep))}; carry them over")
+            else:
+                lost = subjects(d) - set().union(*map(subjects, keeps))
+                if lost:  # nothing the retired copy was listed under may lose its figure
+                    errors.append(f"{d['diagram']}: {', '.join(names)} is missing subject links {sorted(lost)}; carry them over")
         for other in d.get("distinct_from", {}):
             if other not in by_id:
                 errors.append(f"{d['diagram']}: distinct_from names unknown diagram {other}")
