@@ -12,7 +12,7 @@
   // Draws the rings around `paths`, then lays plain paper under each of them so land never shows sea or grid.
   function coast(ctx, paths, z, dark, paper, zoom = z) {
     if (!paths.length) return;
-    const t = Math.min(1, Math.max(0, (zoom - 0.5) / 0.7)), show = 1 - t * t * (3 - 2 * t), width = Math.max(7, 1 / z);
+    const t = Math.min(1, Math.max(0, (zoom - 0.25) / 0.45)), show = 1 - t * t * (3 - 2 * t), width = Math.max(1 / z, Math.min(7, 1.6 / z));
     ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
     if (show > 0.02) {

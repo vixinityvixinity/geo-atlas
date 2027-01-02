@@ -269,7 +269,7 @@
       // The bounds are a box and the land is not: a view resting in an empty corner is drawn back to the nearest concept.
       let dx = 0, dy = 0, far = Infinity;
       for (let i = 0; i < S.N; i++) {
-        const ex = S.hx[i] - nx, ey = S.hy[i] - ny, ox = Math.sign(ex) * Math.max(0, Math.abs(ex) - vw * 0.35), oy = Math.sign(ey) * Math.max(0, Math.abs(ey) - vh * 0.35), d = ox * ox + oy * oy;
+        const ex = S.hx[i] - nx, ey = S.hy[i] - ny, ox = Math.sign(ex) * Math.max(0, Math.abs(ex) - vw * 0.2), oy = Math.sign(ey) * Math.max(0, Math.abs(ey) - vh * 0.2), d = ox * ox + oy * oy;
         if (d < far) { far = d; dx = ox; dy = oy; if (!d) break; }
       }
       nx += dx; ny += dy;
@@ -355,7 +355,9 @@
       } else if (S.inertia) {
         const f = Math.pow(0.9975, dt); S.inertia.x *= f; S.inertia.y *= f;
         S.cam.x -= S.inertia.x * dt / 1000 / S.cam.z; S.cam.y -= S.inertia.y * dt / 1000 / S.cam.z;
-        if (Math.hypot(S.inertia.x, S.inertia.y) < 12) { S.inertia = null; settleLimits(); }
+        // A throw that leaves the map is not left to coast over empty sea.
+        const { x, y } = S.cam, b = S.bounds;
+        if (Math.hypot(S.inertia.x, S.inertia.y) < 12 || x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) { S.inertia = null; settleLimits(); }
         emit('camera');
       }
     }
