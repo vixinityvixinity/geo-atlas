@@ -1,6 +1,6 @@
-// Drawing marks in the soft-paint figure style: a list of drawn things in, SVG markup out. No page state, no
-// randomness that changes between renders. The brush steps follow 08_Tools/diagrams/handdrawn.py: smooth curves,
-// widths and bank sides worked out from the bend, seeded unevenness, a darker dried rim and tapered pen lines.
+// Drawing marks: a list of drawn things in, SVG markup out. No page state, no randomness that changes between
+// renders. Paint textures follow the soft-paint figure style (08_Tools/diagrams/paint.py): smooth curves, seeded
+// unevenness, a darker dried rim and tapered pen lines.
 (() => {
   'use strict';
   const INK = '#2f2a24';
@@ -110,10 +110,10 @@
   const line = (d, colour, w, op = 1, extra = '') => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${f(w)}" `
     + `stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` stroke-opacity="${op}"` : ''}${extra}/>`;
   // A pen stroke: width swells and thins along the line and tapers at both ends.
-  function pen(pts, w, seed, colour = INK, taper = 8, op = 1, pressure = false) {
+  function pen(pts, w, seed, colour = INK, taper = 8, op = 1, pressure = false, swell = .45) {
     if (pts.length < 2) return pts.length ? fill(circle(pts[0][0], pts[0][1], w * .6), colour, op) : '';
     const n = noise(seed, 38), nrm = normals(pts), m = pts.length - 1;
-    const half = pts.map((p, i) => w / 2 * (1 + .45 * n(i * 3)) * (pressure ? .45 + 1.1 * (p[2] ?? .5) : 1)
+    const half = pts.map((p, i) => w / 2 * (1 + swell * n(i * 3)) * (pressure ? .45 + 1.1 * (p[2] ?? .5) : 1)
       * Math.min(1, .3 + i / taper, .3 + (m - i) / taper));
     return fill(path(off(pts, nrm, half).concat(off(pts, nrm, half.map(h => -h)).reverse()), true), colour, op);
   }
@@ -122,7 +122,9 @@
   function blob(o) {
     const pts = spline(o.points, 4);
     const r = o.size / 2, nrm = normals(pts), a = noise(o.seed, 30), b = noise(o.seed + 5, 11);
-    const half = pts.map((p, i) => r * (1 + .16 * a(i * 4) + .07 * b(i * 4)) * (.8 + .4 * (p[2] ?? .5)));
+    // A plain colour is even; the textures have an uneven edge.
+    const plainly = o.material === 'colour';
+    const half = pts.map((p, i) => plainly ? r : r * (1 + .16 * a(i * 4) + .07 * b(i * 4)) * (.8 + .4 * (p[2] ?? .5)));
     let d = '';
     // One quad a step, all wound the same way, plus round joints: a stroke crossing itself stays solid.
     const left = off(pts, nrm, half), right = off(pts, nrm, half.map(h => -h));
@@ -133,7 +135,8 @@
     if (closed(o)) d += path(clockwise(pts), true);
     return { pts, half, d };
   }
-  const closed = o => o.points.length > 4 && dist(o.points[0], o.points.at(-1)) < Math.max(28, o.size * .8)
+  // Strokes saved before filling had its own tool were filled when drawn back to their start; they still are.
+  const closed = o => !o.open && o.points.length > 4 && dist(o.points[0], o.points.at(-1)) < Math.max(28, o.size * .8)
     && length(o.points) > o.size * 4;
   function clockwise(pts) {
     let area = 0;
@@ -213,6 +216,8 @@
   function paintLayers(o) {
     const shape = blob(o);
     if (o.material === 'trees') return { under: '', rim: '', body: '', over: trees(o, shape) };
+    // A plain colour is just that colour; land, sand, water and rock have their textures.
+    if (o.material === 'colour') return { under: '', rim: '', body: fill(shape.d, o.colour), over: '' };
     const c = PAINT[o.material];
     const mottle = spline(o.points, 6);
     const wob = rough(mottle, o.seed + 31, o.size * .12, 26);
@@ -224,118 +229,31 @@
     };
   }
 
-  // ---------------------------------------------------------------- river brush
-  // The drawn direction is the direction of flow. Bends are measured along the line: the bank on the outside of a
-  // bend is cut, sand collects on the inside, and both sit a little downstream of the apex.
-  function channel(o) {
-    const c = spline(o.points, 3), m = c.length;
-    const turn = new Array(m).fill(0);
-    for (let i = 1; i < m - 1; i++) {
-      const a = Math.atan2(c[i][1] - c[i - 1][1], c[i][0] - c[i - 1][0]);
-      const b = Math.atan2(c[i + 1][1] - c[i][1], c[i + 1][0] - c[i][0]);
-      turn[i] = Math.atan2(Math.sin(b - a), Math.cos(b - a)); // > 0 turns right on screen: the left bank is outer
-    }
-    const w = o.size / 2;
-    const span = Math.max(6, Math.round(w * .55));
-    // 1 = a bend as tight as about three channel half-widths.
-    const k = turn.map((_, i) => {
-      let sum = 0;
-      for (let j = i - span; j <= i + span; j++) sum += turn[j] || 0;
-      return Math.max(-1, Math.min(1, sum / (2 * span + 1) * w * 1.15));
-    });
-    const wn = noise(o.seed, 55);
-    // Narrow at the source, full width a short way down.
-    const half = k.map((v, i) => w * (1 + .3 * Math.abs(v) + .13 * wn(i * 3)) * Math.min(1, .45 + i / (m * .45)));
-    const lag = Math.round(w / 4);
-    const late = k.map((_, i) => k[Math.max(0, i - lag)]);
-    return { c, nrm: normals(c), k, half, late };
-  }
-  function runs(flags, least) {
-    const out = [];
-    let start = -1;
-    for (let i = 0; i <= flags.length; i++) {
-      if (flags[i] && start < 0) start = i;
-      if (!flags[i] && start >= 0) {
-        if (i - start >= least) out.push([start, i]);
-        start = -1;
-      }
-    }
-    return out;
-  }
-  // The bends that get a cut bank and a point bar. side: +1 when the left bank (looking downstream) is the outer one.
-  function bends(o, ch = channel(o)) {
-    const out = [];
-    for (const side of [1, -1])
-      for (const [a, b] of runs(ch.late.map(v => v * side > .17), Math.max(8, Math.round(o.size / 5))))
-        out.push({ a, b, side });
-    return out.sort((x, y) => x.a - y.a);
-  }
-  function riverLayers(o) {
-    const ch = channel(o), { c, nrm, half, late } = ch;
-    if (c.length < 2) return { under: '', rim: '', body: fill(circle(c[0][0], c[0][1], o.size / 2), PAINT.water.body), over: '' };
-    const left = rough(off(c, nrm, half), o.seed + 11, 1.4, 14);
-    const right = rough(off(c, nrm, half.map(h => -h)), o.seed + 23, 1.4, 14);
-    const w = o.size / 2;
-    let body = '';
-    for (let i = 1; i < c.length; i++) body += path([left[i - 1], left[i], right[i], right[i - 1]], true);
-    for (let i = 0; i < c.length; i += 3) body += circle(c[i][0], c[i][1], half[i] * .93);
-    body += circle(c.at(-1)[0], c.at(-1)[1], half.at(-1) * .93);
-    let under = '', over = '';
-    over += line(path(rough(c, o.seed + 91, 5, 40)), '#7fb2cc', w * .75, .4);
-    [-.45, .1, .5].forEach((d, i) => {
-      const flow = off(c, nrm, j => half[j] * d);
-      for (let j = 12 + i * 9; j + 12 < c.length; j += 34) over += pen(flow.slice(j, j + 11), 1.5, o.seed + i * 50 + j, '#f4fbfd', 4, .9);
-    });
-    for (const { a, b, side } of bends(o, ch)) {
-      const inner = side > 0 ? right : left, outer = side > 0 ? left : right;
-      const ramp = [];
-      for (let i = a; i < b; i++) ramp.push(Math.sin(Math.PI * (i - a) / (b - a)) ** .7 * Math.min(1, Math.abs(late[i]) * 1.6));
-      const at = c.slice(a, b), n = nrm.slice(a, b), h = half.slice(a, b);
-      // Old positions of the inner bank, left behind on the land as the bend moved out.
-      for (let s = 1; s <= 3; s++) {
-        const old = off(at, n, i => -side * (h[i] + s * w * .45 * ramp[i]));
-        const trim = Math.floor((b - a) / 7) + s * 3;
-        if (b - a > 2 * trim + 6) under += pen(rough(old.slice(trim, -trim), o.seed + 40 + a + s, 2, 20), 2.2, o.seed + s, '#b49a55', 14, .9);
-      }
-      const bank = outer.slice(a, b), crest = off(at, n, i => side * (h[i] + w * .55 * ramp[i]));
-      under += fill(path(bank.concat(crest.reverse()), true), '#a9764c', .85);
-      under += pen(bank, 3.6 + w * .03, o.seed + 140 + a, '#5b3820', 8);
-      const bar = inner.slice(a, b).concat(rough(off(at, n, i => -side * h[i] * (1 - 1.3 * ramp[i])), o.seed + a, 2.2, 16).reverse());
-      const xs = bar.map(p => p[0]), ys = bar.map(p => p[1]), rnd = random(o.seed + a + 5);
-      let dots = '';
-      for (let tries = 0, got = 0; got < (b - a) * 2 && tries < (b - a) * 60; tries++) {
-        const x = rnd(Math.min(...xs), Math.max(...xs)), y = rnd(Math.min(...ys), Math.max(...ys));
-        if (inside(x, y, bar)) { dots += `M${f(x)} ${f(y)}h.1`; got++; }
-      }
-      over += fill(path(bar, true), '#e8cf8c') + fill(path(rough(bar, o.seed + 30 + a, 1.5, 22), true), '#dcbb6a', .35)
-        + line(dots, '#8a6a2c', 1.5, .75);
-    }
-    if (o.thalweg) {
-      const deep = off(c, nrm, i => late[i] * half[i] * .62);
-      over += line(path(deep), '#17557c', 2.3, 1, ' stroke-dasharray="9 7"');
-    }
-    // Which way it flows: one small arrowhead part of the way along.
-    const j = Math.floor(c.length * .6);
-    if (c.length > 30) {
-      const p = off(c, nrm, i => late[i] * half[i] * .62);
-      const ang = Math.atan2(p[j + 2][1] - p[j - 2][1], p[j + 2][0] - p[j - 2][0]);
-      const tip = p[j + 2];
-      for (const turn of [2.6, -2.6])
-        over += pen(spline([[tip[0] + 11 * Math.cos(ang + turn), tip[1] + 11 * Math.sin(ang + turn)], tip], 2), 2.6, o.seed + j, '#17557c', 3);
-    }
-    const edges = line(path(left) + path(right), PAINT.water.rim, 2.8, .95);
-    return { under, rim: edges, body: fill(body, PAINT.water.body), over };
-  }
-
   // ---------------------------------------------------------------- everything
-  const cache = new WeakMap(); // drawn things are replaced when changed, never edited in place
+  // Rubbing and moving replace an object but keep its points array, so its paint is worked out only once.
+  const cache = new WeakMap();
   function layers(o) {
-    let got = cache.get(o);
-    if (!got) cache.set(o, got = o.type === 'river' ? riverLayers(o) : paintLayers(o));
+    const key = [o.size, o.material, o.colour, o.seed].join();
+    let got = cache.get(o.points);
+    if (got?.key !== key) cache.set(o.points, got = { key, ...paintLayers(o) });
     return got;
   }
-  const groupOf = o => o.type === 'river' ? 'water' : o.type === 'paint' ? o.material : null;
-  const tag = (o, html) => html ? `<g data-id="${o.id}">${html}</g>` : '';
+  const groupOf = o => o.type === 'paint' ? o.material + (o.colour || '') : null;
+  // The old river brush is gone; what it drew opens as plain water paint.
+  const upgrade = o => o.type === 'river' ? { id: o.id, seed: o.seed, size: o.size, points: o.points, cuts: o.cuts, type: 'paint', material: 'water', open: true } : o;
+  // Rubbed-out parts: the object is shown through a mask with the eraser's path cut from it. Ids only need to be
+  // unique on the page, and thumbnails are separate documents.
+  let masks = 0;
+  function tag(o, html) {
+    if (!html) return '';
+    if (!o.cuts?.length) return `<g data-id="${o.id}">${html}</g>`;
+    const id = 'ds-cut-' + ++masks;
+    const holes = o.cuts.map(c => line(path(c.points.length > 1 ? c.points : [c.points[0], c.points[0]]), '#000', c.r * 2)).join('');
+    return `<g data-id="${o.id}"><mask id="${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">`
+      + `<rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${holes}</mask><g mask="url(#${id})">${html}</g></g>`;
+  }
+  // Whether a point has been rubbed out of an object.
+  const rubbed = (o, p, spare = 0) => !!o.cuts?.some(c => resample(c.points, 3).some(q => dist(q, p) <= c.r - spare));
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FONT = '-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans Thai&quot;,Arial,sans-serif';
   // An arrow runs from its first point to its last, bowed through the middle one.
@@ -376,7 +294,7 @@
     const [a, b] = o.points;
     const stroke = `stroke="${o.colour}" stroke-width="${o.size}" stroke-linecap="round" stroke-linejoin="round"`
       + (o.dash ? ` stroke-dasharray="${o.size * 3} ${o.size * 2.5}"` : '');
-    const area = `fill="${o.fill ? TINTS[o.fill] : 'none'}" ${stroke}`;
+    const area = `fill="${o.fill ? TINTS[o.fill] || o.fill : 'none'}" ${stroke}`;
     if (o.kind === 'rect') return `<rect x="${f(Math.min(a[0], b[0]))}" y="${f(Math.min(a[1], b[1]))}" width="${f(Math.abs(b[0] - a[0]))}" height="${f(Math.abs(b[1] - a[1]))}" ${area}/>`;
     if (o.kind === 'ellipse') return `<ellipse cx="${f(a[0])}" cy="${f(a[1])}" rx="${f(Math.abs(b[0] - a[0]))}" ry="${f(Math.abs(b[1] - a[1]))}" ${area}/>`;
     if (o.kind === 'axes') {
@@ -449,18 +367,18 @@
   const picture = (o, exporting) => exporting && o.trace ? '' : `<image x="${f(o.points[0][0])}" y="${f(o.points[0][1])}" width="${f(o.w)}" `
     + `height="${f(o.h)}" href="${esc(o.src)}" preserveAspectRatio="none"${o.trace ? ' opacity="0.4" pointer-events="none"' : ''}/>`;
   function mark(o, exporting) {
-    if (o.type === 'pen') return pen(spline(o.points, 2.5), o.size, o.seed, o.colour, 8, 1, true);
+    if (o.type === 'pen') return pen(spline(o.points, 2.5), o.size, o.seed, o.colour, 4, 1, true, 0);
     if (o.type === 'arrow') return arrow(o);
     if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
     return picture(o, exporting);
   }
-  // Bottom to top: paint, rivers and kept pictures in the order they were made; then any picture being traced, which
+  // Bottom to top: paint and kept pictures in the order they were made; then any picture being traced, which
   // lies faintly over the paint so the reader can follow it; then everything written.
-  const rank = o => groupOf(o) || (o.type === 'image' && !o.trace) ? 0 : o.type === 'image' ? 1 : 2;
+  const rank = o => groupOf(o) || (o.type === 'image' && !o.trace && !o.fill) ? 0 : o.type === 'image' && o.trace ? 1 : 2;
   const plain = (objects, exporting) => objects.map(o => tag(o, mark(o, exporting))).join('');
   // Neighbouring strokes of one material flow together: every rim is laid first and the paint covers the inner
-  // parts, so a tributary joins its river and two dabs of sea become one sea.
+  // parts, so two dabs of sea become one sea.
   function paint(objects) {
     let out = '';
     for (let i = 0; i < objects.length;) {
@@ -477,7 +395,7 @@
   // -> [painted, traced, written]
   const split = objects => [0, 1, 2].map(r => objects.filter(o => rank(o) === r));
   function render(objects, exporting) {
-    const [painted, traced, written] = split(objects);
+    const [painted, traced, written] = split(objects.map(upgrade));
     return paint(painted) + plain(traced, exporting) + plain(written, exporting);
   }
   function toSVG(doc, title = 'Drawing') {
@@ -485,5 +403,5 @@
       + `<title>${esc(title)}</title><rect width="${doc.width}" height="${doc.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
   }
 
-  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, channel, bends, closed, dist, inside, pen, path };
+  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
 })();

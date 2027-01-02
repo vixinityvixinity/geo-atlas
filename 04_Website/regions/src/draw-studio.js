@@ -1,5 +1,5 @@
-// A small drawing studio for diagrams: paint, a river brush that places banks and sandbars itself, a pen, labels,
-// arrows and pictures. Drawings are kept on this device only; nothing here enters Core.
+// A small drawing studio for diagrams: pen, paint, fill, lines and shapes, text, pictures, select and move, and an
+// eraser. Drawings are kept on this device only; nothing here enters Core.
 // Everything drawn is a plain record (points, size, material), so it can be moved, reshaped, saved and exported.
 (() => {
   'use strict';
@@ -7,7 +7,7 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   const ICONS = {
-    river: '<path d="M5 3c0 5 12 4 12 9S6 16 6 21"/>',
+    bucket: '<path d="M11 4l8 8-7.500 7.500a2 2 0 01-2.8 0L3.500 14.300a2 2 0 010-2.8z"/><path d="M4 13h14M20 16s2 2.500 2 3.800a2 2 0 01-4 0c0-1.300 2-3.800 2-3.800z"/>',
     paint: '<path d="M14 4l6 6-8.5 8.5a3 3 0 01-2 .9L4 20l.6-5.5a3 3 0 01.9-2z"/><path d="M11 7l6 6"/>',
     pen: '<path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19z"/>',
     erase: '<path d="M8 20h11"/><path d="M4.5 14.5l9-9a2 2 0 012.8 0l3.2 3.2a2 2 0 010 2.8L12 19H8.5l-4-4a.4.4 0 010-.5z"/>',
@@ -25,11 +25,11 @@
     more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const TOOLS = [['select', 'Move'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
-  const SIZES = { river: [20, 38, 60], paint: [26, 60, 120], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
+  const TOOLS = [['select', 'Move'], ['pen', 'Pen'], ['paint', 'Paint'], ['fill', 'Fill'], ['line', 'Shapes'], ['label', 'Text'], ['image', 'Image'], ['erase', 'Erase']];
+  const SIZES = { erase: [10, 24, 55], paint: [14, 40, 100], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
   const SHAPES = { line: 'Straight line', arrow: 'Arrow', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
   const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
-  const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock', trees: 'Trees' };
+  const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock' };
 
   const el = (tag, attrs = {}, html) => {
     const node = document.createElement(tag);
@@ -119,9 +119,9 @@
 
   function mount(root, options = {}) {
     let doc = options.drawing || freshPage(options.concept);
-    let objects = doc.objects.slice();
+    let objects = doc.objects.map(M.upgrade);
     const past = [], future = [];
-    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
+    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', colour: PENS.Ink, reshape: false };
     let selected = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -163,7 +163,7 @@
     root.append(stage, head, history, hint, optionsBar, dock, menu, picker);
 
     for (const [tool, name] of TOOLS) {
-      const b = el('button', { type: 'button', 'data-tool': tool }, icon(tool) + `<span>${name}</span>`);
+      const b = el('button', { type: 'button', 'data-tool': tool }, icon(tool === 'fill' ? 'bucket' : tool) + `<span>${name}</span>`);
       b.onclick = () => {
         finishLabel();
         if (tool === 'image') return picker.click();
@@ -241,7 +241,7 @@
     }
     function load(next) {
       doc = next;
-      objects = doc.objects.slice();
+      objects = doc.objects.map(M.upgrade);
       kept = next.updated > 0;
       past.length = future.length = 0;
       selected = null;
@@ -375,7 +375,7 @@
     }
     const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
       : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
-      : o.type === 'image' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
+      : o.type === 'image' && !o.fill ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
       : o.type === 'label' && o.points[1] ? [o.points[1]] : [];
     function bounds(o) {
       if (o.type === 'shape') {
@@ -389,7 +389,7 @@
         return [x + dx, y - o.size, w, rows.length * o.size * 1.25];
       }
       const xs = o.points.map(p => p[0]), ys = o.points.map(p => p[1]);
-      const pad = o.type === 'river' || o.type === 'paint' ? o.size / 2 : 4;
+      const pad = o.type === 'paint' ? o.size / 2 : 4;
       return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
     }
     function outline(o) {
@@ -407,11 +407,13 @@
         return line.some(q => M.dist(q, p) < within);
       };
       // Thin lines drawn over paint are caught first, with room for a fingertip.
-      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape') && near(o));
+      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape') && near(o) && !M.rubbed(o, p));
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
-      if (id) return objects.find(o => o.id === id);
+      const shown = id && objects.find(o => o.id === id);
+      if (shown && !M.rubbed(shown, p)) return shown;
       return [...objects].reverse().find(o => {
+        if (M.rubbed(o, p)) return false;
         if (o.type === 'image' || o.type === 'label') {
           const [x, y, w, h] = bounds(o);
           return p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h;
@@ -419,7 +421,70 @@
         return near(o);
       });
     }
-    const moved = (o, dx, dy) => ({ ...o, stamp: 0, points: o.points.map(p => [p[0] + dx, p[1] + dy, ...p.slice(2)]) });
+    const moved = (o, dx, dy) => ({ ...o, stamp: 0, points: o.points.map(p => [p[0] + dx, p[1] + dy, ...p.slice(2)]),
+      ...(o.cuts && { cuts: o.cuts.map(c => ({ r: c.r, points: c.points.map(p => [p[0] + dx, p[1] + dy]) })) }) });
+    // ------------------------------------------------------------ rubbing out
+    // The eraser's path is cut from everything it passes over; a line or stroke rubbed out entirely is removed.
+    function rubbedOut(list, trail, r, finished) {
+      const path = (trail.length > 1 ? M.resample(trail, 4) : trail).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+      return list.flatMap(o => {
+        const [x, y, w, h] = bounds(o);
+        if (!path.some(p => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r)) return [o];
+        const next = { ...o, stamp: 0, cuts: [...(o.cuts || []), { r, points: path }] };
+        const stroke = o.type === 'pen' || o.type === 'paint' || (o.type === 'shape' && !o.fill);
+        if (finished && stroke) {
+          const line = o.type === 'shape' ? M.resample(M.trace(o), 4) : M.spline(o.points, 4);
+          const spare = o.type === 'paint' ? Math.min(r - 2, o.size / 2) : 0;
+          if (line.every(q => M.rubbed(next, q, spare))) return [];
+        }
+        return [next];
+      });
+    }
+    // ------------------------------------------------------------ fill
+    // The area round the tapped point, up to whatever lines and colours bound it, as the page shows it.
+    let filling = false;
+    async function flood(p, colour) {
+      if (filling) return;
+      filling = true;
+      const page = doc, before = objects;
+      try {
+        const k = 2, W = page.width * k, H = page.height * k;
+        const img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(M.toSVG({ ...page, objects: before }));
+        await img.decode();
+        const canvas = el('canvas', { width: W, height: H });
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, W, H);
+        const data = ctx.getImageData(0, 0, W, H).data;
+        const sx = Math.floor(p[0] * k), sy = Math.floor(p[1] * k);
+        if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+        const seed = data.slice((sy * W + sx) * 4, (sy * W + sx) * 4 + 4);
+        const same = i => Math.abs(data[i * 4] - seed[0]) + Math.abs(data[i * 4 + 1] - seed[1])
+          + Math.abs(data[i * 4 + 2] - seed[2]) + Math.abs(data[i * 4 + 3] - seed[3]) < 48;
+        const mask = new Uint8Array(W * H), stack = [sy * W + sx];
+        let x0 = sx, x1 = sx, y0 = sy, y1 = sy;
+        mask[sy * W + sx] = 1;
+        while (stack.length) {
+          const i = stack.pop(), x = i % W, y = (i - x) / W;
+          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
+            if (j >= 0 && j < W * H && !mask[j] && same(j)) { mask[j] = 1; stack.push(j); }
+        }
+        // One pixel wider all round, so no pale seam is left against a line.
+        x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1);
+        const w = x1 - x0 + 1, h = y1 - y0 + 1;
+        const out = el('canvas', { width: w, height: h }), pen = out.getContext('2d');
+        pen.fillStyle = colour;
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+          const i = y * W + x;
+          if (mask[i] || (x > 0 && mask[i - 1]) || (x < W - 1 && mask[i + 1]) || mask[i - W] || mask[i + W]) pen.fillRect(x - x0, y - y0, 1, 1);
+        }
+        // The page may have changed while the area was being found.
+        if (doc !== page || objects !== before) return;
+        commit([...objects, { id: newId(), type: 'image', fill: true, src: out.toDataURL('image/png'), w: w / k, h: h / k,
+          points: [[x0 / k, y0 / k]] }]);
+      } catch { say('That area could not be filled.'); } finally { filling = false; }
+    }
     // Dragging a handle, or pushing a line into a new shape: the points near the finger follow it most.
     function changed(grab, p) {
       const o = grab.object, dx = p[0] - grab.from[0], dy = p[1] - grab.from[1];
@@ -468,28 +533,54 @@
         b.onclick = () => { act(); controls(); };
         optionsBar.append(b);
       };
-      if (state.tool === 'paint') for (const [key, name] of Object.entries(MATERIALS))
-        chip(name, state.material === key, `<i class="ds-swatch" style="background:${M.PAINT[key].body};border-color:${M.PAINT[key].rim}"></i><span>${name}</span>`, () => { state.material = key; });
+      // Any colour at all, through the device's own picker.
+      const any = (now, set) => {
+        const holder = el('label', { class: 'ds-any', title: 'Any colour' }, '<i></i>');
+        const input = el('input', { type: 'color', 'aria-label': 'Any colour', value: /^#[0-9a-f]{6}$/i.test(now) ? now : '#e07a5f' });
+        input.onchange = () => { set(input.value); controls(); };
+        holder.append(input);
+        optionsBar.append(holder);
+      };
       const tints = (now, set) => {
         for (const [name, colour] of [['', 'transparent'], ...Object.entries(M.TINTS)])
           chip(name ? name + ' fill' : 'No fill', (now || '') === name, `<i class="ds-swatch ds-tint${name ? '' : ' ds-none'}" style="background:${colour}"></i>`, () => set(name));
       };
-      const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
+      if (state.tool === 'paint') {
+        for (const colour of [PENS.Ink, '#e07a5f', '#f2cc8f'])
+          chip('Paint ' + colour, state.material === 'colour' && state.paintColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.material = 'colour'; state.paintColour = colour; });
+        any(state.paintColour, colour => { state.material = 'colour'; state.paintColour = colour; });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'fill') {
+        for (const [name, colour] of Object.entries(M.TINTS))
+          chip(name + ' fill', state.fillColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.fillColour = colour; });
+        any(state.fillColour, colour => { state.fillColour = colour; });
+      }
+      if (state.tool === 'erase') {
+        chip('Rub out part', state.rub, '<span>Rub out</span>', () => { state.rub = true; });
+        chip('Remove whole things', !state.rub, '<span>Whole object</span>', () => { state.rub = false; });
+        if (state.rub) optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'paint') for (const [key, name] of Object.entries(MATERIALS))
+        chip(name, state.material === key, `<i class="ds-swatch" style="background:${M.PAINT[key].body};border-color:${M.PAINT[key].rim}"></i><span>${name}</span>`, () => { state.material = key; });
+                  const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
       if (chosen) {
         const update = next => commit(objects.map(o => o.id === selected ? { ...next, stamp: 0 } : o));
-        if (chosen.type === 'river' || chosen.type === 'paint') {
+        if (chosen.type === 'paint') {
           chip('Move it', !state.reshape, '<span>Move</span>', () => { state.reshape = false; });
           chip('Reshape it by dragging the line', state.reshape, '<span>Reshape</span>', () => { state.reshape = true; });
         }
-        if (chosen.type === 'river') chip('Reverse the flow', false, '<span>Reverse flow</span>', () => update({ ...chosen, points: chosen.points.slice().reverse() }));
         if (chosen.type === 'label') chip('Edit the words', false, '<span>Edit</span>', () => writeLabel(chosen));
-        if (chosen.type === 'image') {
+        if (chosen.type === 'image' && !chosen.fill) {
           chip('Trace over it: faint, and left out of the export', chosen.trace, '<span>Trace over</span>', () => update({ ...chosen, trace: !chosen.trace }));
         }
         if (chosen.type === 'shape') {
           chip('Dashed', chosen.dash, '<span>Dashed</span>', () => update({ ...chosen, dash: !chosen.dash }));
           if (chosen.kind === 'rect' || chosen.kind === 'ellipse' || chosen.closed)
+            {
             tints(chosen.fill, fill => update({ ...chosen, fill }));
+            any(chosen.fill, fill => update({ ...chosen, fill }));
+          }
         }
         chip('Duplicate', false, '<span>Copy</span>', () => {
           const copy = { ...moved(chosen, 24, 24), id: newId() };
@@ -504,34 +595,30 @@
         for (const [key, name] of Object.entries(SHAPES)) chip(name, state.shape === key, icon(key), () => { state.shape = key; });
         optionsBar.append(el('b', { class: 'ds-rule' }));
         chip('Dashed', state.dash, '<span>Dashed</span>', () => { state.dash = !state.dash; });
-        if (state.shape === 'rect' || state.shape === 'ellipse') tints(state.fill, fill => { state.fill = fill; });
+        if (state.shape === 'rect' || state.shape === 'ellipse') {
+          tints(state.fill, fill => { state.fill = fill; });
+          any(state.fill, fill => { state.fill = fill; });
+        }
         optionsBar.append(el('b', { class: 'ds-rule' }));
       }
       if (state.tool === 'pen' || state.tool === 'line' || state.tool === 'label') for (const [name, colour] of Object.entries(PENS))
         chip(name + ' ink', state.colour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.colour = colour; });
-      const sizes = SIZES[state.tool];
+      if (state.tool === 'pen' || state.tool === 'line' || state.tool === 'label') any(state.colour, colour => { state.colour = colour; });
+      const sizes = state.tool === 'erase' && !state.rub ? null : SIZES[state.tool];
       if (sizes) {
         if (optionsBar.children.length) optionsBar.append(el('b', { class: 'ds-rule' }));
         ['Thin', 'Medium', 'Wide'].forEach((name, i) => chip(name, state.size[state.tool] === i,
           `<i class="ds-dot" style="--d:${7 + i * 6}px"></i>`, () => { state.size[state.tool] = i; }));
-      }
-      if (state.tool === 'river') {
-        optionsBar.append(el('b', { class: 'ds-rule' }));
-        chip('Show the thalweg (deepest line)', state.thalweg, '<span>Thalweg</span>', () => {
-          state.thalweg = !state.thalweg;
-          if (objects.some(o => o.type === 'river'))
-            commit(objects.map(o => o.type === 'river' ? { ...o, thalweg: state.thalweg } : o));
-        });
       }
       optionsBar.hidden = !optionsBar.children.length;
       hint.textContent = {
         select: 'Tap something to move, reshape or delete it.',
         line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
         label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
-        river: 'Draw a river from its source to its mouth. Bends get a cut bank and a point bar by themselves.',
-        paint: 'Paint with your finger or Pencil. Draw round a shape and back to the start to fill it.',
+        fill: 'Tap inside an area to fill it with colour.',
+        paint: 'Paint with your finger or Pencil.',
         pen: 'Draw freely. Hold still at the end of a stroke to turn it into a clean line, shape or curve.',
-        erase: 'Touch something to remove it.',
+        erase: 'Drag to rub out, or remove whole things.',
       }[state.tool];
     }
 
@@ -578,6 +665,7 @@
     function cancelStroke() {
       clearTimeout(holdTimer);
       stroke = null;
+      preview = null;
       draft = null;
       erased = null;
       for (const layer of [tracedLayer, paintLayer, liveLayer, writingLayer]) layer.key = null;
@@ -605,7 +693,7 @@
       if (!made.fill) return [...objects, made];
       const [x, y, w, h] = bounds(made);
       const at = objects.findIndex(o => {
-        if (o.type === 'image' || o.type === 'river' || o.type === 'paint') return false;
+        if (o.type === 'image' || o.type === 'paint') return false;
         const [x2, y2, w2, h2] = bounds(o);
         return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h;
       });
@@ -652,10 +740,9 @@
         const a = points[0], b = points.at(-1), dragged = M.dist(a, b) > 24 / view.k;
         return { ...base, type: 'label', colour: state.colour, text: '', points: (dragged ? [b, a] : [a]).map(q => [q[0], q[1]]) };
       }
-      const spacing = t === 'river' ? Math.max(14, base.size * .6) : t === 'paint' ? 12 : 5;
+      const spacing = t === 'paint' ? 12 : 5;
       const pts = points.length > 1 ? M.controls(points, spacing) : points;
-      if (t === 'river') return { ...base, type: 'river', thalweg: state.thalweg, points: pts };
-      if (t === 'paint') return { ...base, type: 'paint', material: state.material, points: pts };
+      if (t === 'paint') return { ...base, type: 'paint', material: state.material, ...(state.material === 'colour' && { colour: state.paintColour }), open: true, points: pts };
       return { ...base, type: 'pen', colour: state.colour, points: pts };
     };
     stage.addEventListener('pointerdown', e => {
@@ -687,7 +774,13 @@
         else panning = local(e);
         return;
       }
-      if (state.tool === 'erase') { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
+      if (state.tool === 'erase' && !state.rub) { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
+      if (state.tool === 'erase') {
+        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', rub: SIZES.erase[state.size.erase], points: [onPage(e)] };
+        preview = rubbedOut(objects, stroke.points, stroke.rub);
+        soon();
+        return;
+      }
       stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', id: newId(),
         seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, points: [onPage(e)] };
       stroke.start = snap(stroke.points[0].slice(0, 2));
@@ -729,11 +822,12 @@
         const p = onPage(sample);
         if (M.dist(p, stroke.points.at(-1)) >= 1.5) stroke.points.push(p);
       }
-      watchHold(onPage(e));
+      if (!stroke.rub) watchHold(onPage(e));
       // A finger that has stopped still counts where it is now.
       if (state.tool === 'line' || stroke.clean) stroke.points.push(onPage(e));
+      if (stroke.rub) { preview = rubbedOut(objects, stroke.points, stroke.rub); soon(); return; }
       // A label appears once it has words; until then only its pointer line would show.
-      draft = state.tool === 'label' ? null : record(stroke.points);
+      draft = state.tool === 'label' || state.tool === 'fill' ? null : record(stroke.points);
       soon();
     });
     function end(e) {
@@ -760,9 +854,24 @@
         return;
       }
       const points = stroke.points;
+      if (stroke.rub) {
+        const next = rubbedOut(objects, points, stroke.rub, true);
+        const changed_ = next.length !== objects.length || next.some((o, i) => o !== objects[i]);
+        stroke = null;
+        preview = null;
+        if (changed_) commit(next); else draw();
+        return;
+      }
+      if (state.tool === 'fill') {
+        const at = points[0];
+        stroke = null;
+        draft = null;
+        if (M.dist(at, points.at(-1)) < 12 / view.k) flood(at, state.fillColour);
+        return;
+      }
       const long = points.length > 1 && M.dist(points[0], points.at(-1)) + points.length > 12;
-      // A tap leaves a dab of paint, a dot of ink or a label, but not a river or an arrow.
-      const needsLine = state.tool === 'river' || state.tool === 'line';
+      // A tap leaves a dab of paint, a dot of ink or a label, but not a line or a shape.
+      const needsLine = state.tool === 'line';
       const made = long || !needsLine ? record(long ? points : [points[0]]) : null;
       stroke = null;
       draft = null;
