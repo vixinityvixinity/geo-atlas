@@ -175,7 +175,9 @@
         if (tool === 'image') return picker.click();
         state.tool = tool;
         if (tool !== 'select') select(null);
+        state.adding = false;
         controls();
+        draw();
       };
       dock.append(b);
     }
@@ -202,6 +204,12 @@
       put(paintLayer, sig(painted.slice(0, from)), () => M.paint(painted.slice(0, from)));
       put(liveLayer, sig(painted.slice(from)), () => M.paint(painted.slice(from)));
       put(writingLayer, sig(written), () => M.plain(written));
+      const size = M.pageSize({ ...doc, objects: shown });
+      if (svg.getAttribute('viewBox') !== `0 0 ${size.width} ${size.height}`) {
+        for (const node of [paper, svg]) { node.setAttribute('width', size.width); node.setAttribute('height', size.height); }
+        svg.setAttribute('viewBox', `0 0 ${size.width} ${size.height}`);
+        if (fitted && stage.clientWidth) fit();
+      }
       outline(shown.find(o => o.id === selected));
       undoButton.disabled = !past.length;
       redoButton.disabled = !future.length;
@@ -263,11 +271,7 @@
       past.length = future.length = 0;
       selected = null;
       titleInput.value = doc.title || '';
-      paper.setAttribute('width', doc.width);
-      paper.setAttribute('height', doc.height);
-      svg.setAttribute('width', doc.width);
-      svg.setAttribute('height', doc.height);
-      svg.setAttribute('viewBox', `0 0 ${doc.width} ${doc.height}`);
+      svg.removeAttribute('viewBox');
       controls();
       draw();
       if (stage.clientWidth) fit();
@@ -390,18 +394,31 @@
     const activeMap = () => mapsHere().find(o => o.id === state.map) || mapsHere().at(-1);
     const changeMap = (map, change) => { commit(objects.map(o => o.id === map.id ? { ...o, ...change, stamp: 0 } : o)); controls(); };
     function addMap(template) {
-      // One map is changed in place, so its colours carry over.
-      const map = activeMap();
+      const map = activeMap(), swap = state.adding === 'change';
       state.adding = false;
-      if (map) {
+      if (map && swap) {
         changeMap(map, { template });
         return;
       }
       const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {},
         points: [[20, 76]], w: doc.width - 40, h: doc.height - 250 };
+      // A further map goes beside the others on a wide page and below them on a tall one, so nothing is covered.
+      if (map) {
+        const boxes = mapsHere().map(M.mapBounds);
+        if (doc.width > doc.height) {
+          made.w = Math.max(430, M.mapFrame(made).w);
+          made.points = [[Math.max(...boxes.map(([x, , w]) => x + w)) + 30, 76]];
+        } else {
+          made.h = M.mapFrame(made).h;
+          made.points = [[20, Math.max(...boxes.map(([, y, , h]) => y + h)) + 40]];
+        }
+      }
       state.map = made.id;
+      fitted = true;
       commit([...objects, made]);
+      fit();
       controls();
+      draw();
     }
     let pill;
     function named(text) {
@@ -417,7 +434,7 @@
       for (const node of document.elementsFromPoint(x, y)) {
         const map = objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
         if (map?.type !== 'map') continue;
-        state.map = map.id;
+        if (state.map !== map.id) { state.map = map.id; controls(); draw(); }
         const key = node.closest('[data-legend]')?.dataset.legend;
         if (key) return renameGroup(map, key, x, y);
         const area = node.dataset.area;
@@ -568,10 +585,13 @@
       return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
     }
     function outline(o) {
-      if (!o) { selectLayer.innerHTML = ''; return; }
+      // With several maps, a plain frame shows which one the map buttons act on.
+      const active = !o && state.tool === 'map' && mapsHere().length > 1 && activeMap();
+      if (!o && !active) { selectLayer.innerHTML = ''; return; }
+      o ||= active;
       const [x, y, w, h] = bounds(o), k = view.k;
       selectLayer.innerHTML = `<rect x="${x - 6 / k}" y="${y - 6 / k}" width="${w + 12 / k}" height="${h + 12 / k}" rx="${8 / k}" stroke-width="${1.5 / k}" stroke-dasharray="${6 / k} ${5 / k}"/>`
-        + handleSpots(o).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${9 / k}" stroke-width="${2 / k}"/>`).join('');
+        + (active ? [] : handleSpots(o)).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${9 / k}" stroke-width="${2 / k}"/>`).join('');
     }
     // The thing under the finger: what the screen shows there, else whatever lies close enough to catch.
     function hit(e, p) {
@@ -620,12 +640,39 @@
     // ------------------------------------------------------------ fill
     // The area round the tapped point, up to whatever lines and colours bound it, as the page shows it.
     let filling = false;
+    // Under the lines, over whatever is already coloured, so an outline stays crisp on top of its fill.
+    function underLines(made) {
+      const solid = o => o.type === 'image' || o.type === 'climate' || o.type === 'pyramid' || o.type === 'key' || (o.type === 'shape' && o.fill);
+      const line = o => ['pen', 'arrow', 'shape', 'flow', 'label', 'symbol'].includes(o.type) && !solid(o);
+      let last = -1;
+      objects.forEach((o, i) => { if (solid(o)) last = i; });
+      const at = objects.findIndex((o, i) => i > last && line(o));
+      return at < 0 ? [...objects, made] : [...objects.slice(0, at), made, ...objects.slice(at)];
+    }
+    // A country with nothing drawn over it is coloured as itself: exact, and it stays so in another projection.
+    function pourCountry(p, colour) {
+      const at = [p[0] * view.k + view.x, p[1] * view.k + view.y], r = stage.getBoundingClientRect();
+      const node = document.elementFromPoint(at[0] + r.left, at[1] + r.top);
+      const map = node?.dataset.area && objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
+      if (!map) return false;
+      const area = node.getBBox();
+      const marked = objects.some(o => {
+        if (o.type === 'map') return false;
+        const [x, y, w, h] = bounds(o);
+        return x < area.x + area.width && x + w > area.x && y < area.y + area.height && y + h > area.y;
+      });
+      if (marked) return false;
+      if (map.fills[node.dataset.area] !== colour) changeMap(map, { fills: { ...map.fills, [node.dataset.area]: colour } });
+      named(node.dataset.area);
+      return true;
+    }
     async function flood(p, colour) {
-      if (filling) return;
+      if (filling || pourCountry(p, colour)) return;
       filling = true;
       const page = doc, before = objects;
       try {
-        const k = 2, W = page.width * k, H = page.height * k;
+        const size = M.pageSize({ ...page, objects: before });
+        const k = 2, W = size.width * k, H = size.height * k;
         const img = new Image();
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(M.toSVG({ ...page, objects: before }));
         await img.decode();
@@ -635,18 +682,9 @@
         const data = ctx.getImageData(0, 0, W, H).data;
         const sx = Math.floor(p[0] * k), sy = Math.floor(p[1] * k);
         if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
-        const seed = data.slice((sy * W + sx) * 4, (sy * W + sx) * 4 + 4);
-        const same = i => Math.abs(data[i * 4] - seed[0]) + Math.abs(data[i * 4 + 1] - seed[1])
-          + Math.abs(data[i * 4 + 2] - seed[2]) + Math.abs(data[i * 4 + 3] - seed[3]) < 48;
-        const mask = new Uint8Array(W * H), stack = [sy * W + sx];
-        let x0 = sx, x1 = sx, y0 = sy, y1 = sy;
-        mask[sy * W + sx] = 1;
-        while (stack.length) {
-          const i = stack.pop(), x = i % W, y = (i - x) / W;
-          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
-            if (j >= 0 && j < W * H && !mask[j] && same(j)) { mask[j] = 1; stack.push(j); }
-        }
+        const found = M.region(data, W, H, sx, sy);
+        const { mask, x0: left, y0: top, x1: right, y1: bottom } = found;
+        let x0 = left, y0 = top, x1 = right, y1 = bottom;
         // One pixel wider all round, so no pale seam is left against a line.
         x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1);
         const w = x1 - x0 + 1, h = y1 - y0 + 1;
@@ -658,9 +696,10 @@
         }
         // The page may have changed while the area was being found.
         if (doc !== page || objects !== before) return;
-        commit([...objects, { id: newId(), type: 'image', fill: true, src: out.toDataURL('image/png'), w: w / k, h: h / k,
-          points: [[x0 / k, y0 / k]] }]);
-      } catch { say('That area could not be filled.'); } finally { filling = false; }
+        commit(underLines({ id: newId(), type: 'image', fill: true, src: out.toDataURL('image/png'), w: w / k, h: h / k,
+          points: [[x0 / k, y0 / k]] }));
+        if (found.edge) say('This space is open to the rest of the page. To fill just a shape, undo and close its outline.');
+      } catch (error) { console.warn(error); say('That area could not be filled.'); } finally { filling = false; }
     }
     // Dragging a handle, or pushing a line into a new shape: the points near the finger follow it most.
     function changed(grab, p) {
@@ -785,7 +824,7 @@
       if (state.tool === 'map') {
         const map = activeMap(), rule = () => optionsBar.append(el('b', { class: 'ds-rule' }));
         if (!map || state.adding) {
-          for (const [key, t] of Object.entries(M.mapTemplates)) chip('Map of ' + t.name, map?.template === key, `<span>${t.name}</span>`, () => addMap(key));
+          for (const [key, t] of Object.entries(M.mapTemplates)) chip('Map of ' + t.name, false, `<span>${t.name}</span>`, () => addMap(key));
         } else {
           for (const [key, colour] of Object.entries(M.mapColours))
             chip(key[0].toUpperCase() + key.slice(1), state.paintArea === key, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.paintArea = key; });
@@ -795,7 +834,8 @@
             chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key }); });
           rule();
           if (M.mapTemplates[map.template].scale) chip('Scale bar', !!map.scale, '<span>Scale bar</span>', () => changeMap(map, { scale: !map.scale }));
-          chip('Change the map', false, '<span>Change map</span>', () => { state.adding = true; });
+          chip('Add another map', false, '<span>Add map</span>', () => { state.adding = 'add'; });
+          chip('Change the map', false, '<span>Change map</span>', () => { state.adding = 'change'; });
         }
       }
       if (state.tool === 'insert') {
@@ -851,9 +891,10 @@
       fitted = true;
       const w = stage.clientWidth, h = stage.clientHeight;
       const top = 64, bottom = 150;
-      view.k = Math.min((w - 20) / doc.width, (h - top - bottom) / doc.height);
-      view.x = (w - doc.width * view.k) / 2;
-      view.y = top + (h - top - bottom - doc.height * view.k) / 2;
+      const page = M.pageSize({ ...doc, objects });
+      view.k = Math.min((w - 20) / page.width, (h - top - bottom) / page.height);
+      view.x = (w - page.width * view.k) / 2;
+      view.y = top + (h - top - bottom - page.height * view.k) / 2;
       place();
     }
     function zoom(factor, cx, cy) {

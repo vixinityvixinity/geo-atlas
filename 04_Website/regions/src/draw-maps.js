@@ -56,13 +56,15 @@
     // Only what is coloured on this map: after a change of map some countries may be off it.
     const source = data()[TEMPLATES[o.template].data];
     const here = source && new Set(source.areas.map(a => a.n));
-    const used = Object.keys(COLOURS).filter(c => Object.entries(o.fills).some(([name, fill]) => fill === c && (!here || here.has(name))));
+    const shown = Object.entries(o.fills).filter(([name]) => !here || here.has(name)).map(e => e[1]);
+    // The palette first, then any other colour poured in with the fill tool.
+    const used = [...Object.keys(COLOURS).filter(c => shown.includes(c)), ...new Set(shown.filter(c => /^#[0-9a-f]{6}$/i.test(c)))];
     const entries = [];
     let x = 0, y = box.y + box.h + 12;
     used.forEach((colour, i) => {
       const name = o.names[colour] || 'Group ' + (i + 1), width = 30 + name.length * 8.6 + 22;
-      if (x && x + width > o.w) { x = 0; y += 28; }
-      entries.push({ colour, name, x: o.points[0][0] + x, y, width });
+      if (x && x + width > Math.max(box.w, 320)) { x = 0; y += 28; }
+      entries.push({ colour, name, x: box.x + x, y, width });
       x += width;
     });
     return { entries, bottom: used.length ? y + 28 : box.y + box.h + 6 };
@@ -70,9 +72,20 @@
   // x, y, width, height of everything the object draws.
   function bounds(o) {
     const box = frame(o), { entries, bottom } = legend(o, box);
-    const left = entries.length ? Math.min(box.x, o.points[0][0]) : box.x;
-    const right = Math.max(box.x + box.w, ...entries.map(e => e.x + e.width));
-    return [left, box.y, right - left, bottom + 16 - box.y];
+    const right = Math.max(box.x + Math.max(box.w, 400), ...entries.map(e => e.x + e.width)); // 400: the source line
+    return [box.x, box.y - 26, right - box.x, bottom + 42 - box.y];
+  }
+
+  // The page grows to the right or downwards to hold every map, and shrinks again when one is removed.
+  function pageSize(doc) {
+    let { width, height } = doc;
+    for (const o of doc.objects) {
+      if (o.type !== 'map') continue;
+      const [x, y, w, h] = bounds(o);
+      width = Math.max(width, Math.ceil(x + w + 16));
+      height = Math.max(height, Math.ceil(y + h + 16));
+    }
+    return { width, height };
   }
 
   const data = () => globalThis.TGeoMapData || {};
@@ -154,19 +167,19 @@
       + words(box.x + 14, box.y + 24, 14, '#6a6156', 'Loading the map…');
     const shape = geometry(o, box), clip = 'mc-' + o.id;
     const outline_ = (d, extra) => `<path d="${d}" stroke="#8a8068" stroke-width=".6" stroke-linejoin="round" fill-rule="evenodd" ${extra}/>`;
-    let out = `<clipPath id="${clip}"><path d="${shape.edge}"/></clipPath><path d="${shape.edge}" fill="#d7e7ee"/><g clip-path="url(#${clip})">`;
+    let out = words(box.x, box.y - 9, 15, '#2f2a24', TEMPLATES[o.template].name) + `<clipPath id="${clip}"><path d="${shape.edge}"/></clipPath><path d="${shape.edge}" fill="#d7e7ee"/><g clip-path="url(#${clip})">`;
     for (const a of shape.context) out += outline_(a.d, 'fill="#dcd8cc" stroke-opacity=".6"');
-    for (const a of shape.areas) out += outline_(a.d, `fill="${COLOURS[o.fills[a.name]] || '#f1ead6'}" data-area="${esc(a.name)}"`);
+    for (const a of shape.areas) out += outline_(a.d, `fill="${esc(COLOURS[o.fills[a.name]] || o.fills[a.name] || '#f1ead6')}" data-area="${esc(a.name)}"`);
     out += `</g><path d="${shape.edge}" fill="none" stroke="#8a8068" stroke-width="1"/>`;
     if (o.scale && TEMPLATES[o.template].scale) out += scaleBar(o, box);
     const key = legend(o, box);
     for (const e of key.entries) out += `<g data-legend="${e.colour}"><rect x="${f(e.x - 4)}" y="${f(e.y - 4)}" width="${f(e.width - 10)}" height="26" fill="#fbf6ea" fill-opacity="0"/>`
-      + `<rect x="${f(e.x)}" y="${f(e.y + 1)}" width="17" height="17" rx="4" fill="${COLOURS[e.colour]}" stroke="#8a8068" stroke-width=".6"/>`
+      + `<rect x="${f(e.x)}" y="${f(e.y + 1)}" width="17" height="17" rx="4" fill="${COLOURS[e.colour] || e.colour}" stroke="#8a8068" stroke-width=".6"/>`
       + words(e.x + 25, e.y + 15, 16, '#2f2a24', e.name) + '</g>';
     return out + words(box.x, key.bottom + 11, 11, '#6a6156', CREDIT);
   }
 
   Object.assign(M, { map: draw, mapTemplates: TEMPLATES, mapProjections: PROJECTIONS, mapColours: COLOURS,
-    mapFrame: frame, mapBounds: bounds, mapReady: ready,
+    mapFrame: frame, mapBounds: bounds, pageSize, mapReady: ready,
     loadMaps: objects => Promise.all(objects.filter(o => o.type === 'map').map(o => load(o.template))) });
 })();

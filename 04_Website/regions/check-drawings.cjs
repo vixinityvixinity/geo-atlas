@@ -110,8 +110,20 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.mouse.click(850, 600);
     await page.waitForFunction(() => document.querySelectorAll('.ds-page image').length === 1);
     drawing = await saved();
-    const filled = drawing.objects.at(-1), box_ = drawing.objects.at(-2);
+    // The fill lies under the outline.
+    const filled = drawing.objects.find(o => o.fill === true), box_ = drawing.objects.at(-1);
     assert(filled.fill && Math.abs(filled.w - (box_.points[1][0] - box_.points[0][0])) < 6, 'fill stays inside the box');
+    await press('Undo');
+    await press('Undo');
+
+    // A hand-drawn ring that stops short of closing still holds its colour.
+    await press('Pen');
+    await drag(Array.from({ length: 25 }, (_, i) => { const a = i / 24 * (Math.PI * 2 - .12); return [900 + 50 * Math.cos(a), 600 + 50 * Math.sin(a)]; }));
+    await press('Fill');
+    await page.mouse.click(900, 600);
+    await page.waitForFunction(() => document.querySelectorAll('.ds-page image').length === 1);
+    const ring = (await saved()).objects.find(o => o.fill === true);
+    assert(ring.w < 140 && ring.h < 140, `a small gap does not let the colour out: ${ring.w} x ${ring.h}`);
     await press('Undo');
     await press('Undo');
 
@@ -163,6 +175,14 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Map of Thailand');
     await country('Chiang Mai').waitFor();
     assert.deepEqual((await map()).fills, { Brazil: 'red' }, 'colours are kept when the map changes');
+    // A second map goes beside the first, with its own colours and legend.
+    await press('Add another map');
+    await press('Map of World');
+    const maps = (await saved()).objects.filter(o => o.type === 'map');
+    assert.deepEqual(maps.map(o => o.template), ['thailand', 'world']);
+    assert(maps[1].points[0][0] > maps[0].points[0][0] + 300, 'beside, not on top');
+    assert.deepEqual(maps[1].fills, {});
+    await press('Undo');
     await press('Scale bar');
     await page.locator('.draw-studio').getByText(/km at \d+°N/).waitFor();
 

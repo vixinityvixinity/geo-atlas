@@ -874,7 +874,7 @@ function loadDrawingStudio() {
   });
   return drawingStudio ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'draw-studio.css' }),
-    add('script', { src: 'draw-marks.js' }).then(() => add('script', { src: 'draw-maps.js' })).then(() => add('script', { src: 'draw-geo.js' })).then(() => add('script', { src: 'draw-studio.js' })),
+    add('script', { src: 'draw-marks.js' }).then(() => add('script', { src: 'draw-maps.js' })).then(() => add('script', { src: 'draw-geo.js' })).then(() => add('script', { src: 'draw-region.js' })).then(() => add('script', { src: 'draw-studio.js' })),
   ]).then(() => window.TGeoDrawing).catch(error => { drawingStudio = null; throw error; });
 }
 function renderDrawings(id, name, parent) {

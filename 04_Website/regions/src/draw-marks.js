@@ -401,8 +401,9 @@
     return plain(maps) + paint(painted) + plain(traced, exporting) + plain(written, exporting);
   }
   function toSVG(doc, title = 'Drawing') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${doc.width} ${doc.height}" width="${doc.width}" height="${doc.height}" role="img" aria-label="${esc(title)}">`
-      + `<title>${esc(title)}</title><rect width="${doc.width}" height="${doc.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
+    const size = globalThis.TGeoMarks.pageSize?.(doc) || doc; // draw-maps.js
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size.width} ${size.height}" width="${size.width}" height="${size.height}" role="img" aria-label="${esc(title)}">`
+      + `<title>${esc(title)}</title><rect width="${size.width}" height="${size.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
   }
 
   globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
