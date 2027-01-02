@@ -69,7 +69,8 @@ const mapDiagrams = (() => {
     if (!force && key === drawn) return;
     drawn = key;
     const t = o.z / S.fitZ, far = Math.min(1, Math.max(0, (t - 3.2) / 1)); // triangles wait until the reader is among the concepts, past the relationship lines
-    const path = [];
+    const strong = [], faint = [];
+    const at = i => [o.x + S.hx[i] * o.z, o.y + S.hy[i] * o.z];
     for (const m of metas) {
       const item = open.get(m.id), near = S.sel >= 0 && m.nodes.includes(S.sel);
       const alpha = item || near ? 1 : far;
@@ -80,16 +81,21 @@ const mapDiagrams = (() => {
         b.hidden = false; b.style.opacity = alpha; b.style.transform = `translate(${x}px, ${y}px)`;
         b.classList.toggle('open', !!item);
       } else if (m.marker) m.marker.hidden = true;
-      if (!item) { if (hot === m) for (const i of m.nodes) path.push([x, y, o.x + S.hx[i] * o.z, o.y + S.hy[i] * o.z]); continue; }
+      // The tie to its concepts: a short stem to the main one, and, once the reader picks out the diagram or one of
+      // its concepts, a line to each of them.
+      const lit = near || hot === m || active === m.id;
+      if (alpha > .02 && !lit) faint.push([x, y, ...at(m.node)]);
+      if (lit) for (const i of new Set([m.node, ...m.nodes])) (i === m.node || i === S.sel ? strong : faint).push([x, y, ...at(i)]);
+      if (!item) continue;
       const p = screen(item.x, item.y), k = item.w * o.z / BASE;
       item.el.style.transform = `translate(${p.x - item.w * o.z / 2}px, ${p.y}px) scale(${k})`;
       item.el.style.setProperty('--k', k);
       const cy = p.y + item.el.offsetHeight * k / 2;
       // A thin tie back to the triangle once the figure has been moved away from it.
-      if (x < p.x - item.w * o.z / 2 - 8 || x > p.x + item.w * o.z / 2 + 8 || y < p.y - 40 || y > p.y + item.el.offsetHeight * k + 8) path.push([x, y, p.x, cy]);
-      if (hot === m || active === m.id) for (const i of m.nodes) path.push([p.x, cy, o.x + S.hx[i] * o.z, o.y + S.hy[i] * o.z]);
+      if (x < p.x - item.w * o.z / 2 - 8 || x > p.x + item.w * o.z / 2 + 8 || y < p.y - 40 || y > p.y + item.el.offsetHeight * k + 8) (lit ? strong : faint).push([x, y, p.x, cy]);
     }
-    lines.innerHTML = path.length ? '<path d="' + path.map(l => `M${l[0].toFixed(1)} ${l[1].toFixed(1)}L${l[2].toFixed(1)} ${l[3].toFixed(1)}`).join('') + '"/>' : '';
+    const draw = (list, name) => list.length ? `<path class="${name}" d="` + list.map(l => `M${l[0].toFixed(1)} ${l[1].toFixed(1)}L${l[2].toFixed(1)} ${l[3].toFixed(1)}`).join('') + '"/>' : '';
+    lines.innerHTML = draw(faint, 'faint') + draw(strong, 'strong');
   }
 
   // Wheel, pinch and a drag that begins on a triangle belong to the map.
@@ -111,7 +117,9 @@ const mapDiagrams = (() => {
     const o = world.origin(), aspect = aspectOf(d);
     const px = Math.max(220, Math.min(460, (S.W - S.left) * .84, (S.H - S.inset - S.top) * .6 / aspect));
     const w = px / o.z, h = w * aspect, x = S.hx[m.node] + m.dx / o.z, y = S.hy[m.node] + (m.dy + 16) / o.z, gap = 36 / o.z;
-    const clear = p => ![...open.values()].some(q => Math.abs(q.x - p.x) < (q.w + w) / 2 && p.y < q.y + q.h + gap && q.y < p.y + h + gap);
+    // Concept boxes count as taken too, so a figure does not open underneath one.
+    const boxes = [...document.querySelectorAll('.concept-window')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(), a = worldAt(r.left, r.top); return { x: a.x + r.width / o.z / 2, y: a.y, w: r.width / o.z, h: r.height / o.z }; });
+    const clear = p => ![...open.values(), ...boxes].some(q => Math.abs(q.x - p.x) < (q.w + w) / 2 && p.y < q.y + q.h + gap && q.y < p.y + h + gap);
     const tries = [[0, 0], [w + gap, 0], [-w - gap, 0], [0, h + gap * 2], [w + gap, h + gap * 2], [-w - gap, h + gap * 2], [0, -h - gap * 3]];
     const found = tries.map(([a, b]) => ({ x: x + a, y: y + b, w })).find(clear);
     return found || { x, y, w };
@@ -242,10 +250,10 @@ const mapDiagrams = (() => {
 
   // Drag a figure (or its thumbnail) out of a concept's window. A finger holds for a moment first, so scrolling stays.
   document.addEventListener('pointerdown', e => {
-    const from = e.target.closest?.('.diagram-window figure.diagram .zoom-view, .concept-window .diagram-thumb');
+    const from = e.target.closest?.('.diagram-window figure.diagram .zoom-view, .concept-window .diagram-thumb, .concept-window .diagram-link');
     if (!from || e.button !== 0 || e.target.closest('.zoom-ctl') || document.body.matches('.noting, .finger-ink')) return;
     if (from.matches('.zoom-view') && (from._zoom?.s || 1) > 1.01) return;
-    const id = (from.closest('[data-diagram]') || from).dataset.diagram;
+    const id = from.closest('[data-diagram]').dataset.diagram;
     const start = { x: e.clientX, y: e.clientY };
     let ghost = null, ready = e.pointerType !== 'touch', hold = 0;
     if (!ready) hold = setTimeout(() => { ready = true; haptic(); from.classList.add('pressing'); }, HOLD_MS);
@@ -259,7 +267,7 @@ const mapDiagrams = (() => {
         if (far < 8) return;
         const art = from.querySelector('svg:not([aria-hidden])') || from.querySelector('svg');
         ghost = document.createElement('div'); ghost.className = 'md-ghost';
-        if (art && from.matches('.zoom-view')) { const copy = art.cloneNode(true); copy.removeAttribute('style'); ghost.append(copy); } else ghost.textContent = from.textContent.trim() || 'Diagram';
+        if (art && from.matches('.zoom-view')) { const copy = art.cloneNode(true); copy.removeAttribute('style'); ghost.append(copy); } else ghost.textContent = from.querySelector('span')?.textContent || 'Diagram';
         document.body.append(ghost); document.body.classList.add('calm'); closePeek();
       }
       ghost.style.translate = `${ev.clientX}px ${ev.clientY}px`;

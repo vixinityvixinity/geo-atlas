@@ -881,7 +881,17 @@ function shrink() {
 }
 addEventListener('hashchange', shrink);
 
+// The concept box points to its diagrams on the map instead of repeating the picture. The figures in the box (with their
+// window, floating card and enlarge view) are switched off rather than removed while the map version is on trial.
+function panelFigures() { try { return localStorage.getItem('tgeo.panel-figures') === '1'; } catch { return false; } }
+function diagramLinks(id, parent) {
+  for (const d of original.diagrams ? diagramsFor(id) : diagramEntries(id)) {
+    const link = button('', () => mapDiagrams.put(d.id), parent, 'diagram-link'); link.dataset.diagram = d.id;
+    element('i', '▲', link).setAttribute('aria-hidden', 'true'); element('span', d.title || 'Diagram', link); element('small', 'Show on map', link);
+  }
+}
 function renderDiagrams(id, parent, win) {
+  if (!panelFigures()) return diagramLinks(id, parent);
   if (diagramsPending(id)) {
     const sk = element('span', '', parent, 'skeleton figure');
     loadDiagrams(id).then(() => {

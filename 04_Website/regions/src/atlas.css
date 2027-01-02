@@ -626,8 +626,13 @@ body.lab-up .labs-tool, body.lab-up .labs-menu { display: none; }
 /* Diagrams on the map: a triangle beside the concept; opened, the figure lies on the map itself. */
 .map-diagrams { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; } /* level with the map: panels and sheets stay above */
 .stage.outlined .map-diagrams { display: none; }
-.noting .map-diagrams * { pointer-events: none !important; } /* the pen writes over them like over the map */
-.md-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1; opacity: .28; }
+.md-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #c4572e; stroke-linecap: round; }
+.md-lines .faint { stroke-width: 1.2; opacity: .45; }
+.md-lines .strong { stroke-width: 2.4; opacity: .9; }
+.diagram-link { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 44px; text-align: left; margin: .2rem 0; font-size: .86rem; font-weight: 600; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.diagram-link i { color: #c4572e; font-style: normal; }
+.diagram-link span { flex: 1; }
+.diagram-link small { color: var(--muted); font-weight: 500; }
 .md-marker { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; padding: 6px; z-index: 1; display: grid; place-items: center; pointer-events: auto; touch-action: none; cursor: pointer; }
 .md-marker svg { width: 22px; height: 22px; overflow: visible; fill: var(--c, var(--accent)); stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); transition: scale .15s var(--ease-out); }
 .md-marker.open svg { stroke: var(--ink); stroke-width: 2; }
