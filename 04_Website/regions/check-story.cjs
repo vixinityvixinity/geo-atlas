@@ -17,9 +17,24 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.waitForFunction(() => window.__atlas && __atlas.story && __atlas.story.boxes.length > 0, null, { timeout: 90000 });
     const press = async locator => { if (phone) await locator.tap(); else await locator.click(); };
     const before = await page.evaluate(() => [...Array(__atlas.model.nodes.length).keys()].map(i => __atlas.world.worldPosition(i)));
+    const tapAt = async (box, fy = .5) => { if (phone) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * fy); else await page.mouse.click(box.x + box.width / 2, box.y + box.height * fy); };
+    // The first view shows the six branch pictures; a tap on one hands over to its landmarks.
+    await page.waitForFunction(() => document.querySelectorAll('.rv-cat:not([hidden]):not(.faded) svg').length === 6);
+    // Pinned: zooming changes a picture's size and nothing else about where it sits on the map.
+    const pinned = () => page.evaluate(() => [...document.querySelectorAll('.rv-cat')].map(el => {
+      const c = document.getElementById('map') || document.querySelector('canvas'), r = el.querySelector('svg').getBoundingClientRect(), b = c.getBoundingClientRect(), cam = __atlas.world.camera;
+      const o = __atlas.world.position(0), w = __atlas.world.worldPosition(0);
+      return { x: w.x + (r.x + r.width / 2 - b.x - o.x) / cam.z, y: w.y + (r.y + r.height / 2 - b.y - o.y) / cam.z, size: r.width };
+    }));
+    const first = await pinned();
+    await page.evaluate(() => __atlas.world.zoomAt(1.25)); await page.waitForTimeout(1500);
+    (await pinned()).forEach((p, i) => { assert.ok(Math.hypot(p.x - first[i].x, p.y - first[i].y) < 8, 'picture ' + i + ' stayed put'); assert.ok(p.size > first[i].size * 1.15, 'picture ' + i + ' grew with the map'); });
+    await tapAt(await page.locator('.rv-cat[data-id="G000027"] svg').boundingBox());
+    await page.waitForFunction(() => document.querySelector('.rv-mark[data-id="G000035"]:not([hidden]):not(.faded)') && !__atlas.world.state.anim);
+    await page.waitForTimeout(400);
     const at = await page.locator('.rv-mark[data-id="G000035"]').boundingBox();
     assert.ok(at, 'Erosion stands out on the first view');
-    if (phone) await page.touchscreen.tap(at.x + at.width / 2, at.y + at.height / 3); else await page.mouse.click(at.x + at.width / 2, at.y + at.height / 3);
+    await tapAt(at, 1 / 3);
     await page.locator('.rv-story').waitFor();
     for (const id of ['G001002', 'G001548', 'G001190']) await press(page.locator(`.rv-body .rv-card[data-id="${id}"]`).first());
     assert.equal(await page.locator('.rv-told').textContent(), 'Erosion helps form a meander. A meander can end in a meander cutoff. A meander cutoff leaves behind an oxbow lake.');
