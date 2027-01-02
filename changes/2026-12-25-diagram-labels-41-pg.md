@@ -1,0 +1,2 @@
+## Diagram labels for 41 more Physical Geology figures (proposed)
+Paid run via the Actions route (`diagrams-read`, `diagrams-match`, Haiku): 42 figures read (468 labels), matched by name or alias and by Haiku. About $0.02 of API spend, cap $0.20. Nothing is accepted yet: `annotate/review.html` lists the proposed links; after review `annotate.py accept decisions.json` writes VIS-A### files, which need a `subject`/`mention` role per part.
