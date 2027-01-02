@@ -525,7 +525,7 @@ systemDark.addEventListener('change', e => {
 });
 function applyDark(v) {
   dark = v; document.documentElement.dataset.theme = v ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = v ? '#111b1b' : '#f5f4ee';
+  document.querySelector('meta[name="theme-color"]').content = v ? '#0d0e10' : '#f5f4ee';
   world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); syncDisplay();
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.

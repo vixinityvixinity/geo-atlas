@@ -185,7 +185,7 @@
         const a = model.index.get(l.anchor); if (a === undefined) continue;
         const x = ox + (S.hx[a] + l.dx) * z, y = oy + (S.hy[a] + l.dy) * z, half = pen.measureText(l.text).width / 2 + 9;
         pen.fillStyle = dark ? '#e4ece4' : '#202d24'; pen.fillRect(x - half, y - 13, 2 * half, 26);
-        pen.fillStyle = dark ? '#111b1b' : '#f5f4ee'; pen.fillText(l.text, x, y + 0.5);
+        pen.fillStyle = dark ? '#0d0e10' : '#f5f4ee'; pen.fillText(l.text, x, y + 0.5);
         hits.unshift({ label: l, x0: x - half, y0: y - 13, x1: x + half, y1: y + 13 });
       }
     }

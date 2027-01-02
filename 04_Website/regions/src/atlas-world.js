@@ -9,12 +9,7 @@
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const PAPER = { light: '#f5f4ee', dark: '#111b1b' }, INK = { light: '#202d24', dark: '#e4ece4' };
-  const DARK = {
-    deep: { wash: 0.5, zone: 0.55, sink: 0.62, art: 0.2, line: 0.75, glow: 0, lights: 0 },
-    lights: { wash: 0.28, zone: 0.3, sink: 0.68, art: 0.11, line: 0.4, glow: 0, lights: 1 },
-    edges: { wash: 0.26, zone: 0.2, sink: 0.55, art: 0.16, line: 1, glow: 1, lights: 0, paper: '#0d0e10' },
-  };
+  const PAPER = { light: '#f5f4ee', dark: '#0d0e10' }, INK = { light: '#202d24', dark: '#e4ece4' };
   const SERIF = 'Georgia, "Iowan Old Style", "Noto Serif Thai", "Thonburi", serif';
   const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Thai", "Thonburi", sans-serif';
   const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
@@ -33,7 +28,7 @@
     const S = {
       model: null, N: 0, hx: null, hy: null,
       W: 1, H: 1, left: 0, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
-      dark: false, theme: 'painted', darkStyle: 'edges', lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
+      dark: false, theme: 'painted', lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
       pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
       regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, heldTimer: 0, heldKey: null, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
@@ -164,16 +159,8 @@
     function areaOf(loops) { let t = 0; for (const l of loops) { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; t = Math.max(t, Math.abs(s / 2)); } return t; }
     function inLoops(loops, x, y) { let c = false; for (const l of loops) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) if ((l[i + 1] > y) !== (l[j + 1] > y) && x < (l[j] - l[i]) * (y - l[i + 1]) / (l[j + 1] - l[i + 1]) + l[i]) c = !c; return c; }
     // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
-    // A dark design may bring its own paper; the page behind the map has to match it.
-    function syncPaper() {
-      const own = S.dark && S.theme === 'painted' && DARK[S.darkStyle].paper;
-      PAPER.dark = own || '#111b1b';
-      const css = root.document?.documentElement.style;
-      if (own) { css?.setProperty('--paper', own); css?.setProperty('--wash', 'none'); } else { css?.removeProperty('--paper'); css?.removeProperty('--wash'); }
-    }
     function paint() {
       if (!S.model) return;
-      syncPaper();
       dropNearby();
       S.ground?.layer.remove();
       S.ground = null;
@@ -195,12 +182,6 @@
         if (S.gpu) continue;
         const key = col + '|' + (n.status === 'proposed' ? 1 : 0); let m = map.get(key);
         if (!m) map.set(key, m = { col, hollow: n.status === 'proposed', ids: [] }); m.ids.push(i);
-      }
-      // City lights: in the dark, ordinary dots step back so the important ones carry the light.
-      if (S.dark && S.theme === 'painted' && DARK[S.darkStyle].lights) {
-        const lit = new Set(important());
-        S.tint = S.tint.map((col, i) => lit.has(i) ? blend(col, '#ffffff', 0.45) : blend(col, '#111b1b', 0.42));
-        for (const b of map.values()) b.col = blend(b.col, '#111b1b', 0.42);
       }
       S.buckets = [...map.values()];
       S.ink = S.colors.map(c => blend(c, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58));
@@ -798,53 +779,31 @@
         if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(detailPath(r, 'soft', r.inner, vx0, vy0, vx1, vy1), 'evenodd'); }
         ctx.strokeStyle = rc; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
-      if (painted && dark && DARK[S.darkStyle].lights) paintLights(ctx, z);
     }
     // One branch in the painted theme: a wash, then each subject's colour and texture inside the branch's outline.
     // The textures fade as the view comes closer, so names stay easy to read.
-    // Dark is its own design rather than the light colours dimmed: fills sink towards the paper, textures are thin
-    // lines in the branch's own colour, and light is kept for the outline and the important ideas.
+    // Dark is its own design rather than the light colours dimmed: fills sink towards a near-black paper and
+    // textures are thin marks in the subject's own colour.
     function paintBranch(ctx, r, path, a, z, detailZoom) {
-      const { dark } = S, rc = S.colors[r.branch], name = S.model.nodes[r.v].id, night = dark && DARK[S.darkStyle];
+      const { dark } = S, rc = S.colors[r.branch], name = S.model.nodes[r.v].id;
       ctx.save();
-      ctx.globalAlpha = a * (night ? night.wash : 0.3); ctx.fillStyle = night ? blend(rc, '#000000', night.sink - 0.15) : rc;
-      if (night) { a /= 0.8; ctx.globalAlpha = Math.min(1, a * night.wash); } // territories dim in dark; these colours are already deep
+      if (dark) a /= 0.8; // territories dim in dark; these colours are already deep
+      ctx.globalAlpha = Math.min(1, a * (dark ? 0.26 : 0.3)); ctx.fillStyle = dark ? blend(rc, '#000000', 0.4) : rc;
       ctx.fill(path, 'evenodd');
       ctx.clip(path, 'evenodd');
       const art = 1 - 0.65 * smooth(0.22, 0.9, detailZoom);
       for (const zone of r.zones?.length ? r.zones : [{ v: r.v, loops: null }]) {
         const area = zone.loops ? (zone.path ||= trail(zone.loops)) : path;
         const col = S.subCol?.get(zone.v) || rc, deep = blend(col, '#1d3327', 0.3), lite = blend(col, '#fffaf0', 0.65);
-        if (zone.loops) { ctx.globalAlpha = a * (night ? night.zone : 0.3); ctx.fillStyle = night ? blend(col, '#000000', night.sink) : col; ctx.fill(area, 'evenodd'); }
-        const texture = root.AtlasPaint.pattern(ctx, root.AtlasPaint.presetFor(S.model.nodes[zone.v].id, name), night ? col : deep, night ? blend(col, '#000000', 0.35) : lite);
-        if (texture) { ctx.globalAlpha = a * art * (night ? night.art : 0.62); ctx.fillStyle = texture; ctx.fill(area, 'evenodd'); }
+        if (zone.loops) { ctx.globalAlpha = a * (dark ? 0.2 : 0.3); ctx.fillStyle = dark ? blend(col, '#000000', 0.55) : col; ctx.fill(area, 'evenodd'); }
+        const texture = root.AtlasPaint.pattern(ctx, root.AtlasPaint.presetFor(S.model.nodes[zone.v].id, name), dark ? col : deep, dark ? blend(col, '#000000', 0.35) : lite);
+        if (texture) { ctx.globalAlpha = a * art * (dark ? 0.16 : 0.62); ctx.fillStyle = texture; ctx.fill(area, 'evenodd'); }
       }
       ctx.restore();
-      if (!night) { ctx.strokeStyle = blend(rc, '#1d3327', 0.3); ctx.lineWidth = 1.8 / z; ctx.globalAlpha = a * 0.8; ctx.stroke(path); return; }
-      if (night.glow) { ctx.strokeStyle = rc; for (const [w, o] of [[11, 0.07], [5, 0.14]]) { ctx.lineWidth = w / z; ctx.globalAlpha = a * o; ctx.stroke(path); } }
-      ctx.strokeStyle = night.glow ? blend(rc, '#ffffff', 0.25) : rc; ctx.lineWidth = 1.2 / z; ctx.globalAlpha = Math.min(1, a * night.line); ctx.stroke(path);
-    }
-    // The 220 ideas that light up: the most important ones, kept apart so they don't pile into one bright patch.
-    function important() {
-      const model = S.model;
-      if (S.lightsOf === model) return S.lights;
-      S.lightsOf = model; S.lights = [];
-      for (const i of model.nodes.map((n, i) => i).filter(i => model.nodes[i].depth).sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || a - b)) {
-        if (S.lights.every(j => (S.hx[i] - S.hx[j]) ** 2 + (S.hy[i] - S.hy[j]) ** 2 > 70 * 70)) S.lights.push(i);
-        if (S.lights.length === 220) break;
-      }
-      return S.lights;
-    }
-    // The important ideas shine as small lights while the ordinary dots are still hidden.
-    function paintLights(ctx, z) {
-      const fade = 1 - 0.5 * smooth(1.35, 2.4, S.cam.z / S.fitZ);
-      const model = S.model;
-      important().forEach((i, rank) => {
-        const x = S.hx[i], y = S.hy[i], r = (rank < 40 ? 2.6 : 1.5) / z, col = blend(S.colors[model.nodes[i].branch], '#ffffff', 0.6);
-        ctx.fillStyle = col;
-        ctx.globalAlpha = fade * 0.13; ctx.beginPath(); ctx.arc(x, y, r * 3.6, 0, TAU); ctx.fill();
-        ctx.globalAlpha = fade * 0.95; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-      });
+      if (!dark) { ctx.strokeStyle = blend(rc, '#1d3327', 0.3); ctx.lineWidth = 1.8 / z; ctx.globalAlpha = a * 0.8; ctx.stroke(path); return; }
+      // In the dark the light is kept for the borders: a thin bright line with a soft halo.
+      ctx.strokeStyle = rc; for (const [w, o] of [[11, 0.07], [5, 0.14]]) { ctx.lineWidth = w / z; ctx.globalAlpha = a * o; ctx.stroke(path); }
+      ctx.strokeStyle = blend(rc, '#ffffff', 0.25); ctx.lineWidth = 1.2 / z; ctx.globalAlpha = Math.min(1, a); ctx.stroke(path);
     }
     function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
       const { N, model, dark } = S, m = 24;
@@ -1107,7 +1066,7 @@
           if (!S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
-      on, setModel, setLook, setDarkStyle: v => { S.darkStyle = v; paint(); S.inked &&= 'stale'; invalidate(); }, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,
+      on, setModel, setLook, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, setLeft, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, 
       // The launch model gained its records in place: rebuild what was derived from the bare one.
       hydrate: c => { S.colors = c; if (S.gpu) { S.adj = root.AtlasGraph.adjacency(S.model); S.lod = root.AtlasLOD.create(S); } else S.adj = null; paint(); S.labelKey = ''; invalidate(); },
