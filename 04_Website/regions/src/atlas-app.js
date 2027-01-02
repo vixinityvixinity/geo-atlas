@@ -526,11 +526,11 @@ new MutationObserver(() => { const v = document.documentElement.dataset.theme ==
 // Every section starts open; opening or closing one applies to that section in every concept, now and later.
 const sectionPrefs = loadPrefSafe('tgeo.sections');
 let sectionHost = null; // a desktop concept window being filled, instead of the panel
-function inspectorSection(label) {
+function inspectorSection(label, startOpen = true) {
   const key = label.split(' · ')[0];
-  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? true;
+  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? startOpen;
   s.addEventListener('toggle', () => {
-    if (sectionPrefs[key] === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
+    if ((sectionPrefs[key] ?? startOpen) === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
     for (const o of document.querySelectorAll('details.inspector-section')) if (o !== s && o.dataset.key === key) o.open = s.open;
   });
   element('summary', label, s); return element('div', '', s, 'inspector-section-content');
@@ -538,7 +538,7 @@ function inspectorSection(label) {
 
 // ---------------------------------------------------------------- inspector
 // Fill records ingested with a single-model review carry review_level 'single-model' in Core; mark them quietly.
-const PROVISIONAL_NOTE = 'Provisional · single-model review';
+const PROVISIONAL_NOTE = 'Provisional: checked by AI, not yet by a person';
 function isProvisional(row) { return Boolean(row) && row.review_level === 'single-model'; }
 function renderReferences(id) {
   const covers = row => row.subject === id || row.related === id;
@@ -609,13 +609,8 @@ function showDefinition(concept, parent, linkTerms = true) {
   const textLinks = description?.en && (concept.description_links || original.text_links?.[concept.id]);
   if (linkTerms && textLinks?.length) linkedText(description.en, textLinks, parent, 'definition', concept.id);
   else if (pending) skeletonLines(parent); else element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
-  if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
-  else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
   const sources = element('div', '', parent, 'description-sources');
-  if (description.status === 'model_drafted_source_checked' || description.status === 'model_drafted_source_checked_provisional') {
-    element('p', description.status.endsWith('_provisional') ? 'model-drafted, source-checked · provisional (single model)' : 'model-drafted, source-checked', sources);
-  }
   for (const source of Object.values(description.sources)) {
     if (source.kind === 'wikipedia_revision') {
       const link = element('a', source.title + ' · Wikipedia revision ' + source.revision, sources);
@@ -632,7 +627,8 @@ function showDefinition(concept, parent, linkTerms = true) {
       const claim = (original.claims || []).find(c => c.id === source.claim_id);
       if (!claim) continue;
       const record = element('details', '', sources);
-      element('summary', 'Textbook claim ' + source.claim_id, record);
+      element('summary', 'Textbook claim', record);
+      element('p', source.claim_id, record, 'eyebrow');
       element('p', claim.statement, record);
       for (const page of claim.evidence || []) {
         element('p', page.source_id + ' · PDF page ' + page.pdf_page, record);
@@ -1572,19 +1568,21 @@ function renderDetail(i, into, win) {
   const panelContent = into || $('panelContent');
   const n = model.nodes[i]; if (!n) return;
   if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
-  element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
+  element('p', [other(n), n.type].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
   // The phone sheet has a fixed height. Read its detent and focus the title
   // before adding lists so the tap handler doesn't force their layout.
   const earlySheet = world.state.gpu && mobile.matches && !into;
   if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
-  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
+  const c = n.concept || {};
+  // One plain sign, up front. The tags, numbers and IDs behind it are under Details at the end.
+  const provisional = n.status === 'core' && !isNav(n) && (isProvisional(c) || (!c.description?.en && c.description_findings?.length));
+  if (provisional) element('p', PROVISIONAL_NOTE, panelContent, 'provisional-note');
+  if (n.status === 'proposed' || isNav(n)) { const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (isNav(n) ? ' nav' : ' proposed')); chip.style.setProperty('--c', colorOf(n)); }
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
   const ov = inspectorSection('Overview', true);
-  const c = n.concept || {};
   if (n.status === 'core') {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
-      panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
       showArticle(n.id, ov);
       if (c.scope_note) element('p', c.scope_note, ov, 'definition'); // provisional, model-drafted
@@ -1600,7 +1598,6 @@ function renderDetail(i, into, win) {
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
-    if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');
     ov.insertAdjacentHTML('beforeend', visual(legacyIds.get(n.id)));
     for (const a of assetsBy.get(n.id) || []) if (!(a.kind === 'simulation' && a.status === 'integrated') && a.caption_en) element('p', a.caption_en, ov, 'eyebrow');
   } else if (n.status === 'proposed') {
@@ -1641,11 +1638,28 @@ function renderDetail(i, into, win) {
   const rel = world.state.gpu ? world.relationships(i) : model.edges.filter(e => e.a === i || e.b === i);
   if (rel.length) {
     const list = element('div', '', inspectorSection('Connections · ' + rel.length), 'concept-list');
-    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
+    if (!provisional) element('p', 'Provisional: these connections are not yet reviewed', list.parentElement, 'links-note eyebrow').after(list);
+    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), relationWords(e), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
   }
   if (n.status === 'core') renderReferences(n.id);
+  renderDetails(n, c, i, rel);
   if (!evidenceReady(n.id)) { const serial = panelSerial; loadEvidence(n.id).then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
   if (!earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
+}
+const relationWords = e => String(e.type || 'related').replaceAll('_', ' ');
+// Bookkeeping for whoever checks the atlas: closed until asked for.
+function renderDetails(n, c, i, rel) {
+  const box = inspectorSection('Details', false);
+  element('p', 'ID ' + n.id + ' · ' + statusLabel(n), box, 'eyebrow');
+  if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, box, 'eyebrow');
+  const d = c.description;
+  if (d?.status?.startsWith('model_drafted_source_checked')) element('p', d.status.endsWith('_provisional') ? 'Text: model-drafted, source-checked by a single model' : 'Text: model-drafted, source-checked', box, 'eyebrow');
+  else if (!d?.en && c.description_findings?.length) element('p', 'Text: composed from single-model-checked findings (see References)', box, 'eyebrow');
+  if (rel.length) {
+    element('h4', 'Connection review and strength', box);
+    const list = element('div', '', box);
+    pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; element('p', en(model.nodes[o]) + ': ' + relationWords(e) + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), list, 'eyebrow'); });
+  }
 }
 function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
