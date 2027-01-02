@@ -18,14 +18,18 @@ function startStory() {
   };
   const shapes = new Map(data.concepts.map(c => [c.id, reach(c.id)])), drawing = (c, cls) => riverArt(c.art, cls, shapes.get(c.id));
   const marks = data.concepts.map(c => {
-    const el = tap('rv-mark', layer); el.innerHTML = drawing(c); make('span', '', el, c.name); el.hidden = true; el.dataset.id = c.id;
+    const el = tap('rv-mark', layer); make('span', '', el, c.name); el.hidden = true; el.dataset.id = c.id;
     el.addEventListener('click', e => { if (e.detail === 0) open(c.id, el); }); // keyboard; pointer taps come through the map below
     return { c, el, i: nodeOf.get(c.id), spot: null };
   });
   // The river neighbourhood as one sign.
   const core = ['G001002', 'G001394', 'G001281', 'G001190', 'G001548', 'G001136', 'G000689', 'G000905'];
-  const region = tap('rv-region', layer); region.innerHTML = riverArt('river'); make('span', '', region, 'Rivers'); region.hidden = true;
+  const region = tap('rv-region', layer); make('span', '', region, 'Rivers'); region.hidden = true;
   const toRegion = () => world.fitNodes(core.map(id => nodeOf.get(id)));
+  // One drawing per task, the opening sign first, so a finger on the map is never kept waiting.
+  const unpainted = [() => region.insertAdjacentHTML('afterbegin', riverArt('river')), ...marks.map(m => () => m.el.insertAdjacentHTML('afterbegin', drawing(m.c)))];
+  const paint = () => { unpainted.shift()(); if (unpainted.length) setTimeout(paint); };
+  setTimeout(paint);
   region.addEventListener('click', e => { if (e.detail === 0) toRegion(); });
   // PLACEHOLDER pictures for the main branches, one pinned inside each branch's own territory.
   const CATS = { G000027: 'cat_physical', G000038: 'cat_human', G000048: 'cat_integrated', G000054: 'cat_techniques', G000062: 'cat_regional', G000067: 'cat_core' };
@@ -285,6 +289,7 @@ function startStory() {
     trail = [id]; render(id); glide(start); view.querySelector('h2').focus({ preventScroll: true });
   }
   function close() { if (!view) return; view.remove(); view = null; trail = []; $('workspace').inert = false; (from && from.isConnected ? from : canvas).focus({ preventScroll: true }); }
+  place(); world.invalidate(); // the map may already be at rest
   api.story = { open, close, setLook, get look() { return look; }, has: id => byId.has(id), get trail() { return [...trail]; }, get boxes() { return boxes; } };
   world.invalidate();
 }
