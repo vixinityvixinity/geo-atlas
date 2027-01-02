@@ -120,6 +120,10 @@ async function run(browser, { name, mobile }) {
   const cdp = await ctx.newCDPSession(page);
   const report = { name };
 
+  // The map drawings start after the first map is shown and the names make room for them once: let that finish.
+  await page.waitForFunction(() => __atlas.story, null, { timeout: 30000 }).catch(() => {}); // a map without them never starts any
+  await idle(page);
+
   // 1. Loads without errors, no horizontal overflow, nothing animating at rest.
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, name + ': horizontal overflow');
   const frames = await page.evaluate(() => __atlas.world.state.frames);
