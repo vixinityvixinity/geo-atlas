@@ -175,17 +175,19 @@
       }
     }
   }
+  // A textured brush used in a colour of the reader's own takes its rim and marks from that colour.
+  const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
   function texture(o, shape) {
-    const colour = PAINT[o.material];
+    const own = o.colour && shade(o.colour, .55);
     if (o.material === 'sand' || o.material === 'rock') {
       let d = '';
       scatter(o, shape, o.material === 'sand' ? .012 : .005, (x, y) => { d += `M${f(x)} ${f(y)}h.1`; });
-      return line(d, o.material === 'sand' ? '#8a6a2c' : '#6e5132', 1.7, .7);
+      return line(d, own || (o.material === 'sand' ? '#8a6a2c' : '#6e5132'), 1.7, .7);
     }
     if (o.material === 'land') {
       let d = '';
       scatter(o, shape, .00045, (x, y) => { d += `M${f(x - 4)} ${f(y - 3)}l3 6M${f(x)} ${f(y - 6)}v9M${f(x + 4)} ${f(y - 3)}l-3 6`; });
-      return line(d, '#77864f', 1, .75);
+      return line(d, own || '#77864f', 1, .75);
     }
     if (o.material === 'water') {
       const nrm = normals(shape.pts);
@@ -218,7 +220,7 @@
     if (o.material === 'trees') return { under: '', rim: '', body: '', over: trees(o, shape) };
     // A plain colour is just that colour; land, sand, water and rock have their textures.
     if (o.material === 'colour') return { under: '', rim: '', body: fill(shape.d, o.colour), over: '' };
-    const c = PAINT[o.material];
+    const c = o.colour ? { body: o.colour, rim: shade(o.colour, .7) } : PAINT[o.material];
     const mottle = spline(o.points, 6);
     const wob = rough(mottle, o.seed + 31, o.size * .12, 26);
     return {
@@ -244,14 +246,15 @@
   // Rubbed-out parts: the object is shown through a mask with the eraser's path cut from it. Ids only need to be
   // unique on the page, and thumbnails are separate documents.
   let masks = 0;
-  function tag(o, html) {
-    if (!html) return '';
-    if (!o.cuts?.length) return `<g data-id="${o.id}">${html}</g>`;
+  function cutout(o, html) {
+    if (!o.cuts?.length) return html;
     const id = 'ds-cut-' + ++masks;
     const holes = o.cuts.map(c => line(path(c.points.length > 1 ? c.points : [c.points[0], c.points[0]]), '#000', c.r * 2)).join('');
-    return `<g data-id="${o.id}"><mask id="${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">`
-      + `<rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${holes}</mask><g mask="url(#${id})">${html}</g></g>`;
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">`
+      + `<rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${holes}</mask><g mask="url(#${id})">${html}</g>`;
   }
+  // A map cuts its own drawing only (draw-maps.js), so its name, legend and source line stay whole.
+  const tag = (o, html) => html ? `<g data-id="${o.id}">${o.type === 'map' ? html : cutout(o, html)}</g>` : '';
   // Whether a point has been rubbed out of an object.
   const rubbed = (o, p, spare = 0) => !!o.cuts?.some(c => resample(c.points, 3).some(q => dist(q, p) <= c.r - spare));
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -365,19 +368,22 @@
       + rows.map((row, i) => `<tspan x="${f(x)}" dy="${i ? f(o.size * 1.25) : 0}">${esc(row)}</tspan>`).join('') + '</text>';
   }
   const picture = (o, exporting) => exporting && o.trace ? '' : `<image x="${f(o.points[0][0])}" y="${f(o.points[0][1])}" width="${f(o.w)}" `
-    + `height="${f(o.h)}" href="${esc(o.src)}" preserveAspectRatio="none"${o.trace ? ' opacity="0.4" pointer-events="none"' : ''}/>`;
+    + `height="${f(o.h)}" href="${esc(o.src)}" preserveAspectRatio="none"${o.trace ? ' opacity="0.45" pointer-events="none"' : ''}/>`;
   function mark(o, exporting) {
     if (o.type === 'pen') return pen(spline(o.points, 2.5), o.size, o.seed, o.colour, 4, 1, true, 0);
     if (o.type === 'arrow') return arrow(o);
     if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
-    if (o.type === 'map') return globalThis.TGeoMarks.map(o); // draw-maps.js
+    if (o.type === 'map') { // draw-maps.js
+      if (!o.trace) return globalThis.TGeoMarks.map(o);
+      return exporting ? '' : `<g opacity="0.65" pointer-events="none">${globalThis.TGeoMarks.map(o)}</g>`;
+    }
     if (o.type !== 'image') return globalThis.TGeoMarks.geo(o); // draw-geo.js
     return picture(o, exporting);
   }
-  // Bottom to top: paint and kept pictures in the order they were made; then any picture being traced, which
-  // lies faintly over the paint so the reader can follow it; then everything written.
-  const rank = o => groupOf(o) || (o.type === 'image' && !o.trace && !o.fill) ? 0 : o.type === 'image' && o.trace ? 1 : 2;
+  // Bottom to top: anything being traced (faint, and locked); maps; paint and pictures in the order they were made;
+  // then everything drawn in line or written.
+  const rank = o => groupOf(o) || (o.type === 'image' && !o.fill) ? 0 : 1;
   const plain = (objects, exporting) => objects.map(o => tag(o, mark(o, exporting))).join('');
   // Neighbouring strokes of one material flow together: every rim is laid first and the paint covers the inner
   // parts, so two dabs of sea become one sea.
@@ -394,11 +400,14 @@
     }
     return out;
   }
-  // -> [painted, traced, written, maps]. Maps lie under everything, so paint and rivers can go on them.
-  const split = objects => [...[0, 1, 2].map(r => objects.filter(o => o.type !== 'map' && rank(o) === r)), objects.filter(o => o.type === 'map')];
+  // -> [painted, traced, written, maps]. Maps lie under the drawing, so paint can go on them.
+  const split = objects => {
+    const free = objects.filter(o => !o.trace && o.type !== 'map');
+    return [free.filter(o => !rank(o)), objects.filter(o => o.trace), free.filter(o => rank(o)), objects.filter(o => o.type === 'map' && !o.trace)];
+  };
   function render(objects, exporting) {
     const [painted, traced, written, maps] = split(objects.map(upgrade));
-    return plain(maps) + paint(painted) + plain(traced, exporting) + plain(written, exporting);
+    return plain(traced, exporting) + plain(maps) + paint(painted) + plain(written, exporting);
   }
   function toSVG(doc, title = 'Drawing') {
     const size = globalThis.TGeoMarks.pageSize?.(doc) || doc; // draw-maps.js
@@ -406,5 +415,5 @@
       + `<title>${esc(title)}</title><rect width="${size.width}" height="${size.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
   }
 
-  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
+  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, rank, cutout, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
 })();

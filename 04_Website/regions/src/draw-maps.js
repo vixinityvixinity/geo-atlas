@@ -48,7 +48,30 @@
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const k = Math.min(o.w / (x1 - x0), o.h / (y1 - y0));
     const w = (x1 - x0) * k, h = (y1 - y0) * k, x = o.points[0][0] + (o.w - w) / 2, y = o.points[0][1];
-    return { x, y, w, h, k, at: p => [x + (p[0] - x0) * k, y + (y1 - p[1]) * k], edge: pts };
+    return { x, y, w, h, k, at: p => [x + (p[0] - x0) * k, y + (y1 - p[1]) * k], from: p => [(p[0] - x) / k + x0, y1 - (p[1] - y) / k], edge: pts };
+  }
+
+  // Projection units back to longitude and latitude (radians).
+  const INVERSE = {
+    carree: (x, y) => [x, y],
+    mercator: (x, y) => [x, 2 * Math.atan(Math.exp(y)) - Math.PI / 2],
+    equal(x, y) {
+      const a = 1.340264, b = -.081106, c = .000893, d = .003796, m = Math.sqrt(3) / 2;
+      let t = y / a;
+      for (let i = 0; i < 12; i++) {
+        const t2 = t * t, t6 = t2 * t2 * t2;
+        t -= (t * (a + b * t2 + t6 * (c + d * t2)) - y) / (a + 3 * b * t2 + t6 * (7 * c + 9 * d * t2));
+      }
+      const t2 = t * t, t6 = t2 * t2 * t2;
+      return [x * m * (a + 3 * b * t2 + t6 * (7 * c + 9 * d * t2)) / Math.cos(t), Math.asin(Math.max(-1, Math.min(1, Math.sin(t) / m)))];
+    },
+  };
+  // Rubbed-out parts stay over the same places when the projection changes.
+  function reproject(o, projection) {
+    if (!o.cuts?.length) return undefined;
+    const old = frame(o), next = frame({ ...o, projection });
+    const move = p => next.at(PROJECTIONS[projection].at(...INVERSE[o.projection](...old.from(p))));
+    return o.cuts.map(c => ({ r: c.r * next.k / old.k, points: c.points.map(move) }));
   }
 
   // Legend entries, in the order of the colours, placed in rows under the map.
@@ -167,10 +190,12 @@
       + words(box.x + 14, box.y + 24, 14, '#6a6156', 'Loading the map…');
     const shape = geometry(o, box), clip = 'mc-' + o.id;
     const outline_ = (d, extra) => `<path d="${d}" stroke="#8a8068" stroke-width=".6" stroke-linejoin="round" fill-rule="evenodd" ${extra}/>`;
-    let out = words(box.x, box.y - 9, 15, '#2f2a24', TEMPLATES[o.template].name) + `<clipPath id="${clip}"><path d="${shape.edge}"/></clipPath><path d="${shape.edge}" fill="#d7e7ee"/><g clip-path="url(#${clip})">`;
+    const title = words(box.x, box.y - 9, 15, '#2f2a24', TEMPLATES[o.template].name);
+    let out = `<clipPath id="${clip}"><path d="${shape.edge}"/></clipPath><path d="${shape.edge}" fill="#d7e7ee"/><g clip-path="url(#${clip})">`;
     for (const a of shape.context) out += outline_(a.d, 'fill="#dcd8cc" stroke-opacity=".6"');
     for (const a of shape.areas) out += outline_(a.d, `fill="${esc(COLOURS[o.fills[a.name]] || o.fills[a.name] || '#f1ead6')}" data-area="${esc(a.name)}"`);
     out += `</g><path d="${shape.edge}" fill="none" stroke="#8a8068" stroke-width="1"/>`;
+    out = title + M.cutout(o, out);
     if (o.scale && TEMPLATES[o.template].scale) out += scaleBar(o, box);
     const key = legend(o, box);
     for (const e of key.entries) out += `<g data-legend="${e.colour}"><rect x="${f(e.x - 4)}" y="${f(e.y - 4)}" width="${f(e.width - 10)}" height="26" fill="#fbf6ea" fill-opacity="0"/>`
@@ -180,6 +205,6 @@
   }
 
   Object.assign(M, { map: draw, mapTemplates: TEMPLATES, mapProjections: PROJECTIONS, mapColours: COLOURS,
-    mapFrame: frame, mapBounds: bounds, pageSize, mapReady: ready,
+    mapFrame: frame, mapBounds: bounds, mapReproject: reproject, pageSize, mapReady: ready,
     loadMaps: objects => Promise.all(objects.filter(o => o.type === 'map').map(o => load(o.template))) });
 })();

@@ -1,0 +1,11 @@
+## Easier drawing tool
+
+- Select and resize: things resize from every side and corner with the opposite one fixed. Pictures, graphs, circles
+  and strokes keep their shape from a corner; maps, words and symbols only scale. A tap with Shapes or Insert, or a
+  press and hold with any drawing tool, picks a thing up.
+- **Trace** (pictures and maps): faint, underneath, locked, left out of the export. **Tracing · Unlock** releases it.
+  "To front" shows only when something in the same layer lies over the selection.
+- Paint starts plain in the chosen colour. Land, sand, water and rock are in a brush list, where the reader can save
+  brushes (colour, size, texture) on the device.
+- Eraser: works on maps too. It touches only what it starts on (one bare map, or everything drawn but the maps). In
+  Whole object mode a map goes on the second tap. The Map tool's Delete map button is gone.

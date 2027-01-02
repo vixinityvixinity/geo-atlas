@@ -34,7 +34,17 @@
   const FLOW = [7, 15, 28];
   const SHAPES = { line: 'Straight line', arrow: 'Arrow', flow: 'Flow arrow: its width shows how much', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
   const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
-  const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock' };
+  // Brushes. Every stroke starts plain; the textured ones and the reader's own are there to be picked.
+  const TEXTURES = { colour: 'Plain', land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock' };
+  const BRUSHES = 'tgeo.brushes';
+  function ownBrushes() {
+    try {
+      return JSON.parse(localStorage.getItem(BRUSHES) || '[]').filter(b => TEXTURES[b.material] && /^#[0-9a-f]{6}$/i.test(b.colour) && b.size > 0);
+    } catch { return []; }
+  }
+  // Sides and corners of a box, as how far each one lies across and down it.
+  const SIDES = { nw: [0, 0], n: [.5, 0], ne: [1, 0], e: [1, .5], se: [1, 1], s: [.5, 1], sw: [0, 1], w: [0, .5] };
+  const CURSORS = { nw: 'nwse-resize', se: 'nwse-resize', ne: 'nesw-resize', sw: 'nesw-resize', n: 'ns-resize', s: 'ns-resize', e: 'ew-resize', w: 'ew-resize' };
 
   const el = (tag, attrs = {}, html) => {
     const node = document.createElement(tag);
@@ -127,7 +137,7 @@
     let doc = options.drawing || freshPage(options.concept);
     let objects = doc.objects.map(M.upgrade);
     const past = [], future = [];
-    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', colour: PENS.Ink, reshape: false, paintArea: 'red', adding: false, map: null, symbol: 'mountain' };
+    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', plainColour: '#e07a5f', paintSize: 40, colour: PENS.Ink, reshape: false, paintArea: 'red', adding: false, map: null, symbol: 'mountain' };
     let selected = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -142,11 +152,11 @@
     paper.setAttribute('height', doc.height);
     paper.setAttribute('rx', 18);
     paper.setAttribute('fill', M.PAPER);
-    // Settled paint, the paint being laid now, pictures being traced, writing, then the selection marks. A stroke in
-    // progress redraws only its own run.
+    // Whatever is being traced, maps, settled paint, the paint being laid now, writing, then the selection marks. A
+    // stroke in progress redraws only its own run.
     const [mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer] = Array.from({ length: 6 }, () => document.createElementNS(NS, 'g'));
     selectLayer.setAttribute('class', 'ds-selection');
-    svg.append(paper, mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer);
+    svg.append(paper, tracedLayer, mapLayer, paintLayer, liveLayer, writingLayer, selectLayer);
     stage.append(svg);
 
     const history = el('div', { class: 'ds-bar ds-history' });
@@ -166,16 +176,25 @@
     const dock = el('div', { class: 'ds-bar ds-dock', role: 'toolbar', 'aria-label': 'Drawing tools' });
     const optionsBar = el('div', { class: 'ds-bar ds-options' });
     const hint = el('p', { class: 'ds-hint' });
-    root.append(stage, head, history, hint, optionsBar, dock, menu, picker);
+    const unlockButton = el('button', { type: 'button', title: 'Traced pictures are faint, locked and left out of the export' },
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Tracing · Unlock</span>');
+    const traceBar = el('div', { class: 'ds-bar ds-trace' });
+    traceBar.append(unlockButton);
+    traceBar.hidden = true;
+    const brushMenu = el('div', { class: 'ds-menu ds-brushes' });
+    brushMenu.hidden = true;
+    root.append(stage, head, history, traceBar, hint, optionsBar, dock, menu, brushMenu, picker);
 
     for (const [tool, name] of TOOLS) {
       const b = el('button', { type: 'button', 'data-tool': tool }, icon(tool === 'fill' ? 'bucket' : tool) + `<span>${name}</span>`);
       b.onclick = () => {
         finishLabel();
+        brushMenu.hidden = true;
         if (tool === 'image') return picker.click();
         state.tool = tool;
         if (tool !== 'select') select(null);
         state.adding = false;
+        aimed = armed = null;
         controls();
         draw();
       };
@@ -183,12 +202,12 @@
     }
 
     // ------------------------------------------------------------ drawing and history
-    let frame = 0, draft = null, preview = null, stamps = 0;
+    let frame = 0, draft = null, preview = null, stamps = 0, aimed = null, armed = null;
     function draw() {
       frame = 0;
       const shown = preview || (draft ? [...objects, draft] : objects);
       const [painted, traced, written, maps] = M.split(shown);
-      const waiting = maps.filter(o => !M.mapReady(o));
+      const waiting = [...maps, ...traced].filter(o => o.type === 'map' && !M.mapReady(o));
       if (waiting.length) M.loadMaps(waiting).then(() => { for (const o of shown) if (o.type === 'map') o.stamp = 0; draw(); })
         .catch(() => say('The map did not load. Check the connection and open the drawing again.'));
       const put = (layer, key, html) => { if (layer.key !== key) { layer.innerHTML = html(); layer.key = key; } };
@@ -211,6 +230,7 @@
         if (fitted && stage.clientWidth) fit();
       }
       outline(shown.find(o => o.id === selected));
+      traceBar.hidden = !objects.some(o => o.trace);
       undoButton.disabled = !past.length;
       redoButton.disabled = !future.length;
       hint.hidden = objects.length > 0 || !!draft;
@@ -270,6 +290,7 @@
       kept = next.updated > 0;
       past.length = future.length = 0;
       selected = null;
+      brushMenu.hidden = true;
       titleInput.value = doc.title || '';
       svg.removeAttribute('viewBox');
       controls();
@@ -391,10 +412,11 @@
 
     // ------------------------------------------------------------ maps
     const mapsHere = () => objects.filter(o => o.type === 'map');
-    const activeMap = () => mapsHere().find(o => o.id === state.map) || mapsHere().at(-1);
+    // The map the Map tool acts on. One being traced is locked.
+    const activeMap = () => { const free = mapsHere().filter(o => !o.trace); return free.find(o => o.id === state.map) || free.at(-1); };
     const changeMap = (map, change) => { commit(objects.map(o => o.id === map.id ? { ...o, ...change, stamp: 0 } : o)); controls(); };
     function addMap(template) {
-      const map = activeMap();
+      const map = mapsHere().at(-1);
       state.adding = false;
       const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {},
         points: [[20, 76]], w: doc.width - 40, h: doc.height - 250 };
@@ -453,7 +475,7 @@
     function tapMap(x, y) {
       for (const node of document.elementsFromPoint(x, y)) {
         const map = objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
-        if (map?.type !== 'map') continue;
+        if (map?.type !== 'map' || map.trace || M.rubbed(map, fromScreen(x, y))) continue;
         if (state.map !== map.id) { state.map = map.id; controls(); draw(); }
         const key = node.closest('[data-legend]')?.dataset.legend;
         if (key) return renameGroup(map, key, x, y);
@@ -581,12 +603,6 @@
       controls();
       draw();
     }
-    const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
-      : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
-      : o.type === 'image' && !o.fill || o.type === 'climate' || o.type === 'pyramid' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
-      : o.type === 'flow' ? [o.points[0], o.points.at(-1)]
-      : o.type === 'label' && o.points[1] ? [o.points[1]]
-      : o.type === 'map' ? [(([x, y, w, h]) => [x + w, y + h])(M.mapBounds(o))] : [];
     function bounds(o) {
       if (o.type === 'shape') {
         const line = M.trace(o), xs = line.map(p => p[0]), ys = line.map(p => p[1]);
@@ -605,14 +621,84 @@
       const pad = o.type === 'paint' || o.type === 'flow' ? o.size / 2 : 4;
       return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
     }
+    const span = pts => {
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+    };
+    // The box a thing is resized by, or nothing for lines (resized by their ends) and the key.
+    function frameOf(o) {
+      if (o.type === 'image' || o.type === 'climate' || o.type === 'pyramid' || o.type === 'symbol' || o.type === 'label') return bounds(o);
+      if (o.type === 'map') { const box = M.mapFrame(o); return [box.x, box.y, box.w, box.h]; }
+      if (o.type === 'shape') return o.kind === 'line' ? null : span(M.trace(o));
+      return o.type === 'pen' || o.type === 'paint' ? span(o.points) : null;
+    }
+    // Where the dashed outline goes: a little outside the thing, so the handles do not cover it.
+    function outlineBox(o) {
+      const [x, y, w, h] = frameOf(o) || bounds(o), pad = 6 / view.k;
+      return [x - pad, y - pad, w + 2 * pad, h + 2 * pad];
+    }
+    // Corners of things with a shape of their own (pictures, circles, strokes) keep it; the corners of boxes and
+    // axes are free. Sides always stretch. Maps, words and symbols only scale.
+    const scaleOnly = o => o.type === 'map' || o.type === 'label' || o.type === 'symbol';
+    function handles(o) {
+      if (!o) return [];
+      const ends = o.type === 'arrow' ? o.points.map((p, i) => [i, p])
+        : o.type === 'shape' && o.kind === 'line' || o.type === 'flow' ? [[0, o.points[0]], [1, o.points.at(-1)]]
+        : o.type === 'label' && o.points[1] ? [[1, o.points[1]]] : [];
+      const box = frameOf(o);
+      if (!box) return ends.map(([id, p]) => ({ id, x: p[0], y: p[1] }));
+      const [x, y, w, h] = outlineBox(o);
+      const sides = Object.entries(SIDES).filter(([id, [u, v]]) => {
+        if (id.length === 2) return true;
+        // No side handles where there is nothing to stretch, or no room for them under a finger.
+        return !scaleOnly(o) && (u === .5 ? box[3] > 2 && w * view.k > 70 : box[2] > 2 && h * view.k > 70);
+      }).map(([id, [u, v]]) => ({ id, x: x + w * u, y: y + h * v }));
+      return [...sides, ...ends.map(([id, p]) => ({ id, x: p[0], y: p[1] }))];
+    }
+    // The handle under the finger. Inside a small thing most of it still moves the thing.
+    function handleAt(o, p, touch) {
+      if (!o) return null;
+      let reach = (touch ? 22 : 12) / view.k;
+      const [x, y, w, h] = outlineBox(o);
+      if (p[0] > x && p[0] < x + w && p[1] > y && p[1] < y + h && frameOf(o)) reach = Math.min(reach, Math.max(8 / view.k, Math.min(w, h) / 3));
+      let found = null;
+      for (const spot of handles(o)) { const d = M.dist([spot.x, spot.y], p); if (d < reach) { reach = d; found = spot.id; } }
+      return found;
+    }
+    // A handle dragged by (dx, dy): the opposite side or corner stays where it is.
+    function resized(o, id, dx, dy) {
+      const [x, y, w, h] = frameOf(o), [u, v] = SIDES[id], out = [u * 2 - 1, v * 2 - 1];
+      const least = size => Math.min(1, 16 / (size || 1));
+      let sx = 1, sy = 1;
+      if (id.length === 2 && !(o.type === 'shape' && (o.kind === 'rect' || o.kind === 'axes'))) {
+        const grown = ((w + out[0] * dx) * w + (h + out[1] * dy) * h) / (w * w + h * h || 1);
+        sx = sy = Math.max(least(Math.max(w, h)), grown);
+      } else {
+        if (out[0] && w > 2) sx = Math.max(least(w), (w + out[0] * dx) / w);
+        if (out[1] && h > 2) sy = Math.max(least(h), (h + out[1] * dy) / h);
+      }
+      const ax = x + w * (1 - u), ay = y + h * (1 - v);
+      const to = p => [ax + (p[0] - ax) * sx, ay + (p[1] - ay) * sy, ...p.slice(2)];
+      const next = { ...o, stamp: 0, ...(o.cuts && { cuts: o.cuts.map(c => ({ r: c.r * Math.sqrt(sx * sy), points: c.points.map(to) })) }) };
+      if (o.type === 'symbol') return { ...next, size: o.size * sx, points: [to(o.points[0])] };
+      if (o.type === 'label') {
+        const size = Math.max(8, Math.min(160, o.size * sx)), k = size / o.size;
+        sx = sy = k;
+        return { ...next, size, points: [to(o.points[0]), ...o.points.slice(1)] };
+      }
+      if (o.type === 'map') return { ...next, points: [to([x, y])], w: w * sx, h: h * sy };
+      if (o.type === 'image' || o.type === 'climate' || o.type === 'pyramid') return { ...next, points: [to(o.points[0])], w: o.w * sx, h: o.h * sy };
+      return { ...next, points: o.points.map(to) };
+    }
     function outline(o) {
-      // With several maps, a plain frame shows which one the map buttons act on.
-      const active = !o && state.tool === 'map' && mapsHere().length > 1 && activeMap();
+      // With several maps, a plain frame shows which one the map buttons act on. With the eraser, a frame shows the map
+      // about to be rubbed or removed.
+      const active = !o && (state.tool === 'map' && mapsHere().length > 1 && activeMap()
+        || state.tool === 'erase' && objects.find(q => q.id === aimed));
       if (!o && !active) { selectLayer.innerHTML = ''; return; }
-      o ||= active;
-      const [x, y, w, h] = bounds(o), k = view.k;
-      selectLayer.innerHTML = `<rect x="${x - 6 / k}" y="${y - 6 / k}" width="${w + 12 / k}" height="${h + 12 / k}" rx="${8 / k}" stroke-width="${1.5 / k}" stroke-dasharray="${6 / k} ${5 / k}"/>`
-        + (active ? [] : handleSpots(o)).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${9 / k}" stroke-width="${2 / k}"/>`).join('');
+      const [x, y, w, h] = outlineBox(o || active), k = view.k;
+      selectLayer.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${4 / k}" stroke-width="${1.5 / k}" stroke-dasharray="${6 / k} ${5 / k}"/>`
+        + handles(o).map(s => `<circle data-handle="${s.id}" cx="${s.x}" cy="${s.y}" r="${(String(s.id).length === 1 && isNaN(s.id) ? 5.5 : 7.5) / k}" stroke-width="${2 / k}"/>`).join('');
     }
     // The thing under the finger: what the screen shows there, else whatever lies close enough to catch.
     function hit(e, p) {
@@ -623,12 +709,13 @@
         return line.some(q => M.dist(q, p) < within);
       };
       // Thin lines drawn over paint are caught first, with room for a fingertip.
-      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') && near(o) && !M.rubbed(o, p));
+      const open_ = objects.filter(o => !o.trace);
+      const thin = [...open_].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') && near(o) && !M.rubbed(o, p));
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
-      const shown = id && objects.find(o => o.id === id);
+      const shown = id && open_.find(o => o.id === id);
       if (shown && !M.rubbed(shown, p)) return shown;
-      return [...objects].reverse().find(o => {
+      return [...open_].reverse().find(o => {
         if (M.rubbed(o, p)) return false;
         if (['image', 'label', 'map', 'symbol', 'key', 'climate', 'pyramid'].includes(o.type)) {
           const [x, y, w, h] = bounds(o);
@@ -641,11 +728,11 @@
       ...(o.cuts && { cuts: o.cuts.map(c => ({ r: c.r, points: c.points.map(p => [p[0] + dx, p[1] + dy]) })) }) });
     // ------------------------------------------------------------ rubbing out
     // The eraser's path is cut from everything it passes over; a line or stroke rubbed out entirely is removed.
-    function rubbedOut(list, trail, r, finished) {
+    function rubbedOut(list, trail, r, finished, target) {
       const path = (trail.length > 1 ? M.resample(trail, 4) : trail).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
       return list.flatMap(o => {
-        // A map, a graph or a key is data, not ink: Move, then Delete, removes it.
-        if (['map', 'climate', 'pyramid', 'key'].includes(o.type)) return [o];
+        // A rub touches only what it started on: one map, or everything drawn but the maps.
+        if (o.trace || (target ? o.id !== target : o.type === 'map')) return [o];
         const [x, y, w, h] = bounds(o);
         if (!path.some(p => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r)) return [o];
         const next = { ...o, stamp: 0, cuts: [...(o.cuts || []), { r, points: path }] };
@@ -658,12 +745,50 @@
         return [next];
       });
     }
+    // The map a rub starting here works on: only where nothing drawn is under any part of the eraser, so starting a
+    // little beside a line still rubs the line and leaves the map.
+    function eraseTarget(p, r) {
+      const within = (o, [x, y, w, h]) => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r;
+      const drawn = objects.some(o => {
+        if (o.type === 'map' || o.trace || M.rubbed(o, p)) return false;
+        if (['pen', 'paint', 'arrow', 'flow'].includes(o.type) || o.type === 'shape' && !o.fill) {
+          if (!within(o, bounds(o))) return false;
+          const line = o.type === 'shape' ? M.resample(M.trace(o), 4) : M.spline(o.points, 4);
+          return line.some(q => M.dist(q, p) < r + (o.size || 0) / 2 && !M.rubbed(o, q));
+        }
+        return within(o, bounds(o));
+      });
+      if (drawn) return null;
+      return mapsHere().filter(o => !o.trace).reverse().find(o => {
+        const box = M.mapFrame(o);
+        return p[0] >= box.x && p[0] <= box.x + box.w && p[1] >= box.y && p[1] <= box.y + box.h && !M.rubbed(o, p);
+      })?.id || null;
+    }
+    // A country rubbed out altogether leaves the legend too.
+    function dropGone(list, id) {
+      const map = list.find(o => o.id === id), fills = { ...map.fills };
+      for (const name of Object.keys(fills)) {
+        const node = svg.querySelector(`[data-id="${id}"] [data-area="${CSS.escape(name)}"]`);
+        if (!node) continue;
+        const box = node.getBBox();
+        let inside = 0, left = 0;
+        for (let i = 0; i <= 24 && !left; i++) for (let j = 0; j <= 24 && !left; j++) {
+          const at = new DOMPoint(box.x + box.width * i / 24, box.y + box.height * j / 24);
+          if (!node.isPointInFill(at)) continue;
+          inside++;
+          if (!M.rubbed(map, [at.x, at.y])) left++;
+        }
+        if (inside && !left) delete fills[name];
+      }
+      return list.map(o => o === map ? { ...o, fills } : o);
+    }
+
     // ------------------------------------------------------------ fill
     // The area round the tapped point, up to whatever lines and colours bound it, as the page shows it.
     let filling = false;
     // Under the lines, over whatever is already coloured, so an outline stays crisp on top of its fill.
     function underLines(made) {
-      const solid = o => o.type === 'image' || o.type === 'climate' || o.type === 'pyramid' || o.type === 'key' || (o.type === 'shape' && o.fill);
+      const solid = o => o.type === 'image' && !o.trace || o.type === 'climate' || o.type === 'pyramid' || o.type === 'key' || (o.type === 'shape' && o.fill);
       const line = o => ['pen', 'arrow', 'shape', 'flow', 'label', 'symbol'].includes(o.type) && !solid(o);
       let last = -1;
       objects.forEach((o, i) => { if (solid(o)) last = i; });
@@ -675,10 +800,10 @@
       const at = [p[0] * view.k + view.x, p[1] * view.k + view.y], r = stage.getBoundingClientRect();
       const node = document.elementFromPoint(at[0] + r.left, at[1] + r.top);
       const map = node?.dataset.area && objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
-      if (!map) return false;
+      if (!map || M.rubbed(map, p)) return false;
       const area = node.getBBox();
       const marked = objects.some(o => {
-        if (o.type === 'map') return false;
+        if (o.type === 'map' || o.trace) return false;
         const [x, y, w, h] = bounds(o);
         return x < area.x + area.width && x + w > area.x && y < area.y + area.height && y + h > area.y;
       });
@@ -729,32 +854,15 @@
     // Dragging a handle, or pushing a line into a new shape: the points near the finger follow it most.
     function changed(grab, p) {
       const o = grab.object, dx = p[0] - grab.from[0], dy = p[1] - grab.from[1];
+      if (typeof grab.handle === 'string') return resized(o, grab.handle, dx, dy);
       if (grab.handle !== null) {
-        if (o.type === 'map') {
-          const [, , width] = M.mapBounds(o), k = Math.max(.25, (width + dx) / width);
-          const box = M.mapFrame(o);
-          return { ...o, stamp: 0, points: [[box.x, box.y]], w: box.w * k, h: box.h * k };
-        }
         if (o.type === 'flow') return { ...o, stamp: 0, points: o.points.map((q, i) => {
           const t = i / (o.points.length - 1 || 1), k = grab.handle ? t : 1 - t;
           return [q[0] + dx * k, q[1] + dy * k];
         }) };
-        if (o.type === 'image' || o.type === 'climate' || o.type === 'pyramid') {
-          const w = Math.max(40, o.w + dx);
-          return { ...o, stamp: 0, w, h: o.h * w / o.w };
-        }
-        if (o.type === 'shape' && o.kind === 'ellipse') {
-          // One dot sets the width, the other the height; near enough to round stays a circle.
-          const [c, r] = o.points, size = [Math.abs(r[0] - c[0]), Math.abs(r[1] - c[1])];
-          const was = Math.abs(size[0] - size[1]) < 1;
-          size[grab.handle] = Math.max(6, Math.abs(p[grab.handle] - c[grab.handle]));
-          if (was) size[1 - grab.handle] = size[grab.handle];
-          return { ...o, stamp: 0, points: [c, [c[0] + size[0], c[1] + size[1]]] };
-        }
         if (o.type === 'shape') {
           const other = o.points[1 - grab.handle];
-          const to = snap(p);
-          return { ...o, stamp: 0, points: o.points.map((q, j) => j === grab.handle ? (o.kind === 'line' ? straighten(other, to) : to) : q) };
+          return { ...o, stamp: 0, points: o.points.map((q, j) => j === grab.handle ? straighten(other, snap(p)) : q) };
         }
         const i = o.type === 'label' ? 1 : grab.handle;
         return { ...o, stamp: 0, points: o.points.map((q, j) => j === i ? [q[0] + dx, q[1] + dy] : q) };
@@ -774,6 +882,86 @@
       return moved(o, dx, dy);
     }
 
+    // ------------------------------------------------------------ brushes
+    function takeBrush({ material, colour, size }) {
+      state.material = material;
+      state.paintColour = colour || (material === 'colour' ? state.plainColour : M.PAINT[material].body);
+      if (material === 'colour') state.plainColour = state.paintColour;
+      if (size) state.paintSize = size;
+      brushMenu.hidden = true;
+      controls();
+    }
+    const swatch = (material, colour) => `<i class="ds-swatch" style="background:${colour};border-color:${material === 'colour' ? '#0002' : M.PAINT[material].rim}"></i>`;
+    function keepBrushes(list) {
+      try { localStorage.setItem(BRUSHES, JSON.stringify(list)); } catch { say('This browser would not keep the brush.'); }
+    }
+    function brushes() {
+      brushMenu.replaceChildren();
+      const row = (brush, name, on, remove) => {
+        const line_ = el('div', { class: 'ds-row' });
+        const b = el('button', { type: 'button', 'aria-pressed': on });
+        b.innerHTML = swatch(brush.material, brush.colour || (brush.material === 'colour' ? state.plainColour : M.PAINT[brush.material].body));
+        b.append(name);
+        b.onclick = () => takeBrush(brush);
+        line_.append(b);
+        if (remove) {
+          const x = el('button', { type: 'button', class: 'ds-drop', 'aria-label': 'Remove ' + name, title: 'Remove ' + name }, '×');
+          x.onclick = remove;
+          line_.append(x);
+        }
+        brushMenu.append(line_);
+      };
+      for (const [material, name] of Object.entries(TEXTURES)) row({ material }, name, state.material === material);
+      const mine = ownBrushes();
+      mine.forEach((brush, i) => row(brush, brush.name, false, () => { keepBrushes(mine.filter((_, j) => j !== i)); brushes(); }));
+      const size = el('input', { type: 'range', min: '4', max: '160', value: state.paintSize, 'aria-label': 'Brush size' });
+      const wide = el('label');
+      wide.append('Size', size);
+      size.oninput = () => { state.paintSize = Number(size.value); };
+      size.onchange = () => controls();
+      const save_ = el('button', { type: 'button' }, 'Save this brush');
+      save_.onclick = () => {
+        const used = mine.map(b => Number(/\d+$/.exec(b.name)?.[0]) || 0);
+        keepBrushes([...mine, { name: 'My brush ' + (Math.max(0, ...used) + 1), material: state.material, colour: state.paintColour, size: state.paintSize }]);
+        brushes();
+      };
+      brushMenu.append(wide, save_);
+    }
+
+    // ------------------------------------------------------------ tracing and picking
+    const TRACE = 'Trace over it: faint, locked underneath, and left out of the export';
+    // Locked underneath, and the pen in hand.
+    function trace_(o) {
+      selected = null;
+      state.tool = 'pen';
+      commit(objects.map(q => q.id === o.id ? { ...q, trace: true, stamp: 0 } : q));
+      controls();
+    }
+    unlockButton.onclick = () => {
+      finishLabel();
+      const locked = objects.filter(o => o.trace);
+      commit(objects.map(o => o.trace ? { ...o, trace: false, stamp: 0 } : o));
+      if (locked.length) pick(locked.at(-1).id);
+    };
+    function pick(id) {
+      state.tool = 'select';
+      state.adding = false;
+      state.reshape = false;
+      selected = id;
+      controls();
+      draw();
+    }
+    // Whether anything in the same layer lies over it, so that bringing it forward would show.
+    function covered(o) {
+      if (o.type === 'map') return false;
+      const [x, y, w, h] = bounds(o);
+      return objects.slice(objects.indexOf(o) + 1).some(q => {
+        if (q.trace || q.type === 'map' || M.rank(q) !== M.rank(o)) return false;
+        const [x2, y2, w2, h2] = bounds(q);
+        return x2 < x + w && x2 + w2 > x && y2 < y + h && y2 + h2 > y;
+      });
+    }
+
     function controls() {
       for (const b of dock.children) b.setAttribute('aria-pressed', b.dataset.tool === state.tool);
       root.dataset.tool = state.tool;
@@ -782,6 +970,7 @@
         const b = el('button', { type: 'button', 'aria-label': label, title: label, 'aria-pressed': on }, html);
         b.onclick = () => { act(); controls(); };
         optionsBar.append(b);
+        return b;
       };
       // Any colour at all, through the device's own picker.
       const any = (now, set) => {
@@ -796,11 +985,17 @@
           chip(name ? name + ' fill' : 'No fill', (now || '') === name, `<i class="ds-swatch ds-tint${name ? '' : ' ds-none'}" style="background:${colour}"></i>`, () => set(name));
       };
       if (state.tool === 'paint') {
+        const use = colour => { state.paintColour = colour; if (state.material === 'colour') state.plainColour = colour; };
         for (const colour of [PENS.Ink, '#e07a5f', '#f2cc8f'])
-          chip('Paint ' + colour, state.material === 'colour' && state.paintColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.material = 'colour'; state.paintColour = colour; });
-        any(state.paintColour, colour => { state.material = 'colour'; state.paintColour = colour; });
+          chip('Paint ' + colour, state.paintColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => use(colour));
+        any(state.paintColour, use);
         optionsBar.append(el('b', { class: 'ds-rule' }));
-      }
+        const button = el('button', { type: 'button', class: 'ds-brush', 'aria-label': 'Brushes', 'aria-expanded': !brushMenu.hidden },
+          `<span class="ds-name">${TEXTURES[state.material]} brush</span>`);
+        button.onclick = () => { brushMenu.hidden = !brushMenu.hidden; controls(); };
+        optionsBar.append(button);
+      } else brushMenu.hidden = true;
+      if (!brushMenu.hidden) brushes();
       if (state.tool === 'fill') {
         for (const [name, colour] of Object.entries(M.TINTS))
           chip(name + ' fill', state.fillColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.fillColour = colour; });
@@ -811,9 +1006,7 @@
         chip('Remove whole things', !state.rub, '<span>Whole object</span>', () => { state.rub = false; });
         if (state.rub) optionsBar.append(el('b', { class: 'ds-rule' }));
       }
-      if (state.tool === 'paint') for (const [key, name] of Object.entries(MATERIALS))
-        chip(name, state.material === key, `<i class="ds-swatch" style="background:${M.PAINT[key].body};border-color:${M.PAINT[key].rim}"></i><span>${name}</span>`, () => { state.material = key; });
-                  const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
+      const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
       if (chosen) {
         const update = next => commit(objects.map(o => o.id === selected ? { ...next, stamp: 0 } : o));
         if (chosen.type === 'paint') {
@@ -821,9 +1014,7 @@
           chip('Reshape it by dragging the line', state.reshape, '<span>Reshape</span>', () => { state.reshape = true; });
         }
         if (chosen.type === 'label') chip('Edit the words', false, '<span>Edit</span>', () => writeLabel(chosen));
-        if (chosen.type === 'image' && !chosen.fill) {
-          chip('Trace over it: faint, and left out of the export', chosen.trace, '<span>Trace over</span>', () => update({ ...chosen, trace: !chosen.trace }));
-        }
+        if (chosen.type === 'image' && !chosen.fill || chosen.type === 'map') chip('Trace', false, '<span>Trace</span>', () => trace_(chosen)).title = TRACE;
         if (chosen.type === 'flow') for (const [name, by] of [['Narrower', .75], ['Wider', 4 / 3]])
           chip(name, false, `<span>${name}</span>`, () => update({ ...chosen, size: Math.max(3, Math.min(60, chosen.size * by)) }));
         if (chosen.type === 'climate') chip('Change the numbers', false, '<span>Numbers</span>', () => climateForm(chosen));
@@ -843,7 +1034,7 @@
           selected = copy.id;
           draw();
         });
-        chip('Bring to front', false, '<span>To front</span>', () => commit([...objects.filter(o => o !== chosen), { ...chosen, stamp: 0 }]));
+        if (covered(chosen)) chip('Bring to front', false, '<span>To front</span>', () => commit([...objects.filter(o => o !== chosen), { ...chosen, stamp: 0 }]));
         chip('Delete', false, '<span>Delete</span>', () => { selected = null; commit(objects.filter(o => o !== chosen)); });
       }
       if (state.tool === 'map') {
@@ -859,11 +1050,12 @@
           chip('Clear a country’s colour', state.paintArea === '', '<i class="ds-swatch ds-tint ds-none"></i>', () => { state.paintArea = ''; });
           rule();
           for (const [key, p] of Object.entries(M.mapProjections))
-            chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key }); });
+            chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key, ...(map.cuts && { cuts: M.mapReproject(map, key) }) }); });
           rule();
+          chip('Move', false, '<span>Move</span>', () => pick(map.id)).title = 'Move or resize this map';
+          chip('Trace', false, '<span>Trace</span>', () => trace_(map)).title = TRACE;
           if (M.mapTemplates[map.template].scale) chip('Scale bar', !!map.scale, '<span>Scale bar</span>', () => changeMap(map, { scale: !map.scale }));
           chip('Add another map', false, '<span>Add map</span>', () => { state.adding = true; });
-          chip('Delete this map', false, '<span>Delete map</span>', () => deleteMap());
         }
       }
       if (state.tool === 'insert') {
@@ -895,15 +1087,18 @@
       const sizes = state.tool === 'erase' && !state.rub ? null : SIZES[state.tool];
       if (sizes) {
         if (optionsBar.children.length) optionsBar.append(el('b', { class: 'ds-rule' }));
-        ['Thin', 'Medium', 'Wide'].forEach((name, i) => chip(name, state.size[state.tool] === i,
-          `<i class="ds-dot" style="--d:${7 + i * 6}px"></i>`, () => { state.size[state.tool] = i; }));
+        const brush = state.tool === 'paint';
+        ['Thin', 'Medium', 'Wide'].forEach((name, i) => chip(name, brush ? state.paintSize === sizes[i] : state.size[state.tool] === i,
+          `<i class="ds-dot" style="--d:${7 + i * 6}px"></i>`, () => { if (brush) state.paintSize = sizes[i]; else state.size[state.tool] = i; }));
       }
       optionsBar.hidden = !optionsBar.children.length;
+      // The brush list sits on top of the options, however many rows they take.
+      if (!brushMenu.hidden) brushMenu.style.bottom = root.clientHeight - optionsBar.offsetTop + 8 + 'px';
       hint.textContent = {
         insert: 'Tap the page to place a symbol, or choose a graph and type its numbers.',
         map: 'Choose a map. Then tap a country to colour it, and tap the legend to name a colour.',
-        select: 'Tap something to move, reshape or delete it.',
-        line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
+        select: 'Tap something to select it. Drag to move it, or pull a corner or side to resize it.',
+        line: 'Drag to draw a clean line, arrow, pair of axes, box or circle. Tap something to adjust it.',
         label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
         fill: 'Tap inside an area to fill it with colour.',
         paint: 'Paint with your finger or Pencil.',
@@ -943,6 +1138,7 @@
     const pointers = new Map();
     let stroke = null, grab = null, pinch = null, panning = null, pencilSeen = false, erased = null, tap = null;
     const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const fromScreen = (x, y) => { const r = stage.getBoundingClientRect(); return [(x - r.left - view.x) / view.k, (y - r.top - view.y) / view.k]; };
     const onPage = e => {
       const [x, y] = local(e);
       return [(x - view.x) / view.k, (y - view.y) / view.k, e.pointerType === 'pen' ? e.pressure || .5 : .5];
@@ -985,11 +1181,30 @@
       if (!made.fill) return [...objects, made];
       const [x, y, w, h] = bounds(made);
       const at = objects.findIndex(o => {
-        if (o.type === 'image' || o.type === 'paint') return false;
+        if (o.trace || o.type === 'image' || o.type === 'paint') return false;
         const [x2, y2, w2, h2] = bounds(o);
         return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h;
       });
       return at < 0 ? [...objects, made] : [...objects.slice(0, at), made, ...objects.slice(at)];
+    }
+    // Pressing and holding on something picks it up, whatever tool is in hand.
+    let press = null;
+    const letGo = () => { clearTimeout(press?.timer); press = null; };
+    function watchPress(e) {
+      letGo();
+      if (state.tool === 'select' || state.tool === 'erase') return;
+      const p = onPage(e), object = hit(e, p);
+      // A map is the background of a drawing, so only the Map tool picks it up this way.
+      if (!object || object.type === 'map' && state.tool !== 'map') return;
+      const pointer = e.pointerId, touch = e.pointerType === 'touch';
+      press = { pointer, at: local(e), timer: setTimeout(() => {
+        press = null;
+        tap = null;
+        cancelStroke();
+        pick(object.id);
+        grab = { pointer, touch, object: objects.find(o => o.id === object.id), from: p, handle: null, next: null };
+        navigator.vibrate?.(8);
+      }, 600) };
     }
     // Holding still at the end of a pen stroke cleans it up.
     let holdTimer = 0, holdAt = null;
@@ -1010,7 +1225,7 @@
 
     const record = (points, done) => {
       const t = state.tool;
-      const base = { id: stroke.id, seed: stroke.seed, size: SIZES[t]?.[state.size[t]] };
+      const base = { id: stroke.id, seed: stroke.seed, size: t === 'paint' ? state.paintSize : SIZES[t]?.[state.size[t]] };
       if (t === 'insert') return { id: base.id, type: 'symbol', kind: state.symbol, size: state.symbol === 'north' ? 64 : 34, points: [points.at(-1).slice(0, 2)] };
       if (t === 'line' && state.shape === 'flow')
         return { ...base, type: 'flow', colour: state.colour, size: FLOW[state.size.line], points: points.length > 1 ? M.controls(points, 24) : points };
@@ -1037,12 +1252,17 @@
       }
       const spacing = t === 'paint' ? 12 : 5;
       const pts = points.length > 1 ? M.controls(points, spacing) : points;
-      if (t === 'paint') return { ...base, type: 'paint', material: state.material, ...(state.material === 'colour' && { colour: state.paintColour }), open: true, points: pts };
+      if (t === 'paint') {
+        const own = state.material === 'colour' || state.paintColour !== M.PAINT[state.material].body;
+        return { ...base, type: 'paint', material: state.material, ...(own && { colour: state.paintColour }), open: true, points: pts };
+      }
       return { ...base, type: 'pen', colour: state.colour, points: pts };
     };
     stage.addEventListener('pointerdown', e => {
       if (e.button > 1) return;
       closeMenu();
+      if (!brushMenu.hidden) { brushMenu.hidden = true; controls(); }
+      letGo();
       if (editing) { e.preventDefault(); finishLabel(); return; }
       if (document.activeElement === titleInput) titleInput.blur();
       if (e.pointerType === 'pen') pencilSeen = true;
@@ -1060,23 +1280,44 @@
       }
       // A short tap on a map colours it even for a finger that otherwise only moves the page.
       tap = state.tool === 'map' && e.button === 0 && !spaceDown && !stroke && !grab ? { pointer: e.pointerId, at: local(e), x: e.clientX, y: e.clientY } : null;
-      if (e.button === 1 || spaceDown || (e.pointerType === 'touch' && pencilSeen)) { panning = local(e); return; }
+      // With the Move tool a finger still picks things up.
+      if (e.button === 1 || spaceDown || (e.pointerType === 'touch' && pencilSeen && state.tool !== 'select')) { panning = local(e); return; }
       if (stroke || erased || grab) return;
       if (state.tool === 'select') {
         const p = onPage(e);
         const current = objects.find(o => o.id === selected);
-        let handle = handleSpots(current).findIndex(q => M.dist(q, p) < 18 / view.k);
-        const object = handle >= 0 ? current : hit(e, p);
+        const handle = handleAt(current, p, e.pointerType !== 'mouse');
+        let object = handle !== null ? current : hit(e, p);
+        // Inside the outline of what is selected, such as an unfilled box, a drag still moves it.
+        if (!object && current) {
+          const [x, y, w, h] = outlineBox(current);
+          if (p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h) object = current;
+        }
         select(object?.id || null);
-        if (object) grab = { pointer: e.pointerId, touch: e.pointerType === 'touch', object, from: p, handle: handle >= 0 ? handle : null, next: null };
+        if (object) grab = { pointer: e.pointerId, touch: e.pointerType === 'touch', object, from: p, handle, next: null };
         else panning = local(e);
         return;
       }
-      if (state.tool === 'map') return;
-      if (state.tool === 'erase' && !state.rub) { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
+      if (state.tool === 'map') return watchPress(e);
+      if (state.tool === 'erase' && !state.rub) {
+        const p = onPage(e), id = eraseTarget(p, 6 / view.k);
+        aimed = id;
+        // A whole map goes only on the second tap, so a stray one cannot take it.
+        if (id && armed === id) { armed = aimed = null; commit(objects.filter(o => o.id !== id)); controls(); return; }
+        armed = id;
+        outline();
+        if (id) return named('Tap the map again to remove it');
+        erased = new Set();
+        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' };
+        eraseAt(e);
+        return;
+      }
       if (state.tool === 'erase') {
-        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', rub: SIZES.erase[state.size.erase], points: [onPage(e)] };
-        preview = rubbedOut(objects, stroke.points, stroke.rub);
+        const p = onPage(e), r = SIZES.erase[state.size.erase];
+        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', rub: r, points: [p], target: eraseTarget(p, r) };
+        aimed = stroke.target;
+        if (aimed) named('Rubbing out the map');
+        preview = rubbedOut(objects, stroke.points, stroke.rub, false, stroke.target);
         soon();
         return;
       }
@@ -1085,10 +1326,23 @@
       stroke.start = snap(stroke.points[0].slice(0, 2));
       holdAt = null;
       watchHold(stroke.points[0]);
+      watchPress(e);
     });
     stage.addEventListener('pointermove', e => {
-      if (!pointers.has(e.pointerId)) return;
+      if (!pointers.has(e.pointerId)) {
+        if (state.tool === 'erase' && e.pointerType !== 'touch' && !armed) {
+          const id = eraseTarget(onPage(e), state.rub ? SIZES.erase[state.size.erase] : 6 / view.k);
+          if (id !== aimed) { aimed = id; outline(); }
+        }
+        if (e.pointerType === 'mouse') {
+          const current = state.tool === 'select' && objects.find(o => o.id === selected);
+          const id = current ? handleAt(current, onPage(e), false) : null;
+          stage.style.cursor = id === null ? '' : CURSORS[id] || 'move';
+        }
+        return;
+      }
       pointers.set(e.pointerId, local(e));
+      if (press?.pointer === e.pointerId && M.dist(press.at, local(e)) > 6) letGo();
       if (pinch && pointers.size >= 2) {
         const [a, b] = [...pointers.values()];
         const d = M.dist(a, b), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -1124,13 +1378,14 @@
       if (!stroke.rub) watchHold(onPage(e));
       // A finger that has stopped still counts where it is now.
       if (state.tool === 'line' && state.shape !== 'flow' || stroke.clean) stroke.points.push(onPage(e));
-      if (stroke.rub) { preview = rubbedOut(objects, stroke.points, stroke.rub); soon(); return; }
+      if (stroke.rub) { preview = rubbedOut(objects, stroke.points, stroke.rub, false, stroke.target); soon(); return; }
       // A label appears once it has words; until then only its pointer line would show.
       draft = state.tool === 'label' || state.tool === 'fill' ? null : record(stroke.points);
       soon();
     });
     function end(e) {
       if (!pointers.delete(e.pointerId)) return;
+      letGo();
       if (pointers.size < 2) pinch = null;
       if (!pointers.size) panning = null;
       if (tap?.pointer === e.pointerId) {
@@ -1160,8 +1415,11 @@
       }
       const points = stroke.points;
       if (stroke.rub) {
-        const next = rubbedOut(objects, points, stroke.rub, true);
+        const target = stroke.target;
+        let next = rubbedOut(objects, points, stroke.rub, true, target);
         const changed_ = next.length !== objects.length || next.some((o, i) => o !== objects[i]);
+        if (target && changed_) next = dropGone(next, target);
+        aimed = null;
         stroke = null;
         preview = null;
         if (changed_) commit(next); else draw();
@@ -1175,6 +1433,17 @@
         return;
       }
       const long = points.length > 1 && M.dist(points[0], points.at(-1)) + points.length > 12;
+      // A tap on something with the shapes or symbols in hand picks it up. Symbols may still go onto maps and pictures.
+      if (!long && (state.tool === 'line' || state.tool === 'insert')) {
+        stroke.points = null;
+        draft = null;
+        draw();
+        const found = hit(e, points[0]);
+        if (found && !(state.tool === 'insert' && (found.type === 'map' || found.type === 'image'))) {
+          stroke = null;
+          return pick(found.id);
+        }
+      }
       // A tap leaves a dab of paint, a dot of ink or a label, but not a line or a shape.
       const needsLine = state.tool === 'line';
       const made = long || !needsLine ? record(long ? points : [points[0]]) : null;
@@ -1221,7 +1490,7 @@
       } else if ((key === 'delete' || key === 'backspace') && state.tool === 'map' && activeMap()) {
         e.preventDefault();
         deleteMap();
-      } else if (key === 'escape') { closeMenu(); select(null); }
+      } else if (key === 'escape') { closeMenu(); if (!brushMenu.hidden) { brushMenu.hidden = true; controls(); } select(null); }
     };
     addEventListener('keydown', keys, true);
     addEventListener('keyup', keys, true);

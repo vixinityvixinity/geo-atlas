@@ -195,9 +195,9 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.deepEqual(maps.map(o => o.template), ['world', 'thailand']);
     assert(maps[1].points[0][0] > maps[0].points[0][0] + 300, 'beside, not on top');
     assert.deepEqual(maps[1].fills, {});
-    // The active map can be deleted from the Map tool or with the key, and comes back with Undo.
+    // The active map can be deleted with the key, and comes back with Undo.
     const count = async () => (await saved()).objects.filter(o => o.type === 'map').length;
-    await press('Delete this map');
+    await page.keyboard.press('Delete');
     assert.equal(await count(), 1);
     await press('Undo');
     assert.equal(await count(), 2);
@@ -237,6 +237,112 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.deepEqual(pieces[3].kinds, ['volcano']);
     assert.equal(pieces[4].size, 28);
     await page.screenshot({ path: path.join(require('node:os').tmpdir(), 'drawing-pieces.png') });
+
+    // Select and resize without changing tools first: a tap in Shapes picks a thing up, and each side or corner
+    // moves while the opposite one stays.
+    const fresh = async () => { await press('Drawings and export'); await press('New drawing'); };
+    const frame = () => page.locator('.ds-selection rect').evaluate(n => { const r = n.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); });
+    const grip = id => page.locator(`.ds-selection [data-handle="${id}"]`).evaluate(n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const pull = async (id, dx, dy) => { const [x, y] = await grip(id), before = await frame(); await drag([[x, y], [x + dx, y + dy]]); return (await frame()).map((v, i) => v - before[i]); };
+    const tool = () => page.locator('.draw-studio').getAttribute('data-tool');
+    await fresh();
+    await press('Shapes');
+    await press('Box');
+    await drag([[500, 300], [640, 420]]);
+    await page.mouse.click(500, 360);
+    assert.equal(await tool(), 'select');
+    for (const [id, dx, dy, edges] of [['n', 0, -20, [0, -20, 0, 0]], ['s', 0, 20, [0, 0, 0, 20]], ['e', 20, 0, [0, 0, 20, 0]],
+      ['w', -20, 0, [-20, 0, 0, 0]], ['nw', -20, -20, [-20, -20, 0, 0]], ['se', 20, 20, [0, 0, 20, 20]]]) {
+      (await pull(id, dx, dy)).forEach((v, i) => assert(Math.abs(v - edges[i]) <= 1, `box ${id}`));
+    }
+    // A circle stays a circle from a corner.
+    await fresh();
+    await press('Shapes');
+    await press('Circle from its centre');
+    await drag([[500, 400], [560, 400]]);
+    await page.mouse.click(440, 400);
+    await pull('se', 30, 30);
+    const [c, r] = (await saved()).objects[0].points;
+    assert(Math.abs((r[0] - c[0]) - (r[1] - c[1])) < .01, 'circle stays round');
+
+    // Pressing and holding picks a thing up with any tool.
+    await press('Pen');
+    await drag([[700, 600], [850, 640]]);
+    await page.mouse.move(700, 600);
+    await page.mouse.down();
+    await page.waitForTimeout(800);
+    await page.mouse.move(700, 560, { steps: 4 });
+    await page.mouse.up();
+    assert.equal(await tool(), 'select');
+    assert.equal((await saved()).objects.length, 2, 'moved, not drawn');
+
+    // The brush starts plain; textured brushes are picked, and the reader can save one.
+    await press('Paint');
+    await drag([[200, 500], [300, 500]]);
+    await press('Brushes');
+    await press('Sand');
+    await press('Paint #e07a5f');
+    await press('Brushes');
+    await press('Save this brush');
+    await press('Brushes');
+    await drag([[200, 560], [300, 560]]);
+    const strokes = (await saved()).objects.filter(o => o.type === 'paint');
+    assert.deepEqual(strokes.map(o => [o.material, o.colour]), [['colour', '#e07a5f'], ['sand', '#e07a5f']]);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('tgeo.brushes'))[0].name), 'My brush 1');
+
+    // The eraser keeps to what it starts on; a map goes whole only on a second tap.
+    await fresh();
+    await press('Map');
+    await press('Map of World');
+    await country('Brazil').waitFor();
+    await tapOn('Brazil');
+    await press('Pen');
+    await drag([[200, 400], [600, 400]]);
+    await press('Erase');
+    const cuts = async () => (await saved()).objects.map(o => o.type + ' ' + (o.cuts?.length || 0));
+    await drag([[400, 400], [400, 470]]);
+    assert.deepEqual(await cuts(), ['map 0', 'pen 1']);
+    await drag([[650, 300], [700, 300]]);
+    assert.deepEqual(await cuts(), ['map 1', 'pen 1']);
+    const spot = await country('Brazil').evaluate(n => n.getBoundingClientRect().toJSON());
+    await press('Wide');
+    await page.mouse.move(spot.x - 5, spot.y - 5);
+    await page.mouse.down();
+    for (let y = spot.y - 5; y <= spot.bottom + 10; y += 20) {
+      await page.mouse.move(spot.x - 5, y);
+      await page.mouse.move(spot.right + 5, y, { steps: 10 });
+    }
+    await page.mouse.up();
+    assert.deepEqual((await map()).fills, {}, 'a country rubbed away leaves the legend');
+    const holes = (await map()).cuts.length;
+    await press('Map');
+    await press('Mercator projection');
+    assert.equal((await map()).cuts.length, holes, 'holes are carried to the new projection');
+    await press('Erase');
+    await press('Remove whole things');
+    await page.mouse.click(420, 300);
+    assert.equal((await saved()).objects.length, 2, 'one tap keeps the map');
+    await page.mouse.click(420, 300);
+    assert.deepEqual((await saved()).objects.map(o => o.type), ['pen']);
+    await press('Undo');
+
+    // Tracing: faint, underneath and locked until unlocked.
+    await press('Map');
+    await press('Trace');
+    assert.equal(await tool(), 'pen');
+    await drag([[300, 250], [500, 260]]);
+    await press('Erase');
+    await press('Rub out part');
+    const held = (await map()).cuts.length;
+    await drag([[650, 250], [720, 250]]);
+    assert.equal((await map()).cuts.length, held, 'the eraser leaves a traced map alone');
+    await press('Move');
+    await page.mouse.click(420, 300);
+    assert.equal(await page.locator('.ds-selection circle').count(), 0, 'locked');
+    assert(!(await page.evaluate(async () => TGeoMarks.toSVG((await TGeoDrawing.store.all())[0]))).includes('data-area'), 'left out of the export');
+    await press('Tracing · Unlock');
+    assert.equal((await map()).trace, false);
+    assert(await page.locator('.ds-selection circle').count(), 'selected after unlocking');
 
     await press('Done');
     await page.locator('.draw-studio').waitFor({ state: 'detached' });
