@@ -15,6 +15,8 @@
     redo: '<path d="M16 5l4.5 4.5L16 14"/><path d="M20 9.5H10a5.500 5.500 0 000 11h3"/>',
     fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+    insert: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
+    flow: '<path d="M3 14c5-5 8-5 11-3l1-4 6 7-8 4 .8-3c-3-2-6-1-9 2z"/>',
     select: '<path d="M6 3l12 10-5.5.6 3 6-2.5 1.2-3-6L6 19z"/>',
     label: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
     line: '<path d="M5 19L19 5"/>',
@@ -26,9 +28,10 @@
     more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const TOOLS = [['select', 'Move'], ['map', 'Map'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
+  const TOOLS = [['select', 'Move'], ['map', 'Map'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['insert', 'Insert'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
   const SIZES = { river: [20, 38, 60], paint: [26, 60, 120], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
-  const SHAPES = { line: 'Straight line', arrow: 'Arrow', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
+  const FLOW = [7, 15, 28];
+  const SHAPES = { line: 'Straight line', arrow: 'Arrow', flow: 'Flow arrow: its width shows how much', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
   const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
   const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock', trees: 'Trees' };
 
@@ -123,7 +126,7 @@
     let doc = options.drawing || freshPage(options.concept);
     let objects = doc.objects.slice();
     const past = [], future = [];
-    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', paintArea: 'red', adding: false, map: null, material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
+    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', paintArea: 'red', adding: false, map: null, symbol: 'mountain', material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
     let selected = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -204,7 +207,13 @@
       hint.hidden = objects.length > 0 || !!draft;
     }
     const soon = () => { frame ||= requestAnimationFrame(draw); };
+    // A key lists the symbols on the page, so it is brought up to date with every change.
+    function keyed(list) {
+      const kinds = [...new Set(list.filter(o => o.type === 'symbol' && o.kind !== 'north').map(o => o.kind))];
+      return list.map(o => o.type === 'key' && o.kinds.join() !== kinds.join() ? { ...o, kinds, stamp: 0 } : o);
+    }
     function commit(next) {
+      next = keyed(next);
       past.push(objects);
       if (past.length > 100) past.shift();
       future.length = 0;
@@ -246,6 +255,7 @@
       setTimeout(() => note.remove(), 4000);
     }
     function load(next) {
+      closeForm();
       doc = next;
       objects = doc.objects.slice();
       kept = next.updated > 0;
@@ -265,6 +275,7 @@
     titleInput.onkeydown = e => { if (e.key === 'Enter') titleInput.blur(); };
     doneButton.onclick = async () => {
       finishLabel();
+      closeForm();
       await flush();
       removeEventListener('pagehide', hidden);
       document.removeEventListener('visibilitychange', hidden);
@@ -444,6 +455,84 @@
       if (map && text !== (map.names[group.key] || '')) changeMap(map, { names: { ...map.names, [group.key]: text } });
     }
 
+    // ------------------------------------------------------------ forms: the numbers behind a graph, names in a key
+    let sheet = null;
+    const closeForm = () => { sheet?.remove(); sheet = null; };
+    // fields: [name, label, value, rows]. read(values) returns a problem to show, or nothing when done.
+    function form(title, fields, read) {
+      finishLabel();
+      closeForm();
+      const node = el('form', { class: 'ds-form', 'aria-label': title });
+      const heading = el('h2');
+      heading.textContent = title;
+      node.append(heading);
+      const inputs = {};
+      for (const [name, label, value, rows] of fields) {
+        const wrap = el('label'), words = el('span'), input = el(rows ? 'textarea' : 'input', rows ? { rows } : {});
+        words.textContent = label;
+        input.name = name;
+        input.value = value ?? '';
+        wrap.append(words, input);
+        node.append(wrap);
+        inputs[name] = input;
+      }
+      const wrong = el('p', { role: 'alert' }), row = el('div'), cancel = el('button', { type: 'button' }, 'Cancel');
+      row.append(cancel, el('button', { type: 'submit' }, 'Draw it'));
+      node.append(wrong, row);
+      cancel.onclick = closeForm;
+      node.onsubmit = e => {
+        e.preventDefault();
+        const problem = read(Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, v.value])));
+        if (problem) wrong.textContent = problem;
+        else closeForm();
+      };
+      node.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') closeForm(); };
+      sheet = node;
+      root.append(node);
+      Object.values(inputs)[0]?.focus();
+    }
+    function place_(made, old) {
+      commit(old ? objects.map(o => o.id === old.id ? made : o) : [...objects, made]);
+      state.tool = 'select';
+      selected = made.id;
+      controls();
+      draw();
+    }
+    const chartBox = (w, h) => {
+      const k = Math.min(1, (doc.width - 40) / w, (doc.height - 200) / h);
+      return { w: w * k, h: h * k, points: [[(doc.width - w * k) / 2, 90]] };
+    };
+    function climateForm(old) {
+      form('Climate graph', [['title', 'Place', old?.title],
+        ['temp', 'Temperature in °C, January to December (12 numbers)', old?.temp.join(' '), 2],
+        ['rain', 'Rainfall in mm, January to December (12 numbers)', old?.rain.join(' '), 2]], v => {
+        const temp = M.numbers(v.temp), rain = M.numbers(v.rain);
+        if (temp?.length !== 12 || rain?.length !== 12) return 'Each list needs 12 numbers, separated by spaces or commas.';
+        if (rain.some(r => r < 0)) return 'Rainfall cannot be below zero.';
+        place_({ ...(old || { id: newId(), type: 'climate', ...chartBox(620, 440) }), title: v.title.trim().slice(0, 60), temp, rain, stamp: 0 }, old);
+      });
+    }
+    function pyramidForm(old) {
+      form('Population pyramid', [['title', 'Place and year', old?.title],
+        ['male', 'Male, youngest age group first', old?.male.join(' '), 3],
+        ['female', 'Female, youngest age group first', old?.female.join(' '), 3],
+        ['band', 'Years in each age group', old?.band ?? 5],
+        ['unit', 'What the numbers are (for example: % of population)', old?.unit]], v => {
+        const male = M.numbers(v.male), female = M.numbers(v.female), band = Number(v.band);
+        if (!male || !female || male.length !== female.length) return 'Both lists need the same count of numbers, separated by spaces or commas.';
+        if (male.length < 2 || male.length > 21) return 'Use between 2 and 21 age groups.';
+        if ([...male, ...female].some(n => n < 0)) return 'No number can be below zero.';
+        if (!Number.isInteger(band) || band < 1) return 'Years in each group is a whole number, such as 5.';
+        place_({ ...(old || { id: newId(), type: 'pyramid', ...chartBox(620, 480) }), title: v.title.trim().slice(0, 60),
+          male, female, band, unit: v.unit.trim().slice(0, 60), stamp: 0 }, old);
+      });
+    }
+    function keyForm(old) {
+      form('Names in the key', old.kinds.map(k => [k, M.symbols[k].name, old.names[k] || M.symbols[k].name]), v => {
+        place_({ ...old, names: Object.fromEntries(Object.entries(v).map(([k, n]) => [k, n.trim().slice(0, 40)])), stamp: 0 }, old);
+      });
+    }
+
     // ------------------------------------------------------------ selection
     function select(id) {
       if (selected === id) return;
@@ -454,7 +543,8 @@
     }
     const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
       : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
-      : o.type === 'image' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
+      : o.type === 'image' || o.type === 'climate' || o.type === 'pyramid' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
+      : o.type === 'flow' ? [o.points[0], o.points.at(-1)]
       : o.type === 'label' && o.points[1] ? [o.points[1]]
       : o.type === 'map' ? [(([x, y, w, h]) => [x + w, y + h])(M.mapBounds(o))] : [];
     function bounds(o) {
@@ -462,7 +552,9 @@
         const line = M.trace(o), xs = line.map(p => p[0]), ys = line.map(p => p[1]);
         return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
       }
-      if (o.type === 'image') return [o.points[0][0], o.points[0][1], o.w, o.h];
+      if (o.type === 'image' || o.type === 'climate' || o.type === 'pyramid') return [o.points[0][0], o.points[0][1], o.w, o.h];
+      if (o.type === 'symbol') return [o.points[0][0] - o.size / 2, o.points[0][1] - o.size / 2, o.size, o.size];
+      if (o.type === 'key') return M.keyBounds(o);
       if (o.type === 'map') return M.mapBounds(o);
       if (o.type === 'label') {
         const rows = o.text.split('\n'), w = Math.max(...rows.map(r => r.length)) * o.size * .56, [x, y] = o.points[0];
@@ -470,7 +562,7 @@
         return [x + dx, y - o.size, w, rows.length * o.size * 1.25];
       }
       const xs = o.points.map(p => p[0]), ys = o.points.map(p => p[1]);
-      const pad = o.type === 'river' || o.type === 'paint' ? o.size / 2 : 4;
+      const pad = o.type === 'river' || o.type === 'paint' || o.type === 'flow' ? o.size / 2 : 4;
       return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
     }
     function outline(o) {
@@ -488,12 +580,12 @@
         return line.some(q => M.dist(q, p) < within);
       };
       // Thin lines drawn over paint are caught first, with room for a fingertip.
-      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape') && near(o));
+      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') && near(o));
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
       if (id) return objects.find(o => o.id === id);
       return [...objects].reverse().find(o => {
-        if (o.type === 'image' || o.type === 'label' || o.type === 'map') {
+        if (['image', 'label', 'map', 'symbol', 'key', 'climate', 'pyramid'].includes(o.type)) {
           const [x, y, w, h] = bounds(o);
           return p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h;
         }
@@ -510,7 +602,11 @@
           const box = M.mapFrame(o);
           return { ...o, stamp: 0, points: [[box.x, box.y]], w: box.w * k, h: box.h * k };
         }
-        if (o.type === 'image') {
+        if (o.type === 'flow') return { ...o, stamp: 0, points: o.points.map((q, i) => {
+          const t = i / (o.points.length - 1 || 1), k = grab.handle ? t : 1 - t;
+          return [q[0] + dx * k, q[1] + dy * k];
+        }) };
+        if (o.type === 'image' || o.type === 'climate' || o.type === 'pyramid') {
           const w = Math.max(40, o.w + dx);
           return { ...o, stamp: 0, w, h: o.h * w / o.w };
         }
@@ -572,6 +668,11 @@
         if (chosen.type === 'image') {
           chip('Trace over it: faint, and left out of the export', chosen.trace, '<span>Trace over</span>', () => update({ ...chosen, trace: !chosen.trace }));
         }
+        if (chosen.type === 'flow') for (const [name, by] of [['Narrower', .75], ['Wider', 4 / 3]])
+          chip(name, false, `<span>${name}</span>`, () => update({ ...chosen, size: Math.max(3, Math.min(60, chosen.size * by)) }));
+        if (chosen.type === 'climate') chip('Change the numbers', false, '<span>Numbers</span>', () => climateForm(chosen));
+        if (chosen.type === 'pyramid') chip('Change the numbers', false, '<span>Numbers</span>', () => pyramidForm(chosen));
+        if (chosen.type === 'key' && chosen.kinds.length) chip('Rename the entries', false, '<span>Names</span>', () => keyForm(chosen));
         if (chosen.type === 'shape') {
           chip('Dashed', chosen.dash, '<span>Dashed</span>', () => update({ ...chosen, dash: !chosen.dash }));
           if (chosen.kind === 'rect' || chosen.kind === 'ellipse' || chosen.closed)
@@ -598,8 +699,22 @@
           for (const [key, p] of Object.entries(M.mapProjections))
             chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key }); });
           rule();
+          if (M.mapTemplates[map.template].scale) chip('Scale bar', !!map.scale, '<span>Scale bar</span>', () => changeMap(map, { scale: !map.scale }));
           chip('Change the map', false, '<span>Change map</span>', () => { state.adding = true; });
         }
+      }
+      if (state.tool === 'insert') {
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+        const chart = (name, open) => chip(name, false, `<span>${name}</span>`, open);
+        chart('Climate graph', () => climateForm());
+        chart('Population pyramid', () => pyramidForm());
+        chart('Key', () => {
+          const old = objects.find(o => o.type === 'key');
+          place_(old || { id: newId(), type: 'key', kinds: [], names: {}, points: [[30, doc.height - 190]] }, old);
+        });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+        for (const [key, s] of Object.entries(M.symbols)) chip(s.name, state.symbol === key,
+          `<svg class="ds-symbol" viewBox="0 0 24 24" aria-hidden="true">${s.d}</svg>`, () => { state.symbol = key; });
       }
       if (state.tool === 'line') {
         for (const [key, name] of Object.entries(SHAPES)) chip(name, state.shape === key, icon(key), () => { state.shape = key; });
@@ -626,6 +741,7 @@
       }
       optionsBar.hidden = !optionsBar.children.length;
       hint.textContent = {
+        insert: 'Tap the page to place a symbol, or choose a graph and type its numbers.',
         map: 'Choose a map. Then tap a country to colour it, and tap the legend to name a colour.',
         select: 'Tap something to move, reshape or delete it.',
         line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
@@ -733,7 +849,10 @@
 
     const record = (points, done) => {
       const t = state.tool;
-      const base = { id: stroke.id, seed: stroke.seed, size: SIZES[t][state.size[t]] };
+      const base = { id: stroke.id, seed: stroke.seed, size: SIZES[t]?.[state.size[t]] };
+      if (t === 'insert') return { id: base.id, type: 'symbol', kind: state.symbol, size: state.symbol === 'north' ? 64 : 34, points: [points.at(-1).slice(0, 2)] };
+      if (t === 'line' && state.shape === 'flow')
+        return { ...base, type: 'flow', colour: state.colour, size: FLOW[state.size.line], points: points.length > 1 ? M.controls(points, 24) : points };
       if (t === 'line') {
         const a = stroke.start, b = points.at(-1).slice(0, 2);
         const made = { ...base, type: 'shape', colour: state.colour, dash: state.dash, kind: state.shape === 'arrow' ? 'line' : state.shape };
@@ -838,7 +957,7 @@
       }
       watchHold(onPage(e));
       // A finger that has stopped still counts where it is now.
-      if (state.tool === 'line' || stroke.clean) stroke.points.push(onPage(e));
+      if (state.tool === 'line' && state.shape !== 'flow' || stroke.clean) stroke.points.push(onPage(e));
       // A label appears once it has words; until then only its pointer line would show.
       draft = state.tool === 'label' ? null : record(stroke.points);
       soon();

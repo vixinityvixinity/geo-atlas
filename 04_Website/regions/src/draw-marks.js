@@ -454,6 +454,7 @@
     if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
     if (o.type === 'map') return globalThis.TGeoMarks.map(o); // draw-maps.js
+    if (o.type !== 'image') return globalThis.TGeoMarks.geo(o); // draw-geo.js
     return picture(o, exporting);
   }
   // Bottom to top: paint, rivers and kept pictures in the order they were made; then any picture being traced, which

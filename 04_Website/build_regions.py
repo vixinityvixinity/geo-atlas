@@ -84,7 +84,7 @@ html = (html.replace("<!-- labs -->", json.dumps(labs, ensure_ascii=False).repla
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
 # Keep the editor (including styles and persistence) off the map startup path.
-for name in ("annotations.js", "annotations.css", "draw-marks.js", "draw-maps.js", "draw-studio.js", "draw-studio.css",
+for name in ("annotations.js", "annotations.css", "draw-marks.js", "draw-maps.js", "draw-geo.js", "draw-studio.js", "draw-studio.css",
              "map-world.js", "map-sea.js", "map-thailand.js"):
     shutil.copyfile(src / name, output / name)
 if labs:  # an archived GeoLab ships no lab pages or stills

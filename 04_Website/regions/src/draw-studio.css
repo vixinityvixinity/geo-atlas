@@ -112,6 +112,15 @@
 .ds-saved span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
 .ds-file { display: none; }
 .ds-area { pointer-events: none; }
+.ds-bar svg.ds-symbol { fill: currentColor; }
+.ds-form { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: min(440px, calc(100vw - 24px)); max-height: calc(100% - 24px); overflow: auto; box-sizing: border-box; padding: 16px; background: var(--glass, #fbfbf6); border: 1px solid var(--border, #d4dcd0); border-radius: 18px; box-shadow: 0 16px 48px #253b2340; }
+.ds-form h2 { margin: 0 0 10px; font-size: 17px; }
+.ds-form label { display: block; margin-bottom: 10px; font-size: 13px; }
+.ds-form input, .ds-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border, #d4dcd0); border-radius: 10px; background: #fffdf6; color: #2f2a24; font: 16px/1.4 inherit; user-select: text; -webkit-user-select: text; }
+.ds-form p { margin: 0 0 8px; color: #b23a2c; font-size: 13px; }
+.ds-form p:empty { display: none; }
+.ds-form div { display: flex; justify-content: flex-end; gap: 8px; }
+.ds-form button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface-active, #dce6d8); color: inherit; font: inherit; cursor: pointer; }
 .ds-label-input {
   position: absolute;
   translate: -50% -50%;

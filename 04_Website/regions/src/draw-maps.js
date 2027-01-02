@@ -12,8 +12,8 @@
     northAmerica: { name: 'North America', data: 'world', window: [-170, 7, -50, 84] },
     southAmerica: { name: 'South America', data: 'world', window: [-84, -56, -33, 14] },
     oceania: { name: 'Oceania', data: 'world', window: [110, -48, 180, 2] },
-    sea: { name: 'Southeast Asia', data: 'sea', window: [91, -11.5, 142, 29] },
-    thailand: { name: 'Thailand', data: 'thailand', window: [96.5, 5, 106.5, 21] },
+    sea: { name: 'Southeast Asia', data: 'sea', window: [91, -11.5, 142, 29], scale: true },
+    thailand: { name: 'Thailand', data: 'thailand', window: [96.5, 5, 106.5, 21], scale: true },
   };
   const RAD = Math.PI / 180;
   // Longitude (measured from the middle of the map) and latitude in radians -> x east, y north.
@@ -137,6 +137,17 @@
 
   const FONT = '-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans Thai&quot;,Arial,sans-serif';
   const words = (x, y, size, colour, text) => `<text x="${f(x)}" y="${f(y)}" font-family="${FONT}" font-size="${size}" fill="${colour}">${esc(text)}</text>`;
+  // East-west distance along the middle latitude of the map, which the label names.
+  function scaleBar(o, box) {
+    const [, s, , n] = TEMPLATES[o.template].window, lat = Math.round((s + n) / 2);
+    const project = PROJECTIONS[o.projection].at;
+    const pixels = (project(RAD, lat * RAD)[0] - project(0, lat * RAD)[0]) * box.k;
+    const perKm = pixels / (111.32 * Math.cos(lat * RAD));
+    const km = [2000, 1000, 500, 250, 200, 100, 50, 20, 10].find(v => v * perKm <= box.w * .45) || 10;
+    const long = km * perKm, x = box.x + 10, y = box.y + box.h - 12, label = `${km} km at ${Math.abs(lat)}°${lat < 0 ? 'S' : 'N'}`;
+    return `<rect x="${f(x - 5)}" y="${f(y - 22)}" width="${f(Math.max(long, label.length * 6.4) + 10)}" height="29" rx="6" fill="#fbf6ea" fill-opacity=".88"/>`
+      + `<path d="M${f(x)} ${f(y - 5)}V${f(y)}H${f(x + long)}V${f(y - 5)}" fill="none" stroke="#2f2a24" stroke-width="2"/>` + words(x, y - 9, 11, '#2f2a24', label);
+  }
   function draw(o) {
     const box = frame(o);
     if (!ready(o)) return `<rect x="${f(box.x)}" y="${f(box.y)}" width="${f(box.w)}" height="${f(box.h)}" fill="#d7e7ee"/>`
@@ -147,6 +158,7 @@
     for (const a of shape.context) out += outline_(a.d, 'fill="#dcd8cc" stroke-opacity=".6"');
     for (const a of shape.areas) out += outline_(a.d, `fill="${COLOURS[o.fills[a.name]] || '#f1ead6'}" data-area="${esc(a.name)}"`);
     out += `</g><path d="${shape.edge}" fill="none" stroke="#8a8068" stroke-width="1"/>`;
+    if (o.scale && TEMPLATES[o.template].scale) out += scaleBar(o, box);
     const key = legend(o, box);
     for (const e of key.entries) out += `<g data-legend="${e.colour}"><rect x="${f(e.x - 4)}" y="${f(e.y - 4)}" width="${f(e.width - 10)}" height="26" fill="#fbf6ea" fill-opacity="0"/>`
       + `<rect x="${f(e.x)}" y="${f(e.y + 1)}" width="17" height="17" rx="4" fill="${COLOURS[e.colour]}" stroke="#8a8068" stroke-width=".6"/>`
