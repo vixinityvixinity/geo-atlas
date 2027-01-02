@@ -122,6 +122,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .noting .map-tools { z-index: 50000; } /* Done stays above concept and diagram windows, however often they were raised */
 .note-tool.in-sheet { display: none; }
 
+/* My map's button. Its layer and controls are styled in my-map.css, loaded with it. */
+.mymap-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; }
+.mymap-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.mymap-tool:active { scale: .97; }
+.noting .map-tools > .mymap-tool { display: none; }
+
 /* Outline view. The drawn map fades out under region outlines and concept names; pen notes stay on top. */
 .outline-tool { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; transition: scale .14s var(--ease-out); }
 .outline-tool[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
