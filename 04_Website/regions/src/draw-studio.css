@@ -55,6 +55,10 @@
 .ds-history { top: max(8px, env(safe-area-inset-top)); right: 8px; }
 .ds-dock { bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
 .ds-dock button { flex-direction: column; gap: 2px; height: 52px; min-width: 58px; font-size: 11px; }
+/* Select is the one reached for most, so it is the biggest and stands apart. */
+.ds-dock button[data-tool="select"] { min-width: 100px; margin-right: 6px; font-size: 13px; font-weight: 600; background: var(--surface-active, #dce6d8); }
+.ds-dock button[data-tool="select"] svg { width: 26px; height: 26px; }
+.ds-dock button[data-tool="select"][aria-pressed="true"] { background: var(--ink, #202d24); color: var(--paper, #ecebe4); }
 .ds-options { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 72px); left: 50%; translate: -50% 0; }
 .ds-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #0002; box-sizing: border-box; }
 .ds-dot { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
@@ -80,6 +84,7 @@
   .ds-options .ds-rule { display: none; }
   .ds-dock { padding: 4px 2px; gap: 0; width: calc(100vw - 8px); max-width: none; }
   .ds-dock button { flex: 1 1 0; min-width: 0; padding: 0; font-size: 10px; }
+  .ds-dock button[data-tool="select"] { flex-grow: 1.7; min-width: 0; margin-right: 3px; font-size: 11px; }
   .ds-head { top: calc(max(8px, env(safe-area-inset-top)) + 58px) !important; }
   .ds-title { width: 120px !important; }
   .ds-hint { top: 130px !important; }
@@ -118,15 +123,6 @@
 .ds-area { pointer-events: none; white-space: nowrap; }
 .ds-area button { margin-left: 10px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: #fbf6ea; color: #2f2a24; font: inherit; cursor: pointer; pointer-events: auto; }
 .ds-lead { padding: 0 8px; font-size: 13px; opacity: .75; }
-.ds-bar svg.ds-symbol { fill: currentColor; }
-.ds-form { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: min(440px, calc(100vw - 24px)); max-height: calc(100% - 24px); overflow: auto; box-sizing: border-box; padding: 16px; background: var(--glass, #fbfbf6); border: 1px solid var(--border, #d4dcd0); border-radius: 18px; box-shadow: 0 16px 48px #253b2340; }
-.ds-form h2 { margin: 0 0 10px; font-size: 17px; }
-.ds-form label { display: block; margin-bottom: 10px; font-size: 13px; }
-.ds-form input, .ds-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border, #d4dcd0); border-radius: 10px; background: #fffdf6; color: #2f2a24; font: 16px/1.4 inherit; user-select: text; -webkit-user-select: text; }
-.ds-form p { margin: 0 0 8px; color: #b23a2c; font-size: 13px; }
-.ds-form p:empty { display: none; }
-.ds-form div { display: flex; justify-content: flex-end; gap: 8px; }
-.ds-form button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface-active, #dce6d8); color: inherit; font: inherit; cursor: pointer; }
 .ds-label-input {
   position: absolute;
   translate: -50% -50%;
@@ -146,6 +142,7 @@
   -webkit-user-select: text;
 }
 .ds-selection rect { fill: none; stroke: #0064dc; pointer-events: none; }
+.ds-selection .ds-marquee { fill: #0064dc14; }
 .ds-selection circle { fill: #fff; stroke: #0064dc; pointer-events: none; }
 .ds-trace { top: calc(max(8px, env(safe-area-inset-top)) + 58px); right: 8px; }
 .ds-brushes { top: auto; left: 50%; right: auto; translate: -50% 0; width: min(260px, calc(100vw - 16px)); max-height: 55%; }

@@ -9,3 +9,8 @@
   brushes (colour, size, texture) on the device.
 - Eraser: works on maps too. It touches only what it starts on (one bare map, or everything drawn but the maps). In
   Whole object mode a map goes on the second tap. The Map tool's Delete map button is gone.
+- **Select** replaces Move and is the largest button: tap one thing or drag round several, then move, resize, copy or
+  delete them together. A drag that starts on an unselected map or a traced item goes round things.
+- The Insert tool (climate graph, population pyramid, key, map symbols, north arrow) is removed. Drawings that hold
+  them still open; they can be moved, resized and deleted.
+- Fingers zoom and pan while the Pencil holds something. Once a Pencil has been used, one finger only moves the page.

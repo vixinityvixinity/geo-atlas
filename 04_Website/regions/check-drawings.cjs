@@ -30,7 +30,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, reducedMotion: 'reduce', acceptDownloads: true });
     const page = await context.newPage();
     const errors = [], requests = [];
-    page.on('pageerror', e => errors.push(e.message));
+    page.on('pageerror', e => errors.push(e.stack));
     page.on('request', r => requests.push(r.url()));
     await backend.navigate(page, url);
     await page.waitForFunction(() => window.__atlas?.model);
@@ -66,7 +66,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
 
     const tail = () => drawing.objects.find(o => o.type === 'shape').points[0];
     const before = tail();
-    await press('Move');
+    await press('Select');
     await drag([[340, 600], [340, 650]]);
     drawing = await saved();
     assert(tail()[1] > before[1] + 20, 'arrow moved');
@@ -207,37 +207,21 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Scale bar');
     await page.locator('.draw-studio').getByText(/km at \d+°N/).waitFor();
 
-    // Geography pieces: typed numbers make the graphs, a key lists the symbols, a flow arrow keeps its width.
+    // There is no Insert tool, but graphs, keys and symbols drawn with it still open, move and delete.
+    assert.equal(await page.locator('.draw-studio [data-tool="insert"]').count(), 0);
+    await page.evaluate(() => TGeoDrawing.store.put({ id: 'older', title: 'Older', concept: __atlas.model.nodes.find(n => n.concept?.label?.en === 'Meander').concept.id,
+      width: 1100, height: 760, updated: Date.now(), objects: [
+        { id: 'c', type: 'climate', title: 'Bangkok', temp: Array(12).fill(28), rain: Array(12).fill(100), w: 400, h: 300, points: [[60, 80]] },
+        { id: 'p', type: 'pyramid', title: 'Town', male: [8, 7], female: [8, 6], band: 5, unit: '%', w: 400, h: 300, points: [[600, 80]] },
+        { id: 'v', type: 'symbol', kind: 'volcano', size: 34, points: [[200, 500]] },
+        { id: 'k', type: 'key', kinds: ['volcano'], names: {}, points: [[60, 560]] }] }));
     await press('Drawings and export');
-    await press('New drawing');
-    await press('Insert');
-    await press('Climate graph');
-    await page.getByRole('textbox', { name: /^Temperature/ }).fill('26 28 29');
-    await press('Draw it');
-    await page.locator('.ds-form [role="alert"]').getByText(/12 numbers/).waitFor();
-    await page.getByRole('textbox', { name: /^Temperature/ }).fill('26 28 29 30 30 29 29 29 28 28 27 26');
-    await page.getByRole('textbox', { name: /^Rainfall/ }).fill('9,29,29,65,220,149,155,196,344,242,48,10');
-    await press('Draw it');
-    await press('Insert');
-    await press('Population pyramid');
-    await page.getByRole('textbox', { name: /^Male/ }).fill('8 7 6 4');
-    await page.getByRole('textbox', { name: /^Female/ }).fill('8 7 6 5');
-    await press('Draw it');
-    await press('Insert');
-    await press('Volcano');
-    await page.mouse.click(200, 300);
-    await press('Key');
-    await press('Shapes');
-    await press('Flow arrow: its width shows how much');
-    await press('Wide');
-    await drag([[200, 500], [300, 470], [420, 520]]);
-    const pieces = (await saved()).objects;
-    assert.deepEqual(pieces.map(o => o.type), ['climate', 'pyramid', 'symbol', 'key', 'flow']);
-    assert.deepEqual(pieces[0].rain.slice(0, 2), [9, 29]);
-    assert.deepEqual(pieces[3].kinds, ['volcano']);
-    assert.equal(pieces[4].size, 28);
-    await page.screenshot({ path: path.join(require('node:os').tmpdir(), 'drawing-pieces.png') });
-
+    await page.locator('.ds-saved button', { hasText: 'Older' }).click();
+    for (const id of ['c', 'p', 'v', 'k']) await page.locator(`.ds-page [data-id="${id}"]`).waitFor();
+    await press('Select');
+    await page.locator('.ds-page [data-id="p"]').click();
+    await press('Delete');
+    assert.deepEqual((await saved()).objects.map(o => o.id), ['c', 'v', 'k']);
     // Select and resize without changing tools first: a tap in Shapes picks a thing up, and each side or corner
     // moves while the opposite one stays.
     const fresh = async () => { await press('Drawings and export'); await press('New drawing'); };
@@ -255,23 +239,72 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
       ['w', -20, 0, [-20, 0, 0, 0]], ['nw', -20, -20, [-20, -20, 0, 0]], ['se', 20, 20, [0, 0, 20, 20]]]) {
       (await pull(id, dx, dy)).forEach((v, i) => assert(Math.abs(v - edges[i]) <= 1, `box ${id}`));
     }
-    // Moving or zooming the page keeps the tool and the selection; a tap on empty paper lets go.
-    const picked = async () => [await tool(), await page.locator('.ds-selection rect').count()];
-    await drag([[800, 200], [760, 240]]);
-    await page.mouse.wheel(0, -60);
-    await page.keyboard.down('Control');
-    await page.mouse.wheel(0, -60);
-    await page.keyboard.up('Control');
+    // Several at once: drag round them, then move, copy and delete them together.
+    await fresh();
+    await press('Shapes');
+    await press('Box');
+    await drag([[300, 300], [420, 420]]);
+    await drag([[480, 300], [540, 360]]);
+    await press('Select');
+    const xs = async () => (await saved()).objects.map(o => Math.round(o.points[0][0]));
+    const chosen = () => page.locator('.ds-selection circle').count();
+    await drag([[250, 250], [600, 460]]);
+    await page.locator('.ds-options').getByText('2 selected').waitFor();
+    const start = await xs();
+    await drag([[330, 330], [380, 330]]);
+    const after = await xs();
+    assert(after[0] > start[0] + 40 && after[0] - start[0] === after[1] - start[1], 'moved together');
+    await press('Duplicate');
+    assert.equal((await saved()).objects.length, 4);
+    await press('Delete');
+    assert.equal((await saved()).objects.length, 2);
+
+    // Fingers move and zoom the page while the Pencil or a finger holds something: tool and selection stay.
     const touch = await context.newCDPSession(page);
-    const fingers = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) });
-    await fingers('touchStart', [[800, 200]]);
-    await fingers('touchStart', [[800, 200], [900, 300]]);
-    await fingers('touchMove', [[780, 180], [920, 320]]);
+    const fingers = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y, id]) => ({ x, y, id })) });
+    const pencil = (type, x, y) => touch.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, pointerType: 'pen' });
+    const picked = async () => [await tool(), await chosen() > 0];
+    const pinch = async () => {
+      await fingers('touchStart', [[800, 200, 1]]);
+      await fingers('touchStart', [[800, 200, 1], [900, 300, 2]]);
+      await fingers('touchMove', [[780, 180, 1], [920, 320, 2]]);
+    };
+    const edge = async () => page.locator('.ds-page [data-id] rect').first().evaluate(n => { const r = n.getBoundingClientRect(); return [r.left + 1, r.top + r.height / 4]; });
+    await press('Fit to screen');
+    let [ex, ey] = await edge();
+    await pencil('mousePressed', ex, ey);
+    const still = JSON.stringify(await xs());
+    await pinch();
     await fingers('touchEnd', []);
-    assert.deepEqual(await picked(), ['select', 1]);
+    await pencil('mouseReleased', ex, ey);
+    assert.equal(JSON.stringify(await xs()), still, 'zooming round a still Pencil moves nothing');
+    assert.deepEqual(await picked(), ['select', true]);
+    await press('Fit to screen');
+    [ex, ey] = await edge();
+    const was = await xs();
+    await pencil('mousePressed', ex, ey);
+    await pencil('mouseMoved', ex + 30, ey);
+    await pinch();
+    await pencil('mouseMoved', ex + 60, ey);
+    await fingers('touchEnd', []);
+    await pencil('mouseMoved', ex + 60, ey);
+    await page.waitForTimeout(100);
+    const [hx] = await edge();
+    assert(Math.abs(hx - (ex + 60)) < 12, `the held box stays under the Pencil: ${hx} and ${ex + 60}`);
+    await pencil('mouseReleased', ex + 60, ey);
+    assert((await xs()).some((x, i) => x !== was[i]), 'the drag carried on');
+    assert.deepEqual(await picked(), ['select', true]);
+    // Once a Pencil is in use a finger only moves the page.
+    const kept = JSON.stringify(await xs());
+    [ex, ey] = await edge();
+    await fingers('touchStart', [[ex, ey, 1]]);
+    await fingers('touchMove', [[ex + 50, ey + 20, 1]]);
+    await fingers('touchEnd', []);
+    assert.equal(JSON.stringify(await xs()), kept);
+    assert.deepEqual(await picked(), ['select', true]);
     await press('Fit to screen');
     await page.mouse.click(800, 200);
-    assert.deepEqual(await picked(), ['select', 0]);
+    assert.deepEqual(await picked(), ['select', false]);
     // A circle stays a circle from a corner.
     await fresh();
     await press('Shapes');
@@ -353,7 +386,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const held = (await map()).cuts.length;
     await drag([[650, 250], [720, 250]]);
     assert.equal((await map()).cuts.length, held, 'the eraser leaves a traced map alone');
-    await press('Move');
+    await press('Select');
     await page.mouse.click(420, 300);
     assert.equal(await page.locator('.ds-selection circle').count(), 0, 'locked');
     assert(!(await page.evaluate(async () => TGeoMarks.toSVG((await TGeoDrawing.store.all())[0]))).includes('data-area'), 'left out of the export');
