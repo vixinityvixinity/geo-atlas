@@ -470,6 +470,10 @@ function renderSettings(view) {
 // default path costs the map nothing. The ranges stop where body text still keeps about 4.5:1 contrast.
 const DISPLAY_KEY = 'geography-atlas-display', DISPLAY_RANGE = { b: [70, 130], c: [80, 130] };
 let displayState = null, displayRows = null, displayReset = null;
+// Each half of a slider has its own scale, so 100% sits in the middle even where the two limits differ.
+const DISPLAY_STEPS = 12;
+const toPosition = (k, v) => Math.round((v - 100) / Math.abs(DISPLAY_RANGE[k][+(v > 100)] - 100) * DISPLAY_STEPS);
+const fromPosition = (k, p) => Math.round(100 + p / DISPLAY_STEPS * Math.abs(DISPLAY_RANGE[k][+(p > 0)] - 100));
 const clampDisplay = d => ({ b: Math.min(130, Math.max(70, +d?.b || 100)), c: Math.min(130, Math.max(80, +d?.c || 100)) });
 function readDisplay() {
   try {
@@ -482,7 +486,7 @@ function syncDisplay() {
   const st = (displayState ||= readDisplay())[dark ? 'dark' : 'light'], plain = st.b === 100 && st.c === 100;
   document.documentElement.style.filter = plain ? '' : 'brightness(' + st.b + '%) contrast(' + st.c + '%)';
   if (!displayRows) return;
-  for (const k of ['b', 'c']) { displayRows[k].input.value = st[k]; displayRows[k].out.textContent = st[k] + '%'; displayRows[k].input.setAttribute('aria-valuetext', st[k] + ' percent'); }
+  for (const k of ['b', 'c']) { displayRows[k].input.value = toPosition(k, st[k]); displayRows[k].out.textContent = st[k] + '%'; displayRows[k].input.setAttribute('aria-valuetext', st[k] + ' percent'); }
   displayReset.disabled = plain;
 }
 function displayAdjust(parent) {
@@ -497,8 +501,12 @@ function displayAdjust(parent) {
   };
   for (const [k, label] of [['b', 'Brightness'], ['c', 'Contrast']]) {
     const row = element('label', '', box, 'display-row'); element('span', label, row); const out = element('output', '', row);
-    const input = document.createElement('input'); input.type = 'range'; input.min = DISPLAY_RANGE[k][0]; input.max = DISPLAY_RANGE[k][1]; input.step = 5; row.append(input);
-    input.addEventListener('input', () => { current()[k] = +input.value; save(); });
+    const input = document.createElement('input'); input.type = 'range'; input.min = -DISPLAY_STEPS; input.max = DISPLAY_STEPS; input.step = 1; element('span', '', row, 'display-track').append(input);
+    // A drag that comes close to the middle settles on 100%; arrow keys still move one step at a time.
+    let dragging = false;
+    input.addEventListener('pointerdown', () => { dragging = true; });
+    for (const type of ['pointerup', 'pointercancel', 'keydown']) input.addEventListener(type, () => { dragging = false; });
+    input.addEventListener('input', () => { if (dragging && Math.abs(+input.value) === 1) input.value = 0; current()[k] = fromPosition(k, +input.value); save(); });
     displayRows[k] = { input, out };
   }
   displayReset = button('Reset to default', () => { current().b = current().c = 100; save(); }, box, 'display-reset');

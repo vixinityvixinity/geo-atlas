@@ -51,11 +51,19 @@
         }
         for (let c = 0; c < field.length; c++) if (field[c] > best[c] && field[c] > 0.05) { best[c] = field[c]; owner[c] = k; }
       });
+      // No spot is left without a subject: corridors and far corners take the nearest one.
+      let edge = []; for (let c = 0; c < owner.length; c++) if (owner[c] >= 0) edge.push(c);
+      while (edge.length) {
+        const next = [];
+        for (const c of edge) for (const o of [c % cols ? c - 1 : -1, c % cols < cols - 1 ? c + 1 : -1, c - cols, c + cols]) if (o >= 0 && o < owner.length && owner[o] < 0) { owner[o] = owner[c]; next.push(o); }
+        edge = next;
+      }
       return ids.map((v, k) => {
         const f = new Float32Array(cols * rows).fill(0.5);
         for (let gy = 1; gy < rows - 1; gy++) for (let gx = 1; gx < cols - 1; gx++) if (owner[gy * cols + gx] === k) f[gy * cols + gx] = -0.5;
         blur(f, cols, rows); blur(f, cols, rows);
-        const loops = trace({ f, cols, rows, x0, y0, step }, 0).filter(l => Math.abs(area(l)) > step * step * 6).map(l => flat(simplify(l, step * 0.3)));
+        // Traced a little outside the halfway line, so neighbouring areas overlap instead of leaving seams.
+        const loops = trace({ f, cols, rows, x0, y0, step }, 0.4).map(l => flat(simplify(l, step * 0.3)));
         return { v, loops };
       }).filter(z => z.loops.length);
     }
