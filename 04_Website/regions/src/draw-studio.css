@@ -56,7 +56,7 @@
 .ds-dock { bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
 .ds-dock button { flex-direction: column; gap: 2px; height: 52px; min-width: 58px; font-size: 11px; }
 /* Select is the one reached for most, so it is the biggest and stands apart. */
-.ds-dock button[data-tool="select"] { min-width: 100px; margin-right: 6px; font-size: 13px; font-weight: 600; background: var(--surface-active, #dce6d8); }
+.ds-dock button[data-tool="select"] { min-width: 100px; margin-right: 6px; font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--border, #d4dcd0); }
 .ds-dock button[data-tool="select"] svg { width: 26px; height: 26px; }
 .ds-dock button[data-tool="select"][aria-pressed="true"] { background: var(--ink, #202d24); color: var(--paper, #ecebe4); }
 .ds-options { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 72px); left: 50%; translate: -50% 0; }

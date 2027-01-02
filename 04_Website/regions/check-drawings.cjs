@@ -315,9 +315,10 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     const [c, r] = (await saved()).objects[0].points;
     assert(Math.abs((r[0] - c[0]) - (r[1] - c[1])) < .01, 'circle stays round');
 
-    // Pressing and holding picks a thing up with any tool.
+    // Pressing and holding picks a thing up with the other tools.
     await press('Pen');
     await drag([[700, 600], [850, 640]]);
+    await press('Shapes');
     await page.mouse.move(700, 600);
     await page.mouse.down();
     await page.waitForTimeout(800);
@@ -325,6 +326,40 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await page.mouse.up();
     assert.equal(await tool(), 'select');
     assert.equal((await saved()).objects.length, 2, 'moved, not drawn');
+
+    // Handwriting: quick separate strokes and dots, each one kept, with a palm resting. Lifts that go missing or are
+    // cancelled do not stop the next stroke, and holding still beside earlier ink does not switch tools.
+    await fresh();
+    await press('Pen');
+    const nib = await context.newCDPSession(page);
+    const nibAt = (type, x, y) => nib.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, pointerType: 'pen', force: .5 });
+    await nib.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 900, y: 650, id: 9, radiusX: 40, radiusY: 40 }] });
+    for (let i = 0; i < 12; i++) {
+      await nibAt('mousePressed', 300 + i * 14, 300);
+      if (i % 3) await nibAt('mouseMoved', 308 + i * 14, 318);
+      await nibAt('mouseReleased', i % 3 ? 308 + i * 14 : 300 + i * 14, i % 3 ? 318 : 300);
+      await page.waitForTimeout(60);
+    }
+    await nib.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.equal((await saved()).objects.length, 12);
+    const send = (type, x, id) => page.evaluate(([type, x, id]) => document.querySelector('.ds-stage').dispatchEvent(
+      new PointerEvent(type, { pointerId: id, pointerType: 'pen', clientX: x, clientY: 420, buttons: 1, pressure: .5, bubbles: true })), [type, x, id]);
+    for (const [type, x, id] of [['pointerdown', 300, 51], ['pointermove', 330, 51], ['pointerdown', 380, 52], ['pointermove', 410, 52], ['pointercancel', 410, 52],
+      ['pointerdown', 450, 53], ['pointermove', 480, 53], ['pointerup', 480, 53]]) await send(type, x, id);
+    assert.equal((await saved()).objects.length, 15, 'no stroke lost');
+    await nibAt('mousePressed', 300, 300);
+    await page.waitForTimeout(800);
+    await nibAt('mouseReleased', 300, 300);
+    assert.equal(await tool(), 'pen');
+    assert.equal((await saved()).objects.length, 16);
+    assert(await page.evaluate(() => {
+      const touch = new Touch({ identifier: 1, target: document.querySelector('.ds-stage'), clientX: 1, clientY: 1 });
+      Object.defineProperty(touch, 'touchType', { value: 'stylus' });
+      const e = new TouchEvent('touchstart', { changedTouches: [], bubbles: true, cancelable: true });
+      Object.defineProperty(e, 'changedTouches', { value: [touch] });
+      document.querySelector('.ds-stage').dispatchEvent(e);
+      return e.defaultPrevented;
+    }), 'Scribble is kept off the Pencil');
 
     // The brush starts plain; textured brushes are picked, and the reader can save one.
     await press('Paint');

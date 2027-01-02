@@ -14,3 +14,5 @@
 - The Insert tool (climate graph, population pyramid, key, map symbols, north arrow) is removed. Drawings that hold
   them still open; they can be moved, resized and deleted.
 - Fingers zoom and pan while the Pencil holds something. Once a Pencil has been used, one finger only moves the page.
+- Pencil handwriting: Safari's Scribble is kept off the drawing, a lift that never arrives no longer blocks the next
+  stroke, a cancelled pen or paint stroke is kept, and press and hold no longer picks things up with Pen or Paint.

@@ -153,9 +153,9 @@
     paper.setAttribute('fill', M.PAPER);
     // Whatever is being traced, maps, settled paint, the paint being laid now, writing, then the selection marks. A
     // stroke in progress redraws only its own run.
-    const [mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, selectLayer] = Array.from({ length: 6 }, () => document.createElementNS(NS, 'g'));
+    const [mapLayer, paintLayer, liveLayer, tracedLayer, writingLayer, draftLayer, selectLayer] = Array.from({ length: 7 }, () => document.createElementNS(NS, 'g'));
     selectLayer.setAttribute('class', 'ds-selection');
-    svg.append(paper, tracedLayer, mapLayer, paintLayer, liveLayer, writingLayer, selectLayer);
+    svg.append(paper, tracedLayer, mapLayer, paintLayer, liveLayer, writingLayer, draftLayer, selectLayer);
     stage.append(svg);
 
     const history = el('div', { class: 'ds-bar ds-history' });
@@ -206,7 +206,10 @@
     function draw() {
       frame = 0;
       const shown = preview || (draft ? [...objects, draft] : objects);
-      const [painted, traced, written, maps] = M.split(shown);
+      // A line being drawn is shown by itself, so that a full page is not drawn again under every movement of the tip.
+      const alone = !preview && draft && !M.groupOf(draft);
+      const [painted, traced, written, maps] = M.split(alone ? objects : shown);
+      draftLayer.innerHTML = alone ? M.plain([draft]) : '';
       const waiting = [...maps, ...traced].filter(o => o.type === 'map' && !M.mapReady(o));
       if (waiting.length) M.loadMaps(waiting).then(() => { for (const o of shown) if (o.type === 'map') o.stamp = 0; draw(); })
         .catch(() => say('The map did not load. Check the connection and open the drawing again.'));
@@ -222,7 +225,12 @@
       }
       put(paintLayer, sig(painted.slice(0, from)), () => M.paint(painted.slice(0, from)));
       put(liveLayer, sig(painted.slice(from)), () => M.paint(painted.slice(from)));
-      put(writingLayer, sig(written), () => M.plain(written));
+      // A new stroke is added after the ones already on the page.
+      const key = sig(written);
+      if (writingLayer.key && key.startsWith(writingLayer.key + ',')) {
+        writingLayer.insertAdjacentHTML('beforeend', M.plain(written.slice(writingLayer.key.split(',').length)));
+        writingLayer.key = key;
+      } else put(writingLayer, key, () => M.plain(written));
       const size = M.pageSize({ ...doc, objects: shown });
       if (svg.getAttribute('viewBox') !== `0 0 ${size.width} ${size.height}`) {
         for (const node of [paper, svg]) { node.setAttribute('width', size.width); node.setAttribute('height', size.height); }
@@ -1143,7 +1151,8 @@
     const letGo = () => { clearTimeout(press?.timer); press = null; };
     function watchPress(e) {
       letGo();
-      if (state.tool === 'select' || state.tool === 'erase') return;
+      // Not with the pen or the brush: a dot or a slow start beside earlier writing would be taken for picking it up.
+      if (['select', 'erase', 'pen', 'paint'].includes(state.tool)) return;
       const p = onPage(e), object = hit(e, p);
       // A map is the background of a drawing, so only the Map tool picks it up this way.
       if (!object || object.type === 'map' && state.tool !== 'map') return;
@@ -1240,8 +1249,10 @@
     stage.addEventListener('pointerdown', e => {
       if (e.button > 1) return;
       const finger = e.pointerType === 'touch', pencil = e.pointerType === 'pen';
-      // While the Pencil is drawing, a touch is a resting palm.
-      if (finger && (stroke && !stroke.touch)) return;
+      // There is one Pencil: if it touches down again, the last lift never arrived.
+      if (pencil) for (const [id, q] of [...pointers]) if (q.type === 'pen') end({ type: 'pointerup', pointerId: id, ...q.last });
+      // While the Pencil is drawing, a touch is a resting palm. So is a broad one just after it lifts.
+      if (finger && (stroke && !stroke.touch || e.timeStamp - penLifted < 700 && Math.max(e.width, e.height) > 42)) return;
       closeMenu();
       if (!brushMenu.hidden) { brushMenu.hidden = true; controls(); }
       letGo();
@@ -1249,7 +1260,7 @@
       if (document.activeElement === titleInput) titleInput.blur();
       if (pencil) { pencilSeen = true; dropTouch(); }
       try { stage.setPointerCapture(e.pointerId); } catch {}
-      pointers.set(e.pointerId, { at: local(e), type: e.pointerType });
+      pointers.set(e.pointerId, { at: local(e), type: e.pointerType, last: at(e) });
       const others = [...pointers.values()];
       if (finger) {
         if (others.filter(q => q.type === 'touch').length >= 2) { dropTouch(); pinch = spread(); return; }
@@ -1330,6 +1341,9 @@
       }
       const here = local(e), pointer = pointers.get(e.pointerId);
       pointer.at = here;
+      pointer.last = at(e);
+      // Lifted, though no lift was reported.
+      if (e.pointerType === 'pen' && !e.buttons && !e.pressure) return end({ type: 'pointerup', pointerId: e.pointerId, ...pointer.last });
       if (press?.pointer === e.pointerId && M.dist(press.at, here) > 6) letGo();
       if (pointer.type === 'touch' && pinch) {
         if (!pinch.ids.includes(e.pointerId)) return;
@@ -1378,7 +1392,9 @@
       draft = state.tool === 'label' || state.tool === 'fill' ? null : record(stroke.points);
       soon();
     });
+    let penLifted = -Infinity;
     function end(e) {
+      if (pointers.get(e.pointerId)?.type === 'pen') penLifted = e.timeStamp ?? performance.now();
       if (!pointers.delete(e.pointerId)) return;
       letGo();
       // A finger lifting from a zoom leaves the others where they are, without a jump.
@@ -1415,7 +1431,8 @@
       }
       if (stroke?.pointer !== e.pointerId) return;
       clearTimeout(holdTimer);
-      if (e.type === 'pointercancel') return cancelStroke();
+      // A finger the system takes back was not a mark; Pencil ink already on the glass is kept.
+      if (e.type === 'pointercancel' && !(e.pointerType === 'pen' && (state.tool === 'pen' || state.tool === 'paint'))) return cancelStroke();
       if (erased) {
         const gone = erased;
         erased = null;
@@ -1473,6 +1490,10 @@
       const [x, y] = local(e);
       if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * .01), x, y);
       else { view.x -= e.deltaX; view.y -= e.deltaY; fitted = false; place(); }
+    }, { passive: false });
+    // Safari's Scribble would otherwise claim the Pencil, and quick strokes after the first are lost.
+    for (const type of ['touchstart', 'touchmove']) stage.addEventListener(type, e => {
+      if (e.cancelable && [...e.changedTouches].some(t => t.touchType === 'stylus')) e.preventDefault();
     }, { passive: false });
     for (const type of ['contextmenu', 'selectstart', 'gesturestart', 'dblclick'])
       root.addEventListener(type, e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
