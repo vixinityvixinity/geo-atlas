@@ -194,7 +194,7 @@
         if (tool !== 'select') select(null);
         marquee = null;
         state.adding = false;
-        aimed = armed = null;
+        aimed = null;
         controls();
         draw();
       };
@@ -202,7 +202,7 @@
     }
 
     // ------------------------------------------------------------ drawing and history
-    let frame = 0, draft = null, preview = null, stamps = 0, aimed = null, armed = null;
+    let frame = 0, draft = null, preview = null, stamps = 0, aimed = null;
     function draw() {
       frame = 0;
       const shown = preview || (draft ? [...objects, draft] : objects);
@@ -662,7 +662,7 @@
         return line.some(q => M.dist(q, p) < within);
       };
       // Thin lines drawn over paint are caught first, with room for a fingertip.
-      const open_ = objects.filter(o => !o.trace);
+      const open_ = objects.filter(o => !o.trace && !erased?.has(o.id));
       const thin = [...open_].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') && near(o) && !M.rubbed(o, p));
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
@@ -680,17 +680,30 @@
     const moved = (o, dx, dy) => ({ ...o, stamp: 0, points: o.points.map(p => [p[0] + dx, p[1] + dy, ...p.slice(2)]),
       ...(o.cuts && { cuts: o.cuts.map(c => ({ r: c.r, points: c.points.map(p => [p[0] + dx, p[1] + dy]) })) }) });
     // ------------------------------------------------------------ rubbing out
-    // The eraser's path is cut from everything it passes over; a line or stroke rubbed out entirely is removed.
-    function rubbedOut(list, trail, r, finished, target) {
+    // One sweep takes everything it passes over. Maps are the exception: a sweep takes one only if it started on bare
+    // map. Anything being traced is locked.
+    function rubbedOut(list, trail, r, target) {
       const path = (trail.length > 1 ? M.resample(trail, 4) : trail).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+      const cut = { r, points: path };
       return list.flatMap(o => {
-        // A rub touches only what it started on: one map, or everything drawn but the maps.
-        if (o.trace || (target ? o.id !== target : o.type === 'map')) return [o];
+        if (o.trace || o.type === 'map' && o.id !== target) return [o];
         const [x, y, w, h] = bounds(o);
-        if (!path.some(p => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r)) return [o];
-        const next = { ...o, stamp: 0, cuts: [...(o.cuts || []), { r, points: path }] };
+        const near = path.filter(p => p[0] >= x - r && p[0] <= x + w + r && p[1] >= y - r && p[1] <= y + h + r);
+        if (!near.length) return [o];
+        // A pen line is simply cut into the pieces that are left.
+        if (o.type === 'pen' && !o.cuts) {
+          const line = o.points.length > 1 ? M.resample(o.points, 1.5) : o.points;
+          const pieces = [[]];
+          for (const q of line) {
+            if (near.some(p => M.dist(p, q) <= r)) { if (pieces.at(-1).length) pieces.push([]); } else pieces.at(-1).push(q);
+          }
+          const left = pieces.filter(piece => piece.length > 1);
+          if (left.length === 1 && left[0].length === line.length) return [o];
+          return left.map((points, i) => ({ ...o, id: i ? newId() : o.id, stamp: 0, points }));
+        }
+        const next = { ...o, stamp: 0, cuts: [...(o.cuts || []), cut] };
         const stroke = o.type === 'pen' || o.type === 'paint' || (o.type === 'shape' && !o.fill);
-        if (finished && stroke) {
+        if (stroke) {
           const line = o.type === 'shape' ? M.resample(M.trace(o), 4) : M.spline(o.points, 4);
           const spare = o.type === 'paint' ? Math.min(r - 2, o.size / 2) : 0;
           if (line.every(q => M.rubbed(next, q, spare))) return [];
@@ -698,6 +711,36 @@
         return [next];
       });
     }
+    // While the eraser is down, its path is simply cut out of the page as seen, which keeps up however full it is.
+    const wipeId = 'ds-wipe-' + newId();
+    let wipe = null;
+    function wiping(points, r, target) {
+      if (!wipe) {
+        const size = M.pageSize({ ...doc, objects });
+        wipe = document.createElementNS(NS, 'mask');
+        wipe.id = wipeId;
+        wipe.setAttribute('maskUnits', 'userSpaceOnUse');
+        for (const [k, v] of [['x', 0], ['y', 0], ['width', size.width], ['height', size.height]]) wipe.setAttribute(k, v);
+        wipe.innerHTML = `<rect width="${size.width}" height="${size.height}" fill="#fff"/><path fill="none" stroke="#000" stroke-width="${2 * r}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        svg.append(wipe);
+        for (const layer of [paintLayer, liveLayer, writingLayer, ...(target ? [mapLayer] : [])]) layer.setAttribute('mask', `url(#${wipeId})`);
+      }
+      const line = points.length > 1 ? points : [points[0], points[0]];
+      wipe.lastChild.setAttribute('d', M.path(line));
+    }
+    function wiped() {
+      wipe?.remove();
+      wipe = null;
+      for (const layer of [mapLayer, paintLayer, liveLayer, writingLayer]) layer.removeAttribute('mask');
+    }
+    function clearAll() {
+      const left = objects.filter(o => o.trace);
+      if (left.length === objects.length) return;
+      picked = [];
+      commit(left);
+      named('Cleared. Undo brings it back.');
+    }
+
     // The map a rub starting here works on: only where nothing drawn is under any part of the eraser, so starting a
     // little beside a line still rubs the line and leaves the map.
     function eraseTarget(p, r) {
@@ -969,7 +1012,7 @@
       if (state.tool === 'erase') {
         chip('Rub out part', state.rub, '<span>Rub out</span>', () => { state.rub = true; });
         chip('Remove whole things', !state.rub, '<span>Whole object</span>', () => { state.rub = false; });
-        if (state.rub) optionsBar.append(el('b', { class: 'ds-rule' }));
+        chip('Clear the whole drawing', false, '<span>Clear all</span>', clearAll);
       }
       const many = state.tool === 'select' ? selection() : [];
       const copy = () => {
@@ -1102,12 +1145,24 @@
       const [x, y] = local(e);
       return [(x - view.x) / view.k, (y - view.y) / view.k, e.pointerType === 'pen' ? e.pressure || .5 : .5];
     };
+    // Everything between the last place and this one, so a quick sweep misses nothing.
     function eraseAt(e) {
-      const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
-      // A map is not rubbed out by a stray touch; Move, then Delete, removes it.
-      if (!id || objects.find(o => o.id === id)?.type === 'map') return;
-      erased.add(id);
-      svg.querySelectorAll(`[data-id="${id}"]`).forEach(n => n.remove());
+      const here = local(e), r = stage.getBoundingClientRect(), from = stroke.last;
+      const steps = Math.max(1, Math.ceil(M.dist(from, here) / 5));
+      for (let i = 1; i <= steps; i++) {
+        const x = from[0] + (here[0] - from[0]) * i / steps, y = from[1] + (here[1] - from[1]) * i / steps;
+        const found = hit({ clientX: x + r.left, clientY: y + r.top }, [(x - view.x) / view.k, (y - view.y) / view.k]);
+        if (!found || found.type === 'map' || erased.has(found.id)) continue;
+        erased.add(found.id);
+        svg.querySelectorAll(`[data-id="${found.id}"]`).forEach(n => n.remove());
+      }
+      stroke.last = here;
+      // A map goes with a sweep that started on it, never with a click.
+      if (stroke.target && !stroke.swept && M.dist(stroke.from, here) > 12) {
+        stroke.swept = true;
+        erased.add(stroke.target);
+        svg.querySelectorAll(`[data-id="${stroke.target}"]`).forEach(n => n.remove());
+      }
     }
     function cancelStroke() {
       clearTimeout(holdTimer);
@@ -1115,7 +1170,9 @@
       preview = null;
       draft = null;
       erased = null;
-      for (const layer of [tracedLayer, paintLayer, liveLayer, writingLayer]) layer.key = null;
+      aimed = null;
+      wiped();
+      for (const layer of [tracedLayer, mapLayer, paintLayer, liveLayer, writingLayer]) layer.key = null;
       draw();
     }
     // Lines within a few degrees of level, upright or 45° are made exactly so.
@@ -1175,12 +1232,27 @@
       clearTimeout(holdTimer);
       holdTimer = setTimeout(() => {
         if (!stroke?.points || stroke.points.length < 3) return;
-        stroke.clean = M.recognise(stroke.points);
+        stroke.clean = figure(stroke.points);
         if (!stroke.clean) return;
         draft = record(stroke.points);
         navigator.vibrate?.(8);
         draw();
-      }, 550);
+      }, 700);
+    }
+    // Writing is smaller than a figure, and turns back on itself far more than a single curve does.
+    function figure(points) {
+      const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+      if (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * view.k < 90) return null;
+      const found = M.recognise(points);
+      if (found?.kind !== 'curve') return found;
+      const pts = M.resample(points, 14);
+      let turned = 0;
+      for (let i = 2; i < pts.length; i++) {
+        const a = Math.atan2(pts[i - 1][1] - pts[i - 2][1], pts[i - 1][0] - pts[i - 2][0]);
+        const b = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]);
+        turned += Math.abs(Math.atan2(Math.sin(b - a), Math.cos(b - a)));
+      }
+      return turned < (found.closed ? 7.5 : 4.5) ? found : null;
     }
 
     const record = (points, done) => {
@@ -1209,8 +1281,9 @@
         const a = points[0], b = points.at(-1), dragged = M.dist(a, b) > 24 / view.k;
         return { ...base, type: 'label', colour: state.colour, text: '', points: (dragged ? [b, a] : [a]).map(q => [q[0], q[1]]) };
       }
-      const spacing = t === 'paint' ? 12 : 5;
-      const pts = points.length > 1 ? M.controls(points, spacing) : points;
+      const spacing = 12;
+      // Smoothing suits paint; the pen keeps what was written.
+      const pts = t === 'pen' ? M.gentle(points) : points.length > 1 ? M.controls(points, spacing) : points;
       if (t === 'paint') {
         const own = state.material === 'colour' || state.paintColour !== M.PAINT[state.material].body;
         return { ...base, type: 'paint', material: state.material, ...(own && { colour: state.paintColour }), open: true, points: pts };
@@ -1298,15 +1371,10 @@
       }
       if (state.tool === 'map') return watchPress(e);
       if (state.tool === 'erase' && !state.rub) {
-        const p = onPage(e), id = eraseTarget(p, 6 / view.k);
-        aimed = id;
-        // A whole map goes only on the second tap, so a stray one cannot take it.
-        if (id && armed === id) { armed = aimed = null; commit(objects.filter(o => o.id !== id)); controls(); return; }
-        armed = id;
-        outline(selection());
-        if (id) return named('Tap the map again to remove it');
+        const p = onPage(e), target = eraseTarget(p, 6 / view.k);
+        aimed = target;
         erased = new Set();
-        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' };
+        stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', target, from: local(e), last: local(e), swept: false };
         eraseAt(e);
         return;
       }
@@ -1314,9 +1382,8 @@
         const p = onPage(e), r = SIZES.erase[state.size.erase];
         stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', rub: r, points: [p], target: eraseTarget(p, r) };
         aimed = stroke.target;
-        if (aimed) named('Rubbing out the map');
-        preview = rubbedOut(objects, stroke.points, stroke.rub, false, stroke.target);
-        soon();
+        if (aimed) named('Rubbing out the map too');
+        wiping(stroke.points, r, stroke.target);
         return;
       }
       stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', id: newId(),
@@ -1328,7 +1395,7 @@
     });
     stage.addEventListener('pointermove', e => {
       if (!pointers.has(e.pointerId)) {
-        if (state.tool === 'erase' && e.pointerType !== 'touch' && !armed) {
+        if (state.tool === 'erase' && e.pointerType !== 'touch') {
           const id = eraseTarget(onPage(e), state.rub ? SIZES.erase[state.size.erase] : 6 / view.k);
           if (id !== aimed) { aimed = id; outline(selection()); }
         }
@@ -1382,12 +1449,13 @@
       if (erased) { eraseAt(e); return; }
       for (const sample of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) {
         const p = onPage(sample);
-        if (M.dist(p, stroke.points.at(-1)) >= 1.5) stroke.points.push(p);
+        // Measured on the screen, so small writing is as fine zoomed in as out.
+        if (M.dist(p, stroke.points.at(-1)) >= (state.tool === 'pen' ? .7 / view.k : 1.5)) stroke.points.push(p);
       }
       if (!stroke.rub) watchHold(onPage(e));
       // A finger that has stopped still counts where it is now.
       if (state.tool === 'line' && state.shape !== 'flow' || stroke.clean) stroke.points.push(onPage(e));
-      if (stroke.rub) { preview = rubbedOut(objects, stroke.points, stroke.rub, false, stroke.target); soon(); return; }
+      if (stroke.rub) return wiping(stroke.points, stroke.rub, stroke.target);
       // A label appears once it has words; until then only its pointer line would show.
       draft = state.tool === 'label' || state.tool === 'fill' ? null : record(stroke.points);
       soon();
@@ -1436,14 +1504,16 @@
       if (erased) {
         const gone = erased;
         erased = null;
+        aimed = null;
         stroke = null;
-        if (gone.size) commit(objects.filter(o => !gone.has(o.id)));
+        if (gone.size) commit(objects.filter(o => !gone.has(o.id))); else draw();
         return;
       }
       const points = stroke.points;
       if (stroke.rub) {
         const target = stroke.target;
-        let next = rubbedOut(objects, points, stroke.rub, true, target);
+        let next = rubbedOut(objects, points, stroke.rub, target);
+        wiped();
         const changed_ = next.length !== objects.length || next.some((o, i) => o !== objects[i]);
         if (target && changed_) next = dropGone(next, target);
         aimed = null;
@@ -1473,7 +1543,10 @@
       }
       // A tap leaves a dab of paint, a dot of ink or a label, but not a line or a shape.
       const needsLine = state.tool === 'line';
-      const made = long || !needsLine ? record(long ? points : [points[0]]) : null;
+      // The shortest mark of the pen or brush is kept whole: the bar of a t, a small o.
+      const mark = state.tool === 'pen' || state.tool === 'paint';
+      const whole = mark ? points.some(q => M.dist(q, points[0]) > 1.5 / view.k) : long;
+      const made = whole || !needsLine ? record(whole ? points : [points[0]]) : null;
       stroke = null;
       draft = null;
       if (made?.type === 'label') {

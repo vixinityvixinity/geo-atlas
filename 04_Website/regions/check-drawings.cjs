@@ -94,8 +94,7 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Erase');
     await drag([[450, 620], [450, 690]]);
     drawing = await saved();
-    assert.equal(drawing.objects.at(-1).type, 'pen');
-    assert.equal(drawing.objects.at(-1).cuts.length, 1);
+    assert.deepEqual(drawing.objects.slice(-2).map(o => o.type), ['pen', 'pen'], 'a pen line is cut in two');
     await drag([[290, 650], [610, 650]]);
     assert.deepEqual((await saved()).objects.map(o => o.type), ['paint', 'label']);
     await press('Undo');
@@ -375,7 +374,50 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.deepEqual(strokes.map(o => [o.material, o.colour]), [['colour', '#e07a5f'], ['sand', '#e07a5f']]);
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('tgeo.brushes'))[0].name), 'My brush 1');
 
-    // The eraser keeps to what it starts on; a map goes whole only on a second tap.
+    // One sweep takes ink, shapes and words together, and so does Clear all.
+    await fresh();
+    await press('Pen');
+    await drag([[300, 300], [300, 360]]);
+    await press('Shapes');
+    await press('Box');
+    await drag([[420, 300], [480, 360]]);
+    await press('Text');
+    await page.mouse.click(600, 330);
+    await page.keyboard.type('word');
+    await page.keyboard.press('Enter');
+    assert.equal((await saved()).objects.length, 3);
+    await press('Erase');
+    await press('Remove whole things');
+    await page.mouse.move(250, 330);
+    await page.mouse.down();
+    await page.mouse.move(700, 330); // one fast movement
+    await page.mouse.up();
+    assert.equal((await saved()).objects.length, 0, 'everything under a quick sweep goes');
+    await press('Undo');
+    await press('Clear the whole drawing');
+    assert.equal((await saved()).objects.length, 0);
+    await press('Undo');
+    assert.equal((await saved()).objects.length, 3);
+
+    // Writing is kept as written: every point of a small zigzag word, its dot and its bar.
+    await fresh();
+    await press('Rub out part').catch(() => {});
+    await press('Pen');
+    const word = Array.from({ length: 41 }, (_, i) => [300 + i * 3, 300 + (i % 4 < 2 ? i % 4 : 4 - i % 4) * 9]);
+    await page.mouse.move(...word[0]);
+    await page.mouse.down();
+    for (const q of word) await page.mouse.move(...q);
+    await page.waitForTimeout(900);
+    await page.mouse.up();
+    await drag([[330, 280], [336, 280]]);
+    await page.mouse.click(360, 270);
+    const written = (await saved()).objects;
+    assert.deepEqual(written.map(o => o.type), ['pen', 'pen', 'pen'], 'holding still does not turn writing into a curve');
+    const ys = written[0].points.map(q => q[1]), view = await page.locator('.ds-page').evaluate(n => new DOMMatrix(n.style.transform).a);
+    assert(written[0].points.length >= 38 && (Math.max(...ys) - Math.min(...ys)) * view > 13, 'the zigzag keeps its height');
+    assert(written[1].points.length > 1, 'a short bar is a bar, not a dot');
+
+    // A sweep that starts on bare map takes the map and what lies on it; one that starts on ink leaves the map.
     await fresh();
     await press('Map');
     await press('Map of World');
@@ -386,9 +428,9 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Erase');
     const cuts = async () => (await saved()).objects.map(o => o.type + ' ' + (o.cuts?.length || 0));
     await drag([[400, 400], [400, 470]]);
-    assert.deepEqual(await cuts(), ['map 0', 'pen 1']);
+    assert.deepEqual(await cuts(), ['map 0', 'pen 0', 'pen 0']);
     await drag([[650, 300], [700, 300]]);
-    assert.deepEqual(await cuts(), ['map 1', 'pen 1']);
+    assert.deepEqual(await cuts(), ['map 1', 'pen 0', 'pen 0']);
     const spot = await country('Brazil').evaluate(n => n.getBoundingClientRect().toJSON());
     await press('Wide');
     await page.mouse.move(spot.x - 5, spot.y - 5);
@@ -406,9 +448,9 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Erase');
     await press('Remove whole things');
     await page.mouse.click(420, 300);
-    assert.equal((await saved()).objects.length, 2, 'one tap keeps the map');
-    await page.mouse.click(420, 300);
-    assert.deepEqual((await saved()).objects.map(o => o.type), ['pen']);
+    assert.equal((await saved()).objects.length, 3, 'a click keeps the map');
+    await drag([[420, 300], [480, 300]]);
+    assert.deepEqual((await saved()).objects.map(o => o.type), ['pen', 'pen'], 'a sweep takes it');
     await press('Undo');
 
     // Tracing: faint, underneath and locked until unlocked.

@@ -88,6 +88,12 @@
     if (out.length > 2 && dist(out.at(-1), out.at(-2)) < spacing * .5) out.splice(-2, 1);
     return out.map(p => [f(p[0]), f(p[1]), Math.round((p[2] ?? .5) * 100) / 100]);
   }
+  // Handwriting is kept as written: one light pass against the jitter of the tip, and every point stays.
+  const gentle = pts => pts.map((p, i) => {
+    const a = pts[i - 1], b = pts[i + 1];
+    const at = k => a && b ? (a[k] + 2 * p[k] + b[k]) / 4 : p[k];
+    return [Math.round(at(0) * 100) / 100, Math.round(at(1) * 100) / 100, Math.round((p[2] ?? .5) * 100) / 100];
+  });
   function normals(pts) {
     return pts.map((p, i) => {
       const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
@@ -246,17 +252,30 @@
   // Rubbed-out parts: the object is shown through a mask with the eraser's path cut from it. Ids only need to be
   // unique on the page, and thumbnails are separate documents.
   let masks = 0;
+  // Everything an object can draw lies within this box; a mask any larger is slow to paint on a full page.
+  function reach(o) {
+    const pts = o.w ? [o.points[0], [o.points[0][0] + o.w, o.points[0][1] + o.h]] : o.kind === 'ellipse'
+      ? [o.points[1], [2 * o.points[0][0] - o.points[1][0], 2 * o.points[0][1] - o.points[1][1]]] : o.points;
+    const pad = 60 + (o.type === 'key' ? 500 : o.type === 'label' ? o.size * o.text.length : o.size || 0);
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x = Math.min(...xs) - pad, y = Math.min(...ys) - pad;
+    return `x="${f(x)}" y="${f(y)}" width="${f(Math.max(...xs) + pad - x)}" height="${f(Math.max(...ys) + pad - y)}"`;
+  }
   function cutout(o, html) {
     if (!o.cuts?.length) return html;
     const id = 'ds-cut-' + ++masks;
     const holes = o.cuts.map(c => line(path(c.points.length > 1 ? c.points : [c.points[0], c.points[0]]), '#000', c.r * 2)).join('');
-    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">`
-      + `<rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${holes}</mask><g mask="url(#${id})">${html}</g>`;
+    const box = reach(o);
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/>${holes}</mask><g mask="url(#${id})">${html}</g>`;
   }
   // A map cuts its own drawing only (draw-maps.js), so its name, legend and source line stay whole.
   const tag = (o, html) => html ? `<g data-id="${o.id}">${o.type === 'map' ? html : cutout(o, html)}</g>` : '';
   // Whether a point has been rubbed out of an object.
-  const rubbed = (o, p, spare = 0) => !!o.cuts?.some(c => resample(c.points, 3).some(q => dist(q, p) <= c.r - spare));
+  const fine = new WeakMap(); // one sweep's path is shared by everything it passed over
+  const rubbed = (o, p, spare = 0) => !!o.cuts?.some(c => {
+    let pts = fine.get(c.points);
+    if (!pts) fine.set(c.points, pts = resample(c.points, 3));
+    return pts.some(q => dist(q, p) <= c.r - spare);
+  });
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FONT = '-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans Thai&quot;,Arial,sans-serif';
   // An arrow runs from its first point to its last, bowed through the middle one.
@@ -370,7 +389,7 @@
   const picture = (o, exporting) => exporting && o.trace ? '' : `<image x="${f(o.points[0][0])}" y="${f(o.points[0][1])}" width="${f(o.w)}" `
     + `height="${f(o.h)}" href="${esc(o.src)}" preserveAspectRatio="none"${o.trace ? ' opacity="0.45" pointer-events="none"' : ''}/>`;
   function mark(o, exporting) {
-    if (o.type === 'pen') return pen(spline(o.points, 2.5), o.size, o.seed, o.colour, 4, 1, true, 0);
+    if (o.type === 'pen') return pen(spline(o.points, 1.2), o.size, o.seed, o.colour, 6, 1, true, 0);
     if (o.type === 'arrow') return arrow(o);
     if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
@@ -415,5 +434,5 @@
       + `<title>${esc(title)}</title><rect width="${size.width}" height="${size.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
   }
 
-  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, rank, cutout, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
+  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, upgrade, rubbed, render, paint, plain, split, rank, cutout, gentle, groupOf, toSVG, controls, spline, resample, closed, dist, inside, pen, path };
 })();
