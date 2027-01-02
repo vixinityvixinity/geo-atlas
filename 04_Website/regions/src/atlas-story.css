@@ -17,6 +17,14 @@
 :root[data-theme="dark"] .rv-art .rv-bleed { fill-opacity: .06; stroke-opacity: .12; }
 @media (max-width: 599px) { .rv-mark { width: 66px; } .rv-mark span { font-size: 10.5px; } .rv-region { width: 82px; } }
 
+/* The three map looks, growing out of their button. */
+.rv-looks { position: absolute; z-index: 6; display: flex; flex-direction: column; padding: 4px; border-radius: 15px; transform-origin: 100% 100%; animation: rv-grow 160ms var(--ease-out); }
+.rv-looks button { min-height: 44px; min-width: 130px; padding: 0 14px 0 32px; border-radius: 11px; text-align: left; position: relative; font-weight: 600; }
+.rv-looks button[aria-checked="true"] { background: var(--surface-active); }
+.rv-looks button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 12px; }
+@keyframes rv-grow { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .rv-looks { animation: none; } }
+
 .rv-story { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: color-mix(in srgb, var(--paper) 93%, transparent);
   padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px); }
 .rv-story header { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; }

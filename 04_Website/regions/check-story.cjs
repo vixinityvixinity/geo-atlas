@@ -29,6 +29,16 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.equal(await page.locator('.rv-story').count(), 0);
     assert.equal(await page.evaluate(() => document.getElementById('workspace').inert), false);
     assert.deepEqual(await page.evaluate(() => [...Array(__atlas.model.nodes.length).keys()].map(i => __atlas.world.worldPosition(i))), before, 'no position moved');
+    // One button offers the three looks; switching keeps the camera and is remembered.
+    const camera = () => page.evaluate(() => ({ ...__atlas.world.camera })), cam = await camera();
+    for (const look of ['dots', 'outline', 'drawings', 'dots']) {
+      await press(page.locator('.outline-tool'));
+      await press(page.locator(`.rv-looks [data-look="${look}"]`));
+      await page.waitForFunction(l => document.querySelector('.rv-layer').hidden === (l !== 'drawings') && !!__atlas.world.state.outline === (l === 'outline'), look);
+      assert.deepEqual(await camera(), cam, 'camera unchanged in ' + look);
+    }
+    await page.reload(); await page.waitForFunction(() => window.__atlas && __atlas.story, null, { timeout: 90000 });
+    assert.equal(await page.evaluate(() => __atlas.story.look), 'dots', 'look remembered');
     assert.deepEqual(errors, []);
     await ctx.close();
   }

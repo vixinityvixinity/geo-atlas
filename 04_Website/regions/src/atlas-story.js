@@ -28,6 +28,51 @@ function startStory() {
   const toRegion = () => world.fitNodes(core.map(id => nodeOf.get(id)));
   region.addEventListener('click', e => { if (e.detail === 0) toRegion(); });
 
+  // ------------------------------------------------------------ the map's look
+  // One button, three looks over the same camera and positions: drawings, dots (the plain map) and outline.
+  const LOOKS = [['drawings', 'Drawings'], ['dots', 'Dots'], ['outline', 'Outline']], LOOK_KEY = 'tgeo.map-look';
+  let look = 'drawings', menu = null;
+  try { const saved = localStorage.getItem(LOOK_KEY); if (LOOKS.some(l => l[0] === saved)) look = saved; } catch {}
+  const toggle = document.querySelector('.outline-tool');
+  function setLook(value) {
+    look = value;
+    try { localStorage.setItem(LOOK_KEY, value); } catch {}
+    api.outline?.set(value === 'outline');
+    world.state.labelKey = ''; world.state.reservedAt = -1e9; world.invalidate();
+  }
+  function closeMenu(refocus) {
+    if (!menu) return;
+    menu.remove(); menu = null; toggle.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', outside, true);
+    if (refocus) toggle.focus({ preventScroll: true });
+  }
+  const outside = e => { if (!menu.contains(e.target) && !toggle.contains(e.target)) closeMenu(); };
+  function openMenu() {
+    menu = make('div', 'rv-looks glass', stage); menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Map look');
+    const now = world.state.outline ? 'outline' : look === 'outline' ? 'drawings' : look;
+    for (const [value, label] of LOOKS) {
+      const item = tap('', menu, label); item.dataset.look = value; item.setAttribute('role', 'menuitemradio'); item.setAttribute('aria-checked', String(value === now));
+      item.addEventListener('click', () => { closeMenu(true); setLook(value); });
+    }
+    // Beside the button it grew from.
+    const b = toggle.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    menu.style.right = Math.round(s.right - b.left + 8) + 'px'; menu.style.bottom = Math.round(s.bottom - b.bottom) + 'px';
+    menu.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'Escape') return closeMenu(true);
+      const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!step) return;
+      e.preventDefault(); const all = [...menu.children]; all[(all.indexOf(document.activeElement) + step + all.length) % all.length].focus();
+    });
+    toggle.setAttribute('aria-expanded', 'true'); document.addEventListener('pointerdown', outside, true);
+    menu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+  }
+  if (toggle) {
+    toggle.title = 'Map look'; toggle.setAttribute('aria-label', 'Map look'); toggle.setAttribute('aria-haspopup', 'menu'); toggle.setAttribute('aria-expanded', 'false');
+    // Ahead of the outline view's own on/off handler: the button now offers all three looks.
+    toggle.parentElement.addEventListener('click', e => { if (!toggle.contains(e.target)) return; e.stopPropagation(); menu ? closeMenu() : openMenu(); }, true);
+    if (look === 'outline') api.outline?.set(true);
+  }
+
   // ------------------------------------------------------------ placing
   let boxes = []; // [{x0,y0,x1,y1,go}] in canvas coordinates: what a tap on the map can hit
   const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
@@ -37,7 +82,7 @@ function startStory() {
   function place() {
     const S = world.state, cam = world.camera, home = world.homeView();
     boxes = []; shown = []; S.marked = new Set();
-    layer.hidden = !!hidden(); if (layer.hidden || !home) return;
+    layer.hidden = look !== 'drawings' || !!hidden(); if (layer.hidden || !home) return;
     const ratio = cam.z / home.z, phone = S.W < 600, W = phone ? 66 : 94, H = W * .74 + 16, gap = phone ? 10 : 22;
     const c = canvas.getBoundingClientRect();
     const taken = [];
@@ -93,7 +138,7 @@ function startStory() {
   let key = '';
   world.on('drawn', () => {
     const S = world.state, c = world.camera;
-    const k = [c.x.toFixed(1), c.y.toFixed(1), c.z.toFixed(4), S.W, S.H, S.left, S.inset, S.sel, !!S.outline, document.body.classList.contains('noting'), document.querySelectorAll('.concept-win,.diagram-win').length].join();
+    const k = [c.x.toFixed(1), c.y.toFixed(1), c.z.toFixed(4), S.W, S.H, S.left, S.inset, S.sel, !!S.outline, document.body.classList.contains('noting'), look, document.querySelectorAll('.concept-win,.diagram-win').length].join();
     if (k !== key) { key = k; place(); world.invalidate(); }
   });
   // A tap on a drawing reaches the map canvas, so dragging and pinching work there too.
@@ -191,7 +236,7 @@ function startStory() {
     trail = [id]; render(id); glide(start); view.querySelector('h2').focus({ preventScroll: true });
   }
   function close() { if (!view) return; view.remove(); view = null; trail = []; $('workspace').inert = false; (from && from.isConnected ? from : canvas).focus({ preventScroll: true }); }
-  api.story = { open, close, has: id => byId.has(id), get trail() { return [...trail]; }, get boxes() { return boxes; } };
+  api.story = { open, close, setLook, get look() { return look; }, has: id => byId.has(id), get trail() { return [...trail]; }, get boxes() { return boxes; } };
   world.invalidate();
 }
 // The concept panel offers the story for the concepts the pilot covers.
