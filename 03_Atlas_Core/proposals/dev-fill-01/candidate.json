@@ -1,0 +1,6038 @@
+{
+ "schema": 1,
+ "run": "dev-fill-01",
+ "status": "candidate_not_ingested",
+ "id_authority": "provisional only; no permanent ID reserved or allocated",
+ "core_commit": "37b41a7756445a33fca223bd3bae0156671548fd",
+ "counts": {
+  "gaps": 44,
+  "with_article": 44,
+  "with_cited_reference_text": 8,
+  "topics_with_a_kept_claim": 41,
+  "new_concepts": 33,
+  "thin_concepts_gaining_claims": 8,
+  "claims": 153,
+  "links": 36,
+  "claim_sources": {
+   "wikipedia": 126,
+   "web": 17,
+   "official": 10
+  },
+  "rejected_by_check": 16,
+  "rejected_by_rules": 17,
+  "held_weak_website": 0,
+  "topics_with_textbook_passage": 0,
+  "textbook_claims_needing_scan_check": 0
+ },
+ "concepts": [
+  {
+   "provisional_id": "TGN-b8aa8618a3",
+   "label": {
+    "en": "Washington Consensus",
+    "th": ""
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-fa5e7a87fb",
+   "label": {
+    "en": "Rostow's stages of growth",
+    "th": "ทฤษฎีขั้นการเติบโตทางเศรษฐกิจของรอสโตว์"
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-881357176a",
+   "label": {
+    "en": "Terms of trade",
+    "th": "อัตราการแลกเปลี่ยนทางการค้า"
+   },
+   "type": "index",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-3d22c6a1c7",
+   "label": {
+    "en": "Core countries",
+    "th": "ประเทศแกน"
+   },
+   "type": "classification",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-604671b335",
+   "label": {
+    "en": "Classical economics",
+    "th": "เศรษฐศาสตร์คลาสสิก"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-c9bd8a4fd8",
+   "label": {
+    "en": "Theories of imperialism",
+    "th": "ทฤษฎีลัทธิจักรวรรดินิยม"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d07c0f866c",
+   "label": {
+    "en": "Friedmann's core–periphery model",
+    "th": "แบบจำลองแกน-ขอบของฟรีดแมน"
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-9b7d8a0775",
+   "label": {
+    "en": "Growth pole",
+    "th": "ขั้วการเติบโต"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-a0f57feb1b",
+   "label": {
+    "en": "Cumulative causation",
+    "th": ""
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-ee61e016fe",
+   "label": {
+    "en": "Endogenous growth theory",
+    "th": "ทฤษฎีการเติบโตภายใน"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-64806ad4b8",
+   "label": {
+    "en": "Convergence (economics)",
+    "th": "การลู่เข้าทางเศรษฐกิจ"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-282a7331a2",
+   "label": {
+    "en": "Beijing Consensus",
+    "th": ""
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-9462bc886d",
+   "label": {
+    "en": "Growth diagnostics",
+    "th": ""
+   },
+   "type": "model",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-9c6a9d7d42",
+   "label": {
+    "en": "Brundtland Report",
+    "th": "รายงานบรันด์ทแลนด์"
+   },
+   "type": "entity",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5265112f7b",
+   "label": {
+    "en": "Degrowth",
+    "th": "การลดการเติบโต (degrowth)"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-174131cbc1",
+   "label": {
+    "en": "Green growth",
+    "th": "การเติบโตสีเขียว"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-edbfaf557a",
+   "label": {
+    "en": "Gross National Happiness",
+    "th": ""
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-19ef905430",
+   "label": {
+    "en": "Gender Development Index",
+    "th": ""
+   },
+   "type": "index",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-cb284fd0b4",
+   "label": {
+    "en": "Poverty gap index",
+    "th": "ดัชนีช่องว่างความยากจน"
+   },
+   "type": "index",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-961571835a",
+   "label": {
+    "en": "Eastern Economic Corridor",
+    "th": "ระเบียงเศรษฐกิจภาคตะวันออก"
+   },
+   "type": "region",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-e50848addd",
+   "label": {
+    "en": "Institutions hypothesis",
+    "th": "สมมติฐานสถาบัน"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d1eb3feac5",
+   "label": {
+    "en": "Keynesian economics",
+    "th": "เศรษฐศาสตร์เคนส์"
+   },
+   "type": "theory",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-dcc21ef536",
+   "label": {
+    "en": "Creative tourism",
+    "th": "การท่องเที่ยวเชิงสร้างสรรค์"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-7246ac30c9",
+   "label": {
+    "en": "Film tourism",
+    "th": ""
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-2c4b1d84c8",
+   "label": {
+    "en": "Tourism demand and supply",
+    "th": "อุปสงค์และอุปทานการท่องเที่ยว"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-66d11eb216",
+   "label": {
+    "en": "Festival marketplace",
+    "th": ""
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d2e251a76a",
+   "label": {
+    "en": "Hazard adjustment",
+    "th": "การปรับตัวต่อภัยธรรมชาติ"
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-6f593734e3",
+   "label": {
+    "en": "Hazard intensity",
+    "th": "ความรุนแรงของภัยอันตราย"
+   },
+   "type": "property",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-ad9be62c76",
+   "label": {
+    "en": "Pore water pressure",
+    "th": ""
+   },
+   "type": "property",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-5712650225",
+   "label": {
+    "en": "Wave action",
+    "th": "คลื่นลม"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-0956daa338",
+   "label": {
+    "en": "Rear-flank downdraft",
+    "th": "กระแสอากาศจมด้านหลัง (rear flank downdraft)"
+   },
+   "type": "phenomenon",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-0df95c4f13",
+   "label": {
+    "en": "Forward-flank downdraft",
+    "th": ""
+   },
+   "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-a6519b900c",
+   "label": {
+    "en": "Green mining",
+    "th": "เหมืองแร่สีเขียว"
+   },
+   "type": "concept",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  }
+ ],
+ "memberships": [
+  {
+   "concept": "TGN-b8aa8618a3",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-fa5e7a87fb",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-881357176a",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-3d22c6a1c7",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-604671b335",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c9bd8a4fd8",
+   "category_id": "cat-political",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d07c0f866c",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-9b7d8a0775",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-a0f57feb1b",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-ee61e016fe",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-64806ad4b8",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-282a7331a2",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-9462bc886d",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-9c6a9d7d42",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5265112f7b",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-174131cbc1",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-edbfaf557a",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-19ef905430",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-cb284fd0b4",
+   "category_id": "cat-development",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-961571835a",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-e50848addd",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d1eb3feac5",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-dcc21ef536",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-7246ac30c9",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-2c4b1d84c8",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-66d11eb216",
+   "category_id": "cat-urban",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d2e251a76a",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-6f593734e3",
+   "category_id": "cat-core",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-ad9be62c76",
+   "category_id": "cat-soil",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-5712650225",
+   "category_id": "cat-ocean",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-0956daa338",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-0df95c4f13",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-a6519b900c",
+   "category_id": "cat-development",
+   "role": "primary"
+  }
+ ],
+ "claims": [
+  {
+   "provisional_id": "TGC-ae5c4a5ca6",
+   "subject": "TGN-b8aa8618a3",
+   "statement": "The Washington Consensus is a set of ten economic policy prescriptions promoted for crisis-hit developing countries.",
+   "evidence": [
+    {
+     "source_id": "SRC-c42012fecb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+     "doi": null,
+     "quote": "The Washington Consensus is a set of ten economic policy prescriptions considered in the 1980s and 1990s to constitute the \"standard\" reform package promoted for crisis-wracked developing countries",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-45d7ccd06b",
+   "subject": "TGN-b8aa8618a3",
+   "statement": "The term was first used in 1989 by the English economist John Williamson.",
+   "evidence": [
+    {
+     "source_id": "SRC-c42012fecb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+     "doi": null,
+     "quote": "The term was first used in 1989 by English economist John Williamson.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d270dafd34",
+   "subject": "TGN-b8aa8618a3",
+   "statement": "The prescriptions encompassed free-market promoting policies such as trade liberalization, privatization and finance liberalization.",
+   "evidence": [
+    {
+     "source_id": "SRC-c42012fecb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+     "doi": null,
+     "quote": "The prescriptions encompassed free-market promoting policies such as trade liberalization, privatization and finance liberalization.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-91fa4e60c8",
+   "subject": "TGN-b8aa8618a3",
+   "statement": "The prescriptions also entailed fiscal and monetary policies intended to minimize fiscal deficits and minimize inflation.",
+   "evidence": [
+    {
+     "source_id": "SRC-c42012fecb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+     "doi": null,
+     "quote": "They also entailed fiscal and monetary policies intended to minimize fiscal deficits and minimize inflation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "0.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5198116a7c",
+   "subject": "TGN-fa5e7a87fb",
+   "statement": "Rostow's model is one of the major historical models of economic growth, based on Auguste Comte's earlier law of three stages.",
+   "evidence": [
+    {
+     "source_id": "SRC-a3db352b09",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+     "doi": null,
+     "quote": "The Rostovian take-off model (also called \"Rostow's Stages of Growth\") is one of the major historical models of economic growth based on Auguste Comte's earlier \"law of three stages.\"",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d5e43b8668",
+   "subject": "TGN-fa5e7a87fb",
+   "statement": "The model postulates that economic modernization occurs in five basic stages.",
+   "evidence": [
+    {
+     "source_id": "SRC-a3db352b09",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+     "doi": null,
+     "quote": "The model postulates that economic modernization occurs in five basic stages, of varying length.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fa9eaf0f1f",
+   "subject": "TGN-fa5e7a87fb",
+   "statement": "Economic take-off must initially be led by a few individual sectors rather than all sectors developing equally.",
+   "evidence": [
+    {
+     "source_id": "SRC-a3db352b09",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+     "doi": null,
+     "quote": "another important part of the model is that economic take-off must initially be led by a few individual sectors.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fe8916c433",
+   "subject": "TGN-fa5e7a87fb",
+   "statement": "The length of the stages and transition periods varies between countries and even between regions.",
+   "evidence": [
+    {
+     "source_id": "SRC-a3db352b09",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+     "doi": null,
+     "quote": "the stages and transition periods may vary in length from country to country, and even from region to region.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7cc7ee85ff",
+   "subject": "TGN-881357176a",
+   "statement": "Terms of trade is the relative price of exports in terms of imports, defined as the ratio of export prices to import prices.",
+   "evidence": [
+    {
+     "source_id": "SRC-8372fd47ec",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+     "doi": null,
+     "quote": "The terms of trade (TOT) is the relative price of exports in terms of imports and is defined as the ratio of export prices to import prices.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e7c6af589a",
+   "subject": "TGN-881357176a",
+   "statement": "A rise in export prices raises the terms of trade, while a rise in import prices lowers them.",
+   "evidence": [
+    {
+     "source_id": "SRC-8372fd47ec",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+     "doi": null,
+     "quote": "A rise in the prices of exported goods in international markets would increase the TOT, while a rise in the prices of imported goods would decrease it.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-acfb1f6e98",
+   "subject": "TGN-881357176a",
+   "statement": "An improvement in a nation's terms of trade lets it buy more imports for a given level of exports.",
+   "evidence": [
+    {
+     "source_id": "SRC-8372fd47ec",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+     "doi": null,
+     "quote": "An improvement of a nation's terms of trade benefits that country in the sense that it can buy more imports for any given level of exports.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-08d3cd255d",
+   "subject": "TGN-881357176a",
+   "statement": "The exchange rate can influence the terms of trade through its effect on import prices.",
+   "evidence": [
+    {
+     "source_id": "SRC-8372fd47ec",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+     "doi": null,
+     "quote": "The terms of trade may be influenced by the exchange rate because a rise in the value of a country's currency lowers the domestic prices of its imports but may not directly affect the prices of the commodities it exports.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-67b16c489d",
+   "subject": "TGN-3d22c6a1c7",
+   "statement": "In world-systems theory, core countries are the industrialized capitalist and/or imperialist countries.",
+   "evidence": [
+    {
+     "source_id": "SRC-62a2b517c7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+     "doi": null,
+     "quote": "In world-systems theory, core countries (or the imperial core) are the industrialized capitalist and/or imperialist countries.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5c5a0c151b",
+   "subject": "TGN-3d22c6a1c7",
+   "statement": "Core countries control and benefit from the most resources in the global market.",
+   "evidence": [
+    {
+     "source_id": "SRC-62a2b517c7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+     "doi": null,
+     "quote": "Core countries control and benefit the most resources from the global market.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b6229eee8b",
+   "subject": "TGN-3d22c6a1c7",
+   "statement": "Core countries can exercise control over other countries or groups of countries through military, economic, and political means.",
+   "evidence": [
+    {
+     "source_id": "SRC-62a2b517c7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+     "doi": null,
+     "quote": "These countries can exercise control over other countries or groups of countries by military, economic, and political means.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3dedd89b2e",
+   "subject": "TGN-3d22c6a1c7",
+   "statement": "Core status is not permanent; countries can lose it and new ones can be added over history.",
+   "evidence": [
+    {
+     "source_id": "SRC-62a2b517c7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+     "doi": null,
+     "quote": "Core countries do not always stay \"core\" permanently.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.3",
+     "ok": false,
+     "why": "Quote covers only loss of core status; new countries being added is not stated"
+    },
+    "sonnet": {
+     "key": "3.3",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3c0d4529f1",
+   "subject": "TGN-3d22c6a1c7",
+   "statement": "In the 20th-21st centuries, the core countries include Australia, New Zealand, Canada, Western European countries, Japan, the United Kingdom, and the United States.",
+   "evidence": [
+    {
+     "source_id": "SRC-62a2b517c7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+     "doi": null,
+     "quote": "In the 20th-21st centuries they consist of Australia, New Zealand, Canada, Western European countries, Japan, the United Kingdom, and the United States.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "3.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a131fefb7c",
+   "subject": "TGN-604671b335",
+   "statement": "Classical economics is a school of thought in political economy that flourished mainly in Britain in the late 18th and early-to-mid 19th century.",
+   "evidence": [
+    {
+     "source_id": "SRC-52af2a811a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+     "doi": null,
+     "quote": "Classical economics, also known as the classical school of economics or classical political economy, is a school of thought in political economy that flourished primarily in Britain in the late 18th and early-to-mid 19th century.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d348410825",
+   "subject": "TGN-604671b335",
+   "statement": "Classical economists treated market economies as largely self-regulating systems governed by natural laws of production and exchange.",
+   "evidence": [
+    {
+     "source_id": "SRC-52af2a811a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+     "doi": null,
+     "quote": "These economists produced a theory of market economies as largely self-regulating systems, governed by natural laws of production and exchange (famously captured by Adam Smith's metaphor of the invisible hand).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ed40467a83",
+   "subject": "TGN-604671b335",
+   "statement": "Adam Smith held that a nation's wealth was determined by its national income rather than by its gold reserves.",
+   "evidence": [
+    {
+     "source_id": "SRC-52af2a811a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+     "doi": null,
+     "quote": "The fundamental message in Smith's book was that the wealth of any nation was determined not by the gold in the monarch's coffers, but by its national income.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6e5acca44c",
+   "subject": "TGN-604671b335",
+   "statement": "Classical economists advocated free trade, in contrast to the protectionism of their mercantilist predecessors.",
+   "evidence": [
+    {
+     "source_id": "SRC-52af2a811a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+     "doi": null,
+     "quote": "In terms of international trade, the classical economists were advocates of free trade, which distinguishes them from their mercantilist predecessors, who advocated protectionism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0ec522c3f9",
+   "subject": "TGN-c9bd8a4fd8",
+   "statement": "Theories of imperialism aim to explain the expansion of capitalism, unequal development among countries, and the dominance of some countries over others.",
+   "evidence": [
+    {
+     "source_id": "SRC-36b488a947",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+     "doi": null,
+     "quote": "Theories of imperialism offer a range of theoretical approaches to understanding (for example) the expansion of capitalism into new areas, the unequal development of different countries, and economic systems that may lead to the dominance of some countries over others.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6e308eb353",
+   "subject": "TGN-c9bd8a4fd8",
+   "statement": "J. A. Hobson linked imperialism to the growth of monopoly capital and a subsequent underconsumption crisis.",
+   "evidence": [
+    {
+     "source_id": "SRC-36b488a947",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+     "doi": null,
+     "quote": "J. A. Hobson was an English liberal economist best remembered for his Imperialism: A Study, published 1902, which associated imperialism with the growth of monopoly capital and a subsequent underconsumption crisis.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e468dbeb87",
+   "subject": "TGN-c9bd8a4fd8",
+   "statement": "Many theories of imperialism, except ultra-imperialism, hold that imperialist exploitation leads to warfare, colonization, and international inequality.",
+   "evidence": [
+    {
+     "source_id": "SRC-36b488a947",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+     "doi": null,
+     "quote": "Many theories of imperialism, with the notable exception of ultra-imperialism, hold that imperialist exploitation leads to warfare, colonization, and international inequality.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-199f2658e0",
+   "subject": "TGN-c9bd8a4fd8",
+   "statement": "Theories of imperialism have been developed both by non-Marxists and from Marxist economics.",
+   "evidence": [
+    {
+     "source_id": "SRC-36b488a947",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+     "doi": null,
+     "quote": "While some theories of imperialism were developed by non-Marxists, other theories stem from Marxist economics.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "5.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c492c8d5c1",
+   "subject": "TGN-d07c0f866c",
+   "statement": "The core-periphery model represents the emergence of a regional urban system in four major stages.",
+   "evidence": [
+    {
+     "source_id": "SRC-b13336973d",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/urban-system-core-periphery/",
+     "doi": null,
+     "quote": "The conventional core-periphery model of development seeks to represent the emergence of a regional urban system in four major stages, which parallels the development of regional transport systems.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-729235c3d0",
+   "subject": "TGN-d07c0f866c",
+   "statement": "The model begins with a process that favors spatial inequalities, which are eventually reduced as a functionally integrated urban system emerges.",
+   "evidence": [
+    {
+     "source_id": "SRC-b13336973d",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/urban-system-core-periphery/",
+     "doi": null,
+     "quote": "From an initial process that favors the setting of spatial inequalities, these are eventually reduced, and a functionally integrated urban system emerges.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "6.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b475c9f44b",
+   "subject": "TGN-9b7d8a0775",
+   "statement": "Growth pole theory holds that economic development is not uniform across a region but occurs around a specific pole.",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "The French economist Perroux outlined in the 1950s that economic development, or growth, is not uniform across an entire region but occurs around a specific pole (or cluster).",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3a86daa702",
+   "subject": "TGN-9b7d8a0775",
+   "statement": "A growth pole is characterized by core industries around which linked industries develop through direct and indirect effects.",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "This pole is often characterized by core industries around which linked industries develop, mainly through direct and indirect effects.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cfbaea5fc2",
+   "subject": "TGN-9b7d8a0775",
+   "statement": "Growth poles produce unbalanced regional development because of scale and agglomeration economies near the pole.",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "Because of scale and agglomeration economies near the growth pole, regional development is unbalanced.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9ea28118ed",
+   "subject": "TGN-9b7d8a0775",
+   "statement": "The theory assumes that leading (core) industries create multiplying effects on other firms that depend on realized economic opportunities.",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "The main assumption is that leading (core) industries create multiplying effects on other firms that depend on realized economic opportunities.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f6104e4847",
+   "subject": "TGN-a0f57feb1b",
+   "statement": "Cumulative causation is a theory developed by Gunnar Myrdal, who first applied it systematically in his 1944 study An American Dilemma.",
+   "evidence": [
+    {
+     "source_id": "SRC-9266ee8fc4",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+     "doi": null,
+     "quote": "Circular cumulative causation is a theory developed by Swedish economist Gunnar Myrdal who applied it systematically for the first time in his 1944 study, An American Dilemma: The Negro Problem and Modern Democracy.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-18c9f7f22b",
+   "subject": "TGN-a0f57feb1b",
+   "statement": "The core idea is that a change in one institution leads to successive changes in other institutions.",
+   "evidence": [
+    {
+     "source_id": "SRC-9266ee8fc4",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+     "doi": null,
+     "quote": "The idea behind it is that a change in one form of an institution will lead to successive changes in other institutions.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-66ee2ad5a8",
+   "subject": "TGN-a0f57feb1b",
+   "statement": "The changes are circular because they continue in a cycle, and cumulative because they persist in each round.",
+   "evidence": [
+    {
+     "source_id": "SRC-9266ee8fc4",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+     "doi": null,
+     "quote": "These changes are circular in that they continue in a cycle, many times in a negative way, in which there is no end, and cumulative in that they persist in each round.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-03987d6449",
+   "subject": "TGN-a0f57feb1b",
+   "statement": "Unlike a stable-equilibrium view, a change in a social system tends to call forth supporting changes that move the system further in the same direction, rather than countervailing changes.",
+   "evidence": [
+    {
+     "source_id": "SRC-9266ee8fc4",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+     "doi": null,
+     "quote": "In the normal case a change does not call forth countervailing changes but, instead, supporting changes, which move the system in the same direction as the first change but much further.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "8.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-25eb3e51dd",
+   "subject": "TGN-ee61e016fe",
+   "statement": "Endogenous growth theory holds that economic growth is primarily the result of endogenous and not external forces.",
+   "evidence": [
+    {
+     "source_id": "SRC-0ba910a412",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+     "doi": null,
+     "quote": "Endogenous growth theory holds that economic growth is primarily the result of endogenous and not external forces.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c4f5831362",
+   "subject": "TGN-ee61e016fe",
+   "statement": "Investment in human capital, innovation, and knowledge are significant contributors to economic growth in this theory.",
+   "evidence": [
+    {
+     "source_id": "SRC-0ba910a412",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+     "doi": null,
+     "quote": "Endogenous growth theory holds that investment in human capital, innovation, and knowledge are significant contributors to economic growth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-532627d14e",
+   "subject": "TGN-ee61e016fe",
+   "statement": "The AK model, a simple endogenous growth model, rests on the assumption that the production function does not exhibit diminishing returns to scale.",
+   "evidence": [
+    {
+     "source_id": "SRC-0ba910a412",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+     "doi": null,
+     "quote": "The model is based on the assumption that the production function does not exhibit diminishing returns to scale.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-77ead61a72",
+   "subject": "TGN-64806ad4b8",
+   "statement": "Convergence is the hypothesis that poorer economies' per capita incomes tend to grow faster than richer economies.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f3ef9c5eb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+     "doi": null,
+     "quote": "is the hypothesis that poorer economies' per capita incomes will tend to grow at faster rates than richer economies.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8baec5177b",
+   "subject": "TGN-64806ad4b8",
+   "statement": "In the Solow-Swan model, catch-up growth occurs because growth is faster when physical capital per capita is low.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f3ef9c5eb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+     "doi": null,
+     "quote": "The model predicts more rapid growth when the level of physical capital per capita is low, something often referred to as “catch up” growth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1ab79bfd10",
+   "subject": "TGN-64806ad4b8",
+   "statement": "Sigma-convergence refers to a reduction in the dispersion of income levels across economies.",
+   "evidence": [
+    {
+     "source_id": "SRC-9f3ef9c5eb",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+     "doi": null,
+     "quote": "The first kind (sometimes called \"sigma-convergence\") refers to a reduction in the dispersion of levels of income across economies.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "10.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f065d3d975",
+   "subject": "TGN-282a7331a2",
+   "statement": "The Beijing Consensus refers to political and economic policies of the PRC that began to be instituted by Hua Guofeng and Deng Xiaoping after Mao's death in 1976.",
+   "evidence": [
+    {
+     "source_id": "SRC-efeeeeadd7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+     "doi": null,
+     "quote": "began to be instituted by Hua Guofeng and Deng Xiaoping after Mao Zedong's death in 1976",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-007876acc6",
+   "subject": "TGN-282a7331a2",
+   "statement": "The term's definition is not agreed upon, and scholars use it in different senses.",
+   "evidence": [
+    {
+     "source_id": "SRC-efeeeeadd7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+     "doi": null,
+     "quote": "The term's definition is not agreed upon.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-78f0aecf01",
+   "subject": "TGN-9462bc886d",
+   "statement": "Growth diagnostics aims to identify the binding constraints on economic activity, which differ from setting to setting.",
+   "evidence": [
+    {
+     "source_id": "SRC-bd3f591f30",
+     "url": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+     "doi": null,
+     "quote": "The key step is to develop a better understanding of how the binding constraints on economic activity differ from setting to setting.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9488beee7e",
+   "subject": "TGN-9462bc886d",
+   "statement": "The effect of standard growth-promoting reforms depends heavily on circumstances.",
+   "evidence": [
+    {
+     "source_id": "SRC-bd3f591f30",
+     "url": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+     "doi": null,
+     "quote": "the impact of these reforms is heavily dependent on circumstances.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d5dae05663",
+   "subject": "TGN-9462bc886d",
+   "statement": "A policy that works well in one place may have weak, unintended, or negative effects in another.",
+   "evidence": [
+    {
+     "source_id": "SRC-bd3f591f30",
+     "url": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+     "doi": null,
+     "quote": "Policies that work wonders in some places may have weak, unintended, or negative effects in others.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f8bd5ec35a",
+   "subject": "TGN-9462bc886d",
+   "statement": "Reform should be contingent on the economic environment while avoiding an 'anything goes' attitude.",
+   "evidence": [
+    {
+     "source_id": "SRC-bd3f591f30",
+     "url": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+     "doi": null,
+     "quote": "We argue in this chapter that this calls for an approach to reform that is much more contingent on the economic environment, but one that also avoids an ‘anything goes’ attitude of nihilism.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "12.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8dab383f60",
+   "subject": "TGN-9c6a9d7d42",
+   "statement": "The report was published in October 1987 by the United Nations and is also known as the Brundtland Report.",
+   "evidence": [
+    {
+     "source_id": "SRC-b0ad83ca1d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+     "doi": null,
+     "quote": "Our Common Future, also known as the Brundtland Report, was published in October 1987 by the United Nations through the Oxford University Press.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5ebfc36b17",
+   "subject": "TGN-9c6a9d7d42",
+   "statement": "The report gave the best-known definition of sustainable development as development that meets present needs without compromising the ability of future generations to meet their own needs.",
+   "evidence": [
+    {
+     "source_id": "SRC-b0ad83ca1d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+     "doi": null,
+     "quote": "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.1",
+     "ok": false,
+     "why": "Quote gives the definition but not that it is the best-known"
+    },
+    "sonnet": {
+     "key": "13.1",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9497a4eb92",
+   "subject": "TGN-9c6a9d7d42",
+   "statement": "The report aimed to treat environment and development as one single issue.",
+   "evidence": [
+    {
+     "source_id": "SRC-b0ad83ca1d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+     "doi": null,
+     "quote": "it aimed to discuss the environment and development as one single issue.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-dc33d60f34",
+   "subject": "TGN-9c6a9d7d42",
+   "statement": "The report asserts that poverty reduces sustainability and accelerates environmental pressures, creating a need to balance economy and ecology.",
+   "evidence": [
+    {
+     "source_id": "SRC-b0ad83ca1d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+     "doi": null,
+     "quote": "The Brundtland Report asserts that poverty reduces sustainability and accelerates environmental pressures – creating a need for the balancing between economy and ecology.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "13.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ba527f7229",
+   "subject": "TGN-5265112f7b",
+   "statement": "Degrowth is an academic and social movement, predominantly in Europe, aimed at the planned and democratic reduction of production and consumption as a solution to social-ecological crises.",
+   "evidence": [
+    {
+     "source_id": "SRC-b21042e819",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+     "doi": null,
+     "quote": "Degrowth is an academic and social movement, predominantly in Europe, aimed at the planned and democratic reduction of production and consumption as a solution to social-ecological crises.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7b2e94401b",
+   "subject": "TGN-5265112f7b",
+   "statement": "Degrowth is critical of using growth in gross domestic product as a measure of human and economic development.",
+   "evidence": [
+    {
+     "source_id": "SRC-b21042e819",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+     "doi": null,
+     "quote": "Degrowth is critical of the concept of growth in gross domestic product as a measure of human and economic development.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-11622f8ef0",
+   "subject": "TGN-5265112f7b",
+   "statement": "Degrowth theorists argue that modern capitalism's focus on growth causes widespread ecological damage and is unnecessary for raising human living standards.",
+   "evidence": [
+    {
+     "source_id": "SRC-b21042e819",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+     "doi": null,
+     "quote": "It argues that modern capitalism's unitary focus on growth causes widespread ecological damage and is unnecessary for the further increase of human living standards.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9dfeef20a6",
+   "subject": "TGN-5265112f7b",
+   "statement": "Critics note that far-reaching degrowth scenarios are projected to increase extreme poverty.",
+   "evidence": [
+    {
+     "source_id": "SRC-b21042e819",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+     "doi": null,
+     "quote": "Critics also note that far-reaching degrowth scenarios are projected to increase extreme poverty, with no historical precedent of the poorest benefiting in a shrinking economy.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-73ba44914f",
+   "subject": "TGN-5265112f7b",
+   "statement": "Degrowth advocates argue for a deliberate and democratically guided overhaul of the economic system.",
+   "evidence": [
+    {
+     "source_id": "SRC-b21042e819",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+     "doi": null,
+     "quote": "As a result, degrowth advocates argue for a deliberate and democratically guided overhaul of the economic system.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "14.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1ab7d76404",
+   "subject": "TGN-174131cbc1",
+   "statement": "Green growth is a concept in economic theory and policymaking that describes paths of economic growth that are environmentally sustainable.",
+   "evidence": [
+    {
+     "source_id": "SRC-bc0fad379f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+     "doi": null,
+     "quote": "Green growth is a concept in economic theory and policymaking used to describe paths of economic growth that are environmentally sustainable.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f1558f088a",
+   "subject": "TGN-174131cbc1",
+   "statement": "Green growth requires decoupling economic growth from resource use and adverse environmental impacts, as long as economic growth remains a predominant goal.",
+   "evidence": [
+    {
+     "source_id": "SRC-bc0fad379f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+     "doi": null,
+     "quote": "It is based on the understanding that as long as economic growth remains a predominant goal, a decoupling of economic growth from resource use and adverse environmental impacts is required.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c11bd11ca5",
+   "subject": "TGN-174131cbc1",
+   "statement": "A main driver of green growth is the transition towards sustainable energy systems.",
+   "evidence": [
+    {
+     "source_id": "SRC-bc0fad379f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+     "doi": null,
+     "quote": "A main driver for green growth is the transition towards sustainable energy systems.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7732c08378",
+   "subject": "TGN-174131cbc1",
+   "statement": "Relative decoupling occurs when environmental pressure still grows, but more slowly than GDP.",
+   "evidence": [
+    {
+     "source_id": "SRC-bc0fad379f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+     "doi": null,
+     "quote": "Relative decoupling occurs when environmental pressure still grows, but less so than the gross domestic product (GDP).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b7d3158a9d",
+   "subject": "TGN-174131cbc1",
+   "statement": "Absolute decoupling occurs when resource use or emissions are absolutely reduced while the economy grows.",
+   "evidence": [
+    {
+     "source_id": "SRC-bc0fad379f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+     "doi": null,
+     "quote": "With absolute decoupling, an absolute reduction in resource use or emissions occurs, while the economy grows.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "15.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-28aa4c2dc9",
+   "subject": "TGN-edbfaf557a",
+   "statement": "The concept implies that sustainable development should take a holistic approach and give equal importance to non-economic aspects of wellbeing.",
+   "evidence": [
+    {
+     "source_id": "SRC-b4b39afbcf",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+     "doi": null,
+     "quote": "The concept implies that sustainable development should take a holistic approach towards notions of progress and give equal importance to non-economic aspects of wellbeing.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-418d382b17",
+   "subject": "TGN-edbfaf557a",
+   "statement": "GNH aims to be a more direct measure of collective happiness than Gross Domestic Product, emphasizing harmony with nature and select cultural values.",
+   "evidence": [
+    {
+     "source_id": "SRC-b4b39afbcf",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+     "doi": null,
+     "quote": "GNH is distinguishable from Gross Domestic Product by attempting to be a more direct measure of collective happiness through emphasizing harmony with nature and select cultural values",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-49cc47c1e6",
+   "subject": "TGN-edbfaf557a",
+   "statement": "Each GNH domain is composed of subjective (survey-based) and objective indicators, and the domains weigh equally.",
+   "evidence": [
+    {
+     "source_id": "SRC-b4b39afbcf",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+     "doi": null,
+     "quote": "Each domain is composed of subjective (survey-based) and objective indicators. The domains weigh equally but the indicators within each domain differ by weight.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c5731b9f7f",
+   "subject": "TGN-19ef905430",
+   "statement": "The GDI is an index designed to measure gender equality.",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "The Gender Development Index (GDI) is an index designed to measure gender equality.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e8711388c9",
+   "subject": "TGN-19ef905430",
+   "statement": "The GDI was introduced alongside the GEM to add a gender-sensitive dimension to the HDI.",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "These measurements aimed to add a gender-sensitive dimension to the Human Development Index (HDI).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-675529b1f4",
+   "subject": "TGN-19ef905430",
+   "statement": "The GDI addresses gender gaps in life expectancy, education, and income.",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "It addresses gender gaps in life expectancy, education, and income.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-41bb1a72e5",
+   "subject": "TGN-19ef905430",
+   "statement": "The GDI can only be used in combination with HDI scores, not on its own.",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "it can only be used in combination with the scores from the Human Development Index (not on its own).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9e3ea8345f",
+   "subject": "TGN-cb284fd0b4",
+   "statement": "The poverty gap index measures the degree of poverty in a country.",
+   "evidence": [
+    {
+     "source_id": "SRC-73945b9e75",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+     "doi": null,
+     "quote": "The poverty gap index is a measure of the degree of poverty in a country.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d089b98b31",
+   "subject": "TGN-cb284fd0b4",
+   "statement": "The poverty gap index estimates the depth of poverty by measuring how far the poor are from the poverty line on average.",
+   "evidence": [
+    {
+     "source_id": "SRC-73945b9e75",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+     "doi": null,
+     "quote": "Poverty gap index estimates the depth of poverty by considering how far the poor are from that poverty line on average.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0f86d37159",
+   "subject": "TGN-cb284fd0b4",
+   "statement": "The poverty gap index does not capture inequality among the poor.",
+   "evidence": [
+    {
+     "source_id": "SRC-73945b9e75",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+     "doi": null,
+     "quote": "The poverty gap index ignores the effect of inequality between the poor.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-532fda3fb8",
+   "subject": "TGN-961571835a",
+   "statement": "The EEC is a special economic zone covering three provinces in eastern Thailand.",
+   "evidence": [
+    {
+     "source_id": "SRC-3d7af6833e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+     "doi": null,
+     "quote": "is a special economic zone of three provinces in eastern Thailand",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4cba922766",
+   "subject": "TGN-961571835a",
+   "statement": "The zone was established in 2017 under the National Council for Peace and Order to promote economic integration across the Eastern seaboard.",
+   "evidence": [
+    {
+     "source_id": "SRC-3d7af6833e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+     "doi": null,
+     "quote": "The zone was established on 17 January 2017, at the direction of the National Council for Peace and Order (NCPO), with the mission of promoting economic integration across the Eastern seaboard.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2eae51f512",
+   "subject": "TGN-961571835a",
+   "statement": "In 2022 the Thai government approved a plan to develop the EEC into a regional financial hub and a smart city by 2037.",
+   "evidence": [
+    {
+     "source_id": "SRC-3d7af6833e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+     "doi": null,
+     "quote": "In December 2022, the Thai government approved a 1.35 trillion baht ($44 billion) plan to develop the Eastern Economic Corridor (EEC) into a regional financial hub and a world-class smart city by 2037.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a6bb721ac2",
+   "subject": "TGN-e50848addd",
+   "statement": "The quality of institutions is the dominant determinant of income levels, outweighing other factors such as geography and trade.",
+   "evidence": [
+    {
+     "source_id": "SRC-9d09fafc0d",
+     "url": "https://www.nber.org/papers/w9305",
+     "doi": null,
+     "quote": "Our results indicate that the quality of institutions trumps' everything else.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c97fe60e01",
+   "subject": "TGN-e50848addd",
+   "statement": "Geography affects incomes mainly indirectly, by shaping the quality of institutions, rather than through direct effects once institutions are controlled for.",
+   "evidence": [
+    {
+     "source_id": "SRC-9d09fafc0d",
+     "url": "https://www.nber.org/papers/w9305",
+     "doi": null,
+     "quote": "Once institutions are controlled for, measures of geography have at best weak direct effects on incomes, although they have a strong indirect effect by influencing the quality of institutions.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4a073d5cf4",
+   "subject": "TGN-e50848addd",
+   "statement": "Once institutions are controlled for, trade has almost no significant effect on income levels.",
+   "evidence": [
+    {
+     "source_id": "SRC-9d09fafc0d",
+     "url": "https://www.nber.org/papers/w9305",
+     "doi": null,
+     "quote": "Once institutions are controlled for, trade is almost always insignificant",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e78d3f8ae6",
+   "subject": "TGN-d1eb3feac5",
+   "statement": "Keynesian economics is a set of macroeconomic theories and models holding that aggregate demand strongly influences economic output and inflation.",
+   "evidence": [
+    {
+     "source_id": "SRC-5657154074",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+     "doi": null,
+     "quote": "are the various macroeconomic theories and models of how aggregate demand (total spending in the economy) strongly influences economic output and inflation.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cbf9385a73",
+   "subject": "TGN-d1eb3feac5",
+   "statement": "Keynesian economists argue that aggregate demand is volatile, so a market economy often produces recessions when demand is too low and inflation when demand is too high.",
+   "evidence": [
+    {
+     "source_id": "SRC-5657154074",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+     "doi": null,
+     "quote": "Keynesian economists generally argue that aggregate demand is volatile and unstable and that, consequently, a market economy often experiences inefficient macroeconomic outcomes, including recessions when demand is too low and inflation when demand is too high.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4bd23db0d3",
+   "subject": "TGN-d1eb3feac5",
+   "statement": "Keynesian economics holds that fiscal and monetary policy actions can help stabilize output, inflation, and unemployment over the business cycle.",
+   "evidence": [
+    {
+     "source_id": "SRC-5657154074",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+     "doi": null,
+     "quote": "In particular, fiscal policy actions taken by the government and monetary policy actions taken by the central bank, can help stabilize economic output, inflation, and unemployment over the business cycle.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6ba10d81f2",
+   "subject": "TGN-d1eb3feac5",
+   "statement": "Keynesian economics developed during and after the Great Depression from the ideas in John Maynard Keynes's 1936 book The General Theory of Employment, Interest and Money.",
+   "evidence": [
+    {
+     "source_id": "SRC-5657154074",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+     "doi": null,
+     "quote": "Keynesian economics developed during and after the Great Depression from the ideas presented by Keynes in his 1936 book, The General Theory of Employment, Interest and Money.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c9d6fe98b9",
+   "subject": "TGN-dcc21ef536",
+   "statement": "Creative tourism is treated as a field of research with developments, diversity, and dynamics.",
+   "evidence": [
+    {
+     "source_id": "SRC-514ef512f9",
+     "url": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/6e4d88ca-7713-4749-a333-e4cdc14be56b/content",
+     "doi": null,
+     "quote": "Towards a research agenda for creative tourism: Developments, diversity, and dynamics",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d46d4cf48d",
+   "subject": "TGN-dcc21ef536",
+   "statement": "Creative tourism has been framed as a research agenda in a 2019 edited volume by Duxbury and Richards.",
+   "evidence": [
+    {
+     "source_id": "SRC-514ef512f9",
+     "url": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/6e4d88ca-7713-4749-a333-e4cdc14be56b/content",
+     "doi": null,
+     "quote": "Duxbury, N., & Richards, G. (Eds.) (2019). A research agenda for creative tourism.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "22.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-78042724a1",
+   "subject": "TGN-7246ac30c9",
+   "statement": "Film tourism is a niche form of tourism in which visitors explore locations and destinations connected with films and television series.",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "is a specialized or niche form of tourism in which visitors explore locations and destinations connected with films and television series",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-452ef58761",
+   "subject": "TGN-7246ac30c9",
+   "statement": "The appearance of an area in a film or television programme can greatly increase visitor numbers and create new tourism and local economic benefit.",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "The appearance of a particular area in a film or television can have a huge effect on the number of visitors of an already existing place and create a new kind of tourism to the area",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8453d5450c",
+   "subject": "TGN-7246ac30c9",
+   "statement": "Film tourism growth is consistent with induced demand theory: increased media exposure raises visitor numbers even to areas not previously regarded as tourist hotspots.",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "This is consistent with induced demand theory. When the supply increases, in the form of media exposure to areas that were not regarded as tourist hotspots, the number of visitors increases",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d766228cf3",
+   "subject": "TGN-7246ac30c9",
+   "statement": "The growing popularity of film tourism is attributed to the rise of international travel, the rapid growth of the entertainment industry, and celebrity status.",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "This increasing popularity of film tourism is due to the rise of international travel, the rapid growth of the entertainment industry, and cult-like celebrity status.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7ff75cc08a",
+   "subject": "TGN-2c4b1d84c8",
+   "statement": "Tourism is travel for pleasure and the commercial activity of providing and supporting such travel, so it has both a demand side (travel) and a supply side (commercial provision).",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "Tourism is travel for pleasure, and the commercial activity of providing and supporting such travel.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e035c165fa",
+   "subject": "TGN-2c4b1d84c8",
+   "statement": "Economic recession reduced international tourism demand, with arrivals slowing from mid-2008.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "As a result of the late-2000s recession, international arrivals experienced a strong slowdown beginning in June 2008.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ad5bdbe4ff",
+   "subject": "TGN-2c4b1d84c8",
+   "statement": "Tourism numbers, a demand measure, fell because of external shocks such as the Great Recession and the 2009 H1N1 influenza outbreak.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "tourism numbers declined as a result of the Great Recession and the outbreak of the 2009 H1N1 influenza virus.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-28bae597e1",
+   "subject": "TGN-2c4b1d84c8",
+   "statement": "Supply-side effects of the slowdown appeared in the hotel industry, where room occupancy declined.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "The hotel industry also reported a slowdown, with room occupancy declining.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e7b8d25d3f",
+   "subject": "TGN-2c4b1d84c8",
+   "statement": "According to the UNWTO, tourists increasingly regard vacations and travel as a necessity rather than a luxury, a shift in demand attitudes that may explain the recovery of tourist numbers in 2009.",
+   "evidence": [
+    {
+     "source_id": "SRC-6e33aea7fe",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+     "doi": null,
+     "quote": "The UNWTO has noted, that tourists increasingly view vacations and travel as a necessity rather than a luxury, and that this shift in attitudes may explain tourist numbers recovering globally in 2009.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "27.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-11cc725f07",
+   "subject": "TGN-66d11eb216",
+   "statement": "Festival marketplaces use uncomplicated architectural ornaments to highlight the goods they sell.",
+   "evidence": [
+    {
+     "source_id": "SRC-fafac71d1e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387278049",
+     "doi": null,
+     "quote": "uncomplicated architectural ornaments to highlight the goods",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cbdecb4080",
+   "subject": "TGN-66d11eb216",
+   "statement": "Festival marketplaces were a leading strategy for revitalizing downtowns in American cities during the 1970s and 1980s.",
+   "evidence": [
+    {
+     "source_id": "SRC-fafac71d1e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387278049",
+     "doi": null,
+     "quote": "Festival marketplaces were a leading strategy for revitalization of downtowns in American cities during the 1970s and 1980s.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "28.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b342059f4e",
+   "subject": "TGN-d2e251a76a",
+   "statement": "Hazard adjustment is how a society or an individual or household copes with a hazard.",
+   "evidence": [
+    {
+     "source_id": "SRC-8fa95b86b3",
+     "url": "https://home.csulb.edu/~rodrigue/geog558/lectures/adjustment.html",
+     "doi": null,
+     "quote": "How society or an individual or household copes with hazard is called \" adjustment to hazard .\"",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-63a1253984",
+   "subject": "TGN-d2e251a76a",
+   "statement": "Adjustment to hazard threat is a basic feature of human survival and prosperity.",
+   "evidence": [
+    {
+     "source_id": "SRC-44c2731748",
+     "url": "https://www.lancaster.ac.uk/staff/gyaccp/hazards/chap6.htm",
+     "doi": null,
+     "quote": "Adjustment to hazard threat is a basic feature of human survival and prosperity.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b6a1da87c1",
+   "subject": "TGN-d2e251a76a",
+   "statement": "Adjustment options can be classified into corrective (remedial) measures and preventative measures.",
+   "evidence": [
+    {
+     "source_id": "SRC-44c2731748",
+     "url": "https://www.lancaster.ac.uk/staff/gyaccp/hazards/chap6.htm",
+     "doi": null,
+     "quote": "There is a range of options for adjusting to hazards and they can be classified in various ways. One distinction is between corrective (or remedial ) measures and preventative measures .",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2eb2fc3eaf",
+   "subject": "TGN-d2e251a76a",
+   "statement": "Mitigation and preparation are less costly than disaster response, restoration, and reconstruction, so they should be prominent in adjustment to hazard.",
+   "evidence": [
+    {
+     "source_id": "SRC-8fa95b86b3",
+     "url": "https://home.csulb.edu/~rodrigue/geog558/lectures/adjustment.html",
+     "doi": null,
+     "quote": "Ideally, loss reduction through mitigation and preparation should be prominent in social and individual adjustment to hazard, because they are less costly than disaster response, restoration, and reconstruction.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "29.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-271b148723",
+   "subject": "TGN-6f593734e3",
+   "statement": "Hazard intensity is one of the characteristics by which a hazard is described, alongside location, frequency and probability.",
+   "evidence": [
+    {
+     "source_id": "SRC-1af14fbc6f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+     "doi": null,
+     "quote": "each hazard is characterized by its location, intensity or magnitude, frequency and probability",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c6cd8a9f4c",
+   "subject": "TGN-6f593734e3",
+   "statement": "A disaster hazard becomes extreme when its intensity varies substantially from the normal trend, either upward or downward.",
+   "evidence": [
+    {
+     "source_id": "SRC-1af14fbc6f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+     "doi": null,
+     "quote": "'Extreme' in this case means a substantial variation in either the positive or the negative direction from the normal trend;",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "30.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d90ab5c646",
+   "subject": "TGN-ad9be62c76",
+   "statement": "Pore water pressure is the pressure of groundwater held within soil or rock, in the gaps between particles.",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "Pore water pressure (sometimes abbreviated to pwp) refers to the pressure of groundwater held within a soil or rock, in gaps between particles (pores).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b36a80f226",
+   "subject": "TGN-ad9be62c76",
+   "statement": "In the unsaturated (vadose) zone, pore water pressure is determined by capillarity and is also called tension, suction, or matric pressure.",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "In the unsaturated (\"vadose\") zone, the pore pressure is determined by capillarity and is also referred to as tension, suction, or matric pressure.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5c59be60fb",
+   "subject": "TGN-ad9be62c76",
+   "statement": "Pore water pressures below the phreatic level of groundwater are measured with piezometers.",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "Pore water pressures below the phreatic level of the groundwater are measured with piezometers.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-77c9b8adb8",
+   "subject": "TGN-ad9be62c76",
+   "statement": "Pore water pressure is vital for calculating the stress state in the ground in soil mechanics, through Terzaghi's expression for effective stress.",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "Pore water pressure is vital in calculating the stress state in the ground soil mechanics, from Terzaghi's expression for the effective stress of the soil.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8595389244",
+   "subject": "TGN-5712650225",
+   "statement": "A wind wave is a surface wave on the free surface of water that forms as a result of wind blowing over the water's surface.",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "In fluid dynamics, a wind wave, or wind-generated water wave, is a surface wave that occurs on the free surface of bodies of water as a result of the wind blowing over the water's surface.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-06e6765084",
+   "subject": "TGN-5712650225",
+   "statement": "The size of wind waves is limited by wind speed, duration, fetch, and water depth.",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "Wind waves on Earth range in size from small ripples to waves over 30 m (100 ft) high, being limited by wind speed, duration, fetch, and water depth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8ae3718ff8",
+   "subject": "TGN-5712650225",
+   "statement": "Ocean wind waves are mainly gravity waves, in which gravity is the main equilibrium force.",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "Wind waves in the ocean are also called ocean surface waves and are mainly gravity waves, where gravity is the main equilibrium force.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b5807c8d18",
+   "subject": "TGN-5712650225",
+   "statement": "Once waves leave the fetch area and are no longer affected by local wind, they become swells that can travel thousands of kilometers.",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "After moving out of the area of fetch and no longer being affected by the local wind, wind waves are called swells and can travel thousands of kilometers.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-512e4bd9dd",
+   "subject": "TGN-5712650225",
+   "statement": "As wave height increases near the coast, the wave can become unstable and break, producing surf.",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "As the wave height increases, the wave may become unstable when the crest of the wave moves faster than the trough. This causes surf, a breaking of the waves.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.4",
+     "ok": false,
+     "why": "Quote does not mention the coast or its location"
+    },
+    "sonnet": {
+     "key": "32.4",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-a3f781f137",
+   "subject": "TGN-0956daa338",
+   "statement": "The rear flank downdraft is a region of dry air wrapping around the back of a mesocyclone in a supercell thunderstorm.",
+   "evidence": [
+    {
+     "source_id": "SRC-e0a3142603",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+     "doi": null,
+     "quote": "The rear flank downdraft (RFD) is a region of dry air wrapping around the back of a mesocyclone in a supercell thunderstorm.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "33.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-7054bf955a",
+   "subject": "TGN-0956daa338",
+   "statement": "Descending air in the rear flank downdraft is thought to be essential in the production of many supercellular tornadoes.",
+   "evidence": [
+    {
+     "source_id": "SRC-e0a3142603",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+     "doi": null,
+     "quote": "These areas of descending air are thought to be essential in the production of many supercellular tornadoes.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "33.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cfced73fde",
+   "subject": "TGN-0956daa338",
+   "statement": "The rear flank downdraft can arise from negative buoyancy generated by cold anomalies produced by evaporative cooling of precipitation or hail melting.",
+   "evidence": [
+    {
+     "source_id": "SRC-e0a3142603",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+     "doi": null,
+     "quote": "The rear flank downdraft can arise owing to negative buoyancy, which can be generated by cold anomalies produced at the rear of the supercell thunderstorm by evaporative cooling of precipitation or hail melting",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "33.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f5c3acc46b",
+   "subject": "TGN-0df95c4f13",
+   "statement": "The forward flank downdraft is a downdraft feature associated with supercell thunderstorms, and its strength varies by supercell type.",
+   "evidence": [
+    {
+     "source_id": "SRC-d1fedd348d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+     "doi": null,
+     "quote": "The forward flank downdraft (FFD) is noticeably weaker than for other supercell types",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "34.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d037647605",
+   "subject": "TGN-0df95c4f13",
+   "statement": "A vaulted or cathedral feature can be observed in the region between the precipitation-free base and the forward flank downdraft.",
+   "evidence": [
+    {
+     "source_id": "SRC-d1fedd348d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+     "doi": null,
+     "quote": "Between the precipitation-free base and the FFD, a \"vaulted\" or \"cathedral\" feature can be observed.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "34.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1838691341",
+   "subject": "TGN-a6519b900c",
+   "statement": "Green mining is an integrated approach to mineral extraction that seeks to minimize negative impacts on the environment and society while maximizing economic efficiency and sustainability.",
+   "evidence": [
+    {
+     "source_id": "SRC-fed3a53483",
+     "url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+     "doi": null,
+     "quote": "Green Mining is an integrated approach to the extraction of mineral resources that aims to minimize negative impacts on the environment and society, while maximizing economic efficiency and sustainability",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-866c4ca652",
+   "subject": "TGN-a6519b900c",
+   "statement": "Green mining differs from traditional mining by being proactive and holistic, aiming for mining operations to be part of the solution rather than a source of problems.",
+   "evidence": [
+    {
+     "source_id": "SRC-fed3a53483",
+     "url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+     "doi": null,
+     "quote": "It differs from traditional practices by its proactive and holistic approach, striving for mining operations to become part of the solution rather than a source of problems.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2f0f22a0a6",
+   "subject": "TGN-a6519b900c",
+   "statement": "Green mining involves minimizing the mine's footprint by reducing its surface footprint and decreasing the amount of waste rock and tailings.",
+   "evidence": [
+    {
+     "source_id": "SRC-fed3a53483",
+     "url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+     "doi": null,
+     "quote": "Green Mining entails minimizing the footprint: Reducing the surface footprint of a mine, decreasing the amount of waste rock and tailings.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d2ab56ede0",
+   "subject": "TGN-a6519b900c",
+   "statement": "The sustainability of green mining rests on environmental, social and economic pillars.",
+   "evidence": [
+    {
+     "source_id": "SRC-fed3a53483",
+     "url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+     "doi": null,
+     "quote": "the pillars of sustainability of green mining are analyzed from an environmental, social and economic perspective.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "35.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2812671222",
+   "subject": "G000760",
+   "statement": "IHDI adjusts the HDI for inequality in the distribution of each dimension across the population.",
+   "evidence": [
+    {
+     "source_id": "SRC-7123860a6d",
+     "url": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+     "doi": null,
+     "quote": "IHDI adjusts the Human Development Index (HDI) for inequality in the distribution of each dimension across the population.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "36.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-df0e945a00",
+   "subject": "G000760",
+   "statement": "IHDI equals HDI when there is no inequality across people and falls below HDI as inequality rises.",
+   "evidence": [
+    {
+     "source_id": "SRC-7123860a6d",
+     "url": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+     "doi": null,
+     "quote": "The IHDI value equals the HDI value when there is no inequality across people but falls below the HDI value as inequality rises.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "36.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1c2ff50ebc",
+   "subject": "G000760",
+   "statement": "IHDI is computed as a geometric mean of inequality-adjusted dimensional indices.",
+   "evidence": [
+    {
+     "source_id": "SRC-7123860a6d",
+     "url": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+     "doi": null,
+     "quote": "It is computed as a geometric mean of inequality-adjusted dimensional indices.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "36.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-275ebf4b82",
+   "subject": "G000760",
+   "statement": "IHDI accounts for inequality by discounting each dimension's average value according to its level of inequality.",
+   "evidence": [
+    {
+     "source_id": "SRC-7123860a6d",
+     "url": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+     "doi": null,
+     "quote": "The IHDI accounts for inequalities in HDI dimensions by “discounting” each dimension’s average value according to its level of inequality.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "36.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3c8b881d60",
+   "subject": "G001846",
+   "statement": "An export processing zone is a specific type of free-trade zone, usually set up in developing countries by their governments to promote industrial and commercial exports.",
+   "evidence": [
+    {
+     "source_id": "SRC-e3824816de",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+     "doi": null,
+     "quote": "An export-processing zone (EPZ) is a specific type of FTZ usually set up in developing countries by their governments to promote industrial and commercial exports.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "37.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5da5bd4e26",
+   "subject": "G001846",
+   "statement": "An export processing zone is typically a fenced-in industrial area of 10 to 300 hectares that specializes in manufacturing for export.",
+   "evidence": [
+    {
+     "source_id": "SRC-e3824816de",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+     "doi": null,
+     "quote": "an industrial estate, usually a fenced-in area of 10 to 300 hectares, that specializes in manufacturing for export.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "37.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0ceb744668",
+   "subject": "G001846",
+   "statement": "Firms in an export processing zone receive free trade conditions and a liberal regulatory environment.",
+   "evidence": [
+    {
+     "source_id": "SRC-e3824816de",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+     "doi": null,
+     "quote": "It offers firms free trade conditions and a liberal regulatory environment.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "37.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-faaf9d46ab",
+   "subject": "G001846",
+   "statement": "Export processing zones aim to attract foreign investors and generate employment and foreign exchange.",
+   "evidence": [
+    {
+     "source_id": "SRC-e3824816de",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+     "doi": null,
+     "quote": "Its objectives are to attract foreign investors, collaborators, and buyers who can facilitate entry into the world market for some of the economy's industrial goods, thus generating employment and foreign exchange",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "37.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6db81c725a",
+   "subject": "G000872",
+   "statement": "Uneven development results from spatially and temporally uneven processes and outcomes that are characteristic of, and functional to, capitalism.",
+   "evidence": [
+    {
+     "source_id": "SRC-10f839069e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+     "doi": null,
+     "quote": "spatially and temporally uneven processes and outcomes that are characteristic, and functional to capitalism",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-221a984307",
+   "subject": "G000872",
+   "statement": "Marxist geographers hold that uneven development is persistently produced and reproduced by capital diffusion, making it an inherent and permanent feature of capitalism.",
+   "evidence": [
+    {
+     "source_id": "SRC-10f839069e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+     "doi": null,
+     "quote": "Marxist geographers, on the other hand, assert that uneven development is persistently produced and reproduced by capital diffusion, and therefore, is an inherent and permanent feature of capitalism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-62b2b236b0",
+   "subject": "G000872",
+   "statement": "In the neoclassical view, uneven development is a temporary stage of economic development that the free market can erase.",
+   "evidence": [
+    {
+     "source_id": "SRC-10f839069e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+     "doi": null,
+     "quote": "in the neoclassical view, uneven development is merely an interim stage of economic development that can be erased by the free market.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-46074ea2f8",
+   "subject": "G000872",
+   "statement": "Neoliberal reductions in welfare and support for the poor create bigger inequalities between residents of the same areas, which also result in uneven development.",
+   "evidence": [
+    {
+     "source_id": "SRC-10f839069e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+     "doi": null,
+     "quote": "Other elements of neoliberal thought such as reducing the \"left arm\" of the state including welfare and support for the poor create even bigger inequalities between residents of the same areas, also resulting in uneven development.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-35049fba44",
+   "subject": "G001104",
+   "statement": "Modernization theory holds that structural socioeconomic development generates systematic transformations in political culture.",
+   "evidence": [
+    {
+     "source_id": "SRC-0565b6f84a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+     "doi": null,
+     "quote": "positing that processes of structural socioeconomic development, including industrialization, urbanization, rising per capita income, and rising levels of education, generate systematic transformations in political culture",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "39.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-6fde762659",
+   "subject": "G001104",
+   "statement": "Modernization theory was a dominant paradigm in the social sciences in the 1950s and 1960s.",
+   "evidence": [
+    {
+     "source_id": "SRC-0565b6f84a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+     "doi": null,
+     "quote": "Modernization theory was a dominant paradigm in the social sciences in the 1950s and 1960s",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "39.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c264605bc9",
+   "subject": "G001104",
+   "statement": "Opposition to modernization theory grew by the late 1960s because the theory was seen as too general and as not fitting all societies equally well.",
+   "evidence": [
+    {
+     "source_id": "SRC-0565b6f84a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+     "doi": null,
+     "quote": "By the late 1960s opposition to modernization theory developed because the theory was too general and did not fit all societies in quite the same way.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "39.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-80abe9cbcb",
+   "subject": "G001104",
+   "statement": "Critics note that industrialization did not always produce stable democratization, citing cases such as Japan, Germany, and the Soviet Union.",
+   "evidence": [
+    {
+     "source_id": "SRC-0565b6f84a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+     "doi": null,
+     "quote": "Critics have highlighted cases where industrialization did not prompt stable democratization, such as Japan, Germany, and the Soviet Union",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "39.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-40ad23ccf1",
+   "subject": "G003262",
+   "statement": "The capability approach is a normative approach to human welfare that focuses on people's actual capability to achieve lives they value, not only on having a right or freedom to do so.",
+   "evidence": [
+    {
+     "source_id": "SRC-cbfea5c561",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+     "doi": null,
+     "quote": "The capability approach (also referred to as the capabilities approach) is a normative approach to human welfare that concentrates on the actual capability of persons to achieve lives they value rather than solely having a right or freedom to do so.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "40.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-abe48dff7e",
+   "subject": "G003262",
+   "statement": "The approach was conceived in the 1980s as an alternative to traditional welfare economics.",
+   "evidence": [
+    {
+     "source_id": "SRC-cbfea5c561",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+     "doi": null,
+     "quote": "It was conceived in the 1980s as an alternative approach to welfare economics.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "40.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1df5056154",
+   "subject": "G003262",
+   "statement": "In the approach, capability is understood as the freedom to achieve valuable functionings, and functionings are central to understanding it.",
+   "evidence": [
+    {
+     "source_id": "SRC-cbfea5c561",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+     "doi": null,
+     "quote": "capability is conceptualized as a reflection of the freedom to achieve valuable functionings.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "40.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-fa05a453fc",
+   "subject": "G003262",
+   "statement": "The approach emphasizes freedom of choice, individual heterogeneity and the multi-dimensional nature of welfare.",
+   "evidence": [
+    {
+     "source_id": "SRC-cbfea5c561",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+     "doi": null,
+     "quote": "This approach to human well-being emphasizes the importance of freedom of choice, individual heterogeneity and the multi-dimensional nature of welfare.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "40.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-2814d14fd9",
+   "subject": "G001980",
+   "statement": "GEM is an index designed to measure gender equality.",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "The Gender Empowerment Measure (GEM) is an index designed to measure gender equality.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-0b00fa3715",
+   "subject": "G001980",
+   "statement": "GEM is the UNDP's attempt to measure the extent of gender inequality across countries, based on women's relative economic income, participation in high-paying positions, and access to professional and parliamentary positions.",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "based on estimates of women's relative economic income, participation in high-paying positions with economic power, and access to professional and parliamentary positions.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-4adefc2a28",
+   "subject": "G001980",
+   "statement": "GEM is determined using three basic indicators, including the proportion of seats held by women in national parliaments.",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "The GEM is determined using three basic indicators: Proportion of seats held by women in national parliaments,",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-45c99351b6",
+   "subject": "G001980",
+   "statement": "GEM is designed to measure whether women and men can actively participate in economic and political life and take part in decision-making.",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "whether women and men are able to actively participate in economic and political life and take part in decision-making",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8398ace923",
+   "subject": "G001980",
+   "statement": "GEM tends to be more agency-focused (what people are able to do) than well-being-focused (how people feel or fare).",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "The GEM tends to be more agency-focused (what people are actually able to do) than well-being-focused (how people feel or fare in the grand scheme of things).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-9922dbce8e",
+   "subject": "G001980",
+   "statement": "GEM has faced harsh criticisms, and many alterations and alternatives have been proposed.",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "It has also faced some harsh criticisms, and many alterations and alternatives have been proposed.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.5",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3942cc0f73",
+   "subject": "G002886",
+   "statement": "The Prebisch–Singer hypothesis holds that the price of primary commodities declines relative to manufactured goods over the long term, deteriorating the terms of trade of primary-product economies.",
+   "evidence": [
+    {
+     "source_id": "SRC-1375302ba1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+     "doi": null,
+     "quote": "argues that the price of primary commodities declines relative to the price of manufactured goods over the long term, which causes the terms of trade of primary-product-based economies to deteriorate",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "42.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-850a487cdc",
+   "subject": "G002886",
+   "statement": "A common explanation is that manufactured goods have a higher income elasticity of demand than primary products, so demand for manufactures rises faster as incomes grow.",
+   "evidence": [
+    {
+     "source_id": "SRC-1375302ba1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+     "doi": null,
+     "quote": "manufactured goods have a greater income elasticity of demand than primary products, especially food",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "42.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8d850fe4db",
+   "subject": "G002886",
+   "statement": "Primary products have low price elasticity of demand, so falling commodity prices tend to reduce export revenue rather than increase it.",
+   "evidence": [
+    {
+     "source_id": "SRC-1375302ba1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+     "doi": null,
+     "quote": "primary products have a low price elasticity of demand, so a decline in their prices tends to reduce revenue rather than increase it",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "42.2",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-916cee7175",
+   "subject": "G002886",
+   "statement": "Recent statistical research gives the hypothesis only qualified support.",
+   "evidence": [
+    {
+     "source_id": "SRC-1375302ba1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+     "doi": null,
+     "quote": "Recent statistical research has given the idea qualified support.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "42.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c0a0ffda26",
+   "subject": "G002749",
+   "statement": "The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries.",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "The basic needs approach is one of the major approaches to the measurement of absolute poverty in developing countries globally.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-ece8ccb45e",
+   "subject": "G002749",
+   "statement": "It defines the absolute minimum resources needed for long-term physical well-being, usually in terms of consumption goods.",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "It works to define the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-75372901af",
+   "subject": "G002749",
+   "statement": "A poverty line is defined as the amount of income required to satisfy people's needs.",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "The poverty line is then defined as the amount of income required to satisfy the needs of the people.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-3f32e6838d",
+   "subject": "G002749",
+   "statement": "The basic needs approach was introduced by the International Labour Organization's World Employment Conference in 1976.",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "The \"basic needs\" approach was introduced by the International Labour Organization's World Employment Conference in 1976.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-82a282c23c",
+   "subject": "G002749",
+   "statement": "The basic needs approach influenced development policy and was the precursor to the human development approach.",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "It influenced the programmes and policies of major multilateral and bilateral development agencies, and was the precursor to the human development approach.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "provisional_id": "TGR-9d5ce31c66",
+   "from": "TGN-fa5e7a87fb",
+   "to": "G000881",
+   "type": "explains",
+   "reading": "Rostow's stages of growth --explains (theory or model to the phenomenon, process or classification it accounts for)--> Economic growth",
+   "evidence": [
+    {
+     "source_id": "SRC-a3db352b09",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+     "doi": null,
+     "quote": "one of the major historical models of economic growth",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "1.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "1.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d3d40fd9ab",
+   "from": "TGN-881357176a",
+   "to": "G000835",
+   "type": "measures",
+   "reading": "Terms of trade --measures (metric to measured property)--> International trade",
+   "evidence": [
+    {
+     "source_id": "SRC-8372fd47ec",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+     "doi": null,
+     "quote": "The terms of trade measures the rate of exchange of one good or service for another when two countries trade with each other.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "2.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "2.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-40a67d71ea",
+   "from": "TGN-604671b335",
+   "to": "G001815",
+   "type": "contrasts_with",
+   "reading": "Classical economics --contrasts_with (symmetric contrast)--> Protectionism",
+   "evidence": [
+    {
+     "source_id": "SRC-52af2a811a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+     "doi": null,
+     "quote": "In terms of international trade, the classical economists were advocates of free trade, which distinguishes them from their mercantilist predecessors, who advocated protectionism.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "4.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "4.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-8d977f4a88",
+   "from": "TGN-9b7d8a0775",
+   "to": "G000899",
+   "type": "depends_on",
+   "reading": "Growth pole --depends_on (dependent concept to prerequisite)--> Agglomeration economies",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "Then, growth poles are based on economies of agglomeration, which can be considered the sum of the linkages and the proximity among firms within the pole.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "7.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-1adbd0c4d9",
+   "from": "TGN-9b7d8a0775",
+   "to": "G001969",
+   "type": "explains",
+   "reading": "Growth pole --explains (theory or model to the phenomenon, process or classification it accounts for)--> Regional development",
+   "evidence": [
+    {
+     "source_id": "SRC-29774a0155",
+     "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+     "doi": null,
+     "quote": "Because of scale and agglomeration economies near the growth pole, regional development is unbalanced.",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "7.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "7.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e19c15f3a3",
+   "from": "TGN-ee61e016fe",
+   "to": "G000881",
+   "type": "explains",
+   "reading": "Endogenous growth theory --explains (theory or model to the phenomenon, process or classification it accounts for)--> Economic growth",
+   "evidence": [
+    {
+     "source_id": "SRC-0ba910a412",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+     "doi": null,
+     "quote": "Endogenous growth theory holds that economic growth is primarily the result of endogenous and not external forces.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "9.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d97cf9a24d",
+   "from": "TGN-ee61e016fe",
+   "to": "G004016",
+   "type": "contrasts_with",
+   "reading": "Endogenous growth theory --contrasts_with (symmetric contrast)--> Solow–Swan model",
+   "evidence": [
+    {
+     "source_id": "SRC-0ba910a412",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+     "doi": null,
+     "quote": "In the mid-1980s, a group of growth theorists became increasingly dissatisfied with common accounts of exogenous factors determining long-run growth, such as the Solow–Swan model.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "9.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "9.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e39411bb88",
+   "from": "TGN-282a7331a2",
+   "to": "G000064",
+   "type": "occurs_in",
+   "reading": "Beijing Consensus --occurs_in (phenomenon to location)--> Southeast Asia",
+   "evidence": [
+    {
+     "source_id": "SRC-efeeeeadd7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+     "doi": null,
+     "quote": "the China Model clearly has gained ground in Southeast Asia",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "11.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-3aac9905f2",
+   "from": "TGN-282a7331a2",
+   "to": "G002323",
+   "type": "contrasts_with",
+   "reading": "Beijing Consensus --contrasts_with (symmetric contrast)--> Neoliberalism",
+   "evidence": [
+    {
+     "source_id": "SRC-efeeeeadd7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+     "doi": null,
+     "quote": "gradual reform rather than neo-liberal economic shock therapy",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "11.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-9825e5aa6d",
+   "from": "TGN-282a7331a2",
+   "to": "G003161",
+   "type": "contrasts_with",
+   "reading": "Beijing Consensus --contrasts_with (symmetric contrast)--> Free market",
+   "evidence": [
+    {
+     "source_id": "SRC-efeeeeadd7",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+     "doi": null,
+     "quote": "State Capitalism (as opposed to Socialist Planning or Free Market Capitalism)",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "11.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "11.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-3c320f043f",
+   "from": "TGN-edbfaf557a",
+   "to": "G001068",
+   "type": "contrasts_with",
+   "reading": "Gross National Happiness --contrasts_with (symmetric contrast)--> Gross domestic product",
+   "evidence": [
+    {
+     "source_id": "SRC-b4b39afbcf",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+     "doi": null,
+     "quote": "GNH is distinguishable from Gross Domestic Product by attempting to be a more direct measure of collective happiness",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "16.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "16.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a2dcb2633b",
+   "from": "TGN-19ef905430",
+   "to": "G000760",
+   "type": "builds_on",
+   "reading": "Gender Development Index --builds_on (later theory or model to the earlier one it develops from)--> Human Development Index",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "The GDI is often considered a \"gender-sensitive extension of the HDI\" (Klasen 245).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "17.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-22e1149c66",
+   "from": "TGN-19ef905430",
+   "to": "G001068",
+   "type": "contrasts_with",
+   "reading": "Gender Development Index --contrasts_with (symmetric contrast)--> Gross domestic product",
+   "evidence": [
+    {
+     "source_id": "SRC-86f9dd4dfd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+     "doi": null,
+     "quote": "The HDI and the GDI (as well as the GEM) were created to rival the more traditional general income-based measures of development such as gross domestic product (GDP) and gross national product (GNP).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "17.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "17.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e517862a12",
+   "from": "TGN-cb284fd0b4",
+   "to": "G000316",
+   "type": "measures",
+   "reading": "Poverty gap index --measures (metric to measured property)--> Poverty",
+   "evidence": [
+    {
+     "source_id": "SRC-73945b9e75",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+     "doi": null,
+     "quote": "The poverty gap index is a measure of the degree of poverty in a country.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-0ce75414a7",
+   "from": "TGN-cb284fd0b4",
+   "to": "G000559",
+   "type": "depends_on",
+   "reading": "Poverty gap index --depends_on (dependent concept to prerequisite)--> Poverty line",
+   "evidence": [
+    {
+     "source_id": "SRC-73945b9e75",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+     "doi": null,
+     "quote": "It is expressed as a percentage of the poverty line for a country or region.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "18.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "18.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-3fe262b3bc",
+   "from": "TGN-961571835a",
+   "to": "G001445",
+   "type": "is_type_of",
+   "reading": "Eastern Economic Corridor --is_type_of (subtype to broader class)--> Special economic zone",
+   "evidence": [
+    {
+     "source_id": "SRC-3d7af6833e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+     "doi": null,
+     "quote": "is a special economic zone of three provinces in eastern Thailand",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "19.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c4f196c451",
+   "from": "TGN-961571835a",
+   "to": "G000063",
+   "type": "occurs_in",
+   "reading": "Eastern Economic Corridor --occurs_in (phenomenon to location)--> Thailand",
+   "evidence": [
+    {
+     "source_id": "SRC-3d7af6833e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+     "doi": null,
+     "quote": "is a special economic zone of three provinces in eastern Thailand",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "19.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "19.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-75ec1fc7f0",
+   "from": "TGN-e50848addd",
+   "to": "G000044",
+   "type": "explains",
+   "reading": "Institutions hypothesis --explains (theory or model to the phenomenon, process or classification it accounts for)--> Development",
+   "evidence": [
+    {
+     "source_id": "SRC-9d09fafc0d",
+     "url": "https://www.nber.org/papers/w9305",
+     "doi": null,
+     "quote": "The Primacy Of Institutions Over Geography And Integration In Economic Development",
+     "part": "excerpt"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "20.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "20.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c3781d70b4",
+   "from": "TGN-d1eb3feac5",
+   "to": "G002323",
+   "type": "contrasts_with",
+   "reading": "Keynesian economics --contrasts_with (symmetric contrast)--> Neoliberalism",
+   "evidence": [
+    {
+     "source_id": "SRC-5657154074",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+     "doi": null,
+     "quote": "with neoliberalism largely replacing Keynesianism as the dominant economic paradigm starting in the late 1970s",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "21.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "21.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-47dc08b714",
+   "from": "TGN-7246ac30c9",
+   "to": "G004380",
+   "type": "is_type_of",
+   "reading": "Film tourism --is_type_of (subtype to broader class)--> Tourism",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "is a specialized or niche form of tourism in which visitors explore locations and destinations connected with films and television series",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "24.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-61da0ee1e7",
+   "from": "TGN-7246ac30c9",
+   "to": "G004065",
+   "type": "includes",
+   "reading": "Film tourism --includes (whole to member or subprocess)--> Theme park",
+   "evidence": [
+    {
+     "source_id": "SRC-0be1dce800",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+     "doi": null,
+     "quote": "or visit media-related theme parks",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "24.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "24.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e1109bb01f",
+   "from": "G003646",
+   "to": "TGN-ad9be62c76",
+   "type": "depends_on",
+   "reading": "Effective stress --depends_on (dependent concept to prerequisite)--> Pore water pressure",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "This parameter is called the effective stress of the soil, basically equal to the difference in a soil's total stress and pore water pressure.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "31.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c6f2737802",
+   "from": "TGN-ad9be62c76",
+   "to": "G002413",
+   "type": "occurs_in",
+   "reading": "Pore water pressure --occurs_in (phenomenon to location)--> Vadose zone",
+   "evidence": [
+    {
+     "source_id": "SRC-686ca25b7e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+     "doi": null,
+     "quote": "In the unsaturated (\"vadose\") zone, the pore pressure is determined by capillarity and is also referred to as tension, suction, or matric pressure.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "31.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "31.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-41254dc12a",
+   "from": "G000003",
+   "to": "TGN-5712650225",
+   "type": "drives",
+   "reading": "Wind --drives (driving factor to process)--> Wave action",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "as a result of the wind blowing over the water's surface",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "32.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-43c73f02fc",
+   "from": "G001386",
+   "to": "TGN-5712650225",
+   "type": "modulates",
+   "reading": "Wind fetch --modulates (variable to affected process)--> Wave action",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "Wind waves on Earth range in size from small ripples to waves over 30 m (100 ft) high, being limited by wind speed, duration, fetch, and water depth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "32.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-ea4f07a2a8",
+   "from": "G000020",
+   "to": "TGN-5712650225",
+   "type": "modulates",
+   "reading": "Wind speed --modulates (variable to affected process)--> Wave action",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "Wind waves on Earth range in size from small ripples to waves over 30 m (100 ft) high, being limited by wind speed, duration, fetch, and water depth.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.7",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "32.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-20b728f724",
+   "from": "TGN-5712650225",
+   "to": "G001128",
+   "type": "occurs_in",
+   "reading": "Wave action --occurs_in (phenomenon to location)--> Ocean",
+   "evidence": [
+    {
+     "source_id": "SRC-05dcba3801",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+     "doi": null,
+     "quote": "Wind waves in the ocean are also called ocean surface waves and are mainly gravity waves, where gravity is the main equilibrium force.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "32.10",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "32.10",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-f732b32966",
+   "from": "TGN-0956daa338",
+   "to": "G002207",
+   "type": "occurs_in",
+   "reading": "Rear-flank downdraft --occurs_in (phenomenon to location)--> Supercell",
+   "evidence": [
+    {
+     "source_id": "SRC-e0a3142603",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+     "doi": null,
+     "quote": "The rear flank downdraft (RFD) is a region of dry air wrapping around the back of a mesocyclone in a supercell thunderstorm.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "33.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "33.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-659a33d905",
+   "from": "TGN-0956daa338",
+   "to": "G003000",
+   "type": "contributes_to",
+   "reading": "Rear-flank downdraft --contributes_to (factor or process to outcome)--> Tornadogenesis",
+   "evidence": [
+    {
+     "source_id": "SRC-e0a3142603",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+     "doi": null,
+     "quote": "Many researchers have realized that rear flank downdrafts, especially those associated with hook echoes, are fundamentally critical to tornado formation (tornadogenesis).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "33.6",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "33.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-69fffdc524",
+   "from": "TGN-0df95c4f13",
+   "to": "G002207",
+   "type": "part_of",
+   "reading": "Forward-flank downdraft --part_of (component to whole)--> Supercell",
+   "evidence": [
+    {
+     "source_id": "SRC-d1fedd348d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+     "doi": null,
+     "quote": "The forward flank downdraft (FFD) is noticeably weaker than for other supercell types",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "34.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "34.3",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-02d556502b",
+   "from": "G003161",
+   "to": "G000872",
+   "type": "counteracts",
+   "reading": "Free market --counteracts (process or mechanism to the process or outcome it works against)--> Spatial inequality in development",
+   "evidence": [
+    {
+     "source_id": "SRC-10f839069e",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+     "doi": null,
+     "quote": "in the neoclassical view, uneven development is merely an interim stage of economic development that can be erased by the free market.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "38.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "38.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-b8c642e38a",
+   "from": "G001104",
+   "to": "G002623",
+   "type": "explains",
+   "reading": "Modernization theory --explains (theory or model to the phenomenon, process or classification it accounts for)--> Governance",
+   "evidence": [
+    {
+     "source_id": "SRC-0565b6f84a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+     "doi": null,
+     "quote": "culminating in the consolidation of liberal-democratic governance and rationalist-bureaucratic forms of authority",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "39.4",
+     "ok": false,
+     "why": "Quote describes modernization's endpoint, not that the theory explains governance"
+    },
+    "sonnet": {
+     "key": "39.4",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "39.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-bdd7d5f403",
+   "from": "G001980",
+   "to": "G000760",
+   "type": "builds_on",
+   "reading": "Gender Empowerment Measure --builds_on (later theory or model to the earlier one it develops from)--> Human Development Index",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "Their aim was to add to the Human Development Index by way of including a gender dimension in the measure.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.6",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "41.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-a7cb9329c9",
+   "from": "G001980",
+   "to": "G001068",
+   "type": "contrasts_with",
+   "reading": "Gender Empowerment Measure --contrasts_with (symmetric contrast)--> Gross domestic product",
+   "evidence": [
+    {
+     "source_id": "SRC-816759969d",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+     "doi": null,
+     "quote": "They were created in order to rival the traditional income-focused measures of development such as the Gross Domestic Product (GDP) and the Gross National Product (GNP).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "41.7",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "41.7",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-64a5a7dce6",
+   "from": "G002886",
+   "to": "G000946",
+   "type": "part_of",
+   "reading": "Prebisch–Singer hypothesis --part_of (component to whole)--> Dependency theory",
+   "evidence": [
+    {
+     "source_id": "SRC-1375302ba1",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+     "doi": null,
+     "quote": "it has served as a major pillar of dependency theory and policies such as import substitution industrialization (ISI)",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "42.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "42.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-2f72622b45",
+   "from": "G002749",
+   "to": "G000390",
+   "type": "measures",
+   "reading": "Basic needs --measures (metric to measured property)--> Absolute poverty",
+   "evidence": [
+    {
+     "source_id": "SRC-9ccc254558",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+     "doi": null,
+     "quote": "The basic needs approach is one of the major approaches to the measurement of absolute poverty in developing countries globally.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "43.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "43.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  }
+ ],
+ "sources": {
+  "SRC-c42012fecb": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391087578",
+   "kind": "wikipedia",
+   "title": "Washington Consensus",
+   "revision": 1391087578,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-a3db352b09": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390074603",
+   "kind": "wikipedia",
+   "title": "Rostow's stages of growth",
+   "revision": 1390074603,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-8372fd47ec": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1382072744",
+   "kind": "wikipedia",
+   "title": "Terms of trade",
+   "revision": 1382072744,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-62a2b517c7": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1383908669",
+   "kind": "wikipedia",
+   "title": "Core countries",
+   "revision": 1383908669,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-52af2a811a": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390063924",
+   "kind": "wikipedia",
+   "title": "Classical economics",
+   "revision": 1390063924,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-36b488a947": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1369016104",
+   "kind": "wikipedia",
+   "title": "Theories of imperialism",
+   "revision": 1369016104,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-b13336973d": {
+   "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/urban-system-core-periphery/",
+   "link": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/urban-system-core-periphery/",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/urban-system-core-periphery/"
+  },
+  "SRC-29774a0155": {
+   "url": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+   "link": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://transportgeography.org/contents/chapter2/transport-and-spatial-organization/growth-poles-theory/"
+  },
+  "SRC-9266ee8fc4": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+   "kind": "wikipedia",
+   "title": "Circular cumulative causation",
+   "revision": 1355924370,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-0ba910a412": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+   "kind": "wikipedia",
+   "title": "Endogenous growth theory",
+   "revision": 1377648848,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-9f3ef9c5eb": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+   "kind": "wikipedia",
+   "title": "Convergence (economics)",
+   "revision": 1381868077,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-efeeeeadd7": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+   "kind": "wikipedia",
+   "title": "China model",
+   "revision": 1385397243,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-bd3f591f30": {
+   "url": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+   "link": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://growthlab.hks.harvard.edu/publication/growth-diagnostics-2/"
+  },
+  "SRC-b0ad83ca1d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1386049975",
+   "kind": "wikipedia",
+   "title": "Our Common Future",
+   "revision": 1386049975,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-b21042e819": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393639645",
+   "kind": "wikipedia",
+   "title": "Degrowth",
+   "revision": 1393639645,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-bc0fad379f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393673095",
+   "kind": "wikipedia",
+   "title": "Green growth",
+   "revision": 1393673095,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-b4b39afbcf": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+   "kind": "wikipedia",
+   "title": "Gross National Happiness",
+   "revision": 1393367939,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-86f9dd4dfd": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1372673363",
+   "kind": "wikipedia",
+   "title": "Gender Development Index",
+   "revision": 1372673363,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-73945b9e75": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+   "kind": "wikipedia",
+   "title": "Poverty gap index",
+   "revision": 1389289477,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-3d7af6833e": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+   "kind": "wikipedia",
+   "title": "Eastern Economic Corridor",
+   "revision": 1375849964,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-9d09fafc0d": {
+   "url": "https://www.nber.org/papers/w9305",
+   "link": "https://www.nber.org/papers/w9305",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://www.nber.org/papers/w9305"
+  },
+  "SRC-5657154074": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1386711612",
+   "kind": "wikipedia",
+   "title": "Keynesian economics",
+   "revision": 1386711612,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-514ef512f9": {
+   "url": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/6e4d88ca-7713-4749-a333-e4cdc14be56b/content",
+   "link": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/6e4d88ca-7713-4749-a333-e4cdc14be56b/content",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/6e4d88ca-7713-4749-a333-e4cdc14be56b/content"
+  },
+  "SRC-0be1dce800": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1378815035",
+   "kind": "wikipedia",
+   "title": "Film tourism",
+   "revision": 1378815035,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-6e33aea7fe": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391635174",
+   "kind": "wikipedia",
+   "title": "Tourism",
+   "revision": 1391635174,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-fafac71d1e": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387278049",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1387278049",
+   "kind": "wikipedia",
+   "title": "Festival marketplace",
+   "revision": 1387278049,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-8fa95b86b3": {
+   "url": "https://home.csulb.edu/~rodrigue/geog558/lectures/adjustment.html",
+   "link": "https://home.csulb.edu/~rodrigue/geog558/lectures/adjustment.html",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://home.csulb.edu/~rodrigue/geog558/lectures/adjustment.html"
+  },
+  "SRC-44c2731748": {
+   "url": "https://www.lancaster.ac.uk/staff/gyaccp/hazards/chap6.htm",
+   "link": "https://www.lancaster.ac.uk/staff/gyaccp/hazards/chap6.htm",
+   "doi": null,
+   "kind": "official",
+   "part": "excerpt",
+   "citation": "https://www.lancaster.ac.uk/staff/gyaccp/hazards/chap6.htm"
+  },
+  "SRC-1af14fbc6f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "kind": "wikipedia",
+   "title": "Hazard",
+   "revision": 1388799365,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-686ca25b7e": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1378468682",
+   "kind": "wikipedia",
+   "title": "Pore water pressure",
+   "revision": 1378468682,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-05dcba3801": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+   "kind": "wikipedia",
+   "title": "Wind wave",
+   "revision": 1392750511,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-e0a3142603": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+   "kind": "wikipedia",
+   "title": "Rear flank downdraft",
+   "revision": 1390221977,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-d1fedd348d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+   "kind": "wikipedia",
+   "title": "Supercell",
+   "revision": 1393437118,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-fed3a53483": {
+   "url": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+   "link": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://scindeks-clanci.ceon.rs/data/pdf/proc-0070/2025/proc-00702505342R.pdf"
+  },
+  "SRC-7123860a6d": {
+   "url": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+   "link": "https://hdr.undp.org/inequality-adjusted-human-development-index",
+   "doi": null,
+   "kind": "web",
+   "part": "excerpt",
+   "citation": "https://hdr.undp.org/inequality-adjusted-human-development-index"
+  },
+  "SRC-e3824816de": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1392351466",
+   "kind": "wikipedia",
+   "title": "Free-trade zone",
+   "revision": 1392351466,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-10f839069e": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391468184",
+   "kind": "wikipedia",
+   "title": "Uneven and combined development",
+   "revision": 1391468184,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-0565b6f84a": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1387246115",
+   "kind": "wikipedia",
+   "title": "Modernization theory",
+   "revision": 1387246115,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-cbfea5c561": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1393435613",
+   "kind": "wikipedia",
+   "title": "Capability approach",
+   "revision": 1393435613,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-816759969d": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1335582458",
+   "kind": "wikipedia",
+   "title": "Gender Empowerment Measure",
+   "revision": 1335582458,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-1375302ba1": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1371104659",
+   "kind": "wikipedia",
+   "title": "Prebisch–Singer hypothesis",
+   "revision": 1371104659,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-9ccc254558": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1390004044",
+   "kind": "wikipedia",
+   "title": "Basic needs",
+   "revision": 1390004044,
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ "held": [],
+ "rejected": [
+  {
+   "topic": "Cumulative causation",
+   "statement": "Cumulative causation --contributes_to (factor or process to outcome)--> Development",
+   "quote": "a vicious downward cumulative cycle is started and a trend towards a lower level of development will be further reinforced",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1355924370",
+   "page_id": null
+  },
+  {
+   "topic": "Endogenous growth theory",
+   "statement": "Endogenous growth theory tries to overcome the unexplained savings and technological progress rates of neo-classical models by building macroeconomic models out of microeconomic foundations.",
+   "quote": "Endogenous growth theory tries to overcome this shortcoming by building macroeconomic models out of microeconomic foundations.",
+   "why": "Quote omits the neo-classical unexplained savings/technology rates context; 'this shortcoming' unspecified.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1377648848",
+   "page_id": null
+  },
+  {
+   "topic": "Convergence (economics)",
+   "statement": "Being poor does not by itself guarantee that catch-up growth will occur; social capabilities are also needed.",
+   "quote": "The fact that a country is poor does not guarantee that catch-up growth will be achieved.",
+   "why": "Quote doesn't mention social capabilities being needed.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381868077",
+   "page_id": null
+  },
+  {
+   "topic": "Beijing Consensus",
+   "statement": "The policies are thought to have contributed to China's economic miracle and eightfold growth in gross national product over two decades.",
+   "quote": "The policies are thought to have contributed to China's \"economic miracle\"",
+   "why": "Quote lacks eightfold GNP growth over two decades.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385397243",
+   "page_id": null
+  },
+  {
+   "topic": "Gross National Happiness",
+   "statement": "Gross National Happiness is a philosophy followed by the government of Bhutan that includes an index for measuring a population's collective happiness and well-being.",
+   "quote": "It includes an index for measuring a population's collective happiness and well-being.",
+   "why": "Quote doesn't state it's a philosophy of Bhutan's government.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393367939",
+   "page_id": null
+  },
+  {
+   "topic": "Poverty gap index",
+   "statement": "The poverty gap index is additive and can be decomposed across population subgroups.",
+   "quote": "The poverty gap index is additive.",
+   "why": "Quote says additive, not decomposability across subgroups.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389289477",
+   "page_id": null
+  },
+  {
+   "topic": "Eastern Economic Corridor",
+   "statement": "After the World Bank declined to fund the earlier Eastern Seaboard Development Programme, Japan provided loans that financed its construction.",
+   "quote": "Japan rescued the project by providing a modest 178.8 billion yen (US$1.6 billion) in loans",
+   "why": "Quote doesn't mention World Bank declining or Eastern Seaboard programme.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1375849964",
+   "page_id": null
+  },
+  {
+   "topic": "Institutions hypothesis",
+   "statement": "Institutions hypothesis --contrasts_with (symmetric contrast)--> Trade",
+   "quote": "Once institutions are controlled for, trade is almost always insignificant",
+   "why": "Quote shows trade insignificant given institutions; not a symmetric contrast of concepts.",
+   "url": "https://www.nber.org/papers/w9305",
+   "page_id": null
+  },
+  {
+   "topic": "Incentive travel",
+   "statement": "Travel rewards, the basis of incentive travel, are a face-to-face event designed to motivate people, directly or indirectly.",
+   "quote": "Travel rewards can best be defined as a face-to-face event designed to motivate, either directly or indirectly.",
+   "why": "Quote defines travel rewards; statement's 'basis of incentive travel' and identity is garbled/unsupported.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1383517699",
+   "page_id": null
+  },
+  {
+   "topic": "Festival marketplace",
+   "statement": "A festival marketplace is a shopping market in the United States that uses a mix of local tenants instead of regional or national chain stores.",
+   "quote": "which uses a mix of local tenants instead of regional or national chain stores, shop stalls and common areas to energize the space",
+   "why": "Quote doesn't state it's a US shopping market.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387278049",
+   "page_id": null
+  },
+  {
+   "topic": "Hazard intensity",
+   "statement": "Hazard intensity, with magnitude, timing, location and frequency, is a fundamental determinant of a hazard and of the risk of its occurrence.",
+   "quote": "The fundamental determinants of hazard and the risk of such hazards occurring is timing, location, magnitude and frequency.",
+   "why": "Quote lists determinants; doesn't mention 'intensity' as magnitude concept.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "page_id": null
+  },
+  {
+   "topic": "Hazard intensity",
+   "statement": "On logarithmic scales such as the Richter scale, each one-unit increase in magnitude corresponds to a tenfold increase in severity.",
+   "quote": "whereby each increment of 1 indicates a tenfold increase in severity.",
+   "why": "Quote doesn't name Richter scale or logarithmic scales.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388799365",
+   "page_id": null
+  },
+  {
+   "topic": "Wave action",
+   "statement": "Duration --modulates (variable to affected process)--> Wave action",
+   "quote": "Wind waves on Earth range in size from small ripples to waves over 30 m (100 ft) high, being limited by wind speed, duration, fetch, and water depth.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+   "page_id": null
+  },
+  {
+   "topic": "Wave action",
+   "statement": "Wave action --is_type_of (subtype to broader class)--> Gravity wave",
+   "quote": "Wind waves in the ocean are also called ocean surface waves and are mainly gravity waves, where gravity is the main equilibrium force.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392750511",
+   "page_id": null
+  },
+  {
+   "topic": "Rear-flank downdraft",
+   "statement": "Compared to the forward flank downdraft, the rear flank downdraft is warmer and drier, because it is forced down from the mid-levels of the atmosphere with compressional heating.",
+   "quote": "Compared to the forward flank downdraft (FFD) the rear flank downdraft (RFD) consists of warm and dry air.",
+   "why": "Quote lacks the forced descent and compressional heating explanation.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390221977",
+   "page_id": null
+  },
+  {
+   "topic": "Forward-flank downdraft",
+   "statement": "In low-precipitation supercells, the forward flank downdraft is weaker than in other supercell types, and the rear-flank downdraft is weaker still.",
+   "quote": "The forward flank downdraft (FFD) is noticeably weaker than for other supercell types, and the rear-flank downdraft (RFD) is much weaker—even visually absent in many cases.",
+   "why": "Quote doesn't specify low-precipitation supercells.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393437118",
+   "page_id": null
+  },
+  {
+   "topic": "Washington Consensus",
+   "statement": null,
+   "quote": "sometimes described as market fundamentalism or neoliberalism",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rostow's stages of growth",
+   "statement": null,
+   "quote": "This belief echoes David Ricardo’s comparative advantage thesis",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Classical economics",
+   "statement": null,
+   "quote": "Classical political economy is popularly associated with the idea that free markets can regulate themselves.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Classical economics",
+   "statement": null,
+   "quote": "In terms of international trade, the classical economists were advocates of free trade, which distinguishes them from their mercantilist predecessors, who advocated protectionism.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Friedmann's core–periphery model",
+   "statement": null,
+   "quote": "From an initial process that favors the setting of spatial inequalities, these are eventually reduced, and a functionally integrated urban system emerges.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Beijing Consensus",
+   "statement": "The phrase was coined in 2004 by Joshua Cooper Ramo to frame China's development model as an alternative to the Washington Consensus.",
+   "quote": "the phrase \"Beijing Consensus\" was coined by Joshua Cooper Ramo to frame China's economic development model as an alternative",
+   "why": "number not in quote",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Brundtland Report",
+   "statement": null,
+   "quote": "laid the groundwork for the convening of the 1992 Earth Summit and the adoption of Agenda 21 and the Rio Declaration",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Brundtland Report",
+   "statement": null,
+   "quote": "laid the groundwork for the convening of the 1992 Earth Summit",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Gender Development Index",
+   "statement": null,
+   "quote": "GDI, together with the Gender Empowerment Measure (GEM), was introduced in 1995 in the Human Development Report written by the United Nations Development Program.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Incentive travel",
+   "statement": "In a 2005 study, respondents perceived that travel is remembered longer than other incentive rewards.",
+   "quote": "51% of respondents perceived that travel is remembered longer than other incentive rewards.",
+   "why": "number not in quote",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Pore water pressure",
+   "statement": null,
+   "quote": "Pore water pressure refers to the pressure of groundwater held within a soil or rock, in gaps between particles (pores).",
+   "why": "quote not found in source",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Rear-flank downdraft",
+   "statement": null,
+   "quote": "Rear-flank downdrafts have a well-established association with hook echoes.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Inequality-adjusted Human Development Index",
+   "statement": null,
+   "quote": "In this sense, the IHDI measures the level of human development when inequality is accounted for.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Export processing zone",
+   "statement": null,
+   "quote": "an export processing zone is an industrial estate, usually a fenced-in area of 10 to 300 hectares, that specializes in manufacturing for export.",
+   "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Capability approach",
+   "statement": null,
+   "quote": "Hence, the approach has a strong connection to intragenerational sustainability and sustainability strategies.",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Capability approach",
+   "statement": null,
+   "quote": "his research inspired the creation of the UN's Human Development Index (a popular measure of human development that captures capabilities in health, education, and income).",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "Prebisch–Singer hypothesis",
+   "statement": null,
+   "quote": "it has served as a major pillar of dependency theory and policies such as import substitution industrialization (ISI)",
+   "why": "vague link type",
+   "url": null,
+   "page_id": null
+  }
+ ],
+ "cost_usd": 0.0716
+}

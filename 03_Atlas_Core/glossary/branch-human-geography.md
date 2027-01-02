@@ -1,6 +1,6 @@
 # Human geography
 
-1206 items. `P` = provisional (single-model checked).
+1236 items. `P` = provisional (single-model checked).
 
 ## Human geography · `G000038`
 *concept · discipline* · top level
@@ -714,7 +714,7 @@ Links: maps Choropleth map (G000547); includes Education Index (G003645)
 
 Agenda 21 is a non-binding action plan of the United Nations regarding sustainable development. It serves as an action agenda for the UN, multilateral organizations, and individual governments to be executed at local, national, and global levels. A major objective of the initiative is for every local government to draw its own local Agenda 21 to achieve global sustainable development.
 
-Links: depends_on Integrated coastal zone management (G001280); includes Desertification (G000326)
+Links: depends_on Integrated coastal zone management (G001280); associated_with Brundtland Report (G004440); includes Desertification (G000326)
 
 ## Appropriate technology · `G002155` · P
 *concept · concept* · Human geography › Development
@@ -726,6 +726,13 @@ Appropriate technology is a movement encompassing technological choice and appli
 
 A still-developing country can take advantage of the technology/industry gap with a developed country by adopting technology or entering industries that are new to its economy but mature in the developed country. Developing countries can gain from backwardness by tapping into the potential advantages of backwardness in industrial upgrading.
 
+## Beijing Consensus · `G004438` · P
+*concept · model* · Human geography › Development
+
+Joshua Cooper Ramo's 2004 paper The Beijing Consensus presented China's development model as an alternative, especially for developing countries, to the Washington Consensus. The Beijing Consensus refers to political and economic policies of the PRC that began to be instituted by Hua Guofeng and Deng Xiaoping after Mao's death in 1976. The term's definition is not agreed upon, and scholars use it in different senses.
+
+Links: contrasts_with Washington Consensus (G004427); associated_with Developmental state (G003620); contrasts_with Neoliberalism (G002323)
+
 ## Big push model · `G001984` · P
 *concept · theory* · Human geography › Development
 
@@ -733,10 +740,19 @@ The Big Push Model is a concept in development economics or welfare economics wh
 
 Links: exemplifies Development (G000044)
 
+## Brundtland Report · `G004440` · P
+*concept · entity* · Human geography › Development
+
+The report was published in October 1987 by the United Nations and is also known as the Brundtland Report. The report gave the best-known definition of sustainable development as development that meets present needs without compromising the ability of future generations to meet their own needs.
+
+Links: associated_with Agenda 21 (G000369); associated_with environmental geography and sustainable development (G000873)
+
 ## Capability approach · `G003262` · P
 *concept · theory* · Human geography › Development
 
-The capability approach was conceived in the 1980s as an alternative approach to welfare economics. Capability is conceptualized as a reflection of the freedom to achieve valuable functionings.
+The capability approach is a normative approach to human welfare that focuses on people's actual capability to achieve lives they value, not only on having a right or freedom to do so. The capability approach is associated above all with Amartya Sen and Martha Nussbaum. The approach was conceived in the 1980s as an alternative to traditional welfare economics. In the approach, capability is understood as the freedom to achieve valuable functionings, and functionings are central to understanding it. Sen's research on capabilities inspired the creation of the UN's Human Development Index.
+
+Links: associated_with Basic needs (G002749); associated_with Human Development Index (G000760)
 
 ## Child mortality · `G003211` · P
 *concept · index* · Human geography › Development
@@ -744,6 +760,34 @@ The capability approach was conceived in the 1980s as an alternative approach to
 Child mortality is measured as the probability of a child dying between birth and exactly 5 years of age, expressed per 1,000 live births. Infectious diseases, preterm birth and intrapartum-related complications remain leading causes of under-five deaths. Childhood malnutrition is an underlying cause of a large share of under-five deaths.
 
 Links: includes Mortality rate (G001061); contributes_to Malnutrition (G000495)
+
+## Classical economics · `G004431` · P
+*concept · theory* · Human geography › Development
+
+Classical economics is a school of thought in political economy that flourished mainly in Britain in the late 18th and early-to-mid 19th century. Classical economists treated market economies as largely self-regulating systems governed by natural laws of production and exchange. Classical economists advocated free trade, in contrast to the protectionism of their mercantilist predecessors.
+
+Links: associated_with Comparative advantage (G001603); associated_with Malthusian theory of population (G000926)
+
+## Convergence (economics) · `G004437` · P
+*concept · concept* · Human geography › Development
+
+Convergence is the hypothesis that poorer economies' per capita incomes tend to grow faster than richer economies. In the Solow-Swan model, catch-up growth occurs because growth is faster when physical capital per capita is low.
+
+Links: associated_with Solow–Swan model (G004016)
+
+## Core countries · `G004430` · P
+*concept · classification* · Human geography › Development
+
+In world-systems theory, core countries are the industrialized capitalist and/or imperialist countries. Core countries control and benefit from the most resources in the global market. Core countries can exercise control over other countries or groups of countries through military, economic, and political means.
+
+Links: includes World-systems theory (G001351); contrasts_with Periphery countries (G001735)
+
+## Degrowth · `G004441` · P
+*concept · concept* · Human geography › Development
+
+Degrowth is an academic and social movement, predominantly in Europe, aimed at the planned and democratic reduction of production and consumption as a solution to social-ecological crises. Degrowth is critical of using growth in gross domestic product as a measure of human and economic development. Degrowth theorists argue that modern capitalism's focus on growth causes widespread ecological damage and is unnecessary for raising human living standards.
+
+Links: contrasts_with Economic growth (G000881); associated_with Steady-state economy (G002114); associated_with Postdevelopment theory (G003361); contrasts_with Green growth (G004442)
 
 ## Dematerialization (economics) · `G003038` · P
 *concept · process* · Human geography › Development
@@ -757,7 +801,7 @@ Links: contributes_to Sustainability (G000053)
 
 Dependency theory holds that resources flow from poor, exploited peripheral states to wealthy core states, enriching the core at the expense of the periphery. Dependency theory was a reaction to modernization theory and rejected its view that underdeveloped countries are merely earlier versions of developed countries.
 
-Links: contrasts_with Modernization theory (G001104); studied_by Development (G000044)
+Links: contrasts_with Modernization theory (G001104); studied_by Development (G000044); associated_with Prebisch–Singer hypothesis (G002886); associated_with World-systems theory (G001351); associated_with Theories of imperialism (G004432)
 
 ## Deprivation index · `G003418` · P
 *concept · index* · Human geography › Development
@@ -807,7 +851,7 @@ Links: contributes_to Development (G000044); is_type_of Migration (G000047)
 
 The developmental state is a state formation, often nationalistic, that intervenes in the economy with long-term goals and plans without stifling market incentives. The developmental state works through a social coalition of the bureaucracy, dominant political parties, and big business.
 
-Links: drives Economic growth (G000881)
+Links: drives Economic growth (G000881); associated_with Beijing Consensus (G004438)
 
 ## Doughnut economics · `G003631` · P
 *concept · model* · Human geography › Development
@@ -821,12 +865,14 @@ Links: contrasts_with Economic growth (G000881)
 
 A dual economy is the existence of two separate economic sectors within one country, divided by different levels of development, technology, and different patterns of demand. Dual economies are common in less developed countries, where one sector serves local needs and another serves the global export market.
 
+Links: depends_on Dual-sector model (G001978)
+
 ## Dual-sector model · `G001978` · P
 *concept · theory* · Human geography › Development
 
 The Dual Sector model explains development as a transfer of surplus labour from the traditional agricultural sector to the modern industrial sector, whose growth absorbs that labour. The modern manufacturing sector uses capital-intensive production, so investment and capital formation become possible as capitalists' profits are reinvested.
 
-Links: exemplifies Development (G000044)
+Links: exemplifies Development (G000044); part_of Lewis turning point (G003373); depends_on Dual economy (G002845)
 
 ## Economic and social development · `NAV-fill-economic-and-social-development` · P
 *heading* · Human geography › Development
@@ -839,6 +885,13 @@ Concepts linking economic and social development with environment and resources,
 The Education Index is a component of the Human Development Index, published every year by the United Nations Development Programme. Since 2010, the Education Index combines average adult years of schooling with expected years of schooling for students under 25, each weighted 50%. Before 2010, the Education Index used the adult literacy rate (two-thirds weighting) and the combined gross enrollment ratio (one-third weighting).
 
 Links: part_of Human Development Index (G000760); includes Adult literacy rate (G000387)
+
+## Endogenous growth theory · `G004436` · P
+*concept · theory* · Human geography › Development
+
+Endogenous growth theory holds that economic growth is primarily the result of endogenous and not external forces. Investment in human capital, innovation, and knowledge are significant contributors to economic growth in this theory.
+
+Links: associated_with Solow–Swan model (G004016); contributes_to Human capital (G001601); contrasts_with Solow–Swan model (G004016)
 
 ## Energy conservation · `G000842` · P
 *concept · process* · Human geography › Development
@@ -862,7 +915,7 @@ Links: part_of Sustainable Development Goals (G000352); contributes_to Environme
 
 Export-oriented industrialization is a trade and economic policy that aims to speed up a country's industrialization by exporting goods in which the nation has a comparative advantage. It implies opening domestic markets to foreign competition in exchange for market access elsewhere, although governments may protect nascent industries and many East Asian countries had strong import barriers from the 1960s to the 1980s. Policies promoting it include reduced tariff barriers, a fixed exchange rate often with devaluation, and government support for exporting sectors. It was particularly characteristic of the East Asian Tigers (Hong Kong, Singapore, South Korea and Taiwan) after World War II. Countries using it hope to gain enough hard currency to import commodities manufactured more cheaply elsewhere.
 
-Links: contributes_to Development (G000044)
+Links: contrasts_with Import substitution industrialization (G001487); contributes_to Development (G000044)
 
 ## Extractivism · `G003673` · P
 *concept · process* · Human geography › Development
@@ -895,22 +948,33 @@ Links: contributes_to Food insecurity (G000509)
 
 A frontier market is a type of developing country's market economy that is more developed than that of a least developed country, but too small, risky, or illiquid to be generally classified as an emerging market. The term is economic and was coined by the International Finance Corporation's Farida Khambata in 1992. It is commonly used to describe the equity markets of smaller and less accessible but still investable countries of the developing world, which investors pursue for high long-run return potential and low correlations with other markets. Some frontier market countries were emerging markets in the past but have regressed to frontier status.
 
+## Gender Development Index · `G004444` · P
+*concept · index* · Human geography › Development
+
+The GDI is an index designed to measure gender equality. The GDI addresses gender gaps in life expectancy, education, and income. The GDI was introduced alongside the GEM to add a gender-sensitive dimension to the HDI.
+
+Links: associated_with Human Development Index (G000760); associated_with Gender Inequality Index (G001909)
+
 ## Gender Empowerment Measure · `G001980` · P
 *concept · index* · Human geography › Development
 
-The Gender Empowerment Measure (GEM) is an index designed to measure gender equality, and it is the United Nations Development Programme's attempt to measure gender inequality across countries. It is based on estimates of women's relative economic income, participation in high-paying positions with economic power, and access to professional and parliamentary positions. Since its adoption it has been used in several academic studies as a metric for comparing gender empowerment between countries, though it has also drawn harsh criticism and many proposed alterations and alternatives. It was introduced at the same time as the Gender-related Development Index (GDI) but covers topics such as empowerment that the GDI does not.
+The Gender Empowerment Measure (GEM) is an index designed to measure gender equality, and it is the United Nations Development Programme's attempt to measure gender inequality across countries. It is based on estimates of women's relative economic income, participation in high-paying positions with economic power, and access to professional and parliamentary positions. Since its adoption it has been used in several academic studies as a metric for comparing gender empowerment between countries, though it has also drawn harsh criticism and many proposed alterations and alternatives. It was introduced at the same time as the Gender-related Development Index (GDI) but covers topics such as empowerment that the GDI does not. The GEM was introduced in the 1995 Human Development Report and was followed in 2010 by the Gender Inequality Index, which was designed to remedy its shortcomings.
+
+Links: associated_with Gender Inequality Index (G001909)
 
 ## Gender Inequality Index · `G001909` · P
 *concept · index* · Human geography › Development
 
 The GII is a composite index that captures overlapping gender inequalities at the national level across educational attainment, economic and political participation, and reproductive health. Because the dimensions are interrelated, the GII is association-sensitive, so high achievement in one dimension does not offset low achievement in another.
 
+Links: associated_with Gender Empowerment Measure (G001980); associated_with Gender Development Index (G004444)
+
 ## Genuine progress indicator · `G002809` · P
 *concept · index* · Human geography › Development
 
 The genuine progress indicator (GPI) is a metric suggested to replace or supplement gross domestic product (GDP). It takes fuller account of national well-being by incorporating environmental and social factors that GDP does not measure, for example counting pollution as a loss rather than a gain, whereas GDP rises both when pollution is created and when it is cleaned up. GPI is used in ecological economics, green economics, sustainability and more inclusive types of economics, and factors in resource depletion, pollution and long-term environmental damage. Some models of GPI fall when the poverty rate rises, which separates the concept of societal progress from economic growth.
 
-Links: measures Sustainability (G000053); contrasts_with Economic growth (G000881)
+Links: measures Sustainability (G000053); contrasts_with Economic growth (G000881); associated_with Gross National Happiness (G004443)
 
 ## Gini coefficient · `G001070` · P
 *concept · index* · Human geography › Development
@@ -929,19 +993,33 @@ The terms should not be taken literally as a north-south division by the equator
 
 Good governance is the process of measuring how public institutions conduct public affairs, manage public resources and guarantee human rights, essentially free of abuse and corruption and with due regard for the rule of law. It builds on governance, defined as the process of decision-making and the process by which decisions are implemented, which can apply to corporate, international, national or local levels. It serves as a model for comparing ineffective economies or political bodies with viable ones, centering on the responsibility of governments to meet the needs of the masses rather than select groups. Because the countries described as most successful are mostly liberal-democratic states in Europe and the Americas, standards often measure other states against them, and aid organizations and developed countries may shape the meaning to fit their own agenda.
 
-Links: is_type_of Governance (G002623)
+Links: is_type_of Governance (G002623); associated_with Institutions hypothesis (G004447)
 
 ## Green gross domestic product · `G002477` · P
 *concept · index* · Human geography › Development
 
 Green gross domestic product (green GDP or GGDP) is an index of economic growth that factors the environmental consequences of that growth into a country's conventional GDP. It works by monetizing the loss of biodiversity and accounting for costs caused by climate change. Some environmental experts prefer physical indicators such as waste per capita or carbon dioxide emissions per year, which may be aggregated into indices such as the Sustainable Development Index.
 
+## Green growth · `G004442` · P
+*concept · concept* · Human geography › Development
+
+Green growth is a concept in economic theory and policymaking that describes paths of economic growth that are environmentally sustainable. Green growth requires decoupling economic growth from resource use and adverse environmental impacts, as long as economic growth remains a predominant goal.
+
+Links: contrasts_with Degrowth (G004441); associated_with Sustainable Development Goals (G000352)
+
+## Gross National Happiness · `G004443` · P
+*concept · concept* · Human geography › Development
+
+Gross National Happiness is a philosophy followed by the government of Bhutan; it includes an index that measures a population's collective happiness and well-being. GNH aims to be a more direct measure of collective happiness than Gross Domestic Product, emphasizing harmony with nature and select cultural values. The concept implies that sustainable development should take a holistic approach and give equal importance to non-economic aspects of wellbeing.
+
+Links: associated_with Genuine progress indicator (G002809); contrasts_with Gross domestic product (G001068)
+
 ## Gross domestic product · `G001068` · P
 *concept · index* · Human geography › Development
 
 GDP is the total market value of the goods and services produced by a country's economy during a specified period of time. GDP can be calculated by the expenditure approach, which adds the expenditures of households, businesses, and the government. GDP is used throughout the world as the main measure of output and economic activity.
 
-Links: measures Development (G000044); contributes_to Immigration (G000787)
+Links: measures Development (G000044); contributes_to Immigration (G000787); contrasts_with Gross National Happiness (G004443)
 
 ## Gross enrolment ratio · `G003748` · P
 *concept · index* · Human geography › Development
@@ -957,6 +1035,13 @@ Gross national income (GNI), formerly called gross national product (GNP), is th
 
 Links: composes Human Development Index (G000760)
 
+## Growth diagnostics · `G004439` · P
+*concept · model* · Human geography › Development
+
+Growth diagnostics aims to identify the binding constraints on economic activity, which differ from setting to setting. The effect of standard growth-promoting reforms depends heavily on circumstances.
+
+Links: contrasts_with Washington Consensus (G004427)
+
 ## Harris–Todaro model · `G002513` · P
 *concept · model* · Human geography › Development
 
@@ -969,12 +1054,14 @@ Links: exemplifies Migration (G000047); studied_by Rural-urban migration (G00097
 
 The Harrod–Domar model is a Keynesian model of economic growth that is used in development economics to explain an economy's growth rate in terms of the level of saving and of capital. It suggests that there is no natural reason for an economy to have balanced growth, and it distinguishes three kinds of growth: warranted, actual and natural. Natural growth is the growth needed to maintain full employment; for example, if the labor force grows at 3 percent per year, the economy must also grow at 3 percent a year. The model was developed independently by Roy Harrod in 1939 and Evsey Domar in 1946, and it was the precursor to the exogenous growth model. Neoclassical economists criticised its shortcomings, in particular the instability of its solution, and by the late 1950s this dialogue led to the Solow–Swan model.
 
+Links: associated_with Solow–Swan model (G004016); associated_with Economic growth (G000881); associated_with Keynesian economics (G004448)
+
 ## Human Development Index · `G000760`
 *concept · index* · Human geography › Development
 
-The Human Development Index (HDI) is a statistical composite index of life expectancy, education, and per capita income indicators used to rank countries into four tiers of human development. A country achieves a higher HDI score when it has higher levels of lifespan, education, and gross national income per capita. The index is based on the human development approach, which frames development in terms of whether people are able to "be" and "do" desirable things in life.
+The Human Development Index (HDI) is a statistical composite index of life expectancy, education, and per capita income indicators used to rank countries into four tiers of human development. A country achieves a higher HDI score when it has higher levels of lifespan, education, and gross national income per capita. The index is based on the human development approach, which frames development in terms of whether people are able to "be" and "do" desirable things in life. IHDI adjusts the HDI for inequality in the distribution of each dimension across the population. IHDI equals HDI when there is no inequality across people and falls below HDI as inequality rises.
 
-Links: maps Choropleth map (G000547); measures Developing country (G001033); composes Gross national income (G001448); contrasts_with Human Poverty Index (G003249); contrasts_with Poverty (G000316)
+Links: maps Choropleth map (G000547); measures Developing country (G001033); composes Gross national income (G001448); contrasts_with Human Poverty Index (G003249); associated_with Capability approach (G003262)
 
 ## Human Poverty Index · `G003249` · P
 *concept · index* · Human geography › Development
@@ -988,26 +1075,40 @@ Links: associated_with Multidimensional Poverty Index (G001967); contrasts_with 
 
 Human capital is a concept used by economists for personal attributes considered useful in the production process in business or trade. It encompasses employee knowledge, skills, know-how, good health, and education. Human capital has a substantial impact on individual earnings. Research indicates that investments in human capital generate high economic returns throughout childhood and young adulthood.
 
-Links: contributes_to Economic growth (G000881); contributes_to Return migration (G001756); depends_on Solow–Swan model (G004016); contributes_to Development (G000044)
+Links: contributes_to Economic growth (G000881); contributes_to Return migration (G001756); contributes_to Endogenous growth theory (G004436); contributes_to Development (G000044)
 
 ## Import substitution industrialization · `G001487` · P
 *concept · process* · Human geography › Development
 
 Import substitution industrialization (ISI) is a protectionist trade and economic policy that advocates replacing foreign imports with domestic production. The state leads economic development under this policy through nationalization, subsidization of manufacturing, increased taxation, and highly protectionist trade policies. Import substitution was one of the development strategies that started to prevail as a form of industrialization in most developing countries post-war.
 
-Links: contrasts_with Trade (G001799); contrasts_with Neoliberalism (G002323)
+Links: contrasts_with Neoliberalism (G002323); contrasts_with Export-oriented industrialization (G001973); associated_with Prebisch–Singer hypothesis (G002886)
 
 ## Improved water source · `G001994` · P
 *concept · classification* · Human geography › Development
 
 An improved drinking-water source is defined as a source that, by nature of its construction or through active intervention, is protected from outside contamination, especially faecal contamination. The JMP uses this classification to distinguish improved from unimproved drinking-water sources so that national estimates can be compared internationally.
 
+## Institutions hypothesis · `G004447` · P
+*concept · theory* · Human geography › Development
+
+The quality of institutions is the dominant determinant of income levels, outweighing other factors such as geography and trade. Geography affects incomes mainly indirectly, by shaping the quality of institutions, rather than through direct effects once institutions are controlled for.
+
+Links: associated_with Environmental determinism (G001015); associated_with Good governance (G001636)
+
+## Keynesian economics · `G004448` · P
+*concept · theory* · Human geography › Development
+
+Keynesian economics is a set of macroeconomic theories and models holding that aggregate demand strongly influences economic output and inflation. Keynesian economists argue that aggregate demand is volatile, so a market economy often produces recessions when demand is too low and inflation when demand is too high. Keynesian economics developed during and after the Great Depression from the ideas in John Maynard Keynes's 1936 book The General Theory of Employment, Interest and Money.
+
+Links: associated_with Harrod–Domar model (G003754)
+
 ## Kuznets curve · `G002736` · P
 *concept · theory* · Human geography › Development
 
 The Kuznets curve is a hypothesized relationship in which inequality first increases and then decreases as a country develops. The same inverted-U pattern has been applied to the environment as the Environmental Kuznets curve, in which pollution first rises and then falls with development.
 
-Links: exemplifies Development (G000044)
+Links: associated_with Development (G000044)
 
 ## Late industrialisation · `G003814` · P
 *concept · process* · Human geography › Development
@@ -1023,6 +1124,8 @@ The least developed countries (LDCs) are developing countries listed by the Unit
 *concept · phenomenon* · Human geography › Development
 
 The Lewis turning point is a situation in economic development where surplus rural labor is fully absorbed into the manufacturing sector, and it is named after the economist W. Arthur Lewis. Reaching it typically pushes agricultural and unskilled industrial real wages up, increases the wage bill and shifts the functional distribution toward labor, and soon afterwards the economy requires balanced growth policies. The pattern is not universal: in Japan from 1870 to 1920, agricultural labor productivity rose significantly and produced a labor surplus that dampened the rise in real wages. Zhang and Yang found that China reached the Lewis point in 2010, when cheap labor decreased rapidly and real wages nearly doubled from 2003, but other studies dispute this and a 2013 IMF working paper predicted it would emerge between 2020 and 2025.
+
+Links: part_of Dual-sector model (G001978)
 
 ## Lorenz curve · `G001629` · P
 *concept · model* · Human geography › Development
@@ -1070,9 +1173,9 @@ The Millennium Development Goals (MDGs) were eight international development goa
 ## Modernization theory · `G001104` · P
 *concept · theory* · Human geography › Development
 
-Under the conditional form of modernization theory, the effect of development on democracy is triggered by disruptive events rather than being constant over time. Empirical tests of the theory found that economic development does not affect the probability of transitions to democracy, but affluence makes democratic regimes more stable.
+Modernization theory, prominent in the 1950s and 1960s, describes a transition from traditional to modern society. Modernization theory was a dominant paradigm in the social sciences in the 1950s and 1960s. Opposition to modernization theory grew by the late 1960s because the theory was seen as too general and as not fitting all societies equally well. Under the conditional form of modernization theory, the effect of development on democracy is triggered by disruptive events rather than being constant over time. Empirical tests of the theory found that economic development does not affect the probability of transitions to democracy, but affluence makes democratic regimes more stable.
 
-Links: contrasts_with Dependency theory (G000946)
+Links: contrasts_with Dependency theory (G000946); exemplifies Rostow's stages of growth (G004428)
 
 ## Multidimensional Poverty Index · `G001967` · P
 *concept · index* · Human geography › Development
@@ -1086,14 +1189,14 @@ Links: associated_with Human Poverty Index (G003249); measures Poverty (G000316)
 
 Neocolonialism is the control by a state, usually a former colonial power, over another nominally independent state through indirect means. Neocolonialism is argued to take the form of economic imperialism, cultural imperialism and conditional aid, instead of direct military or indirect political control.
 
-Links: associated_with Cultural imperialism (G002656); contributes_to Globalisation (G000815)
+Links: associated_with Cultural imperialism (G002656); contributes_to Globalisation (G000815); associated_with Colonialism (G000943); associated_with Theories of imperialism (G004432)
 
 ## Neoliberalism · `G002323` · P
 *concept · theory* · Human geography › Development
 
 Neoliberalism is a political and economic ideology that advocates free-market capitalism and developed from challenges to classical liberalism in the early 20th century. It is often associated with economic liberalization policies such as lower taxes, privatization, deregulation, free trade and austerity, which are designed to increase the role of the private sector in the economy and society. Its policies became dominant from the late 20th century, and the neoliberal project is also oriented towards establishing institutions and is political in nature, extending beyond economic considerations. The term has multiple competing definitions and is often used pejoratively, being rarely used by proponents of free-market policies, and in scholarly use it can contrast with ordoliberalism, new liberalism or social liberalism.
 
-Links: contrasts_with Import substitution industrialization (G001487); contributes_to Austerity urbanism (G003483)
+Links: contrasts_with Import substitution industrialization (G001487); contributes_to Austerity urbanism (G003483); associated_with Structural adjustment (G001670); associated_with Washington Consensus (G004427); contrasts_with Beijing Consensus (G004438)
 
 ## Newly industrialized country · `G001602` · P
 *concept · classification* · Human geography › Development
@@ -1105,21 +1208,21 @@ A newly industrialized country (NIC), also called a newly industrialized economy
 
 People-centered development is an approach to international development that focuses on improving local communities' self-reliance, social justice, and participatory decision-making. It holds that economic growth does not inherently contribute to human development and calls for changes in social, political, and environmental values and practices.
 
-Links: exemplifies Development (G000044); contrasts_with Economic growth (G000881)
+Links: contrasts_with Economic growth (G000881); exemplifies Development (G000044)
 
 ## Periphery countries · `G001735` · P
 *concept · concept* · Human geography › Development
 
 In world-systems theory, periphery countries are those that are less developed than the semi-periphery and core countries, and they usually receive a disproportionately small share of global wealth. They have weak state institutions and are held back by obstacles such as a lack of technology, unstable government, and poor education and health systems. They depend on more developed countries, and in some cases the exploitation of their agriculture, cheap labor, and natural resources helps core countries stay dominant, a pattern best described by dependency theory. A periphery country can move into semi-periphery or core status by industrializing and stabilizing its government and political climate.
 
-Links: contrasts_with Semi-periphery countries (G001742)
+Links: contrasts_with Semi-periphery countries (G001742); includes World-systems theory (G001351); contrasts_with Core countries (G004430)
 
 ## Postdevelopment theory · `G003361` · P
 *concept · theory* · Human geography › Development
 
 Postdevelopment theory, also called post-development, anti-development or development criticism, is a critique of the concept and practice of modernization and development as promoted by Western political powers in the Third World. It arose in the 1990s as a set of criticisms against development projects led by Western nations and legitimized under development theory. For its theorists, development is an ideological concept that preserves the hegemony of the Global North while increasing the dependency of the Global South. It therefore argues for alternatives to development or bottom-up approaches determined by the peoples of the Third World.
 
-Links: contrasts_with Development (G000044)
+Links: contrasts_with Development (G000044); associated_with Degrowth (G004441)
 
 ## Poverty · `G000316`
 *concept · concept* · Human geography › Development
@@ -1135,10 +1238,19 @@ Poverty can be inherited across generations: children who grow up poor tend to b
 
 Links: associated_with Poverty (G000316)
 
+## Poverty gap index · `G004445` · P
+*concept · index* · Human geography › Development
+
+The poverty gap index estimates the depth of poverty by measuring how far the poor are from the poverty line on average. The poverty gap index does not capture inequality among the poor.
+
+Links: measures Poverty (G000316); depends_on Poverty line (G000559)
+
 ## Prebisch–Singer hypothesis · `G002886` · P
 *concept · theory* · Human geography › Development
 
-A common explanation is that manufactured goods have a greater income elasticity of demand than primary products, so demand for manufactures rises faster as incomes rise. Primary products have a low price elasticity of demand, so a price decline tends to reduce their revenue rather than increase it.
+The Prebisch–Singer hypothesis holds that the price of primary commodities declines relative to manufactured goods over the long term, deteriorating the terms of trade of primary-product economies. A common explanation is that manufactured goods have a higher income elasticity of demand than primary products, so demand for manufactures rises faster as incomes grow. Primary products have low price elasticity of demand, so falling commodity prices tend to reduce export revenue rather than increase it.
+
+Links: associated_with Dependency theory (G000946); associated_with Import substitution industrialization (G001487); associated_with Terms of trade (G004429)
 
 ## Preston curve · `G002986` · P
 *concept · phenomenon* · Human geography › Development
@@ -1155,12 +1267,21 @@ Purchasing power parity (PPP) is a measure of the price of specific goods in dif
 
 Regional development is a broad category of policies aimed at reducing regional disparities within an economy or across economies by devoting resources to underdeveloped areas. It can be national or international in nature, so its implications and scope vary with how a region and its boundaries are defined and perceived internally and externally. In the past it centered mostly on inward investment within national economies, but in recent decades it has become increasingly international. For example, organizations such as the OECD, UN and IMF have stepped up various forms of economic assistance to less developed regions.
 
+Links: associated_with Friedmann's core–periphery model (G004433); associated_with Growth pole (G004434)
+
 ## Resource curse · `G000933` · P
 *concept · concept* · Human geography › Development
 
 The political resource curse is the claim that natural resource wealth tends to weaken a country's governance. Developing economies have found it hard to turn natural resource wealth into better economic performance.
 
 Links: associated_with Natural resource (G000662); associated_with Dutch disease (G002635)
+
+## Rostow's stages of growth · `G004428` · P
+*concept · model* · Human geography › Development
+
+Rostow's model is one of the major historical models of economic growth, based on Auguste Comte's earlier law of three stages. Rostow's five stages are the traditional society, the preconditions for take-off, take-off, the drive to maturity and the age of high mass consumption. Economic take-off must initially be led by a few individual sectors rather than all sectors developing equally.
+
+Links: exemplifies Modernization theory (G001104)
 
 ## Rural development · `G001911` · P
 *concept · process* · Human geography › Development
@@ -1181,12 +1302,14 @@ Links: includes World-systems theory (G001351); contrasts_with Periphery countri
 
 The Solow–Swan model, also called the exogenous growth model, is an economic model of long-run economic growth. It explains growth through capital accumulation, labor or population growth, and productivity increases largely driven by technological progress. At its core is an aggregate production function, often of Cobb–Douglas type. Mathematically it is a nonlinear system with a single ordinary differential equation describing the evolution of the per capita stock of capital. Robert Solow and Trevor Swan developed it independently in 1956, and it superseded the Keynesian Harrod–Domar model. Because of its convenient mathematics it became a starting point for extensions, such as the Ramsey–Cass–Koopmans model, which added Ramsey's consumer optimization to endogenize the saving rate.
 
-Links: contributes_to Population growth (G000847); measures Economic growth (G000881); depends_on Human capital (G001601)
+Links: associated_with Economic growth (G000881); associated_with Harrod–Domar model (G003754); associated_with Endogenous growth theory (G004436); associated_with Convergence (economics) (G004437); contrasts_with Endogenous growth theory (G004436)
 
 ## Structural adjustment · `G001670` · P
 *concept · process* · Human geography › Development
 
 Structural adjustment programs consist of loans provided by the IMF and the World Bank to countries experiencing economic crises, with the stated purpose of adjusting the economic structure, improving international competitiveness and restoring the balance of payments. Borrowing countries must implement certain policies to obtain new loans or lower interest rates on existing ones, typically increased privatization, liberalizing trade and foreign investment, and balancing the government deficit. The free market measures are supposedly intended to balance the budget, reduce inflation and stimulate growth, since trade liberalization and fewer barriers to foreign capital would allow increased investment, production and trade. The conditionality clauses have been criticized for their effects on the social sector, and critics argue that the financial threats to poor countries amount to blackmail, while since the late 1990s some proponents such as the World Bank have spoken of poverty reduction as a goal.
+
+Links: associated_with Neoliberalism (G002323); associated_with Washington Consensus (G004427)
 
 ## Substitution principle (sustainability) · `G003410` · P
 *concept · concept* · Human geography › Development
@@ -1200,7 +1323,7 @@ Links: contributes_to Natural resource management (G000382)
 
 Sustainable Development Goals (SDGs) are a set of 17 interconnected global goals adopted by all United Nations members to serve as a blueprint for peace and prosperity for people and the planet. These goals highlight the connections between environmental, social, and economic aspects of sustainable development while aiming to tackle climate change and preserve oceans and forests. The framework includes 169 measurable targets designed to meet the needs of the present without compromising the ability of future generations to meet their own needs.
 
-Links: includes Urban sustainability (G000814); exemplified_by environmental geography and sustainable development (G000873); contributes_to Urban tourism (G000898); exemplified_by Sustainable livelihood (G001556); part_of Maternal mortality ratio (G001753)
+Links: associated_with Green growth (G004442); includes Urban sustainability (G000814); exemplified_by environmental geography and sustainable development (G000873); contributes_to Urban tourism (G000898); exemplified_by Sustainable livelihood (G001556)
 
 ## Sustainable livelihood · `G001556` · P
 *concept · model* · Human geography › Development
@@ -1215,6 +1338,20 @@ Links: contributes_to Development (G000044); includes Sustainability (G000053); 
 Sustainable transport is transportation that is sustainable in terms of its social and environmental impacts. It is evaluated through the vehicles used, the source of energy, and the infrastructure that accommodates transport (streets and roads, railways, airways, waterways and canals), and it is largely measured by system effectiveness, efficiency and environmental and climate impacts. It matters because transport contributed around 20% of global CO2 emissions in 2018, its greenhouse gas emissions are rising faster than those of any other energy-using sector, and road transport is a major source of local air pollution and smog. Sustainable transport systems aim to contribute to the environmental, social and economic sustainability of their communities by providing social and economic connections, and the benefits of mobility must be weighed against its costs. Short-term efforts tend to improve fuel efficiency and emissions controls, while long-term goals include moving transport from fossil-based energy to alternatives.
 
 Links: includes Sustainability (G000053); measures Modal split (G000886)
+
+## Terms of trade · `G004429` · P
+*concept · index* · Human geography › Development
+
+Terms of trade is the relative price of exports in terms of imports, defined as the ratio of export prices to import prices. A rise in export prices raises the terms of trade, while a rise in import prices lowers them. An improvement in a nation's terms of trade lets it buy more imports for a given level of exports.
+
+Links: associated_with Prebisch–Singer hypothesis (G002886)
+
+## Theories of imperialism · `G004432` · P
+*concept · theory* · Human geography › Development
+
+Theories of imperialism aim to explain the expansion of capitalism, unequal development among countries, and the dominance of some countries over others. J. A. Hobson linked imperialism to the growth of monopoly capital and a subsequent underconsumption crisis. Many theories of imperialism, except ultra-imperialism, hold that imperialist exploitation leads to warfare, colonization, and international inequality.
+
+Links: associated_with Colonialism (G000943); associated_with Neocolonialism (G001831); associated_with Dependency theory (G000946)
 
 ## Third World · `G004066` · P
 *concept · concept* · Human geography › Development
@@ -1266,6 +1403,13 @@ Urban bias is a structural condition of overurbanization, and its growth leads t
 
 Links: associated_with Overurbanization (G002030)
 
+## Washington Consensus · `G004427` · P
+*concept · concept* · Human geography › Development
+
+The Washington Consensus is a set of ten economic policy prescriptions promoted for crisis-hit developing countries. The term was first used in 1989 by the English economist John Williamson. The prescriptions encompassed free-market promoting policies such as trade liberalization, privatization and finance liberalization. The prescriptions also entailed fiscal and monetary policies intended to minimize fiscal deficits and minimize inflation.
+
+Links: associated_with Structural adjustment (G001670); associated_with Neoliberalism (G002323); contrasts_with Beijing Consensus (G004438); contrasts_with Growth diagnostics (G004439)
+
 ## Weak and strong sustainability · `G002040` · P
 *concept · concept* · Human geography › Development
 
@@ -1278,7 +1422,7 @@ Links: includes Sustainability (G000053)
 
 The main assumption is that dynamics from the late 16th century to contemporary ages resulted in unequal, dependent relations between countries. The theory was developed in the 1960s and 1970s to explain economic, political and cultural relationships between developed, developing and underdeveloped countries. Wallerstein proposes four categories (core, semi-periphery, periphery, and external) into which all regions of the world can be placed.
 
-Links: includes Semi-periphery countries (G001742)
+Links: includes Semi-periphery countries (G001742); includes Periphery countries (G001735); includes Core countries (G004430); associated_with Dependency theory (G000946)
 
 ## Youth literacy rate · `G000357`
 *concept · index* · Human geography › Development
@@ -1290,16 +1434,16 @@ Links: contributes_to Child labour (G000513)
 ## development geography and spatial inequality · `G000872` · P
 *concept · discipline* · Human geography › Development
 
-Development geography is a branch of geography concerned with the standard of living and quality of life of human inhabitants, where development is a process of change that affects people's lives. Geographers study spatial patterns in development and look for characteristics that can measure it through economic, political and social factors, seeking both the geographical causes and the consequences of varying development. Development is not always positive, as Gunder Frank's dependency theory addresses global economic forces that lead to the development of underdevelopment. Studies compare More Economically Developed Countries with Less Economically Developed Countries, and also look at variations within countries, such as the differences between northern and southern Italy (the Mezzogiorno).
+Spatial inequality in development, or uneven development, means different patterns of development within and between countries in the world economy. In the neoclassical view, uneven development is a temporary stage of economic development that the free market can erase. Marxist geographers hold that uneven development is persistently produced and reproduced by capital diffusion, making it an inherent and permanent feature of capitalism.
 
-Links: overlaps Development (G000044)
+Links: overlaps Development (G000044); associated_with Spatial inequality (G000853)
 
 ## environmental geography and sustainable development · `G000873` · P
 *concept · concept* · Human geography › Development
 
 Sustainable development is an approach to growth and human development that aims to meet the needs of the present without compromising the ability of future generations to meet their own needs. The three-pillar conception treats sustainability as having social, economic and environmental dimensions, commonly shown as three intersecting circles.
 
-Links: exemplified_by Sustainable Development Goals (G000352)
+Links: associated_with Brundtland Report (G004440); exemplified_by Sustainable Development Goals (G000352)
 
 ## Country classifications · `NAV-fill-country-classifications` · P
 *heading* · Human geography › Development › Development indicators and country groups
@@ -1386,6 +1530,11 @@ Scope note: concepts and theories linking economic power, dependency and global 
 
 Concepts describing unequal development, poverty, and energy access across places and populations.
 
+## Sustainable development · `NAV-lbl-sustainable` · P
+*heading* · Human geography › Development › Economic and social development
+
+_No description yet._
+
 ## Absolute poverty · `G000390`
 *concept · concept* · Human geography › Development › Poverty
 
@@ -1396,16 +1545,16 @@ Links: contrasts_with Relative poverty (G000351); depends_on Drinking water (G00
 ## Basic needs · `G002749` · P
 *concept · concept* · Human geography › Development › Poverty
 
-The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries, defining the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods. The poverty line is then set as the income required to satisfy these needs. It was introduced by the International Labour Organization's World Employment Conference in 1976, influenced major development agencies, and was a precursor to the human development approach. A traditional list of basic needs is food (including water), shelter and clothing, while many modern lists add transportation, sanitation, education and healthcare, and agencies use different lists. The approach has been described as consumption-oriented, and Amartya Sen instead focused on 'capabilities' rather than consumption.
+The basic needs approach is one of the major approaches to measuring absolute poverty in developing countries, defining the absolute minimum resources necessary for long-term physical well-being, usually in terms of consumption goods. The poverty line is then set as the income required to satisfy these needs. It was introduced by the International Labour Organization's World Employment Conference in 1976, influenced major development agencies, and was a precursor to the human development approach. A traditional list of basic needs is food (including water), shelter and clothing, while many modern lists add transportation, sanitation, education and healthcare, and agencies use different lists. The approach has been described as consumption-oriented, and Amartya Sen instead focused on 'capabilities' rather than consumption. The basic needs approach was introduced by the International Labour Organization's World Employment Conference in 1976. The basic needs approach influenced development policy and was the precursor to the human development approach.
 
-Links: measures Absolute poverty (G000390); depends_on Poverty line (G000559)
+Links: associated_with Capability approach (G003262); measures Absolute poverty (G000390); depends_on Poverty line (G000559)
 
 ## Poverty line · `G000559`
 *concept · concept* · Human geography › Development › Poverty
 
 The poverty line is the minimum level of income deemed adequate for living in a particular country. It is usually calculated by estimating the total cost of one year's worth of necessities for the average adult, with housing costs often making up the largest proportion. Individual factors such as being a parent, elderly, or disabled are often used to account for various circumstances. The official understanding of the poverty line is significantly higher in developed countries than in developing countries.
 
-Links: measures Relative poverty (G000351); measures Absolute poverty (G000390); depends_on Basic needs (G002749)
+Links: measures Relative poverty (G000351); measures Absolute poverty (G000390); depends_on Basic needs (G002749); depends_on Poverty gap index (G004445)
 
 ## Poverty map · `G002007` · P
 *concept · technique* · Human geography › Development › Poverty
@@ -1421,12 +1570,33 @@ Relative poverty means lacking the normal level of resources or income accepted 
 
 Links: contrasts_with Absolute poverty (G000390); measures Poverty line (G000559)
 
+## Cumulative causation · `G004435` · P
+*concept · theory* · Human geography › Development › Regional development
+
+Cumulative causation is a theory developed by Gunnar Myrdal, who first applied it systematically in his 1944 study An American Dilemma. The changes are circular because they continue in a cycle, and cumulative because they persist in each round. Backwash effects occur when adverse effects dominate and economic activity in peripheral communities declines. Spread effects occur when the positive impacts of growth on nearby localities and labour markets exceed the adverse impacts.
+
+Links: associated_with Friedmann's core–periphery model (G004433); contributes_to Spatial inequality (G000853)
+
+## Friedmann's core–periphery model · `G004433` · P
+*concept · model* · Human geography › Development › Regional development
+
+The core-periphery model represents the emergence of a regional urban system in four major stages. The model begins with a process that favors spatial inequalities, which are eventually reduced as a functionally integrated urban system emerges.
+
+Links: associated_with Regional development (G001969); associated_with Cumulative causation (G004435)
+
+## Growth pole · `G004434` · P
+*concept · theory* · Human geography › Development › Regional development
+
+Growth pole theory holds that economic development is not uniform across a region but occurs around a specific pole. A growth pole is characterized by core industries around which linked industries develop through direct and indirect effects. Growth poles produce unbalanced regional development because of scale and agglomeration economies near the pole.
+
+Links: associated_with Regional development (G001969); associated_with Special economic zone (G001445); depends_on Agglomeration economies (G000899)
+
 ## Agglomeration economies · `G000899` · P
 *concept · phenomenon* · Human geography › Economic geography
 
 Agglomeration economies, also called economies of agglomeration or economies of density, are productivity and cost advantages that arise when firms, workers, consumers and other economic activity are located near one another. They are generally treated as external economies of scale, and the mechanisms producing them include access to specialized suppliers and infrastructure, labor-market pooling and matching, and the creation and diffusion of knowledge. They are a central topic in urban economics, economic geography and regional science, and help explain why economic activity is geographically concentrated in cities and industrial clusters. Agglomeration refers to the spatial concentration itself, whereas agglomeration economies are the benefits it generates, either as localization economies within one industry or as urbanization economies from a city's scale and diversity. These benefits are counterbalanced by diseconomies such as congestion, high land and housing costs, crowding and pollution, and the balance helps determine the size, density and spatial organization of cities.
 
-Links: includes Localization and Urbanization Economies (G002080); studied_by Economic geography (G000041)
+Links: includes Localization and Urbanization Economies (G002080); studied_by Economic geography (G000041); depends_on Growth pole (G004434)
 
 ## Agricultural geography · `G000045`
 *concept · discipline* · Human geography › Economic geography
@@ -1518,7 +1688,7 @@ Links: part_of Tariff (G001584); part_of Customs union (G002335); contributes_to
 
 Comparative advantage is an economic principle explaining why people, firms and countries can benefit from trade even when one party is more productive at producing every good or service. It works because greater gains arise when each participant devotes more of its labor and other resources to activities with the lowest opportunity cost and obtains other goods through trade. David Ricardo developed the classical theory in 1817, showing that two countries trading freely, with capital and labour not moving internationally, each raise overall consumption by exporting the good in which they have a comparative advantage and importing the other, provided labor productivity differs between them. It differs from absolute advantage, which concerns being more productive overall, and from competitive advantage, which concerns outperforming rivals in a marketplace.
 
-Links: drives Trade (G001799); contributes_to Gains from trade (G003296); exemplifies Flying geese paradigm (G001949)
+Links: drives Trade (G001799); contributes_to Gains from trade (G003296); exemplifies Flying geese paradigm (G001949); associated_with Classical economics (G004431)
 
 ## Concentrated solar power · `G003587` · P
 *concept · system* · Human geography › Economic geography
@@ -1604,7 +1774,7 @@ Economic base analysis is a theory that divides the activities of an area into t
 
 Economic corridors are integrated networks of infrastructure within a geographical area, designed to stimulate economic development by connecting different economic agents in that area. They often feature integrated infrastructure such as highways, railroads and ports, and may be created to link manufacturing hubs, areas with high supply and demand, and manufacturers of value-added goods. Corridors may be developed within a country or between countries, and have been part of economic development strategies in Asia, Africa, and other areas. When implemented, a corridor is often one part of a package that includes infrastructure development, visa and transport agreements, and standardization, with social needs such as housing often considered in the plans.
 
-Links: is_type_of Region (G001046); contributes_to Development (G000044)
+Links: is_type_of Region (G001046); exemplifies Eastern Economic Corridor (G004446); contributes_to Development (G000044)
 
 ## Economic globalization · `G001464` · P
 *concept · process* · Human geography › Economic geography
@@ -1823,7 +1993,7 @@ Links: associated_with Free-market environmentalism (G003702)
 
 Free trade is a trade policy that does not restrict imports or exports through legal barriers. It is predominantly advocated by economically liberal political parties, while economic nationalist parties generally support protectionism, its opposite. States can unilaterally reduce regulations and duties or form bilateral and multilateral free trade agreements, and free trade areas such as the European Economic Area and Mercosur open markets among members while creating a protectionist barrier against the rest of the world. Most governments still impose some protectionist measures, such as tariffs, subsidies, import quotas, taxes and non-tariff barriers, and openness to trade has risen substantially since 1815 apart from collapses such as the Great Depression.
 
-Links: contrasts_with Trade (G001799); contrasts_with Autarky (G002621)
+Links: contrasts_with Autarky (G002621); contrasts_with Protectionism (G001815)
 
 ## Free trade area · `G001474` · P
 *concept · classification* · Human geography › Economic geography
@@ -2161,7 +2331,7 @@ Links: part_of Economic integration (G001858)
 
 Protectionism is the economic policy of restricting imports through tariffs, import quotas, and other government regulations. According to textbook economics, protectionism causes a misallocation of resources that reduces the economy's efficiency.
 
-Links: contrasts_with Trade (G001799); contributes_to Common external tariff (G003345)
+Links: contributes_to Common external tariff (G003345); contrasts_with Free trade (G001429)
 
 ## Proto-globalization · `G003957` · P
 *concept · phenomenon* · Human geography › Economic geography
@@ -2263,19 +2433,21 @@ Links: depends_on Heat transfer (G000510)
 
 Spatial inequality is the unequal distribution of resources and income across geographical regions. It is attributed to local differences in infrastructure, geographical features such as mountains, coastlines and particular climates, and economies of agglomeration, and it remains central to public policy discussions on economic inequality. Urban jobs tend to have higher nominal wages than rural ones, but differences in cost of living and availability of skilled work produce regional divergences in real income and output. The location of public infrastructure also affects access to healthcare and education, which shape human capital and worker productivity. Differences in natural resources and infrastructure motivate migration between cities and rural areas, which shapes where industries concentrate and where local governments invest, so spatial disparities persist. Measuring them is hard because of missing region-specific data, the fine geographical disaggregation needed, and differing incomes and living costs between communities.
 
+Links: associated_with development geography and spatial inequality (G000872); contributes_to Cumulative causation (G004435)
+
 ## Special economic zone · `G001445` · P
 *concept · classification* · Human geography › Economic geography
 
 A special economic zone (SEZ) is an area within a country's national borders in which business and trade laws differ from those in the rest of the country. To attract businesses, SEZs introduce financial policies covering investing, taxation, trading, quotas, customs and labour regulations. Companies may also be offered tax holidays, or a period of lower taxation after they establish themselves in the zone. A host country may create SEZs to attract foreign direct investment, and the benefits may let firms produce and trade goods at lower prices to be globally competitive. Their aims include improving the trade balance, employment, investment and administration. Some zones have been criticized as little more than labor camps with workers denied fundamental rights. In parts of Southeast Asia, some have been repurposed to house illicit activities such as illegal online gambling and cyber-enabled fraud.
 
-Links: is_type_of Free-trade zone (G001846); contributes_to Development (G000044); includes Trade (G001799)
+Links: is_type_of Free-trade zone (G001846); contributes_to Development (G000044); includes Trade (G001799); associated_with Growth pole (G004434); exemplifies Eastern Economic Corridor (G004446)
 
 ## Steady-state economy · `G002114` · P
 *concept · model* · Human geography › Economic geography
 
 A steady-state economy is made up of a constant stock of physical wealth (capital) and a constant population size. Most ecological economists see a transition to a steady-state economy as necessary for ecological sustainability and for a nation's economic welfare. The steady-state economy is an alternative to economic growth, proposed by Herman Daly.
 
-Links: contrasts_with Economic growth (G000881)
+Links: contrasts_with Economic growth (G000881); associated_with Degrowth (G004441)
 
 ## Supply chain · `G001604` · P
 *concept · system* · Human geography › Economic geography
@@ -2322,7 +2494,7 @@ Links: depends_on Ocean (G001128)
 
 Trade is the act by which people exchange something of value, such as products, resources or money, for something of value given in return, including the transfer of goods and services from a seller to a buyer. In one modern view, trade exists because of specialization and the division of labour, where individuals and groups concentrate on a small aspect of production and trade their output for other needs. Trade exists between regions because they may have a comparative advantage, perceived or real, in producing some tradable goods, including scarce natural resources, and trading at market price can benefit both locations. Traders may specialize in particular goods, such as the spice and grain trades that were historically important to a global economy, and openness to free trade has risen and fallen over time, collapsing during the Great Depression and rising again from the 1950s.
 
-Links: contrasts_with Free trade (G001429); drives Comparative advantage (G001603); contrasts_with Protectionism (G001815); depends_on Global value chain (G001762); exemplifies Telecoupling (G003143)
+Links: drives Comparative advantage (G001603); depends_on Global value chain (G001762); exemplifies Telecoupling (G003143); includes Special economic zone (G001445); contributes_to Pidgin (G003935)
 
 ## Trade and integration · `NAV-fill-trade-and-integration` · P
 *heading* · Human geography › Economic geography
@@ -3850,10 +4022,17 @@ Groups headings on methods for analysing regional economies, including economic 
 
 Groups headings on regional economies and development, including spatial inequality, economic corridors, and regional economics.
 
+## Eastern Economic Corridor · `G004446` · P
+*concept · region* · Human geography › Economic geography › Special economic zone
+
+The EEC is a special economic zone covering three provinces in eastern Thailand. The zone was established in 2017 under the National Council for Peace and Order to promote economic integration across the Eastern seaboard.
+
+Links: exemplifies Special economic zone (G001445); exemplifies Economic corridor (G001991); is_type_of Special economic zone (G001445); occurs_in Thailand (G000063)
+
 ## Free-trade zone · `G001846` · P
 *concept · classification* · Human geography › Economic geography › Special economic zone
 
-A free-trade zone is a class of special economic zone. Goods in a free-trade zone may be imported, stored, handled, manufactured or re-exported under specific customs regulation and are generally not subject to customs duty. Free-trade zones are generally organized around major seaports, international airports and national frontiers, which offer many geographic advantages for trade.
+A free-trade zone is a class of special economic zone. Goods in a free-trade zone may be imported, stored, handled, manufactured or re-exported under specific customs regulation and are generally not subject to customs duty. Free-trade zones are generally organized around major seaports, international airports and national frontiers, which offer many geographic advantages for trade. An export processing zone is a specific type of free-trade zone, usually set up in developing countries by their governments to promote industrial and commercial exports.
 
 Links: is_type_of Special economic zone (G001445)
 
@@ -4038,7 +4217,7 @@ A client state is an umbrella term for any state economically, politically, and 
 
 Colonialism is a practice of domination in which one people subjugates another. Colonialism is interpreted as an unequal relationship characterised by displacement and domination.
 
-Links: contrasts_with Decolonization (G001816); is_type_of Welfare colonialism (G004105)
+Links: contrasts_with Decolonization (G001816); is_type_of Welfare colonialism (G004105); associated_with Neocolonialism (G001831); associated_with Theories of imperialism (G004432)
 
 ## Condominium (international law) · `G002634` · P
 *concept · concept* · Human geography › Political geography
@@ -4883,7 +5062,7 @@ Links: studied_by Population geography (G000039); depends_on Resources (G000050)
 
 Malthusianism is a theory that population growth is potentially exponential while the growth of food supply or other resources is linear, which eventually lowers living standards enough to trigger a population decline. The resulting Malthusian catastrophe is predicted if population growth outpaces agricultural production, causing famine or war. According to the theory, competition for dwindling resources raises prices, so poverty and inequality increase, and this poverty eventually causes depopulation by decreasing birth rates. If asset prices keep rising, social unrest could cause war, revolution or famine, with societal collapse as an extreme outcome that forces population back to a lower, more sustainable level. The ideas derive from Thomas Robert Malthus's 1798 An Essay on the Principle of Population and are linked to movements that almost always advocate population control.
 
-Links: contributes_to Famine (G001049)
+Links: contributes_to Famine (G001049); associated_with Classical economics (G004431)
 
 ## Migration · `G000047`
 *concept · process* · Human geography › Population geography
@@ -5431,6 +5610,8 @@ Links: occurs_in Urban area (G000517)
 
 Business tourism, or business travel, is a more limited and focused subset of regular tourism. Travellers are still working and being paid, but do so away from both their workplace and home. Its primary activities include meetings and attending conferences and exhibitions, and it still counts as business tourism when people from government or non-profit organizations do similar things. Some definitions of tourism exclude business travel, but the UNWTO defines tourists as people traveling to and staying in places outside their usual environment for not more than one consecutive year for leisure, business and other purposes.
 
+Links: is_type_of Incentive travel (G004460)
+
 ## Butler's tourist area life cycle model (TALC) · `G000766`
 *concept · model* · Human geography › Tourism geography
 
@@ -5459,6 +5640,13 @@ Community-based tourism is a form of tourism that emphasises and encourages comm
 
 Links: is_type_of Tourism (G004380)
 
+## Creative tourism · `G004449` · P
+*concept · concept* · Human geography › Tourism geography
+
+Creative tourism offers visitors the chance to develop their creative potential through active participation in learning experiences.
+
+Links: is_type_of Cultural tourism (G001461)
+
 ## Cruise tourism · `G000909` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
@@ -5471,7 +5659,7 @@ Links: is_type_of Mass tourism (G000399)
 
 Cultural tourism is a type of tourism in which the visitor's main motivation is to learn about, experience and consume a destination's cultural attractions and products. Cultural tourism may have negative effects on local residents, including economic instability, higher living costs, pollution and environmental problems.
 
-Links: is_type_of Literary tourism (G002848); is_type_of Archaeological tourism (G002874); contributes_to Cultural heritage (G000944); contributes_to Environmental problem (G000484); occurs_in Urban area (G000517)
+Links: is_type_of Literary tourism (G002848); is_type_of Archaeological tourism (G002874); contributes_to Cultural heritage (G000944); is_type_of Creative tourism (G004449); contributes_to Environmental problem (G000484)
 
 ## Dark tourism · `G004395` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5516,6 +5704,13 @@ Links: contributes_to Tourism (G004380)
 
 Ecotourism is a form of nature-oriented tourism intended to contribute to the conservation of the natural environment, generally defined as minimally impactful and contributing to conservation and environmental education. Some definitions also require that it benefit the host community financially or make conservation financially possible, but there is no single agreed definition, since definitions differ in how much they stress protecting nature, supporting local communities, or separating ecotourism from other nature-based tourism. Environmentalists have regarded it as an important conservation endeavour since the 1980s, and ecotourism organizations often contribute to conservation directly or indirectly or use practices and technology that reduce environmental impact. Critics argue that little evidence of a net-positive environmental impact has been shown, that it can use the same infrastructure and practices as regular tourism under a different name, and that it often depends on air transport, which contributes to climate change. Ecotourism centres on interaction with the living parts of natural environments, unlike geotourism, which focuses on geology, and unlike general nature or sustainable tourism it also aims to build tourists' appreciation of natural habitats, the threats they face and local culture.
 
+## Educational tourism · `G004461` · P
+*concept · concept* · Human geography › Tourism geography
+
+Educational tourism covers learning activities undertaken away from one's home environment.
+
+Links: is_type_of Tourism (G004380)
+
 ## Enotourism · `G003656` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
@@ -5527,6 +5722,13 @@ Enotourism, also called wine tourism, oenotourism or vinitourism, is tourism who
 Tourism overall negatively impacts the environment. Tourism at wild destinations can cause pollution and deforestation when environmental concerns are neglected. Tourism transport contributes substantially to greenhouse gas emissions, with aviation a major share of tourism-related CO2.
 
 Links: contributes_to Tourism (G004380)
+
+## Event tourism · `G004462` · P
+*concept · concept* · Human geography › Tourism geography
+
+Event tourism is, on the supply side, the planning, development and marketing of events as tourist attractions. On the demand side, event tourists are travellers motivated by an event, or willing to attend one while travelling.
+
+Links: is_type_of Tourism (G004380)
 
 ## Excursionist · `G004382` · P
 *concept · classification* · Human geography › Tourism geography
@@ -5541,6 +5743,18 @@ Links: contrasts_with Tourist (G004381)
 Experiential travel, also known as immersion travel, is a form of tourism in which people experience a country, city or particular place by actively and meaningfully engaging with its history, people, culture, food and environment. It can often be transformative, and it is a travel trend that emphasizes cultural and culinary interactions. The concept rests on mechanisms very similar to those of experiential education, experiential knowledge, experiential interior design and experiential marketing.
 
 Links: depends_on Place (G000069)
+
+## Festival marketplace · `G004452` · P
+*concept · concept* · Human geography › Tourism geography
+
+Festival marketplaces were a leading strategy for revitalizing downtowns in American cities during the 1970s and 1980s. Festival marketplaces use uncomplicated architectural ornaments to highlight the goods they sell.
+
+## Film tourism · `G004450` · P
+*concept · phenomenon* · Human geography › Tourism geography
+
+Film tourism is a niche form of tourism in which visitors explore locations and destinations connected with films and television series. The appearance of an area in a film or television programme can greatly increase visitor numbers and create new tourism and local economic benefit.
+
+Links: is_type_of Tourism (G004380)
 
 ## Food tourism · `G003699` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5624,6 +5838,13 @@ Hypermobile travellers are highly mobile individuals who take frequent trips, of
 Inbound tourism involves non-residents traveling into the given country. Inbound tourism is one of the two components of international tourism, which combines it with outbound tourism.
 
 Links: is_type_of Tourism (G004380); part_of International tourism (G001091)
+
+## Incentive travel · `G004460` · P
+*concept · concept* · Human geography › Tourism geography
+
+Incentive travel is organised trips that companies or institutions offer as rewards to employees, clients or partners who have reached goals.
+
+Links: is_type_of Business tourism (G001496)
 
 ## International tourism · `G001091` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5838,6 +6059,11 @@ A timeshare, also called a vacation ownership or vacation club, is a property wi
 Tourism is travel for pleasure and the commercial activity of providing and supporting such travel. Tourism can be domestic or international, and global tourism has incoming and outgoing effects on a country's balance of payments.
 
 Links: is_type_of International tourism (G001091); is_type_of Dark tourism (G004395); is_type_of Wildlife tourism (G004396); is_type_of Wellness tourism (G004397); is_type_of Coastal and marine tourism (G004398)
+
+## Tourism demand and supply · `G004451` · P
+*concept · concept* · Human geography › Tourism geography
+
+Tourism is travel for pleasure and the commercial activity of providing and supporting such travel, so it has both a demand side (travel) and a supply side (commercial provision). The supply side of tourism is the provision to visitors of the goods and services they spend money on; the demand side is the activity of the visitors themselves.
 
 ## Tourism development · `NAV-tou-development` · P
 *heading* · Human geography › Tourism geography

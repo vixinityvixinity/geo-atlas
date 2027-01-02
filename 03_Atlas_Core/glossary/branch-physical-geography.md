@@ -1,6 +1,6 @@
 # Physical geography
 
-2872 items. `P` = provisional (single-model checked).
+2876 items. `P` = provisional (single-model checked).
 
 ## Physical geography · `G000027`
 *concept · discipline* · top level
@@ -4448,6 +4448,11 @@ Links: drives Sediment transport (G000004); drives Landslide (G000332); depends_
 Greywacke (or graywacke) is a variety of sandstone, characterized by its hardness (6–7 on the Mohs scale) and dark color. It consists of poorly sorted angular grains of quartz, feldspar and small rock fragments set in a compact, clay-fine matrix. The matrix generally makes up more than 15 percent of the rock by volume, and the larger grains can be sand- to gravel-sized. It is a texturally immature sedimentary rock generally found in Paleozoic strata.
 
 Links: is_type_of Sandstone (G000621); is_type_of Sedimentary rock (G000681)
+
+## Green mining · `G004459` · P
+*concept · concept* · Physical geography › Geology
+
+Green mining is an integrated approach to mineral extraction that seeks to minimize negative impacts on the environment and society while maximizing economic efficiency and sustainability. Green mining differs from traditional mining by being proactive and holistic, aiming for mining operations to be part of the solution rather than a source of problems.
 
 ## Greenstone belt · `G002245` · P
 *concept · entity* · Physical geography › Geology
@@ -11348,6 +11353,13 @@ Lateral spreads usually occur on very gentle slopes or flat terrain. The dominan
 
 Links: is_type_of Landslide (G000332)
 
+## Pore water pressure · `G004455` · P
+*concept · property* · Physical geography › Geomorphology › Mass movement
+
+Pore water pressure is the pressure of groundwater held within soil or rock, in the gaps between particles. Pore water pressure is vital for calculating the stress state in the ground in soil mechanics, through Terzaghi's expression for effective stress.
+
+Links: contributes_to Landslide (G000332); depends_on Effective stress (G003646); occurs_in Vadose zone (G002413)
+
 ## Rockfall · `G004410` · P
 *concept · phenomenon* · Physical geography › Geomorphology › Mass movement
 
@@ -15556,7 +15568,7 @@ Links: measures Tornado (G000586); measures TORRO scale (G002814); measures Wind
 
 Tornadogenesis is the process by which a tornado forms. Tornado formation is caused by the stretching and aggregating or merging of environmental and/or storm-induced vorticity that tightens into an intense vortex. There are many types of tornadoes with differing methods of formation, and most go through a life cycle of formation, maturation and dissipation. Despite research projects such as VORTEX, tornadogenesis remains complex and its mechanisms are still poorly understood, and it is studied alongside tornado dissipation (occasionally called tornadolysis), longevity and intensity.
 
-Links: contributes_to Vorticity (G002707); contributes_to Tornado (G000586)
+Links: contributes_to Vorticity (G002707); contributes_to Tornado (G000586); contributes_to Rear-flank downdraft (G004457)
 
 ## Tropical cyclone · `G000454`
 *concept · phenomenon* · Physical geography › Meteorology › Weather
@@ -16095,7 +16107,7 @@ Links: is_type_of Supercell (G002207)
 
 A supercell is a thunderstorm with a persistently rotating updraft (mesocyclone). Simulated supercells can shift from the classic to the low-precipitation form when elevated dry layers in the moisture profile strengthen. Supercell precipitation intensity is hypothesized to depend on hydrometeors reingested into the updraft after being carried away in the anvil's upper-level flow.
 
-Links: includes Mesocyclone (G002233); observed_using Descending reflectivity core (G003077); is_type_of Mini-supercell (G003864); is_type_of Storm cell (G001758); is_type_of Thunderstorm (G000724)
+Links: includes Mesocyclone (G002233); observed_using Descending reflectivity core (G003077); is_type_of Mini-supercell (G003864); is_type_of Storm cell (G001758); part_of Rear-flank downdraft (G004457)
 
 ## Thunderstorm organization · `NAV-fill-thunderstorm-organization` · P
 *heading* · Physical geography › Meteorology › Weather › Storm
@@ -16116,12 +16128,26 @@ A downburst is a strong downward and outward gushing wind system that blows radi
 
 Links: is_type_of Downburst (G001349)
 
+## Forward-flank downdraft · `G004458` · P
+*concept · process* · Physical geography › Meteorology › Weather › Storm › Supercell
+
+The forward flank downdraft is a downdraft feature associated with supercell thunderstorms, and its strength varies by supercell type. A vaulted or cathedral feature can be observed in the region between the precipitation-free base and the forward flank downdraft.
+
+Links: part_of Supercell (G002207)
+
 ## Mini-supercell · `G003864` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Storm › Supercell
 
 The mini-supercell (called 'miniature' in this source) is listed as one of the variations of supercell storms.
 
 Links: is_type_of Supercell (G002207)
+
+## Rear-flank downdraft · `G004457` · P
+*concept · phenomenon* · Physical geography › Meteorology › Weather › Storm › Supercell
+
+The rear flank downdraft is a region of dry air wrapping around the back of a mesocyclone in a supercell thunderstorm. Descending air in the rear flank downdraft is thought to be essential in the production of many supercellular tornadoes.
+
+Links: part_of Supercell (G002207); occurs_in Supercell (G002207); contributes_to Tornadogenesis (G003000)
 
 ## Atmospheric electricity · `NAV-fill-atmospheric-electricity` · P
 *heading* · Physical geography › Meteorology › Weather › Storms and cyclones
