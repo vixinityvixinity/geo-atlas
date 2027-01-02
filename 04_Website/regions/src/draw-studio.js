@@ -137,7 +137,7 @@
     let objects = doc.objects.map(M.upgrade);
     const past = [], future = [];
     const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', plainColour: '#e07a5f', paintSize: 40, colour: PENS.Ink, reshape: false, paintArea: 'red', adding: false, map: null };
-    let picked = [];
+    let picked = [], latest = null;
     const view = { x: 0, y: 0, k: 1 };
 
     root.classList.add('draw-studio');
@@ -195,6 +195,12 @@
         marquee = null;
         state.adding = false;
         aimed = null;
+        // Choosing Select takes what was just drawn, or the only thing there is.
+        if (tool === 'select' && !picked.length) {
+          const free = objects.filter(o => !o.trace);
+          const obvious = free.find(o => o.id === latest) || (free.length === 1 ? free[0] : null);
+          if (obvious) picked = [obvious.id];
+        }
         controls();
         draw();
       };
@@ -251,6 +257,8 @@
     }
     function commit(next) {
       next = keyed(next);
+      const old = new Set(objects.map(o => o.id));
+      latest = next.findLast(o => !old.has(o.id))?.id || latest;
       past.push(objects);
       if (past.length > 100) past.shift();
       future.length = 0;
@@ -297,6 +305,7 @@
       kept = next.updated > 0;
       past.length = future.length = 0;
       picked = [];
+      latest = null;
       brushMenu.hidden = true;
       titleInput.value = doc.title || '';
       svg.removeAttribute('viewBox');
@@ -656,14 +665,20 @@
     // The thing under the finger: what the screen shows there, else whatever lies close enough to catch.
     function hit(e, p) {
       const reach = 16 / view.k;
-      const near = o => {
-        const within = (o.size || 0) / 2 + reach;
+      // How far the spot is from a thing's line, less half the line's own width.
+      const away = o => {
         const line = o.type === 'shape' ? M.resample(M.trace(o), 6) : M.spline(o.points, 6);
-        return line.some(q => M.dist(q, p) < within);
+        return line.reduce((m, q) => Math.min(m, M.dist(q, p)), Infinity) - (o.size || 0) / 2;
       };
-      // Thin lines drawn over paint are caught first, with room for a fingertip.
+      const near = o => away(o) < reach;
+      // Thin lines drawn over paint are caught first, with room for a fingertip; of two close by, the nearer one.
       const open_ = objects.filter(o => !o.trace && !erased?.has(o.id));
-      const thin = [...open_].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') && near(o) && !M.rubbed(o, p));
+      let thin = null, least = reach;
+      for (const o of open_) {
+        if (!(o.type === 'pen' || o.type === 'arrow' || o.type === 'shape' || o.type === 'flow') || M.rubbed(o, p)) continue;
+        const d = Math.max(0, away(o));
+        if (d < reach && d <= least) { thin = o; least = d; }
+      }
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
       const shown = id && open_.find(o => o.id === id);
@@ -880,14 +895,40 @@
     }
     // The page as it looks with the drag so far.
     const dragged = grab => objects.map(o => { const i = grab.objects.indexOf(o); return i < 0 ? o : grab.next[i]; });
-    // Everything unlocked that lies wholly inside a dragged rectangle.
-    function caught(rect) {
-      const [x, y, w, h] = rect;
+    // Things that are only a line on the page: touched where the line runs, not anywhere in their box.
+    const isLine = o => ['pen', 'paint', 'arrow', 'flow'].includes(o.type) || o.type === 'shape' && !o.fill;
+    const courses = new WeakMap();
+    function course(o) {
+      let got = courses.get(o);
+      if (!got) courses.set(o, got = (o.type === 'shape' ? M.resample(M.trace(o), 4) : M.spline(o.points, 4)).filter(q => !M.rubbed(o, q)));
+      return got;
+    }
+    // Everything unlocked that a dragged rectangle touches. A map is the background: it is taken only if the rectangle
+    // goes right round it.
+    function caught([x, y, w, h]) {
       return objects.filter(o => {
         if (o.trace) return false;
         const [x2, y2, w2, h2] = boxOf(o);
-        return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h && !M.rubbed(o, [x2 + w2 / 2, y2 + h2 / 2]);
+        if (o.type === 'map') return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h;
+        if (!(x2 <= x + w && x2 + w2 >= x && y2 <= y + h && y2 + h2 >= y)) return false;
+        const pad = (o.size || 0) / 2;
+        return isLine(o) ? course(o).some(q => within([x - pad, y - pad, w + 2 * pad, h + 2 * pad], q)) : !M.rubbed(o, [x2 + w2 / 2, y2 + h2 / 2]);
       }).map(o => o.id);
+    }
+    // What a tap means when it is not right on something: the nearest thing within a finger's reach on the screen, or
+    // else the smallest one whose box holds the spot.
+    function nearest(p, reach) {
+      let best = null, least = reach / view.k, holder = null, smallest = Infinity;
+      for (const o of objects) {
+        if (o.trace || o.type === 'map') continue;
+        const [x, y, w, h] = boxOf(o);
+        if (within([x, y, w, h], p) && w * h <= smallest && !M.rubbed(o, p)) { holder = o; smallest = w * h; }
+        const away = Math.hypot(Math.max(x - p[0], 0, p[0] - x - w), Math.max(y - p[1], 0, p[1] - y - h));
+        if (away > least + (o.size || 0) || o.type === 'image' && o.fill) continue;
+        const d = isLine(o) ? course(o).reduce((m, q) => Math.min(m, M.dist(q, p)), Infinity) - (o.size || 0) / 2 : away;
+        if (d <= least) { best = o; least = Math.max(0, d); }
+      }
+      return best || holder;
     }
 
     // ------------------------------------------------------------ brushes
@@ -1308,10 +1349,15 @@
       draw();
     }
     const dragging = () => selection(preview || objects);
+    // What the rectangle has hold of so far shows while it is dragged.
+    function sweepOutline() {
+      const ids = new Set([...(marquee.add ? picked : []), ...caught(span([marquee.from, marquee.to]))]);
+      outline(objects.filter(o => ids.has(o.id)));
+    }
     // The page moved under a Pencil or mouse that is holding something: what is held stays under its tip, and a thing
     // not yet dragged stays where it is.
     function follow() {
-      if (marquee?.last) { marquee.to = onPage(marquee.last); outline(selection()); }
+      if (marquee?.last) { marquee.to = onPage(marquee.last); sweepOutline(); }
       if (!grab || grab.touch || !grab.last) return;
       if (!grab.next) { grab.from = onPage(grab.last); return; }
       grab.next = changed(grab, onPage(grab.last));
@@ -1434,7 +1480,7 @@
         if (!marquee.to && M.dist(marquee.at, here) < 6) return;
         marquee.to = onPage(e);
         marquee.last = at(e);
-        outline(selection());
+        sweepOutline();
         return;
       }
       if (grab?.pointer === e.pointerId) {
@@ -1479,7 +1525,7 @@
         marquee = null;
         if (e.type === 'pointerup') {
           if (to) select([...new Set([...(add ? picked : []), ...caught(span([from, to]))])]);
-          else if (!add) select(under);
+          else if (!add) select(nearest(from, e.pointerType === 'mouse' ? 14 : 28)?.id || under);
         }
         outline(selection());
         return;

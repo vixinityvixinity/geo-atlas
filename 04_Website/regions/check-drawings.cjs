@@ -258,6 +258,37 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await press('Delete');
     assert.equal((await saved()).objects.length, 2);
 
+    // Selecting is forgiving: choosing Select takes what was just drawn, a tap nearby is enough, a box that only
+    // touches things takes them, and the nearer of two close things wins.
+    await fresh();
+    await press('Shapes');
+    await press('Box');
+    await drag([[300, 300], [420, 420]]);
+    await press('Straight line');
+    await drag([[440, 300], [440, 420]]);
+    await press('Select');
+    await page.locator('.ds-selection circle[data-handle="1"]').waitFor({ state: 'attached' });
+    const ids = async () => (await saved()).objects.map(o => o.id);
+    const marked = async () => page.locator('.ds-selection circle').count();
+    await page.mouse.click(800, 200);
+    assert.equal(await marked(), 0);
+    await page.mouse.click(360, 360);
+    assert.equal(await marked(), 8, 'anywhere inside an empty box picks it');
+    await page.mouse.click(800, 200);
+    await page.mouse.click(449, 360);
+    assert.equal(await marked(), 2, 'near the line picks the line, not the box beside it');
+    await page.mouse.click(800, 200);
+    await page.mouse.click(426, 360);
+    assert.equal(await marked(), 8, 'and near the box edge picks the box');
+    await page.mouse.click(800, 200);
+    await page.mouse.move(250, 250);
+    await page.mouse.down();
+    await page.mouse.move(450, 330, { steps: 4 });
+    assert(await page.locator('.ds-selection rect').count() >= 3, 'outlined while dragging');
+    await page.mouse.up();
+    await page.locator('.ds-options').getByText('2 selected').waitFor();
+    assert.equal((await ids()).length, 2);
+
     // Fingers move and zoom the page while the Pencil or a finger holds something: tool and selection stay.
     const touch = await context.newCDPSession(page);
     const fingers = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y, id]) => ({ x, y, id })) });

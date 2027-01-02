@@ -19,3 +19,5 @@
   stroke, a cancelled pen or paint stroke is kept, and press and hold no longer picks things up with Pen or Paint.
 - The pen keeps what was written (one light jitter pass, no reshaping). Holding still cleans up only a figure larger
   than writing.
+- Selecting is forgiving: a tap near a thing picks the nearest one, a dragged box takes whatever it touches (maps only
+  if it goes round them), and choosing Select picks what was just drawn.
