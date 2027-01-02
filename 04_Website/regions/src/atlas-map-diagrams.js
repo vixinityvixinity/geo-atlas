@@ -63,7 +63,7 @@ const mapDiagrams = (() => {
   const screen = (x, y) => { const o = world.origin(); return { x: o.x + x * o.z, y: o.y + y * o.z }; };
   const worldAt = (clientX, clientY) => { const o = world.origin(), r = canvas.getBoundingClientRect(); return { x: (clientX - r.left - o.x) / o.z, y: (clientY - r.top - o.y) / o.z }; };
   function paint(force) {
-    if (typeof model === 'undefined' || !model) return;
+    if (typeof model === 'undefined' || !model || !original) return; // a phone's first map is drawn before Core is parsed
     if (built !== model) rebuild();
     const o = world.origin(), key = [o.x, o.y, o.z, S.W, S.H, S.sel].join();
     if (!force && key === drawn) return;
