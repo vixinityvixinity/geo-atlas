@@ -803,6 +803,7 @@ function zoomable(fig, opts = {}) {
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   button('⤢', e => { e.stopPropagation(); big?.fig === fig ? shrink() : enlarge(fig); }, ctl, 'grow').setAttribute('aria-label', 'Enlarge diagram');
+  const pin = button('▲', e => { e.stopPropagation(); const id = fig.dataset.diagram; shrink(); mapDiagrams.put(id); }, ctl, 'to-map'); pin.title = 'Put on the map'; pin.setAttribute('aria-label', 'Put this diagram on the map');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
   view._zoom = { get s() { return s; }, zoomAt, reset, release() { pts.clear(); pan = pinch = null; } };
   view.addEventListener('pointerdown', e => {
@@ -1329,6 +1330,7 @@ function buildPip() {
   pip = element('div', '', document.body, 'pip'); pip.hidden = true; pip.setAttribute('role', 'group'); pip.setAttribute('aria-label', 'Diagram');
   element('div', '', pip, 'pip-body');
   button('', e => { e.stopPropagation(); dockDiagram(); }, pip, 'pip-dock').setAttribute('aria-label', 'Put the diagram back in the text');
+  button('▲', e => { e.stopPropagation(); mapDiagrams.put(pipList[0].id); }, pip, 'pip-map').setAttribute('aria-label', 'Put this diagram on the map');
   const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
   pip._grab = (id, at) => { // continue a drag that began on the inline diagram, under the same finger
     const old = pipRect().w - 8, fx = (at.x - pipPos.x - 4) / old, fy = (at.y - pipPos.y - 4) / old;

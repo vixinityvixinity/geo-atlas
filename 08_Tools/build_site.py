@@ -300,7 +300,7 @@ def build():
             (dist / file_name).write_bytes(f'window.atlasDiagram("{file_name}","{file_text}");\n'.encode())
             # same rule the shell uses to decide which concepts list a diagram
             concepts = d["subjects"] if d.get("subjects") else sorted(({d.get("main")} | {p.get("concept") for p in d["parts"]}) - {None})
-            diagram_index.append({"id": d["id"], "file": file_name, "concepts": concepts})
+            diagram_index.append({"id": d["id"], "file": file_name, "concepts": concepts, "main": d.get("main"), "title": d["title"]})
         evidence_tag = ('<script id="atlas-diagrams" type="application/gzip-lazy" data-index="'
                         + html_lib.escape(json.dumps(diagram_index, separators=(",", ":")), quote=True) + '"></script>') if diagrams else ""
         evidence = (f'<script id="atlas-evidence" type="application/gzip-lazy" data-first="{",".join(f for f, _ in shard_files)}" '

@@ -386,6 +386,7 @@
       if (S.anim || S.inertia || fading) invalidate(); else S.last = 0;
       S.outline?.follow();
       emit('frame'); // layers drawn over the map (notes) follow the camera in the same frame
+      emit('follow'); // and the diagrams laid out on it
     }
 
     // ---------- text ----------
