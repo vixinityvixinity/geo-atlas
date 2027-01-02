@@ -9,21 +9,33 @@
   const REACH = 180; // how far past the map's bounds a cached picture must reach to keep its rings
   const INK = { light: '#3f7383', dark: '#7fb2d6' };
 
-  // Draws the rings around `paths`, then lays plain paper under each of them so land never shows sea or grid.
-  function coast(ctx, paths, z, dark, paper, zoom = z) {
-    if (!paths.length) return;
-    const t = Math.min(1, Math.max(0, (zoom - 0.25) / 0.45)), show = 1 - t * t * (3 - 2 * t), width = Math.max(1 / z, Math.min(7, 1.6 / z));
-    ctx.save();
-    ctx.lineJoin = ctx.lineCap = 'round';
-    if (show > 0.02) {
-      const all = new Path2D(); for (const p of paths) all.addPath(p);
-      // Outermost first: a wide stroke, then all but its outer edge erased again.
-      for (const [d, a] of RINGS) {
-        ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = dark ? INK.dark : INK.light; ctx.globalAlpha = a * show * (dark ? 0.75 : 1); ctx.lineWidth = 2 * d + width; ctx.stroke(all);
-        ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.lineWidth = 2 * d - width; ctx.stroke(all);
-      }
+  const SCALE = 0.22; // picture pixels per world unit; the rings are faint and soft enough for it
+
+  // A picture of the rings around every branch outline in `paths`, covering `bounds` and the rings' reach.
+  // Drawn once and placed by the map in world units, so a moving frame pays for one image, not for wide strokes.
+  function rings(paths, bounds, dark) {
+    const x = bounds.minX - REACH, y = bounds.minY - REACH, w = bounds.maxX - bounds.minX + 2 * REACH, h = bounds.maxY - bounds.minY + 2 * REACH;
+    const s = Math.min(SCALE, 2048 / Math.max(w, h)), image = document.createElement('canvas');
+    image.width = Math.ceil(w * s); image.height = Math.ceil(h * s);
+    const c = image.getContext('2d'), all = new Path2D();
+    for (const p of paths) all.addPath(p);
+    c.setTransform(s, 0, 0, s, -x * s, -y * s);
+    c.lineJoin = c.lineCap = 'round';
+    // Outermost first: a wide stroke, then all but its outer edge erased again.
+    for (const [d, a] of RINGS) {
+      c.globalCompositeOperation = 'source-over'; c.strokeStyle = dark ? INK.dark : INK.light; c.globalAlpha = a * (dark ? 0.75 : 1); c.lineWidth = 2 * d + 7; c.stroke(all);
+      c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.lineWidth = 2 * d - 7; c.stroke(all);
     }
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = paper;
+    return { image, x, y, w: image.width / s, h: image.height / s, dark };
+  }
+
+  // Puts the rings down, fading as the view comes closer, then lays plain paper under each of `paths` so that
+  // land never shows sea or grid.
+  function coast(ctx, picture, paths, zoom, paper) {
+    const t = Math.min(1, Math.max(0, (zoom - 0.25) / 0.45)), show = 1 - t * t * (3 - 2 * t);
+    ctx.save();
+    if (picture && show > 0.02) { ctx.globalAlpha = show; ctx.drawImage(picture.image, picture.x, picture.y, picture.w, picture.h); }
+    ctx.globalAlpha = 1; ctx.fillStyle = paper;
     for (const p of paths) ctx.fill(p, 'evenodd');
     ctx.restore();
   }
@@ -46,5 +58,5 @@
       if (to !== move) el.style.transform = move = to;
     };
   }
-  root.AtlasSea = { coast, grid, REACH };
+  root.AtlasSea = { rings, coast, grid, REACH };
 })(globalThis);

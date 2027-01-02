@@ -605,6 +605,20 @@
     // The texture resolution may be much lower than its display zoom. Bake
     // detail through the whole cached range so motion never drops a layer.
     const cacheZoom = 0.65;
+    // The coast rings are drawn once the map is up, so the first view does not wait for them.
+    function seaRings() {
+      const have = S.rings;
+      if (have && have.dark === S.dark && have.of === S.regions) return have;
+      if (!S.ringsDue && typeof document !== 'undefined' && root.AtlasSea) S.ringsDue = setTimeout(function draw() {
+        if (S.pointers.size || S.anim || S.inertia || S.wheeling) { S.ringsDue = setTimeout(draw, 200); return; }
+        S.ringsDue = 0;
+        const paths = S.regions.filter(r => r.depth === 0).map(r => r.rough ||= trail(r.coarse));
+        S.rings = { ...root.AtlasSea.rings(paths, S.bounds, S.dark), of: S.regions };
+        dropNearby(); S.ground?.layer.remove(); S.ground = null; S.overview?.layer.remove(); S.overview = null;
+        S.inked = ''; invalidate();
+      }, 120);
+      return null;
+    }
     function overview(ground = false) {
       const key = ground ? 'ground' : 'overview';
       if (S[key]) return S[key];
@@ -831,8 +845,8 @@
       // The sea goes down first, for all branches at once, so that no branch's rings cross another's land.
       // Rings reach past a branch's box, so a branch just off screen still gets its own.
       const reach = root.AtlasSea?.REACH || 0;
-      root.AtlasSea?.coast(ctx, S.regions.filter(r => r.depth === 0 && r.box[2] >= vx0 - reach && r.box[0] <= vx1 + reach && r.box[3] >= vy0 - reach && r.box[1] <= vy1 + reach)
-        .map(r => outline(r, r.size * detailZoom)), z, dark, dark ? PAPER.dark : PAPER.light, detailZoom);
+      root.AtlasSea?.coast(ctx, seaRings(), S.regions.filter(r => r.depth === 0 && r.box[2] >= vx0 - reach && r.box[0] <= vx1 + reach && r.box[3] >= vy0 - reach && r.box[1] <= vy1 + reach)
+        .map(r => outline(r, r.size * detailZoom)), detailZoom, dark ? PAPER.dark : PAPER.light);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
         // Subjects are told apart by their texture here; their own outlines would only tangle over it.
