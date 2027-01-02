@@ -50,7 +50,7 @@ PLACE = {
     "Event tourism": "H:Tourism interests", "Tourism demand and supply": "H:Tourism system and supply",
     "Festival marketplace": "H:Tourism by setting",
     "Hazard adjustment": "C:Disaster management", "Hazard intensity": "H:Hazard characteristics",
-    "Pore water pressure": "C:Mass movement", "Wave action": "C:Wave", "Rear-flank downdraft": "C:Supercell",
+    "Pore water pressure": "C:Mass movement", "Wave action": "C:Hydrological hazard", "Rear-flank downdraft": "C:Supercell",
     "Forward-flank downdraft": "C:Supercell", "Green mining": "H:Resource extraction",
 }
 HEADINGS = {"sustainable": ("Sustainable development", "H:Economic and social development")}
@@ -132,8 +132,25 @@ ADD = [
     ("Film tourism", "is_type_of", "Tourism"), ("Educational tourism", "is_type_of", "Tourism"),
     ("Event tourism", "is_type_of", "Tourism"),
     ("Rear-flank downdraft", "part_of", "Supercell"), ("Forward-flank downdraft", "part_of", "Supercell"),
-    ("Pore water pressure", "contributes_to", "Landslide"), ("Hazard adjustment", A, "Disaster management"),
+    ("Pore water pressure", "contributes_to", "Landslide"), ("Wave action", "is_type_of", "Hydrological hazard"), ("Hazard adjustment", A, "Disaster management"),
 ]
+
+
+def add_claims(cand, picks):
+    """Concepts and definitions added on review. Their claim ids are the `A:` keys that `describe` names."""
+    ref = {c["label"]["en"]: c["provisional_id"] for c in cand["concepts"]}
+    for c in picks.get("new_concepts", []):
+        if c["name"] not in ref:
+            ref[c["name"]] = "TGN-added-" + c["name"].lower().replace(" ", "-")
+            cand["concepts"].append({"provisional_id": ref[c["name"]], "label": {"en": c["name"], "th": None},
+                                     "type": c["type"]})
+    existing = {c["label"]["en"]: c["id"] for c in lf.load(lf.DATA / "concepts.json")}
+    for a in picks.get("added", []):
+        source = "SRC-added-" + a["key"][2:]
+        cand["sources"][source] = {"url": a["url"], "citation": a["title"], "kind": a["kind"]}
+        cand["claims"].append({"provisional_id": a["key"], "subject": ref.get(a["subject"]) or existing[a["subject"]],
+                               "statement": a["statement"], "verification": {"ok": True},
+                               "evidence": [{"source_id": source, "url": a["url"], "quote": a["quote"]}]})
 
 
 def apply_picks(cand, picks):
@@ -194,6 +211,7 @@ def over_ten(core, touched):
 def build():
     load = lf.load
     cand, picks = load(CAND), load(PICKS)
+    add_claims(cand, picks)
     got = apply_picks(cand, picks)
     unplaced = got - set(PLACE)
     if unplaced:
@@ -211,6 +229,14 @@ def build():
     with settings(PLACE=places, load=patched, NEW_HEADINGS={k: v for k, v in HEADINGS.items() if k in used}):
         core, mapping, stats = lf.build()
 
+    rename = {f["id"]: "FND-TGC-added-dev-" + f["provisional_id"][2:] for f in core["scientific_findings"]
+              if str(f.get("provisional_id", "")).startswith("A:")}
+    for f in core["scientific_findings"]:
+        f["id"] = rename.get(f["id"], f["id"])
+    for c in core["concepts"]:
+        if c.get("findings"):
+            c["findings"] = [rename.get(i, i) for i in c["findings"]]
+    mapping["findings"] = {k: rename.get(v, v) for k, v in mapping["findings"].items()}
     byid = {c["id"]: c for c in core["concepts"]}
     by = {c["label"]["en"]: c["id"] for c in core["concepts"]}
     new = set(mapping["concepts"].values())
@@ -234,7 +260,16 @@ def build():
                 added_aliases += 1
 
     # descriptions: reviewed claim picks; `replace` drops a stored description, `append` adds sentences to it
-    finding = {f["provisional_id"]: f for f in core["scientific_findings"] if f.get("record_origin") == ORIGIN}
+    finding = {f["id"]: f for f in core["scientific_findings"]}
+    for f in core["scientific_findings"]:
+        if f.get("record_origin") != ORIGIN:
+            continue
+        finding[f["provisional_id"]] = f
+        if f["provisional_id"].startswith("A:"):
+            f["scientific_review"] = {"reviewer": "Claude, quote read with a web fetch, not independent",
+                                      "scope": "excerpt_support", "verdict": "producer_checked", "independent": False}
+            for src in f["scientific_sources"]:
+                src["check"] = "quote read with a web fetch"
     for label, ids in picks.get("describe", {}).items():
         if label not in by:
             continue

@@ -1,6 +1,6 @@
 # Integrated geography
 
-257 items. `P` = provisional (single-model checked).
+260 items. `P` = provisional (single-model checked).
 
 ## Integrated geography · `G000048`
 *concept · discipline* · top level
@@ -246,7 +246,7 @@ Concepts on environmental change, disaster risk, risk reduction, and early warni
 
 Environmental determinism, also called climatic or geographical determinism, is the study of how the physical environment predisposes societies and states towards particular economic, social or cultural trajectories. Archaic versions of this geographic interpretation were used to encourage colonialism and Eurocentrism. A revival in the late twentieth and early twenty-first centuries, led by Jared Diamond, Jeffrey Herbst, Ian Morris and others, is called 'neo-environmental determinism' and examines how geographic and ecological forces influence state-building, economic development and institutions. Modern figures such as Diamond use the approach to reject racism, arguing that European colonization rested on advantages given by the environment rather than on any inherent superiority.
 
-Links: contrasts_with Possibilism (geography) (G001054)
+Links: contrasts_with Possibilism (geography) (G001054); associated_with Institutions hypothesis (G004447)
 
 ## Environmental governance · `G001731` · P
 *concept · process* · Integrated geography
@@ -719,6 +719,13 @@ Disaster response consists of the capabilities needed to save lives, protect pro
 
 Links: part_of Disaster management (G000485); contributes_to Disaster preparedness (G004424); contributes_to Disaster recovery (G004426); includes Disaster management (G000485)
 
+## Hazard adjustment · `G004453` · P
+*concept · process* · Integrated geography › Disaster risk › Disaster management
+
+Hazard adjustment is how a society or an individual or household copes with a hazard. Adjustment options can be classified into corrective (remedial) measures and preventative measures.
+
+Links: associated_with Disaster management (G000485)
+
 ## Areal extent · `G000519`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
@@ -751,6 +758,11 @@ Links: associated_with Heat wave (G000552); modulates Disaster management (G0004
 *heading* · Integrated geography › Disaster risk › Hazard
 
 _No description yet._
+
+## Hazard intensity · `G004454` · P
+*concept · property* · Integrated geography › Disaster risk › Hazard
+
+Hazard intensity is one of the characteristics by which a hazard is described, alongside location, frequency and probability. A disaster hazard becomes extreme when its intensity varies substantially from the normal trend, either upward or downward.
 
 ## Hazard magnitude · `G000565`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
@@ -834,7 +846,7 @@ Links: is_type_of Natural hazard (G004399); is_type_of Volcanic hazard (G001767)
 
 A hydrological hazard is a hazard caused by the occurrence, movement, and distribution of surface and subsurface freshwater and saltwater. Sudden subsidence (wet) is a hydrological hazard in which the sinking occurs under wet conditions as a result of a hydrological trigger such as rain.
 
-Links: is_type_of Natural hazard (G004399); is_type_of Avalanche (G000901); includes Flood (G000505); includes Flash flood (G001454)
+Links: is_type_of Natural hazard (G004399); is_type_of Avalanche (G000901); is_type_of Wave action (G004456); includes Flood (G000505); includes Flash flood (G001454)
 
 ## Meteorological hazard · `G004400` · P
 *concept · classification* · Integrated geography › Disaster risk › Hazard › Natural hazard
@@ -884,6 +896,13 @@ Links: is_type_of Extraterrestrial hazard (G004403)
 Limnic eruptions are driven by degassing of CO2 dissolved in lake water, unlike magmatic eruptions, which are driven by degassing of H2O dissolved in magma. Gas-saturated water can be lifted by an earthquake, volcanic eruption or other disturbance to a depth where pressure cannot keep gas dissolved.
 
 Links: is_type_of Hazard (G000318); drives Volcanic eruption (G000725); drives Earthquake (G000770)
+
+## Wave action · `G004456` · P
+*concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Hydrological hazard
+
+Wave action is a hydrological hazard: wind-generated surface waves that can occur on any open body of water, such as oceans, rivers or lakes.
+
+Links: is_type_of Hydrological hazard (G004401)
 
 ## Convective storm · `G004408` · P
 *concept · phenomenon* · Integrated geography › Disaster risk › Hazard › Natural hazard › Meteorological hazard
