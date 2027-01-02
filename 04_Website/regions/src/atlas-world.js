@@ -610,7 +610,7 @@
       const have = S.rings;
       if (have && have.dark === S.dark && have.of === S.regions) return have;
       if (!S.ringsDue && typeof document !== 'undefined' && root.AtlasSea) S.ringsDue = setTimeout(function draw() {
-        if (S.pointers.size || S.anim || S.inertia || S.wheeling) { S.ringsDue = setTimeout(draw, 200); return; }
+        if (S.pointers.size || S.anim || S.inertia || S.wheeling || S.bench) { S.ringsDue = setTimeout(draw, 200); return; }
         S.ringsDue = 0;
         const paths = S.regions.filter(r => r.depth === 0).map(r => r.rough ||= trail(r.coarse));
         S.rings = { ...root.AtlasSea.rings(paths, S.bounds, S.dark), of: S.regions };
