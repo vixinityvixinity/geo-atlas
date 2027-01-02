@@ -1,5 +1,5 @@
-// Map templates for the drawing tool: outlines from Natural Earth (public domain) in three projections, areas that can
-// be coloured, and a legend made from the colours in use. The outlines are separate files, loaded when first needed.
+// Map templates for the drawing tool: outlines from Natural Earth (public domain) in three projections, areas that the
+// Fill tool can colour, and the legend of drawings made before people wrote their own. The outlines are separate files, loaded when first needed.
 (() => {
   'use strict';
   const M = globalThis.TGeoMarks;
@@ -79,7 +79,10 @@
     // Only what is coloured on this map: after a change of map some countries may be off it.
     const source = data()[TEMPLATES[o.template].data];
     const here = source && new Set(source.areas.map(a => a.n));
-    const shown = Object.entries(o.fills).filter(([name]) => !here || here.has(name)).map(e => e[1]);
+    // New maps have no legend: people write their own key. An older map keeps the one it had (`keyed`), which the
+    // Fill tool never adds to.
+    const shown = o.plain ? [] : Object.entries(o.fills).filter(([name]) => !here || here.has(name)).map(e => e[1])
+      .filter(colour => !o.keyed || o.keyed.includes(colour));
     // The palette first, then any other colour poured in with the fill tool.
     const used = [...Object.keys(COLOURS).filter(c => shown.includes(c)), ...new Set(shown.filter(c => /^#[0-9a-f]{6}$/i.test(c)))];
     const entries = [];
@@ -204,7 +207,7 @@
     return out + words(box.x, key.bottom + 11, 11, '#6a6156', CREDIT);
   }
 
-  Object.assign(M, { map: draw, mapTemplates: TEMPLATES, mapProjections: PROJECTIONS, mapColours: COLOURS,
+  Object.assign(M, { mapLegend: o => legend(o).entries.map(e => e.colour), map: draw, mapTemplates: TEMPLATES, mapProjections: PROJECTIONS, mapColours: COLOURS,
     mapFrame: frame, mapBounds: bounds, mapReproject: reproject, pageSize, mapReady: ready,
     loadMaps: objects => Promise.all(objects.filter(o => o.type === 'map').map(o => load(o.template))) });
 })();

@@ -136,7 +136,7 @@
     let doc = options.drawing || freshPage(options.concept);
     let objects = doc.objects.map(M.upgrade);
     const past = [], future = [];
-    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', plainColour: '#e07a5f', paintSize: 40, colour: PENS.Ink, reshape: false, paintArea: 'red', adding: false, map: null };
+    const state = { tool: 'pen', rub: true, paintColour: '#e07a5f', fillColour: '#f3e3a6', size: { erase: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'colour', plainColour: '#e07a5f', paintSize: 40, colour: PENS.Ink, reshape: false, adding: false, map: null };
     let picked = [], latest = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -393,7 +393,6 @@
     let editing = null;
     function finishLabel() {
       if (!editing) return;
-      if (editing.group) return finishGroup();
       const { box, object } = editing;
       editing = null;
       const text = box.value.trim().slice(0, 300);
@@ -433,7 +432,7 @@
     function addMap(template) {
       const map = mapsHere().at(-1);
       state.adding = false;
-      const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {},
+      const made = { id: newId(), type: 'map', template, projection: 'equal', fills: {}, names: {}, plain: true,
         points: [[20, 76]], w: doc.width - 40, h: doc.height - 250 };
       // A further map goes beside the others on a wide page and below them on a tall one, so nothing is covered.
       if (map) {
@@ -462,73 +461,24 @@
       controls();
     }
     let pill;
-    // Says what was tapped. With `name`, also offers to name the colour just used, without getting in the way.
-    function named(text, name) {
+    // Says what was tapped.
+    function named(text) {
       pill?.remove();
       pill = el('p', { class: 'ds-note ds-area', role: 'status' });
       pill.textContent = text;
-      if (name) {
-        const b = el('button', { type: 'button' }, 'Name this colour');
-        b.onclick = () => { pill.remove(); name(); };
-        pill.append(b);
-      }
       root.append(pill);
       const mine = pill;
-      setTimeout(() => mine.remove(), name ? 7000 : 2500);
+      setTimeout(() => mine.remove(), 2500);
     }
-    // The offer to name a colour, made the first time a map uses it.
-    function offerName(mapId, area, colour) {
-      const map = objects.find(o => o.id === mapId);
-      const first = !map.names[colour] && Object.values(map.fills).filter(c => c === colour).length === 1;
-      named(area, first && (() => {
-        const entry = svg.querySelector(`[data-id="${mapId}"] [data-legend="${colour}"]`)?.getBoundingClientRect();
-        const now = objects.find(o => o.id === mapId);
-        if (entry && now) renameGroup(now, colour, entry.left + entry.width / 2, entry.top + 20);
-      }));
-    }
-    // A tap on a country colours it; the same colour again clears it. A tap on a legend entry renames it.
+    // With the Map tool, a tap on a map makes it the one the settings act on.
     function tapMap(x, y) {
       for (const node of document.elementsFromPoint(x, y)) {
         const map = objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
         if (map?.type !== 'map' || map.trace || M.rubbed(map, fromScreen(x, y))) continue;
         if (state.map !== map.id) { state.map = map.id; controls(); draw(); }
-        const key = node.closest('[data-legend]')?.dataset.legend;
-        if (key) return renameGroup(map, key, x, y);
-        const area = node.dataset.area;
-        if (!area) continue;
-        const fills = { ...map.fills };
-        if (!state.paintArea || fills[area] === state.paintArea) delete fills[area];
-        else fills[area] = state.paintArea;
-        if (fills[area] !== map.fills[area]) changeMap(map, { fills });
-        if (fills[area] && fills[area] !== map.fills[area]) offerName(map.id, area, fills[area]);
-        else named(area);
-        controls();
+        if (node.dataset.area) named(node.dataset.area);
         return;
       }
-    }
-    function renameGroup(map, key, x, y) {
-      finishLabel();
-      const box = el('textarea', { class: 'ds-label-input', rows: '1', 'aria-label': 'Legend name', placeholder: 'What this colour means' });
-      box.value = map.names[key] || '';
-      const r = stage.getBoundingClientRect();
-      box.style.left = Math.max(90, Math.min(stage.clientWidth - 90, x - r.left)) + 'px';
-      box.style.top = Math.max(70, Math.min(stage.clientHeight - 60, y - r.top - 40)) + 'px';
-      editing = { box, group: { map: map.id, key } };
-      root.append(box);
-      box.focus();
-      box.onkeydown = e => {
-        e.stopPropagation();
-        if (e.key === 'Enter') { e.preventDefault(); finishLabel(); }
-        if (e.key === 'Escape') { box.value = map.names[key] || ''; finishLabel(); }
-      };
-      box.onblur = finishLabel;
-    }
-    function finishGroup() {
-      const { box, group } = editing;
-      editing = null;
-      const text = box.value.trim().slice(0, 40), map = objects.find(o => o.id === group.map);
-      box.remove();
-      if (map && text !== (map.names[group.key] || '')) changeMap(map, { names: { ...map.names, [group.key]: text } });
     }
 
     // ------------------------------------------------------------ selection
@@ -806,59 +756,125 @@
       const at = objects.findIndex((o, i) => i > last && line(o));
       return at < 0 ? [...objects, made] : [...objects.slice(0, at), made, ...objects.slice(at)];
     }
-    // A country with nothing drawn over it is coloured as itself: exact, and it stays so in another projection.
-    function pourCountry(p, colour) {
-      const at = [p[0] * view.k + view.x, p[1] * view.k + view.y], r = stage.getBoundingClientRect();
-      const node = document.elementFromPoint(at[0] + r.left, at[1] + r.top);
-      const map = node?.dataset.area && objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
-      if (!map || M.rubbed(map, p)) return false;
-      const area = node.getBBox();
-      const marked = objects.some(o => {
-        if (o.type === 'map' || o.trace) return false;
-        const [x, y, w, h] = bounds(o);
-        return x < area.x + area.width && x + w > area.x && y < area.y + area.height && y + h > area.y;
-      });
-      if (marked) return false;
-      const area_ = node.dataset.area;
-      if (map.fills[area_] === colour) named(area_);
-      else {
-        changeMap(map, { fills: { ...map.fills, [area_]: colour } });
-        offerName(map.id, area_, colour);
+    // ---- countries: colouring one is a property of the map, so it stays sharp and follows every change of the map.
+    const hex = colour => (M.mapColours[colour] || colour || '').toLowerCase();
+    function countryAt(p) {
+      const r = stage.getBoundingClientRect();
+      for (const node of document.elementsFromPoint(p[0] * view.k + view.x + r.left, p[1] * view.k + view.y + r.top)) {
+        if (!node.dataset.area || !svg.contains(node)) continue;
+        const map = objects.find(o => o.id === node.closest('[data-id]')?.dataset.id);
+        if (map && !map.trace && !M.rubbed(map, p)) return { map, node, name: node.dataset.area };
       }
-      return true;
+      return null;
+    }
+    function fillCountry({ map, name }, colour) {
+      const now = objects.find(o => o.id === map.id), fills = { ...now.fills };
+      // The same colour again, or no fill, clears it.
+      if (!colour || hex(fills[name]) === colour.toLowerCase()) delete fills[name];
+      else fills[name] = colour;
+      named(name);
+      if (fills[name] === now.fills[name]) return;
+      // An older map's legend stays as it was: colours poured in from now on are not added to it.
+      changeMap(now, { fills, ...(!now.plain && !now.keyed && { keyed: M.mapLegend(now) }) });
+    }
+    async function rendered(markup, x, y, W, H, k) {
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${W / k} ${H / k}" width="${W}" height="${H}">${markup}</svg>`);
+      await img.decode();
+      const ctx = el('canvas', { width: W, height: H }).getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, W, H);
+      return ctx;
+    }
+    // A drawn area's colour, as a picture: `mask` marks its pixels in a W by H raster at k pixels to a unit.
+    function poured(found, W, H, k, x, y, colour) {
+      const { mask } = found;
+      // One pixel wider all round, so no pale seam is left against a line.
+      const x0 = Math.max(0, found.x0 - 1), y0 = Math.max(0, found.y0 - 1), x1 = Math.min(W - 1, found.x1 + 1), y1 = Math.min(H - 1, found.y1 + 1);
+      const w = x1 - x0 + 1, h = y1 - y0 + 1;
+      const out = el('canvas', { width: w, height: h }), pen = out.getContext('2d');
+      pen.fillStyle = colour;
+      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+        const n = j * W + i;
+        if (mask[n] || (i > 0 && mask[n - 1]) || (i < W - 1 && mask[n + 1]) || mask[n - W] || mask[n + W]) pen.fillRect(i - x0, j - y0, 1, 1);
+      }
+      return { id: newId(), type: 'image', fill: true, colour, src: out.toDataURL('image/png'), w: w / k, h: h / k, points: [[x + x0 / k, y + y0 / k]] };
+    }
+    // What was drawn over a country counts: closed lines that mark off clearly less than the country give the area to
+    // colour. Gives that area, or null when the country itself is meant.
+    async function drawnArea(country, p, colour) {
+      const marks = objects.filter(o => o.type !== 'map' && !o.trace && !(o.type === 'image' && o.fill));
+      if (!marks.length) return null;
+      const box = country.node.getBBox(), k = 2, pad = 12;
+      const x = box.x - pad, y = box.y - pad, W = Math.ceil((box.width + 2 * pad) * k), H = Math.ceil((box.height + 2 * pad) * k);
+      const ink = (await rendered(M.render(marks, true), x, y, W, H, k)).getImageData(0, 0, W, H).data;
+      const land = el('canvas', { width: W, height: H }).getContext('2d', { willReadFrequently: true });
+      land.setTransform(k, 0, 0, k, -x * k, -y * k);
+      land.fill(new Path2D(country.node.getAttribute('d')), 'evenodd');
+      const inside = land.getImageData(0, 0, W, H).data;
+      const sx = Math.floor((p[0] - x) * k), sy = Math.floor((p[1] - y) * k), seed = sy * W + sx;
+      if (!(sx >= 0 && sy >= 0 && sx < W && sy < H) || inside[seed * 4 + 3] < 128 || ink[seed * 4 + 3] >= 64) return null;
+      const bare = new Uint8ClampedArray(W * H * 4), lined = new Uint8ClampedArray(W * H * 4);
+      for (let i = 0; i < W * H; i++) {
+        const on = inside[i * 4 + 3] >= 128 ? 255 : 0;
+        bare.fill(on, i * 4, i * 4 + 3);
+        lined.fill(ink[i * 4 + 3] < 64 ? on : 0, i * 4, i * 4 + 3);
+        bare[i * 4 + 3] = lined[i * 4 + 3] = 255;
+      }
+      const found = M.region(lined, W, H, sx, sy);
+      // Measured against the same spot with nothing drawn, so one island of many is still the whole of it.
+      return found.area < M.region(bare, W, H, sx, sy).area * .75 ? poured(found, W, H, k, x, y, colour || '#f1ead6') : null;
+    }
+    // The colour of a drawn area that is under the finger.
+    async function pourAt(p) {
+      for (const o of [...objects].reverse()) {
+        if (o.type !== 'image' || !o.fill || M.rubbed(o, p)) continue;
+        const i = p[0] - o.points[0][0], j = p[1] - o.points[0][1];
+        if (i < 0 || j < 0 || i >= o.w || j >= o.h) continue;
+        const img = new Image();
+        img.src = o.src;
+        await img.decode();
+        const ctx = el('canvas', { width: img.width, height: img.height }).getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        if (ctx.getImageData(Math.floor(i / o.w * img.width), Math.floor(j / o.h * img.height), 1, 1).data[3] > 127) return o;
+      }
+      return null;
     }
     async function flood(p, colour) {
-      if (filling || pourCountry(p, colour)) return;
+      if (filling) return;
       filling = true;
       const page = doc, before = objects;
+      // The page may change while an area is being found.
+      const stale = () => doc !== page || objects !== before;
       try {
+        const old = await pourAt(p);
+        if (stale()) return;
+        // Its own colour again, or no fill, clears a drawn area.
+        if (old && (!colour || old.colour === colour)) return commit(objects.filter(o => o !== old));
+        const country = countryAt(p);
+        // Paint, pictures and filled shapes are coloured as what they are, not as the land beneath them.
+        const solid = country && objects.some(o => {
+          if (o.type === 'map' || o.trace || M.rubbed(o, p)) return false;
+          if (o.type === 'paint') return M.spline(o.points, 4).some(q => M.dist(q, p) < o.size / 2);
+          if (!(o.type === 'image' && !o.fill || o.type === 'shape' && o.fill || ['climate', 'pyramid', 'key'].includes(o.type))) return false;
+          return within(bounds(o), p);
+        });
+        if (country && !solid) {
+          const area = await drawnArea(country, p, colour);
+          if (stale()) return;
+          if (!area) return fillCountry(country, colour);
+          if (colour) return commit(underLines(area).filter(o => o !== old));
+          return;
+        }
+        if (!colour) return;
         const size = M.pageSize({ ...page, objects: before });
         const k = 2, W = size.width * k, H = size.height * k;
-        const img = new Image();
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(M.toSVG({ ...page, objects: before }));
-        await img.decode();
-        const canvas = el('canvas', { width: W, height: H });
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, W, H);
-        const data = ctx.getImageData(0, 0, W, H).data;
+        const data = (await rendered(M.toSVG({ ...page, objects: before }).replace(/^<svg[^>]*>|<\/svg>$/g, ''), 0, 0, W, H, k)).getImageData(0, 0, W, H).data;
         const sx = Math.floor(p[0] * k), sy = Math.floor(p[1] * k);
         if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
         const found = M.region(data, W, H, sx, sy);
-        const { mask, x0: left, y0: top, x1: right, y1: bottom } = found;
-        let x0 = left, y0 = top, x1 = right, y1 = bottom;
-        // One pixel wider all round, so no pale seam is left against a line.
-        x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1);
-        const w = x1 - x0 + 1, h = y1 - y0 + 1;
-        const out = el('canvas', { width: w, height: h }), pen = out.getContext('2d');
-        pen.fillStyle = colour;
-        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-          const i = y * W + x;
-          if (mask[i] || (x > 0 && mask[i - 1]) || (x < W - 1 && mask[i + 1]) || mask[i - W] || mask[i + W]) pen.fillRect(x - x0, y - y0, 1, 1);
-        }
-        // The page may have changed while the area was being found.
-        if (doc !== page || objects !== before) return;
-        commit(underLines({ id: newId(), type: 'image', fill: true, src: out.toDataURL('image/png'), w: w / k, h: h / k,
-          points: [[x0 / k, y0 / k]] }));
+        if (stale()) return;
+        commit(underLines(poured(found, W, H, k, 0, 0, colour)).filter(o => o !== old));
         if (found.edge) say('This space is open to the rest of the page. To fill just a shape, undo and close its outline.');
       } catch (error) { console.warn(error); say('That area could not be filled.'); } finally { filling = false; }
     }
@@ -1049,11 +1065,11 @@
         for (const [name, colour] of Object.entries(M.TINTS))
           chip(name + ' fill', state.fillColour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.fillColour = colour; });
         any(state.fillColour, colour => { state.fillColour = colour; });
+        chip('No fill', !state.fillColour, '<i class="ds-swatch ds-tint ds-none"></i>', () => { state.fillColour = ''; });
       }
       if (state.tool === 'erase') {
         chip('Rub out part', state.rub, '<span>Rub out</span>', () => { state.rub = true; });
         chip('Remove whole things', !state.rub, '<span>Whole object</span>', () => { state.rub = false; });
-        chip('Clear the whole drawing', false, '<span>Clear all</span>', clearAll);
       }
       const many = state.tool === 'select' ? selection() : [];
       const copy = () => {
@@ -1097,13 +1113,6 @@
         if (!map || state.adding) {
           for (const [key, t] of Object.entries(M.mapTemplates)) chip('Map of ' + t.name, false, `<span>${t.name}</span>`, () => addMap(key));
         } else {
-          const lead = el('span', { class: 'ds-lead' });
-          lead.textContent = 'Pick a colour, tap a country';
-          optionsBar.append(lead);
-          for (const [key, colour] of Object.entries(M.mapColours))
-            chip(key[0].toUpperCase() + key.slice(1), state.paintArea === key, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.paintArea = key; });
-          chip('Clear a country’s colour', state.paintArea === '', '<i class="ds-swatch ds-tint ds-none"></i>', () => { state.paintArea = ''; });
-          rule();
           for (const [key, p] of Object.entries(M.mapProjections))
             chip(p.name + ' projection', map.projection === key, `<span>${p.name}</span>`, () => { if (map.projection !== key) changeMap(map, { projection: key, ...(map.cuts && { cuts: M.mapReproject(map, key) }) }); });
           rule();
@@ -1133,15 +1142,21 @@
         ['Thin', 'Medium', 'Wide'].forEach((name, i) => chip(name, brush ? state.paintSize === sizes[i] : state.size[state.tool] === i,
           `<i class="ds-dot" style="--d:${7 + i * 6}px"></i>`, () => { if (brush) state.paintSize = sizes[i]; else state.size[state.tool] = i; }));
       }
+      // An action, not a way of erasing: it sits apart at the far end.
+      if (state.tool === 'erase') {
+        const b = chip('Clear the whole drawing', false, '<span>Clear all</span>', clearAll);
+        b.classList.add('ds-clear');
+        b.removeAttribute('aria-pressed');
+      }
       optionsBar.hidden = !optionsBar.children.length;
       // The brush list sits on top of the options, however many rows they take.
       if (!brushMenu.hidden) brushMenu.style.bottom = root.clientHeight - optionsBar.offsetTop + 8 + 'px';
       hint.textContent = {
-        map: 'Choose a map. Then tap a country to colour it, and tap the legend to name a colour.',
+        map: 'Choose a map. To colour a country, tap it with Fill.',
         select: 'Tap something, or drag round several. Then drag to move, or pull a handle to resize.',
         line: 'Drag to draw a clean line, arrow, pair of axes, box or circle. Tap something to adjust it.',
         label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
-        fill: 'Tap inside an area to fill it with colour.',
+        fill: 'Tap a country or inside an outline to fill it. The same colour again clears it.',
         paint: 'Paint with your finger or Pencil.',
         pen: 'Draw freely. Hold still at the end of a stroke to turn it into a clean line, shape or curve.',
         erase: 'Drag to rub out, or remove whole things.',
@@ -1386,7 +1401,7 @@
         // One finger beside a working Pencil does nothing until a second one joins it.
         if (others.some(q => q.type === 'pen')) return;
       }
-      // A short tap on a map colours it even for a finger that otherwise only moves the page.
+      // A short tap on a map picks it even for a finger that otherwise only moves the page.
       tap = state.tool === 'map' && e.button === 0 && !spaceDown && !stroke && !grab ? { pointer: e.pointerId, at: local(e), x: e.clientX, y: e.clientY } : null;
       // Once a Pencil is in use, fingers only move the page.
       if (e.button === 1 || spaceDown || (finger && pencilSeen)) { panning = { pointer: e.pointerId, at: local(e) }; return; }

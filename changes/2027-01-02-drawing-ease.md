@@ -21,3 +21,6 @@
   than writing.
 - Selecting is forgiving: a tap near a thing picks the nearest one, a dragged box takes whatever it touches (maps only
   if it goes round them), and choosing Select picks what was just drawn.
+- **Fill** now does all the colouring, countries included, and has a "no fill" choice. The Map tool only adds a map and sets its
+  projection and scale bar.
+- **Clear all** stands apart at the end of the eraser bar, in red.

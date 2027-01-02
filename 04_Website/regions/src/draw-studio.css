@@ -56,6 +56,7 @@
 .ds-dock { bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
 .ds-dock button { flex-direction: column; gap: 2px; height: 52px; min-width: 58px; font-size: 11px; }
 .ds-options { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 72px); left: 50%; translate: -50% 0; }
+.ds-bar .ds-clear { margin-left: 28px; color: #b23a2c; font-weight: 600; }
 .ds-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #0002; box-sizing: border-box; }
 .ds-dot { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
 .ds-any { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; cursor: pointer; }
@@ -78,6 +79,7 @@
 @media (max-width: 520px) {
   .ds-options { flex-wrap: wrap; justify-content: center; width: calc(100vw - 16px); }
   .ds-options .ds-rule { display: none; }
+  .ds-bar .ds-clear { margin-left: auto; }
   .ds-dock { padding: 4px 2px; gap: 0; width: calc(100vw - 8px); max-width: none; }
   .ds-dock button { flex: 1 1 0; min-width: 0; padding: 0; font-size: 10px; }
   .ds-head { top: calc(max(8px, env(safe-area-inset-top)) + 58px) !important; }
@@ -149,3 +151,8 @@
 .ds-brushes input { flex: 1; min-width: 0; }
 .ds-bar .ds-brush { padding: 0 12px; }
 .ds-note { position: absolute; top: 76px; left: 50%; translate: -50% 0; margin: 0; padding: 8px 14px; border-radius: 14px; background: #2f2a24; color: #fbf6ea; max-width: 80vw; }
+/* The red is lightened on the dark bar so that it still reads. */
+:root[data-theme="dark"] .draw-studio .ds-clear { color: #ff9585; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .draw-studio .ds-clear { color: #ff9585; } }
+/* The narrowest phones keep the three eraser sizes on one line. */
+@media (max-width: 360px) { .ds-options .ds-chip { padding-inline: 6px; min-width: 36px; } }
