@@ -58,6 +58,7 @@
 .ds-options { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 72px); left: 50%; translate: -50% 0; }
 .ds-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #0002; box-sizing: border-box; }
 .ds-dot { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
+.ds-none { background: linear-gradient(135deg, transparent 45%, #b23a2c 45% 55%, transparent 55%) !important; }
 .ds-rule { flex: none; width: 1px; height: 22px; margin: 0 5px; background: var(--border, #d4dcd0); }
 .ds-hint {
   position: absolute;
@@ -72,6 +73,8 @@
 }
 .ds-hint[hidden] { display: none; }
 @media (max-width: 520px) {
+  .ds-options { flex-wrap: wrap; justify-content: center; width: calc(100vw - 16px); }
+  .ds-options .ds-rule { display: none; }
   .ds-dock { padding: 4px; gap: 0; }
   .ds-dock button { min-width: 45px; padding: 0 2px; font-size: 10px; }
   .ds-head { top: calc(max(8px, env(safe-area-inset-top)) + 58px) !important; }

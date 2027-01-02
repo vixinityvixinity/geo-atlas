@@ -16,13 +16,18 @@
     fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     select: '<path d="M6 3l12 10-5.5.6 3 6-2.5 1.2-3-6L6 19z"/>',
     label: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+    line: '<path d="M5 19L19 5"/>',
     arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    axes: '<path d="M5 3v16h16M3 5l2-2 2 2M19 17l2 2-2 2"/>',
+    rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
+    ellipse: '<circle cx="12" cy="12" r="8"/>',
     image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2.5 4 3.500"/>',
     more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const TOOLS = [['select', 'Move'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['arrow', 'Arrow'], ['image', 'Image'], ['erase', 'Erase']];
-  const SIZES = { river: [20, 38, 60], paint: [26, 60, 120], pen: [2, 3.5, 7], arrow: [2, 3.5, 6], label: [16, 22, 32] };
+  const TOOLS = [['select', 'Move'], ['river', 'River'], ['paint', 'Paint'], ['pen', 'Pen'], ['label', 'Label'], ['line', 'Line'], ['image', 'Image'], ['erase', 'Erase']];
+  const SIZES = { river: [20, 38, 60], paint: [26, 60, 120], pen: [2, 3.5, 7], line: [1.5, 3, 5], label: [16, 22, 32] };
+  const SHAPES = { line: 'Straight line', arrow: 'Arrow', axes: 'Graph axes', rect: 'Box', ellipse: 'Circle from its centre' };
   const PENS = { Ink: '#2f2a24', Blue: '#17557c', Red: '#b23a2c', Green: '#3f6b35', White: '#fffdf6' };
   const MATERIALS = { land: 'Land', sand: 'Sand', water: 'Water', rock: 'Rock', trees: 'Trees' };
 
@@ -116,7 +121,7 @@
     let doc = options.drawing || freshPage(options.concept);
     let objects = doc.objects.slice();
     const past = [], future = [];
-    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, arrow: 1, label: 1 }, material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
+    const state = { tool: 'river', size: { river: 1, paint: 1, pen: 1, line: 1, label: 1 }, shape: 'line', dash: false, fill: '', material: 'land', colour: PENS.Ink, thalweg: false, reshape: false };
     let selected = null;
     const view = { x: 0, y: 0, k: 1 };
 
@@ -369,9 +374,14 @@
       draw();
     }
     const handleSpots = o => !o ? [] : o.type === 'arrow' ? o.points
+      : o.type === 'shape' ? (o.kind === 'ellipse' ? [[o.points[0][0] + Math.abs(o.points[1][0] - o.points[0][0]), o.points[0][1]], [o.points[0][0], o.points[0][1] + Math.abs(o.points[1][1] - o.points[0][1])]] : o.points)
       : o.type === 'image' ? [[o.points[0][0] + o.w, o.points[0][1] + o.h]]
       : o.type === 'label' && o.points[1] ? [o.points[1]] : [];
     function bounds(o) {
+      if (o.type === 'shape') {
+        const line = M.trace(o), xs = line.map(p => p[0]), ys = line.map(p => p[1]);
+        return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      }
       if (o.type === 'image') return [o.points[0][0], o.points[0][1], o.w, o.h];
       if (o.type === 'label') {
         const rows = o.text.split('\n'), w = Math.max(...rows.map(r => r.length)) * o.size * .56, [x, y] = o.points[0];
@@ -393,10 +403,11 @@
       const reach = 16 / view.k;
       const near = o => {
         const within = (o.size || 0) / 2 + reach;
-        return M.spline(o.points, 6).some(q => M.dist(q, p) < within);
+        const line = o.type === 'shape' ? M.resample(M.trace(o), 6) : M.spline(o.points, 6);
+        return line.some(q => M.dist(q, p) < within);
       };
       // Thin lines drawn over paint are caught first, with room for a fingertip.
-      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow') && near(o));
+      const thin = [...objects].reverse().find(o => (o.type === 'pen' || o.type === 'arrow' || o.type === 'shape') && near(o));
       if (thin) return thin;
       const id = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-id]')?.dataset.id;
       if (id) return objects.find(o => o.id === id);
@@ -416,6 +427,19 @@
         if (o.type === 'image') {
           const w = Math.max(40, o.w + dx);
           return { ...o, stamp: 0, w, h: o.h * w / o.w };
+        }
+        if (o.type === 'shape' && o.kind === 'ellipse') {
+          // One dot sets the width, the other the height; near enough to round stays a circle.
+          const [c, r] = o.points, size = [Math.abs(r[0] - c[0]), Math.abs(r[1] - c[1])];
+          const was = Math.abs(size[0] - size[1]) < 1;
+          size[grab.handle] = Math.max(6, Math.abs(p[grab.handle] - c[grab.handle]));
+          if (was) size[1 - grab.handle] = size[grab.handle];
+          return { ...o, stamp: 0, points: [c, [c[0] + size[0], c[1] + size[1]]] };
+        }
+        if (o.type === 'shape') {
+          const other = o.points[1 - grab.handle];
+          const to = snap(p);
+          return { ...o, stamp: 0, points: o.points.map((q, j) => j === grab.handle ? (o.kind === 'line' ? straighten(other, to) : to) : q) };
         }
         const i = o.type === 'label' ? 1 : grab.handle;
         return { ...o, stamp: 0, points: o.points.map((q, j) => j === i ? [q[0] + dx, q[1] + dy] : q) };
@@ -446,6 +470,10 @@
       };
       if (state.tool === 'paint') for (const [key, name] of Object.entries(MATERIALS))
         chip(name, state.material === key, `<i class="ds-swatch" style="background:${M.PAINT[key].body};border-color:${M.PAINT[key].rim}"></i><span>${name}</span>`, () => { state.material = key; });
+      const tints = (now, set) => {
+        for (const [name, colour] of [['', 'transparent'], ...Object.entries(M.TINTS)])
+          chip(name ? name + ' fill' : 'No fill', (now || '') === name, `<i class="ds-swatch ds-tint${name ? '' : ' ds-none'}" style="background:${colour}"></i>`, () => set(name));
+      };
       const chosen = state.tool === 'select' && objects.find(o => o.id === selected);
       if (chosen) {
         const update = next => commit(objects.map(o => o.id === selected ? { ...next, stamp: 0 } : o));
@@ -458,6 +486,11 @@
         if (chosen.type === 'image') {
           chip('Trace over it: faint, and left out of the export', chosen.trace, '<span>Trace over</span>', () => update({ ...chosen, trace: !chosen.trace }));
         }
+        if (chosen.type === 'shape') {
+          chip('Dashed', chosen.dash, '<span>Dashed</span>', () => update({ ...chosen, dash: !chosen.dash }));
+          if (chosen.kind === 'rect' || chosen.kind === 'ellipse' || chosen.closed)
+            tints(chosen.fill, fill => update({ ...chosen, fill }));
+        }
         chip('Duplicate', false, '<span>Copy</span>', () => {
           const copy = { ...moved(chosen, 24, 24), id: newId() };
           commit([...objects, copy]);
@@ -467,7 +500,14 @@
         chip('Bring to front', false, '<span>To front</span>', () => commit([...objects.filter(o => o !== chosen), { ...chosen, stamp: 0 }]));
         chip('Delete', false, '<span>Delete</span>', () => { selected = null; commit(objects.filter(o => o !== chosen)); });
       }
-      if (state.tool === 'pen' || state.tool === 'arrow' || state.tool === 'label') for (const [name, colour] of Object.entries(PENS))
+      if (state.tool === 'line') {
+        for (const [key, name] of Object.entries(SHAPES)) chip(name, state.shape === key, icon(key), () => { state.shape = key; });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+        chip('Dashed', state.dash, '<span>Dashed</span>', () => { state.dash = !state.dash; });
+        if (state.shape === 'rect' || state.shape === 'ellipse') tints(state.fill, fill => { state.fill = fill; });
+        optionsBar.append(el('b', { class: 'ds-rule' }));
+      }
+      if (state.tool === 'pen' || state.tool === 'line' || state.tool === 'label') for (const [name, colour] of Object.entries(PENS))
         chip(name + ' ink', state.colour === colour, `<i class="ds-swatch" style="background:${colour}"></i>`, () => { state.colour = colour; });
       const sizes = SIZES[state.tool];
       if (sizes) {
@@ -486,11 +526,11 @@
       optionsBar.hidden = !optionsBar.children.length;
       hint.textContent = {
         select: 'Tap something to move, reshape or delete it.',
-        arrow: 'Drag from where the arrow starts to where it points.',
+        line: 'Drag to draw a clean line, arrow, pair of axes, box or circle.',
         label: 'Tap to write. Drag from a feature to where the words should sit to add a pointer line.',
         river: 'Draw a river from its source to its mouth. Bends get a cut bank and a point bar by themselves.',
         paint: 'Paint with your finger or Pencil. Draw round a shape and back to the start to fill it.',
-        pen: 'Draw freely.',
+        pen: 'Draw freely. Hold still at the end of a stroke to turn it into a clean line, shape or curve.',
         erase: 'Touch something to remove it.',
       }[state.tool];
     }
@@ -536,25 +576,77 @@
       inkLayer.querySelectorAll(`[data-id="${id}"]`).forEach(n => n.remove());
     }
     function cancelStroke() {
+      clearTimeout(holdTimer);
       stroke = null;
       draft = null;
       erased = null;
       for (const layer of [tracedLayer, paintLayer, liveLayer, writingLayer]) layer.key = null;
       draw();
     }
+    // Lines within a few degrees of level, upright or 45° are made exactly so.
+    function straighten(a, b) {
+      const angle = Math.atan2(b[1] - a[1], b[0] - a[0]), step = Math.PI / 4, near = Math.round(angle / step) * step;
+      if (Math.abs(angle - near) > .07) return b;
+      const d = (b[0] - a[0]) * Math.cos(near) + (b[1] - a[1]) * Math.sin(near);
+      return [a[0] + d * Math.cos(near), a[1] + d * Math.sin(near)];
+    }
+    // Ends, corners and centres of clean shapes catch a nearby point, so lines meet and rings share a centre.
+    function snap(p) {
+      let best = p, reach = 12 / view.k;
+      for (const o of objects) {
+        if (o.type !== 'shape') continue;
+        const spots = o.kind === 'ellipse' ? [o.points[0]] : o.kind === 'axes' || o.kind === 'rect' ? M.trace(o) : [o.points[0], o.points.at(-1)];
+        for (const q of spots) { const d = M.dist(p, q); if (d < reach) { reach = d; best = [q[0], q[1]]; } }
+      }
+      return best;
+    }
+    // A filled ring drawn round earlier shapes goes under them, so zones can be drawn in either order.
+    function placed(made) {
+      if (!made.fill) return [...objects, made];
+      const [x, y, w, h] = bounds(made);
+      const at = objects.findIndex(o => {
+        if (o.type === 'image' || o.type === 'river' || o.type === 'paint') return false;
+        const [x2, y2, w2, h2] = bounds(o);
+        return x2 >= x && y2 >= y && x2 + w2 <= x + w && y2 + h2 <= y + h;
+      });
+      return at < 0 ? [...objects, made] : [...objects.slice(0, at), made, ...objects.slice(at)];
+    }
+    // Holding still at the end of a pen stroke cleans it up.
+    let holdTimer = 0, holdAt = null;
+    function watchHold(p) {
+      if (state.tool !== 'pen' || stroke.clean) return;
+      if (holdAt && M.dist(p, holdAt) < 6 / view.k) return;
+      holdAt = p;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (!stroke?.points || stroke.points.length < 3) return;
+        stroke.clean = M.recognise(stroke.points);
+        if (!stroke.clean) return;
+        draft = record(stroke.points);
+        navigator.vibrate?.(8);
+        draw();
+      }, 550);
+    }
+
     const record = (points, done) => {
       const t = state.tool;
       const base = { id: stroke.id, seed: stroke.seed, size: SIZES[t][state.size[t]] };
-      if (t === 'arrow') {
-        const a = points[0], b = points.at(-1);
-        // The middle point follows how far the drag bowed away from a straight line.
-        let mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], far = 8;
-        const len = M.dist(a, b) || 1;
-        for (const q of points) {
-          const d = Math.abs((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / len;
-          if (d > far) { far = d; mid = q; }
-        }
-        return { ...base, type: 'arrow', colour: state.colour, points: [a, mid, b].map(q => [q[0], q[1]]) };
+      if (t === 'line') {
+        const a = stroke.start, b = points.at(-1).slice(0, 2);
+        const made = { ...base, type: 'shape', colour: state.colour, dash: state.dash, kind: state.shape === 'arrow' ? 'line' : state.shape };
+        if (state.shape === 'arrow') made.arrow = true;
+        if (made.kind === 'line') return { ...made, points: [a, straighten(a, snap(b))] };
+        if (made.kind === 'axes') return { ...made, points: [[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])]] };
+        made.fill = state.fill;
+        if (made.kind === 'rect') return { ...made, points: [a, snap(b)] };
+        const r = M.dist(a, b);
+        return { ...made, points: [a, [a[0] + r, a[1] + r]] };
+      }
+      if (stroke.clean) {
+        const made = { id: base.id, seed: base.seed, type: 'shape', colour: state.colour, size: SIZES.line[state.size.pen], ...stroke.clean };
+        // Still held down: the end of a straight line follows the finger.
+        if (made.kind === 'line') made.points = [made.points[0], straighten(made.points[0], points.at(-1).slice(0, 2))];
+        return made;
       }
       if (t === 'label') {
         const a = points[0], b = points.at(-1), dragged = M.dist(a, b) > 24 / view.k;
@@ -598,6 +690,9 @@
       if (state.tool === 'erase') { erased = new Set(); stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch' }; eraseAt(e); return; }
       stroke = { pointer: e.pointerId, touch: e.pointerType === 'touch', id: newId(),
         seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, points: [onPage(e)] };
+      stroke.start = snap(stroke.points[0].slice(0, 2));
+      holdAt = null;
+      watchHold(stroke.points[0]);
     });
     stage.addEventListener('pointermove', e => {
       if (!pointers.has(e.pointerId)) return;
@@ -634,6 +729,9 @@
         const p = onPage(sample);
         if (M.dist(p, stroke.points.at(-1)) >= 1.5) stroke.points.push(p);
       }
+      watchHold(onPage(e));
+      // A finger that has stopped still counts where it is now.
+      if (state.tool === 'line' || stroke.clean) stroke.points.push(onPage(e));
       // A label appears once it has words; until then only its pointer line would show.
       draft = state.tool === 'label' ? null : record(stroke.points);
       soon();
@@ -652,6 +750,7 @@
         return;
       }
       if (stroke?.pointer !== e.pointerId) return;
+      clearTimeout(holdTimer);
       if (e.type === 'pointercancel') return cancelStroke();
       if (erased) {
         const gone = erased;
@@ -663,7 +762,7 @@
       const points = stroke.points;
       const long = points.length > 1 && M.dist(points[0], points.at(-1)) + points.length > 12;
       // A tap leaves a dab of paint, a dot of ink or a label, but not a river or an arrow.
-      const needsLine = state.tool === 'river' || state.tool === 'arrow';
+      const needsLine = state.tool === 'river' || state.tool === 'line';
       const made = long || !needsLine ? record(long ? points : [points[0]]) : null;
       stroke = null;
       draft = null;
@@ -672,7 +771,7 @@
         draw();
         // Written after the finger lifts, so the keyboard opens from the touch itself.
         writeLabel(old?.type === 'label' ? old : made);
-      } else if (made) commit([...objects, made]); else draw();
+      } else if (made) commit(placed(made)); else draw();
     }
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);

@@ -350,6 +350,88 @@
       out += pen(spline([[tip[0] + head * Math.cos(ang + turn), tip[1] + head * Math.sin(ang + turn)], tip], 2), o.size, o.seed + 3, o.colour, 3);
     return out;
   }
+  // ---------------------------------------------------------------- clean shapes, for models and graphs
+  const TINTS = { Red: '#e8a99a', Orange: '#f2c999', Yellow: '#f3e3a6', Green: '#cfe0b4', Blue: '#bcd9e8', Grey: '#e0ddd3' };
+  // A curve through every point with no unevenness, as cubic Béziers.
+  function smooth(pts, shut) {
+    const n = pts.length, at = i => shut ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+    let d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+    for (let i = 0; i < (shut ? n : n - 1); i++) {
+      const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+      d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
+    }
+    return d + (shut ? 'Z' : '');
+  }
+  function head(from, tip, size, colour) {
+    const ang = Math.atan2(tip[1] - from[1], tip[0] - from[0]), len = 6 + size * 2.6;
+    const side = turn => [tip[0] - len * Math.cos(ang + turn), tip[1] - len * Math.sin(ang + turn)];
+    return fill(path([tip, side(.42), side(-.42)], true), colour);
+  }
+  // A line stops inside its arrowhead, so the point stays sharp.
+  const short = (from, tip, size) => {
+    const d = dist(from, tip) || 1, k = Math.max(0, 1 - (3 + size * 1.5) / d);
+    return [from[0] + (tip[0] - from[0]) * k, from[1] + (tip[1] - from[1]) * k];
+  };
+  function shape(o) {
+    const [a, b] = o.points;
+    const stroke = `stroke="${o.colour}" stroke-width="${o.size}" stroke-linecap="round" stroke-linejoin="round"`
+      + (o.dash ? ` stroke-dasharray="${o.size * 3} ${o.size * 2.5}"` : '');
+    const area = `fill="${o.fill ? TINTS[o.fill] : 'none'}" ${stroke}`;
+    if (o.kind === 'rect') return `<rect x="${f(Math.min(a[0], b[0]))}" y="${f(Math.min(a[1], b[1]))}" width="${f(Math.abs(b[0] - a[0]))}" height="${f(Math.abs(b[1] - a[1]))}" ${area}/>`;
+    if (o.kind === 'ellipse') return `<ellipse cx="${f(a[0])}" cy="${f(a[1])}" rx="${f(Math.abs(b[0] - a[0]))}" ry="${f(Math.abs(b[1] - a[1]))}" ${area}/>`;
+    if (o.kind === 'axes') {
+      // a: top of the upright axis, b: right-hand end of the level one.
+      const top = [a[0], a[1]], origin = [a[0], b[1]], right = [b[0], b[1]];
+      return `<path d="${path([short(origin, top, o.size), origin, short(origin, right, o.size)])}" fill="none" ${stroke}/>`
+        + head(origin, top, o.size, o.colour) + head(origin, right, o.size, o.colour);
+    }
+    if (o.kind === 'curve') return `<path d="${smooth(o.points, o.closed)}" ${o.closed ? area : 'fill="none" ' + stroke}/>`;
+    return `<path d="${path([a, o.arrow ? short(a, b, o.size) : b])}" fill="none" ${stroke}/>` + (o.arrow ? head(a, b, o.size, o.colour) : '');
+  }
+  // The outline of a shape as points, for touching it and for finding its ends.
+  function trace(o) {
+    const [a, b] = o.points;
+    if (o.kind === 'rect') return [a, [b[0], a[1]], b, [a[0], b[1]], a];
+    if (o.kind === 'axes') return [a, [a[0], b[1]], b];
+    if (o.kind === 'ellipse') return Array.from({ length: 73 }, (_, i) =>
+      [a[0] + Math.abs(b[0] - a[0]) * Math.cos(i / 36 * Math.PI), a[1] + Math.abs(b[1] - a[1]) * Math.sin(i / 36 * Math.PI)]);
+    if (o.kind === 'curve') return spline(o.closed ? [...o.points, o.points[0]] : o.points, 6);
+    return [a, b];
+  }
+
+  // A rough stroke, held still at its end -> the clean shape it was meant to be.
+  function recognise(raw) {
+    const pts = resample(raw, 4);
+    const len = length(pts);
+    if (len < 30) return null;
+    const first = pts[0], last = pts.at(-1);
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const shut = dist(first, last) < len * .16 && Math.min(x1 - x0, y1 - y0) > 24;
+    const round = p => [f(p[0]), f(p[1])];
+    if (shut) {
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2;
+      const oval = pts.reduce((s, p) => s + Math.abs(Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry) - 1), 0) / pts.length;
+      const box = pts.reduce((s, p) => s + Math.min(p[0] - x0, x1 - p[0], p[1] - y0, y1 - p[1]), 0) / pts.length / Math.min(rx, ry);
+      if (box < .09 && box < oval) return { kind: 'rect', points: [round([x0, y0]), round([x1, y1])] };
+      if (oval < .13) {
+        const even = rx / ry > .85 && rx / ry < 1.18, r = (rx + ry) / 2;
+        return { kind: 'ellipse', points: [round([cx, cy]), round([cx + (even ? r : rx), cy + (even ? r : ry)])] };
+      }
+    } else {
+      const chord = dist(first, last) || 1;
+      const off_ = pts.reduce((m, p) => Math.max(m, Math.abs((last[0] - first[0]) * (p[1] - first[1]) - (last[1] - first[1]) * (p[0] - first[0])) / chord), 0);
+      if (off_ < Math.max(6, chord * .035)) return { kind: 'line', points: [round(first), round(last)] };
+    }
+    let even = pts;
+    for (let pass = 0; pass < 40; pass++)
+      even = even.map((p, i) => !shut && (i === 0 || i === even.length - 1) ? p
+        : [0, 1].map(k => (even[(i - 1 + even.length) % even.length][k] + 2 * p[k] + even[(i + 1) % even.length][k]) / 4));
+    const few = resample(even, Math.max(28, len / 9));
+    if (shut && few.length > 3 && dist(few[0], few.at(-1)) < 30) few.pop();
+    return { kind: 'curve', closed: shut, points: few.map(round) };
+  }
+
   // points: where the words sit, and (optionally) the thing they point at.
   function label(o) {
     const [[x, y], target] = o.points;
@@ -358,8 +440,7 @@
     let out = '';
     if (target) {
       const start = [x + (anchor === 'start' ? -5 : 5), y - o.size * .35];
-      const mid = [(start[0] + target[0]) / 2 + (o.seed % 9 - 4), (start[1] + target[1]) / 2 + (o.seed % 7 - 3)];
-      out += pen(spline([start, mid, target], 4), 1.5, o.seed, INK, 4) + fill(circle(target[0], target[1], 2.8), INK);
+      out += line(path([start, target]), INK, 1.4) + fill(circle(target[0], target[1], 2.8), INK);
     }
     return out + `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" font-family="${FONT}" font-size="${o.size}" fill="${o.colour}" `
       + `stroke="${PAPER}" stroke-width="${f(o.size * .24)}" stroke-linejoin="round" paint-order="stroke">`
@@ -370,6 +451,7 @@
   function mark(o, exporting) {
     if (o.type === 'pen') return pen(spline(o.points, 2.5), o.size, o.seed, o.colour, 8, 1, true);
     if (o.type === 'arrow') return arrow(o);
+    if (o.type === 'shape') return shape(o);
     if (o.type === 'label') return label(o);
     return picture(o, exporting);
   }
@@ -403,5 +485,5 @@
       + `<title>${esc(title)}</title><rect width="${doc.width}" height="${doc.height}" rx="18" fill="${PAPER}"/>${render(doc.objects, true)}</svg>`;
   }
 
-  globalThis.TGeoMarks = { INK, PAPER, PAINT, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, channel, bends, closed, dist, inside, pen, path };
+  globalThis.TGeoMarks = { INK, PAPER, PAINT, TINTS, recognise, trace, render, paint, plain, split, groupOf, toSVG, controls, spline, resample, channel, bends, closed, dist, inside, pen, path };
 })();

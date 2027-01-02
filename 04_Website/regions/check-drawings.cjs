@@ -21,6 +21,14 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
   assert(M.bends(reversed).every(s => s.side === -1), 'the same bend seen downstream the other way');
   assert.equal(M.bends({ ...river, points: [[100, 300], [200, 300], [300, 300]] }).length, 0, 'a straight reach has no bars');
 
+  // Held still, a rough stroke becomes the clean shape it was meant to be.
+  const wobbly = at => Array.from({ length: 61 }, (_, i) => at(i / 60).map((v, k) => v + 2 * Math.sin(i * (1.7 + k))));
+  assert.equal(M.recognise(wobbly(t => [100 + 300 * t, 200])).kind, 'line');
+  assert.equal(M.recognise(wobbly(t => [300 + 80 * Math.cos(t * 2 * Math.PI), 300 + 80 * Math.sin(t * 2 * Math.PI)])).kind, 'ellipse');
+  const box = [[100, 100], [300, 100], [300, 220], [100, 220], [100, 100]];
+  assert.equal(M.recognise(M.resample(box, 6)).kind, 'rect');
+  assert.equal(M.recognise(wobbly(t => [100 + 300 * t, 300 + 140 * t * t * (3 - 2 * t)])).kind, 'curve');
+
   const browser = await chromium.launch(backend.launch);
   try {
     const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, reducedMotion: 'reduce', acceptDownloads: true });
@@ -51,14 +59,15 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     await drag([[420, 330], [360, 220]]);
     await page.keyboard.type('Point bar <&>');
     await page.keyboard.press('Enter');
+    await press('Line');
     await press('Arrow');
     await drag([[300, 600], [450, 600]]);
     let drawing = await saved();
-    assert.deepEqual(drawing.objects.map(o => o.type), ['river', 'label', 'arrow']);
+    assert.deepEqual(drawing.objects.map(o => o.type), ['river', 'label', 'shape']);
     assert.equal(drawing.title, 'Meander');
     assert(drawing.concept, 'attached to the concept');
 
-    const tail = () => drawing.objects.find(o => o.type === 'arrow').points[0];
+    const tail = () => drawing.objects.find(o => o.type === 'shape').points[0];
     const before = tail();
     await press('Move');
     await drag([[340, 600], [340, 650]]);
@@ -69,6 +78,18 @@ const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(
     assert.deepEqual(tail(), before);
     await press('Delete');
     assert.equal((await saved()).objects.length, 2);
+
+    await press('Pen');
+    await page.mouse.move(300, 250);
+    await page.mouse.down();
+    await page.mouse.move(700, 256, { steps: 20 });
+    await page.waitForTimeout(800);
+    await page.mouse.up();
+    drawing = await saved();
+    const straight = drawing.objects.at(-1);
+    assert.equal(straight.type + ' ' + straight.kind, 'shape line');
+    assert.equal(straight.points[0][1], straight.points[1][1], 'nearly level lines are made level');
+    await press('Undo');
 
     await press('Drawings and export');
     const [file] = await Promise.all([page.waitForEvent('download'), press('Export SVG')]);
