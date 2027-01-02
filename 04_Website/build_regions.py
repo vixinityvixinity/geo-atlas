@@ -57,11 +57,14 @@ html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
 if not args.core_only:
     html = html.replace("<!-- preview-title -->", " · regions renderer (draft)")
     html = html.replace("<!-- preview-note -->", '<span class="provnote" style="display:block;font-size:11px;color:#8a5a1f;letter-spacing:.02em">Draft build · provisional data · not Core</span>')
-styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
+styles = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas.css", "atlas-story.css"])
 layout = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-layout.js", "atlas-territory.js"])
-world_script = (src / "atlas-world.js").read_text(encoding="utf-8-sig")
+world_script = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-paint.js", "atlas-sea.js", "atlas-world.js"])
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
-    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-textlinks.js", "atlas-resize.js", "atlas-study.js", "atlas-skeleton.js", "atlas-app.js", "atlas-labs.js"])
+    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-textlinks.js", "atlas-resize.js", "atlas-study.js", "atlas-skeleton.js", "atlas-app.js", "atlas-labs.js", "atlas-river-art.js", "atlas-story.js"])
+# River pilot: candidate links and landmark text, kept outside Core until the owner approves them.
+story = json.loads((site.parent / "03_Atlas_Core/proposals/river-story-01/story.json").read_text(encoding="utf-8"))
+script = "const ATLAS_STORY = " + json.dumps(story, ensure_ascii=False, separators=(",", ":")) + ";\n" + script
 gpu = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in ["atlas-lod.js", "atlas-gpu.js"])
 script = "if (preferWebGL) {\n" + gpu + "\n}\n" + script
 extra_labs = {}
