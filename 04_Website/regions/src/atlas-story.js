@@ -10,8 +10,15 @@ function startStory() {
   const tap = (cls, parent, label) => { const b = make('button', cls, parent, label); b.type = 'button'; return b; };
   const stage = $('stage'), layer = make('div', 'rv-layer', stage), lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   lines.setAttribute('class', 'rv-lines'); lines.setAttribute('aria-hidden', 'true'); layer.append(lines);
+  // Directions to the nearest dots on the map: each drawing's outline leans their way.
+  const reach = id => {
+    const me = world.worldPosition(nodeOf.get(id)), near = [];
+    for (let i = 0; i < model.nodes.length; i++) { const p = world.worldPosition(i), d = Math.hypot(p.x - me.x, p.y - me.y); if (d > 0 && d < 90) near.push([d, +Math.atan2(p.y - me.y, p.x - me.x).toFixed(2)]); }
+    return near.sort((a, b) => a[0] - b[0]).slice(0, 4).map(n => n[1]);
+  };
+  const shapes = new Map(data.concepts.map(c => [c.id, reach(c.id)])), drawing = (c, cls) => riverArt(c.art, cls, shapes.get(c.id));
   const marks = data.concepts.map(c => {
-    const el = tap('rv-mark', layer); el.innerHTML = riverArt(c.art); make('span', '', el, c.name); el.hidden = true; el.dataset.id = c.id;
+    const el = tap('rv-mark', layer); el.innerHTML = drawing(c); make('span', '', el, c.name); el.hidden = true; el.dataset.id = c.id;
     el.addEventListener('click', e => { if (e.detail === 0) open(c.id, el); }); // keyboard; pointer taps come through the map below
     return { c, el, i: nodeOf.get(c.id), spot: null };
   });
@@ -31,7 +38,7 @@ function startStory() {
     const S = world.state, cam = world.camera, home = world.homeView();
     boxes = []; shown = []; S.marked = new Set();
     layer.hidden = !!hidden(); if (layer.hidden || !home) return;
-    const ratio = cam.z / home.z, phone = S.W < 600, W = phone ? 66 : 92, H = W * .7 + 17;
+    const ratio = cam.z / home.z, phone = S.W < 600, W = phone ? 66 : 94, H = W * .74 + 16, gap = phone ? 10 : 22;
     const c = canvas.getBoundingClientRect();
     const taken = [];
     for (const e of document.querySelectorAll('.map-tools, .brand, .search-pill, .concept-win:not([hidden]), .diagram-win:not([hidden]), #inspector:not(.collapsed)')) {
@@ -49,7 +56,7 @@ function startStory() {
       const w = W * 1.25, h = w * .7 + 19, r = { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 };
       if (inside(r) && !taken.some(t => hits(r, t))) { put(region, r); take(r); boxes.push({ ...r, go: toRegion }); }
     }
-    const level = ratio < 2.2 ? 0 : ratio < 4.5 ? 1 : ratio < 8 ? 2 : 3;
+    const level = ratio < 2.2 ? 0 : ratio < 6 ? 1 : ratio < 11 ? 2 : 3;
     const drawn = new Map();
     for (const m of marks) {
       m.el.hidden = true;
@@ -61,7 +68,8 @@ function startStory() {
       const order = m.spot === null ? around.map((_, k) => k) : [m.spot, ...around.map((_, k) => k).filter(k => k !== m.spot)];
       for (const k of order) {
         const r = { x0: p.x + around[k][0], y0: p.y + around[k][1] }; r.x1 = r.x0 + W; r.y1 = r.y0 + H;
-        if (!inside(r) || taken.some(t => hits(r, t))) continue;
+        const room = { x0: r.x0 - gap, y0: r.y0 - gap, x1: r.x1 + gap, y1: r.y1 + gap };
+        if (!inside(r) || taken.some(t => hits(room, t))) continue;
         m.spot = k; put(m.el, r); take(r); S.marked.add(m.i); boxes.push({ ...r, go: () => open(m.c.id, m.el) });
         const box = { x: (r.x0 + r.x1) / 2, y: r.y0 + H / 2 - 8, r };
         drawn.set(m.c.id, box);
@@ -109,7 +117,7 @@ function startStory() {
   const sentence = l => `${a(l.from, true)} ${l.verb} ${a(l.to)}.`;
   function card(id, parent, verbText) {
     const c = byId.get(id), b = tap('rv-card', parent); b.dataset.id = id;
-    b.innerHTML = riverArt(c.art); make('span', 'rv-name', b, c.name);
+    b.innerHTML = drawing(c); make('span', 'rv-name', b, c.name);
     if (verbText) b.setAttribute('aria-label', verbText);
     b.addEventListener('click', () => go(id, b.querySelector('svg')));
     return b;
@@ -124,7 +132,7 @@ function startStory() {
     const other = data.links.filter(l => l.kind !== 'leads' && (l.from === id || l.to === id));
     column(body, 'rv-causes', 'What leads to it', causes, (l, col) => { const row = make('div', 'rv-row', col); card(l.from, row, sentence(l)); make('i', 'rv-arrow', row, l.verb); });
     const centre = make('section', 'rv-centre', body);
-    centre.innerHTML = riverArt(c.art, 'rv-big'); const h = make('h2', '', centre, c.name); h.tabIndex = -1;
+    centre.innerHTML = drawing(c, 'rv-big'); const h = make('h2', '', centre, c.name); h.tabIndex = -1;
     make('p', '', centre, c.blurb);
     const read = tap('rv-read', centre, 'Read the full entry'); read.addEventListener('click', () => { close(); locate(id); });
     column(body, 'rv-results', 'What it leads to', results, (l, col) => { const row = make('div', 'rv-row', col); make('i', 'rv-arrow', row, l.verb); card(l.to, row, sentence(l)); });
